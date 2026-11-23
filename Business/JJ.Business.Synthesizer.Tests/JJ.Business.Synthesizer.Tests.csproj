@@ -17,6 +17,7 @@
   <ItemGroup>
     <None Remove="NCrunch.JJ.Business.Synthesizer.Tests_AnalysisBuild.xml" />
   </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer.DefaultRepositories\JJ.Persistence.Synthesizer.DefaultRepositories.csproj" />
     <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer.Memory\JJ.Persistence.Synthesizer.Memory.csproj" />
@@ -24,6 +25,7 @@
     <ProjectReference Include="..\JJ.Business.Synthesizer.Wishes\JJ.Business.Synthesizer.Wishes.csproj" />
     <ProjectReference Include="..\JJ.Business.Synthesizer\JJ.Business.Synthesizer.csproj" />
   </ItemGroup>
+  
   <ItemGroup>
     <EmbeddedResource Include="TestResources\violin_16bit_mono.raw" />
     <None Update="app.Debug.config">
@@ -35,18 +37,20 @@
       <IsTransformFile>true</IsTransformFile>
     </None>
   </ItemGroup>
+  
   <ItemGroup>
     <EmbeddedResource Include="TestResources\violin_16bit_mono_44100.wav" />
   </ItemGroup>
+  
   <ItemGroup>
-    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.3.7526" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.3.7526" />
-    <PackageReference Include="MSTest" Version="3.7.3" />
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.3" />
-  </ItemGroup>
-  <ItemGroup>
+    <PackageReference Include="JJ.Framework.Configuration.Legacy" Version="0.261.7602" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.3.7602" />
+    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.261.7602" />
+    <PackageReference Include="MSTest" Version="3.7.3" />
     <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
   </ItemGroup>
+  
   <Choose>
     <When Condition="'$(VisualStudioVersion)' == '10.0' And '$(IsCodedUITest)' == 'True'">
       <ItemGroup>
@@ -65,6 +69,7 @@
       </ItemGroup>
     </When>
   </Choose>
+  
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <Exec Command="echo del /q &quot;$(TargetDir)*.wav&quot;&#xD;&#xA;     del /q &quot;$(TargetDir)*.wav&quot;&#xD;&#xA;echo del /q &quot;$(TargetDir)*.raw&quot;&#xD;&#xA;     del /q &quot;$(TargetDir)*.raw&quot;" />
   </Target>

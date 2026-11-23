@@ -23,12 +23,12 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string GetTapeTree(IList<Tape> tapes, bool includeCalculationGraphs = false)
         {
             if (!Logger.WillLog(TapeTree)) return "";
-            var sb = new StringBuilderWithIndentationLegacy("   ", NewLine);
+            var sb = new StringBuilderWithIndentationEx("   ", NewLine);
             PlotTapeTree(tapes, sb, includeCalculationGraphs);
             return sb.ToString();
         }
         
-        private void PlotTapeTree(IList<Tape> tapes, StringBuilderWithIndentationLegacy sb, bool includeCalculationGraphs)
+        private void PlotTapeTree(IList<Tape> tapes, StringBuilderWithIndentationEx sb, bool includeCalculationGraphs)
         {
             sb.AppendLine(PrettyTitle("Tape Tree"));
             sb.AppendLine();
@@ -103,7 +103,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         }
         
         private void PlotTapeTreeRecursive(
-            Tape tape, StringBuilderWithIndentationLegacy sb, bool includeCalculationGraphs, bool skipMultiUse = true)
+            Tape tape, StringBuilderWithIndentationEx sb, bool includeCalculationGraphs, bool skipMultiUse = true)
         {
             // Handle edge-cases
             if (tape == null) { sb.AppendLine("<Tape=null>"); return; }

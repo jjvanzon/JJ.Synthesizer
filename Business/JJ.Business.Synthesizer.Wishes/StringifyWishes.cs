@@ -101,7 +101,7 @@ namespace JJ.Business.Synthesizer.Wishes
     {
         private readonly bool _singleLine;
         private readonly bool _canOmitNameForBasicMath;
-        internal StringBuilderWithIndentationLegacy _sb; // Internal for obsolete extension methods
+        internal StringBuilderWithIndentationEx _sb; // Internal for obsolete extension methods
 
         public Stringifier(bool singleLine = false, bool canOmitNameForBasicMath = false)
         {
@@ -130,15 +130,15 @@ namespace JJ.Business.Synthesizer.Wishes
         // Create StringBuilder
 
         // Internal for obsolete extension methods
-        internal StringBuilderWithIndentationLegacy CreateStringBuilder()
+        internal StringBuilderWithIndentationEx CreateStringBuilder()
         {
             if (_singleLine)
             {
-                return new StringBuilderWithIndentationLegacy("", "");
+                return new StringBuilderWithIndentationEx("", "");
             }
             else
             {
-                return new StringBuilderWithIndentationLegacy("  ", NewLine);
+                return new StringBuilderWithIndentationEx("  ", NewLine);
             }
         }
 

@@ -5,7 +5,7 @@ using JJ.Business.Synthesizer.Tests.Helpers;
 using static System.Array;
 using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
 using static JJ.Business.Synthesizer.Tests.Helpers.TestEntityEnum;
-using static JJ.Framework.Testing.Core.AssertHelperLegacy;
+using static JJ.Framework.Testing.Legacy.AssertHelperEx;
 using static JJ.Framework.Testing.Core.AssertCore;
 using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
 using static JJ.Framework.Testing.Core.DeltaDirectionEnum;

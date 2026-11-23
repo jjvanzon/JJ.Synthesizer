@@ -17,7 +17,7 @@ using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
 using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
 using static JJ.Framework.Common.Core.EnvironmentHelper;
 using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.Configuration.Core.CustomConfigurationManagerCore;
+using static JJ.Framework.Configuration.Legacy.CustomConfigurationManagerEx;
 // TODO: Remove outcommented
 // Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
 //using static JJ.Framework.Testing.Core.TestHelperCore;
