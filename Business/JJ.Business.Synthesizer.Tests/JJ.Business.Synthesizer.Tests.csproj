@@ -44,7 +44,7 @@
   
   <ItemGroup>
     <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.3" />
-    <PackageReference Include="JJ.Framework.Configuration.Legacy" Version="0.261.7602" />
+    <PackageReference Include="JJ.Framework.Configuration.Legacy" Version="0.262.7664" />
     <PackageReference Include="JJ.Framework.Testing.Core" Version="5.3.7602" />
     <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.261.7602" />
     <PackageReference Include="MSTest" Version="3.7.3" />
