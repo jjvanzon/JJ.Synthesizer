@@ -10,7 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Business\JJ.Business.Synthesizer.Wishes\JJ.Business.Synthesizer.Wishes.csproj" />
     <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer.Memory\JJ.Persistence.Synthesizer.Memory.csproj" />
-    <PackageReference Include="System.Configuration.ConfigurationManager" Version="9.0.3" />
+    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7984" />
   </ItemGroup>
 
   <!-- Publish -->
@@ -33,8 +33,6 @@
 
   <ItemGroup>
     <!-- Preserve For Trimming -->
-    <TrimmerRootAssembly Include="System.Configuration.ConfigurationManager" />
-    <TrimmerRootAssembly Include="JJ.Framework.Configuration.Legacy" />
     <TrimmerRootAssembly Include="JJ.Framework.Persistence.Legacy.Memory" />
     <TrimmerRootAssembly Include="JJ.Persistence.Synthesizer" />
     <TrimmerRootAssembly Include="JJ.Persistence.Synthesizer.Memory" />
