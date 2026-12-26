@@ -1,19 +1,18 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.NoteWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.NoteWishes;
+
+public class BarsIndexer
 {
-    public class BarsIndexer
-    {
-        private readonly SynthWishes _synthWishes;
+    private readonly SynthWishes _synthWishes;
         
-        /// <inheritdoc cref="_barsindexer"/>
-        internal BarsIndexer(SynthWishes synthWishes)
-            => _synthWishes = synthWishes;
+    /// <inheritdoc cref="_barsindexer"/>
+    internal BarsIndexer(SynthWishes synthWishes)
+        => _synthWishes = synthWishes;
         
-        /// <inheritdoc cref="_barsindexer"/>
-        public FlowNode this[double count]
-            => count * _synthWishes.GetBarLength;
+    /// <inheritdoc cref="_barsindexer"/>
+    public FlowNode this[double count]
+        => count * _synthWishes.GetBarLength;
         
-        /// <inheritdoc cref="_barsindexer"/>
-        public FlowNode this[FlowNode count]
-            => count * _synthWishes.GetBarLength;
-    }
+    /// <inheritdoc cref="_barsindexer"/>
+    public FlowNode this[FlowNode count]
+        => count * _synthWishes.GetBarLength;
 }

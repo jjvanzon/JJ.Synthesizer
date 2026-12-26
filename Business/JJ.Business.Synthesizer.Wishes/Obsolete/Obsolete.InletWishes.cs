@@ -1,177 +1,175 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete;
+
+using static InletObsoleteMessages;
+
+internal static class InletObsoleteMessages
 {
-    using static InletObsoleteMessages;
-
-    internal static class InletObsoleteMessages
-    {
-        public const string ObsoleteMessage =
-            "Direct use of Inlets is rare and cumbersome. " +
-            "Use Operators, Outlets, FlowNode and SynthWishes instead. " +
-            "If direct Inlet access is needed for advanced use cases, this message can be ignored.";
-    }
+    public const string ObsoleteMessage =
+        "Direct use of Inlets is rare and cumbersome. " +
+        "Use Operators, Outlets, FlowNode and SynthWishes instead. " +
+        "If direct Inlet access is needed for advanced use cases, this message can be ignored.";
+}
     
-    // InletWishes CalculationWishes
+// InletWishes CalculationWishes
 
+[Obsolete(ObsoleteMessage)]
+public static class InletCalculationExtensions
+{
     [Obsolete(ObsoleteMessage)]
-    public static class InletCalculationExtensions
+    public static double Calculate(this Inlet inlet, double time, ChannelEnum channelEnum)
     {
-        [Obsolete(ObsoleteMessage)]
-        public static double Calculate(this Inlet inlet, double time, ChannelEnum channelEnum)
-        {
-            if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
-            return Calculate(inlet, time, channelEnum.Channel().Value);
-        }
-        
-        [Obsolete(ObsoleteMessage)]
-        public static double Calculate(this Inlet inlet, double time = 0, int channel = 0)
-        {
-            if (inlet == null) throw new ArgumentNullException(nameof(inlet));
-            var calculator = new OperatorCalculator(channel);
-            return calculator.CalculateValue(inlet.Input, time);
-        }
+        if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
+        return Calculate(inlet, time, channelEnum.Channel().Value);
     }
+        
+    [Obsolete(ObsoleteMessage)]
+    public static double Calculate(this Inlet inlet, double time = 0, int channel = 0)
+    {
+        if (inlet == null) throw new ArgumentNullException(nameof(inlet));
+        var calculator = new OperatorCalculator(channel);
+        return calculator.CalculateValue(inlet.Input, time);
+    }
+}
 
-    // InletWishes from IsWishes
+// InletWishes from IsWishes
     
+[Obsolete(ObsoleteMessage)]
+public static class InletIsExtensions
+{
     [Obsolete(ObsoleteMessage)]
-    public static class InletIsExtensions
+    public static bool IsCurve(this Inlet entity)
+        => HasOperatorTypeName(entity, PropertyNames.CurveIn);
+
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsSample(this Inlet entity)
+        => HasOperatorTypeName(entity, nameof(PropertyNames.SampleOperator));
+
+    [Obsolete(ObsoleteMessage)]
+    /// <inheritdoc cref="_asconst" />
+    public static double? AsConst(this Inlet inlet) => inlet?.Input?.AsConst();
+
+    [Obsolete(ObsoleteMessage)]
+    /// <inheritdoc cref="_asconst" />
+    public static bool IsConst(this Inlet inlet) => inlet?.AsConst() != null;
+
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsVar(this Inlet inlet)
     {
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsCurve(this Inlet entity)
-            => HasOperatorTypeName(entity, PropertyNames.CurveIn);
-
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsSample(this Inlet entity)
-            => HasOperatorTypeName(entity, nameof(PropertyNames.SampleOperator));
-
-        [Obsolete(ObsoleteMessage)]
-        /// <inheritdoc cref="_asconst" />
-        public static double? AsConst(this Inlet inlet) => inlet?.Input?.AsConst();
-
-        [Obsolete(ObsoleteMessage)]
-        /// <inheritdoc cref="_asconst" />
-        public static bool IsConst(this Inlet inlet) => inlet?.AsConst() != null;
-
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsVar(this Inlet inlet)
-        {
-            if (inlet == null) throw new ArgumentNullException(nameof(inlet));
-            return inlet.AsConst() == null;
-        }
-
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsAdd(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsSubtract(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.Substract));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsMultiply(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsDivide(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsPower(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsSine(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsDelay(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.TimeAdd));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsSkip(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.TimeSubstract));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsStretch(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.TimeMultiply));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsSpeedUp(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.TimeDivide));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsTimePower(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
-        
-        [Obsolete(ObsoleteMessage)]
-        public static bool IsAdder(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
-
-        [Obsolete(ObsoleteMessage)]
-        internal static bool HasOperatorTypeName(this Inlet inlet, string operatorTypeName)
-        {
-            if (inlet == null) throw new ArgumentNullException(nameof(inlet));
-            // TODO: Exception is possible here?
-            return inlet.Input.HasOperatorTypeName(operatorTypeName);
-        }
+        if (inlet == null) throw new ArgumentNullException(nameof(inlet));
+        return inlet.AsConst() == null;
     }
 
-    // InletWishes from NameWishes
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsAdd(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsSubtract(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.Substract));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsMultiply(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsDivide(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsPower(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsSine(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsDelay(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.TimeAdd));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsSkip(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.TimeSubstract));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsStretch(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.TimeMultiply));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsSpeedUp(this Inlet entity) => HasOperatorTypeName(entity, nameof(PropertyNames.TimeDivide));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsTimePower(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
+        
+    [Obsolete(ObsoleteMessage)]
+    public static bool IsAdder(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
+
+    [Obsolete(ObsoleteMessage)]
+    internal static bool HasOperatorTypeName(this Inlet inlet, string operatorTypeName)
+    {
+        if (inlet == null) throw new ArgumentNullException(nameof(inlet));
+        // TODO: Exception is possible here?
+        return inlet.Input.HasOperatorTypeName(operatorTypeName);
+    }
+}
+
+// InletWishes from NameWishes
     
+[Obsolete(ObsoleteMessage)]
+public static class InletNameExtensions
+{
+    /// <inheritdoc cref="_names"/>
     [Obsolete(ObsoleteMessage)]
-    public static class InletNameExtensions
+    public static Inlet SetName(this Inlet entity, string name)
     {
-        /// <inheritdoc cref="_names"/>
-        [Obsolete(ObsoleteMessage)]
-        public static Inlet SetName(this Inlet entity, string name)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            entity.Input.SetName(name);
-            return entity;
-        }
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        entity.Input.SetName(name);
+        return entity;
     }
+}
     
-    // InletWishes from UnderlyingWishes
+// InletWishes from UnderlyingWishes
+
+[Obsolete(ObsoleteMessage)]
+public static class UnderlyingInletExtensions 
+{
+    [Obsolete(ObsoleteMessage)]
+    /// <inheritdoc cref="_getcurve" />"/>
+    public static Curve Curve(this Inlet entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        return entity.Input.UnderlyingCurve();
+    }
 
     [Obsolete(ObsoleteMessage)]
-    public static class UnderlyingInletExtensions 
+    /// <inheritdoc cref="_getsample" />
+    public static Sample Sample(this Inlet entity)
     {
-        [Obsolete(ObsoleteMessage)]
-        /// <inheritdoc cref="_getcurve" />"/>
-        public static Curve Curve(this Inlet entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            return entity.Input.UnderlyingCurve();
-        }
-
-        [Obsolete(ObsoleteMessage)]
-        /// <inheritdoc cref="_getsample" />
-        public static Sample Sample(this Inlet entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            return entity.Input.UnderlyingSample();
-        }
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        return entity.Input.UnderlyingSample();
     }
+}
     
-    // InletWishes from StringifyWishes
+// InletWishes from StringifyWishes
 
+[Obsolete(ObsoleteMessage)]
+public static class InletStringifyExtensions
+{
     [Obsolete(ObsoleteMessage)]
-    public static class InletStringifyExtensions
+    /// <inheritdoc cref="_stringify"/>
+    public static string Stringify(this Inlet entity, bool singleLine = false, bool canOmitNameForBasicMath = false)
+        => new Stringifier(singleLine, canOmitNameForBasicMath).StringifyRecursive(entity);
+
+    [Obsolete(InletObsoleteMessages.ObsoleteMessage)]
+    internal static string StringifyRecursive(this Stringifier operatorStringifier, Inlet entity)
     {
-        [Obsolete(ObsoleteMessage)]
-        /// <inheritdoc cref="_stringify"/>
-        public static string Stringify(this Inlet entity, bool singleLine = false, bool canOmitNameForBasicMath = false)
-            => new Stringifier(singleLine, canOmitNameForBasicMath).StringifyRecursive(entity);
-
-        [Obsolete(InletObsoleteMessages.ObsoleteMessage)]
-        internal static string StringifyRecursive(this Stringifier operatorStringifier, Inlet entity)
-        {
-            if (operatorStringifier == null) throw new ArgumentNullException(nameof(operatorStringifier));
-            operatorStringifier._sb = operatorStringifier.CreateStringBuilder();
-            operatorStringifier.BuildStringRecursive(entity);
-            return Stringifier.RemoveOuterBraces(operatorStringifier._sb.ToString());
-        }
+        if (operatorStringifier == null) throw new ArgumentNullException(nameof(operatorStringifier));
+        operatorStringifier._sb = operatorStringifier.CreateStringBuilder();
+        operatorStringifier.BuildStringRecursive(entity);
+        return Stringifier.RemoveOuterBraces(operatorStringifier._sb.ToString());
     }
+}
 
-    // Inlet Complexity
+// Inlet Complexity
 
+[Obsolete(ObsoleteMessage)]
+public static class InletComplexityExtensions
+{
     [Obsolete(ObsoleteMessage)]
-    public static class InletComplexityExtensions
+    public static int Complexity(this Inlet inlet)
     {
-        [Obsolete(ObsoleteMessage)]
-        public static int Complexity(this Inlet inlet)
-        {
-            if (inlet == null) throw new ArgumentNullException(nameof(inlet));
-            return inlet.Input?.Complexity() ?? 0;
-        }
+        if (inlet == null) throw new ArgumentNullException(nameof(inlet));
+        return inlet.Input?.Complexity() ?? 0;
     }
-
 }

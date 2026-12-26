@@ -1,179 +1,178 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete;
+
+using static AudioFileOutputChannel_ExtensionObsoleteMessages;
+
+internal static class AudioFileOutputChannel_ExtensionObsoleteMessages
 {
-    using static AudioFileOutputChannel_ExtensionObsoleteMessages;
+    public const string ObsoleteMessage = "Use AudioFileOutputChannel.AudioFileOutput instead.";
+}
 
-    internal static class AudioFileOutputChannel_ExtensionObsoleteMessages
+[Obsolete(ObsoleteMessage)]
+public static class Obsolete_AudioFileExtensionWishes
+{
+    [Obsolete(ObsoleteMessage)]
+    public static int SizeOfSampleDataType(this AudioFileOutputChannel entity)
     {
-        public const string ObsoleteMessage = "Use AudioFileOutputChannel.AudioFileOutput instead.";
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.SizeOfBitDepth();
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static class Obsolete_AudioFileExtensionWishes
+    public static int GetBits(this AudioFileOutputChannel entity)
     {
-        [Obsolete(ObsoleteMessage)]
-        public static int SizeOfSampleDataType(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.SizeOfBitDepth();
-        }
-
-        [Obsolete(ObsoleteMessage)]
-        public static int GetBits(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.Bits();
-        }
-
-        [Obsolete(ObsoleteMessage)]
-        public static int GetFrameSize(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.FrameSize();
-        }
-
-        /// <inheritdoc cref="_fileextension" />
-        [Obsolete(ObsoleteMessage)]
-        public static string GetFileExtension(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.FileExtension();
-        }
-
-        [Obsolete(ObsoleteMessage)]
-        public static double GetNominalMax(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.MaxAmplitude();
-        }
-
-        /// <inheritdoc cref="_headerlength" />
-        [Obsolete(ObsoleteMessage)]
-        public static int GetHeaderLength(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.HeaderLength();
-        }
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.Bits();
     }
 
-    /// <inheritdoc cref="_alternativeentrypointenumextensionwishes" />
     [Obsolete(ObsoleteMessage)]
-    public static class Obsolete_AlternativeEntryPointEnumExtensionWishes
+    public static int GetFrameSize(this AudioFileOutputChannel entity)
     {
-        // AudioFileOutputChannel AudioFormat
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.FrameSize();
+    }
 
-        [Obsolete(ObsoleteMessage)]
-        public static AudioFileFormatEnum GetAudioFormat(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.GetAudioFileFormatEnum();
-        }
+    /// <inheritdoc cref="_fileextension" />
+    [Obsolete(ObsoleteMessage)]
+    public static string GetFileExtension(this AudioFileOutputChannel entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.FileExtension();
+    }
 
-        [Obsolete(ObsoleteMessage)]
-        public static void SetAudioFormat(
-            this AudioFileOutputChannel entity, AudioFileFormatEnum enumValue, IAudioFileFormatRepository repository)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            entity.AudioFileOutput.SetAudioFileFormatEnum(enumValue, repository);
-        }
+    [Obsolete(ObsoleteMessage)]
+    public static double GetNominalMax(this AudioFileOutputChannel entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.MaxAmplitude();
+    }
 
-        [Obsolete(ObsoleteMessage)]
-        public static void SetAudioFormat(
-            this AudioFileOutputChannel entity, AudioFileFormatEnum enumValue, IContext context = null)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            entity.AudioFileOutput.AudioFormat(enumValue, context);
-        }
+    /// <inheritdoc cref="_headerlength" />
+    [Obsolete(ObsoleteMessage)]
+    public static int GetHeaderLength(this AudioFileOutputChannel entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.HeaderLength();
+    }
+}
+
+/// <inheritdoc cref="_alternativeentrypointenumextensionwishes" />
+[Obsolete(ObsoleteMessage)]
+public static class Obsolete_AlternativeEntryPointEnumExtensionWishes
+{
+    // AudioFileOutputChannel AudioFormat
+
+    [Obsolete(ObsoleteMessage)]
+    public static AudioFileFormatEnum GetAudioFormat(this AudioFileOutputChannel entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.GetAudioFileFormatEnum();
+    }
+
+    [Obsolete(ObsoleteMessage)]
+    public static void SetAudioFormat(
+        this AudioFileOutputChannel entity, AudioFileFormatEnum enumValue, IAudioFileFormatRepository repository)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        entity.AudioFileOutput.SetAudioFileFormatEnum(enumValue, repository);
+    }
+
+    [Obsolete(ObsoleteMessage)]
+    public static void SetAudioFormat(
+        this AudioFileOutputChannel entity, AudioFileFormatEnum enumValue, IContext context = null)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        entity.AudioFileOutput.AudioFormat(enumValue, context);
+    }
         
-        [Obsolete(ObsoleteMessage)]
-        public static AudioFileFormat GetAudioFileFormatEnumEntity(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.AudioFileFormat;
-        }
+    [Obsolete(ObsoleteMessage)]
+    public static AudioFileFormat GetAudioFileFormatEnumEntity(this AudioFileOutputChannel entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.AudioFileFormat;
+    }
 
-        [Obsolete(ObsoleteMessage)]
-        public static void SetAudioFileFormatEnumEntity(this AudioFileOutputChannel entity, AudioFileFormat enumEntity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+    [Obsolete(ObsoleteMessage)]
+    public static void SetAudioFileFormatEnumEntity(this AudioFileOutputChannel entity, AudioFileFormat enumEntity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
 
-            entity.AudioFileOutput.AudioFileFormat = enumEntity;
-        }
+        entity.AudioFileOutput.AudioFileFormat = enumEntity;
+    }
 
-        // AudioFileOutputChannel SampleDataTypeEnum
+    // AudioFileOutputChannel SampleDataTypeEnum
 
-        [Obsolete(ObsoleteMessage)]
-        public static SampleDataTypeEnum GetSampleDataTypeEnum(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.GetSampleDataTypeEnum();
-        }
+    [Obsolete(ObsoleteMessage)]
+    public static SampleDataTypeEnum GetSampleDataTypeEnum(this AudioFileOutputChannel entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.GetSampleDataTypeEnum();
+    }
 
-        [Obsolete(ObsoleteMessage)]
-        public static void SetSampleDataTypeEnum(
-            this AudioFileOutputChannel entity, SampleDataTypeEnum enumValue, ISampleDataTypeRepository repository)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            entity.AudioFileOutput.SetSampleDataTypeEnum(enumValue, repository);
-        }
+    [Obsolete(ObsoleteMessage)]
+    public static void SetSampleDataTypeEnum(
+        this AudioFileOutputChannel entity, SampleDataTypeEnum enumValue, ISampleDataTypeRepository repository)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        entity.AudioFileOutput.SetSampleDataTypeEnum(enumValue, repository);
+    }
 
-        [Obsolete(ObsoleteMessage)]
-        public static void SetSampleDataTypeEnum(
-            this AudioFileOutputChannel entity, SampleDataTypeEnum enumValue, IContext context = null)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            entity.AudioFileOutput.SetSampleDataTypeEnum(enumValue, context);
-        }
-    
-        [Obsolete(ObsoleteMessage)]
-        public static SampleDataType GetSampleDataTypeEnumEntity(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.SampleDataType;
-        }
-
-        [Obsolete(ObsoleteMessage)]
-        public static void SetSampleDataTypeEnumEntity(this AudioFileOutputChannel entity, SampleDataType enumEntity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            entity.AudioFileOutput.SampleDataType = enumEntity;
-        }
+    [Obsolete(ObsoleteMessage)]
+    public static void SetSampleDataTypeEnum(
+        this AudioFileOutputChannel entity, SampleDataTypeEnum enumValue, IContext context = null)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        entity.AudioFileOutput.SetSampleDataTypeEnum(enumValue, context);
     }
     
     [Obsolete(ObsoleteMessage)]
-    public static class Obsolete_AudioFileOutputChannel_WavHeaderExtensionWishes
+    public static SampleDataType GetSampleDataTypeEnumEntity(this AudioFileOutputChannel entity)
     {
-        [Obsolete(ObsoleteMessage)]
-        public static WavHeaderStruct GetWavHeader(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            return entity.AudioFileOutput.ToInfo().ToWavHeader();
-        }
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.SampleDataType;
+    }
 
-        [Obsolete(ObsoleteMessage)]
-        public static AudioInfoWish GetInfo(this AudioFileOutputChannel entity)
-        {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
-            if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
-            var info = entity.AudioFileOutput.ToInfo();
-            info.Channels = 1;
-            return info;
-        }
+    [Obsolete(ObsoleteMessage)]
+    public static void SetSampleDataTypeEnumEntity(this AudioFileOutputChannel entity, SampleDataType enumEntity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        entity.AudioFileOutput.SampleDataType = enumEntity;
+    }
+}
+    
+[Obsolete(ObsoleteMessage)]
+public static class Obsolete_AudioFileOutputChannel_WavHeaderExtensionWishes
+{
+    [Obsolete(ObsoleteMessage)]
+    public static WavHeaderStruct GetWavHeader(this AudioFileOutputChannel entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        return entity.AudioFileOutput.ToInfo().ToWavHeader();
+    }
+
+    [Obsolete(ObsoleteMessage)]
+    public static AudioInfoWish GetInfo(this AudioFileOutputChannel entity)
+    {
+        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        if (entity.AudioFileOutput == null) throw new NullException(() => entity.AudioFileOutput);
+        var info = entity.AudioFileOutput.ToInfo();
+        info.Channels = 1;
+        return info;
     }
 }

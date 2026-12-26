@@ -1,14 +1,13 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config;
+
+/// <inheritdoc cref="_audioinfowish"/>
+public class AudioInfoWish
 {
-    /// <inheritdoc cref="_audioinfowish"/>
-    public class AudioInfoWish
-    {
-        public override string ToString() => GetDebuggerDisplay(this);
+    public override string ToString() => GetDebuggerDisplay(this);
         
-        public int Bits { get; set; }
-        public int Channels { get; set; }
-        public int SamplingRate { get; set; }
-        /// <inheritdoc cref="_framecount"/>
-        public int FrameCount { get; set; }
-    }
+    public int Bits { get; set; }
+    public int Channels { get; set; }
+    public int SamplingRate { get; set; }
+    /// <inheritdoc cref="_framecount"/>
+    public int FrameCount { get; set; }
 }

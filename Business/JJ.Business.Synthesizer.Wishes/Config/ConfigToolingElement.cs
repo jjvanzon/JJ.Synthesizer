@@ -1,14 +1,13 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config;
+
+internal class ConfigToolingElement
 {
-    internal class ConfigToolingElement
-    {
-        [XmlAttribute] public bool? AudioPlayback           { get; set; }
-        [XmlAttribute] public int?  SamplingRate            { get; set; }
-        // TODO: Remove outcommented
-        // Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
-        //[XmlAttribute] public int?  SamplingRateLongRunning { get; set; }
-        [XmlAttribute] public bool? ImpersonationMode       { get; set; }
+    [XmlAttribute] public bool? AudioPlayback           { get; set; }
+    [XmlAttribute] public int?  SamplingRate            { get; set; }
+    // TODO: Remove outcommented
+    // Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
+    //[XmlAttribute] public int?  SamplingRateLongRunning { get; set; }
+    [XmlAttribute] public bool? ImpersonationMode       { get; set; }
         
-        public RootLoggerXml Logging { get; set; } = new();
-    }
+    public RootLoggerXml Logging { get; set; } = new();
 }

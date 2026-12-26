@@ -1,43 +1,42 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete;
+
+internal static class ObsoleteLogWishes
 {
-    internal static class ObsoleteLogWishes
+    public static string GetSynthLogOld(Buff buff, double calculationDuration)
     {
-        public static string GetSynthLogOld(Buff buff, double calculationDuration)
+        // Gather Lines
+        var lines = new List<string>();
+            
+        lines.Add("");
+        lines.Add(PrettyTitle("Record:" + ResolveName(buff)));
+        lines.Add("");
+            
+        string realTimeComplexityMessage = buff.FormatMetrics(buff.AudioLength(), calculationDuration, buff.Complexity());
+        lines.Add(realTimeComplexityMessage);
+        lines.Add("");
+            
+        lines.Add($"Calculation Time: {PrettyDuration(calculationDuration)}");
+        lines.Add("Audio Length: " + buff.ConfigLog());
+        lines.Add("");
+            
+        int channels = buff.UnderlyingAudioFileOutput.AudioFileOutputChannels.Count;
+        foreach (var audioFileOutputChannel in buff.UnderlyingAudioFileOutput.AudioFileOutputChannels)
         {
-            // Gather Lines
-            var lines = new List<string>();
-            
-            lines.Add("");
-            lines.Add(PrettyTitle("Record:" + ResolveName(buff)));
-            lines.Add("");
-            
-            string realTimeComplexityMessage = buff.FormatMetrics(buff.AudioLength(), calculationDuration, buff.Complexity());
-            lines.Add(realTimeComplexityMessage);
-            lines.Add("");
-            
-            lines.Add($"Calculation Time: {PrettyDuration(calculationDuration)}");
-            lines.Add("Audio Length: " + buff.ConfigLog());
-            lines.Add("");
-            
-            int channels = buff.UnderlyingAudioFileOutput.AudioFileOutputChannels.Count;
-            foreach (var audioFileOutputChannel in buff.UnderlyingAudioFileOutput.AudioFileOutputChannels)
-            {
-                string channelString = buff.ChannelDescriptor(channels, audioFileOutputChannel.Channel());
-                string calculationString = audioFileOutputChannel.Outlet?.Stringify() ?? "";
+            string channelString = buff.ChannelDescriptor(channels, audioFileOutputChannel.Channel());
+            string calculationString = audioFileOutputChannel.Outlet?.Stringify() ?? "";
                 
-                lines.Add($"Calculation {channelString}:");
-                lines.Add("");
-                lines.Add(calculationString);
-                lines.Add("");
-            }
-            
-            string bytesMessage = buff.MemoryActionMessage();
-            if (Has(bytesMessage)) lines.Add(bytesMessage);
-            
-            string fileMessage = buff.FileActionMessage();
-            if (Has(fileMessage)) lines.Add(fileMessage);
-            
-            return Join(NewLine, lines);
+            lines.Add($"Calculation {channelString}:");
+            lines.Add("");
+            lines.Add(calculationString);
+            lines.Add("");
         }
+            
+        string bytesMessage = buff.MemoryActionMessage();
+        if (Has(bytesMessage)) lines.Add(bytesMessage);
+            
+        string fileMessage = buff.FileActionMessage();
+        if (Has(fileMessage)) lines.Add(fileMessage);
+            
+        return Join(NewLine, lines);
     }
 }
