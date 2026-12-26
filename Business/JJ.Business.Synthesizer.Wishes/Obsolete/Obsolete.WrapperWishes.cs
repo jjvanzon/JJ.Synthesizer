@@ -1,17 +1,10 @@
-﻿using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
-using JJ.Business.CanonicalModel;
-using JJ.Business.Synthesizer.EntityWrappers;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Wishes.Config;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.WrappersObsoleteMessages;
-
-// ReSharper disable NotResolvedInText
+﻿// ReSharper disable NotResolvedInText
 // ReSharper disable InvokeAsExtensionMethod
 
 namespace JJ.Business.Synthesizer.Wishes.Obsolete
 {
+    using static WrappersObsoleteMessages;
+
     // WrapperWishes
 
     // Moving wrapper-related extension methods here, marking them as obsolete,

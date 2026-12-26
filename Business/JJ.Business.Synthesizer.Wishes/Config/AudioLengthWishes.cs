@@ -1,10 +1,4 @@
-﻿using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
     /// <inheritdoc cref="_configextensionwishes"/>
     public static class AudioLengthExtensionWishes

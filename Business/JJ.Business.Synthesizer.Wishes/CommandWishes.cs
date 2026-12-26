@@ -1,6 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.docs;
-
-namespace JJ.Business.Synthesizer.Wishes
+﻿namespace JJ.Business.Synthesizer.Wishes
 {
     // Command Notation in SynthWishes
     

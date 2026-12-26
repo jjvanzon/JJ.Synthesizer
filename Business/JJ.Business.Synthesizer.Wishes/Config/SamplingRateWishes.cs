@@ -1,9 +1,4 @@
-﻿using JetBrains.Annotations;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
     // SamplingRate: A Primary Audio Attribute
 

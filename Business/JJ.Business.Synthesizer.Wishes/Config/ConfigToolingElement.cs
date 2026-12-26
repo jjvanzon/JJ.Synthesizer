@@ -1,7 +1,4 @@
-﻿using System.Xml.Serialization;
-using JJ.Framework.Logging.Core.Mappers;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
     internal class ConfigToolingElement
     {

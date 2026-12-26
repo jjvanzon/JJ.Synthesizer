@@ -1,7 +1,4 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
     public static class ConfigCoalesceExtensionWishes
     {

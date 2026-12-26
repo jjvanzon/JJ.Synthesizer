@@ -1,12 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using static System.IO.File;
-using static System.String;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.Text.Core.StringHelperCore;
-
-namespace JJ.Business.Synthesizer.Wishes.Helpers
+﻿namespace JJ.Business.Synthesizer.Wishes.Helpers
 {
     internal static class DebuggerDisplayFormatter
     {

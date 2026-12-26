@@ -1,11 +1,4 @@
-﻿using JetBrains.Annotations;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-
-// ReSharper disable InvokeAsExtensionMethod
+﻿// ReSharper disable InvokeAsExtensionMethod
 
 namespace JJ.Business.Synthesizer.Wishes
 {

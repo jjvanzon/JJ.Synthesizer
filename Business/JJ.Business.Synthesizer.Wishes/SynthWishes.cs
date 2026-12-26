@@ -1,15 +1,4 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Factories;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Helpers;
-using JJ.Business.Synthesizer.Wishes.NoteWishes;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using static JJ.Business.Synthesizer.Wishes.Helpers.DebuggerDisplayFormatter;
-using static JJ.Framework.IO.Core.FileHelperCore;
-
-// ReSharper disable VirtualMemberCallInConstructor
+﻿// ReSharper disable VirtualMemberCallInConstructor
 // ReSharper disable AssignmentInsteadOfDiscard
 
 namespace JJ.Business.Synthesizer.Wishes

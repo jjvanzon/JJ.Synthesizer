@@ -1,5 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Wishes.docs;
+﻿
 
 // ReSharper disable once CheckNamespace
 namespace JJ.Business.Synthesizer.Wishes

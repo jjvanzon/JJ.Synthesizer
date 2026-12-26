@@ -1,7 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using static System.String;
-
-// ReSharper disable once CheckNamespace
+﻿// ReSharper disable once CheckNamespace
 namespace JJ.Business.Synthesizer.Wishes.Logging
 {
     internal partial class LogWishes

@@ -1,15 +1,9 @@
-﻿using JetBrains.Annotations;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.ObsoleteEnumWishesMessages;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-// ReSharper disable PossibleLossOfFraction
+﻿// ReSharper disable PossibleLossOfFraction
 
 namespace JJ.Business.Synthesizer.Wishes.Config
 {
+    using static ObsoleteEnumWishesMessages;
+
     // MaxAmplitude: A Derived Attribute
 
     /// <inheritdoc cref="_configextensionwishes"/>

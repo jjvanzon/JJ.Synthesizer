@@ -1,14 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static System.IO.File;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Business.Synthesizer.Wishes.Helpers.DebuggerDisplayFormatter;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-// ReSharper disable ArrangeAccessorOwnerBody
+﻿// ReSharper disable ArrangeAccessorOwnerBody
 
 namespace JJ.Business.Synthesizer.Wishes.TapeWishes
 {

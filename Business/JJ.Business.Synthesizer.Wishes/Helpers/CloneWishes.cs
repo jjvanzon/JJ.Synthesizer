@@ -1,8 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Framework.Collections.Legacy;
-
-namespace JJ.Business.Synthesizer.Wishes.Helpers
+﻿namespace JJ.Business.Synthesizer.Wishes.Helpers
 {
     internal static class CloneWishes
     {

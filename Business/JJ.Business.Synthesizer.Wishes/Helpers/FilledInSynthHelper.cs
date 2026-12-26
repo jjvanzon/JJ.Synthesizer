@@ -1,6 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.docs;
-
-namespace JJ.Business.Synthesizer.Wishes.Helpers
+﻿namespace JJ.Business.Synthesizer.Wishes.Helpers
 {
     /// <inheritdoc cref="_filledinhelper" />
     internal class FilledInSynthHelper

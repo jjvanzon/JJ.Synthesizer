@@ -1,7 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Wishes.Helpers.DebuggerDisplayFormatter;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
     /// <inheritdoc cref="_audioinfowish"/>
     public class AudioInfoWish

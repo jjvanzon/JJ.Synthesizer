@@ -1,6 +1,4 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.docs;
+﻿
 
 // ReSharper disable once CheckNamespace
 

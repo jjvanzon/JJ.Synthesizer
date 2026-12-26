@@ -1,11 +1,7 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
-using static JJ.Business.Synthesizer.Wishes.Helpers.ServiceFactory;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.ObsoleteEnumWishesMessages;
-
-namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
 {
+    using static ObsoleteEnumWishesMessages;
+
     internal static class ObsoleteEnumWishesMessages
     {
         public const string ObsoleteMessage = 

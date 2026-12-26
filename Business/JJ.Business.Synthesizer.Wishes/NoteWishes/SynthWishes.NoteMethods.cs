@@ -1,7 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Framework.Existence.Core.FilledInHelper;
+﻿
 
 // ReSharper disable once CheckNamespace
 namespace JJ.Business.Synthesizer.Wishes

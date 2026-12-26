@@ -1,11 +1,7 @@
-﻿using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.StreamerObsoleteMessages;
-
-namespace JJ.Business.Synthesizer.Wishes
+﻿namespace JJ.Business.Synthesizer.Wishes
 {
+    using static StreamerObsoleteMessages;
+
     public partial class SynthWishes
     {
         public void Record(Tape tape)

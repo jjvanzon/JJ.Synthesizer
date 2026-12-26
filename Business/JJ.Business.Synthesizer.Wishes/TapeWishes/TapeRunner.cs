@@ -1,13 +1,9 @@
-﻿using JJ.Business.Synthesizer.LinkTo;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Framework.Text.Core.StringHelperCore;
-using static JJ.Business.Synthesizer.Wishes.SynthWishes;
-using static JJ.Business.Synthesizer.Wishes.Config.TimeOutActionEnum;
-
+﻿
 namespace JJ.Business.Synthesizer.Wishes.TapeWishes
 {
+    using static SynthWishes;
+    using static TimeOutActionEnum;
+
     internal class TapeRunner
     {
         private readonly SynthWishes _synthWishes;
@@ -167,7 +163,7 @@ namespace JJ.Business.Synthesizer.Wishes.TapeWishes
                     _synthWishes.Log(actionMessage + " " + tapesLeftMessage);
                     break;
                 
-                case TimeOutActionEnum.Stop:
+                case Stop:
                     throw new Exception(actionMessage + " " + tapesLeftMessage);
             }
         }

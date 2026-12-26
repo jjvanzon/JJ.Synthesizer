@@ -1,10 +1,4 @@
-﻿using JJ.Business.Synthesizer.Calculation;
-using JJ.Business.Synthesizer.Calculation.Samples;
-using JJ.Business.Synthesizer.Wishes.OperandWishes;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-
-namespace JJ.Business.Synthesizer.Wishes
+﻿namespace JJ.Business.Synthesizer.Wishes
 {
     // Calculation
 

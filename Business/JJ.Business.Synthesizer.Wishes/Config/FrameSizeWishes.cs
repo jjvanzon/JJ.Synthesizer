@@ -1,12 +1,7 @@
-﻿using JetBrains.Annotations;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.ObsoleteEnumWishesMessages;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
+    using static ObsoleteEnumWishesMessages;
+
     // FrameSize: A Derived Attribute
         
     /// <inheritdoc cref="_configextensionwishes"/>

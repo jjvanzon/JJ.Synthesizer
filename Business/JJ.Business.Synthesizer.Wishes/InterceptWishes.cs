@@ -1,7 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
+﻿
 
 // ReSharper disable ParameterHidesMember
 

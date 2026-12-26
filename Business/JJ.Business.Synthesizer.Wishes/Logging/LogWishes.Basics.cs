@@ -1,13 +1,7 @@
-﻿using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Framework.Logging.Core.Loggers;
-using static System.Environment;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogCats;
-using static JJ.Framework.Logging.Core.LoggerFactory;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogWishes;
-
-namespace JJ.Business.Synthesizer.Wishes.Logging
+﻿namespace JJ.Business.Synthesizer.Wishes.Logging
 {
+    using static LogCats;
+
     internal partial class LogWishes
     {
         private static readonly string DefaultCategory = Misc;

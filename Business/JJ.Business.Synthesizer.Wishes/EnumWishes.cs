@@ -1,12 +1,4 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Obsolete;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
-using static JJ.Business.Synthesizer.Wishes.Helpers.ServiceFactory;
-
-// ReSharper disable InvokeAsExtensionMethod
+﻿// ReSharper disable InvokeAsExtensionMethod
 // ReSharper disable RedundantIfElseBlock
 
 namespace JJ.Business.Synthesizer.Wishes

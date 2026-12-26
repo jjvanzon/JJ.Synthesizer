@@ -1,14 +1,7 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Framework.Logging.Core.Mappers;
-using static System.ArgumentNullException;
-//using JJ.Framework.Reflection.Core;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
-using static JJ.Business.Synthesizer.Wishes.Config.TimeOutActionEnum;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
+    using static TimeOutActionEnum;
+
     public partial class ConfigWishes
     {
         // Defaults

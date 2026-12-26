@@ -1,13 +1,10 @@
-﻿using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Wishes.Helpers.CloneWishes;
-using static JJ.Business.Synthesizer.Wishes.TapeWishes.ActionEnum;
-
-// ReSharper disable AssignmentInsteadOfDiscard
+﻿// ReSharper disable AssignmentInsteadOfDiscard
 
 namespace JJ.Business.Synthesizer.Wishes.TapeWishes
 {
-        /// <inheritdoc cref="_tapepadder" />
+    using static ActionEnum;
+
+    /// <inheritdoc cref="_tapepadder" />
     internal class TapePadder
     {
         private readonly SynthWishes _synthWishes;

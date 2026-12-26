@@ -1,9 +1,4 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.docs;
-
-// ReSharper disable once CheckNamespace
-
+﻿// ReSharper disable once CheckNamespace
 namespace JJ.Business.Synthesizer.Wishes
 {
     public partial class SynthWishes

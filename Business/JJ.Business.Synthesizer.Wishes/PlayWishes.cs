@@ -1,18 +1,13 @@
-﻿using System.Runtime.CompilerServices;
-using System.Media;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static System.IO.Path;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogCats;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using File = System.IO.File;
+﻿// ReSharper disable once ParameterHidesMember
 
-// ReSharper disable once ParameterHidesMember
+using System.Media;
 
 namespace JJ.Business.Synthesizer.Wishes
 {
+    using static Path;
+    using static LogCats;
+    using File = File;
+ 
     // PlayWishes in SynthWishes
 
     public partial class SynthWishes

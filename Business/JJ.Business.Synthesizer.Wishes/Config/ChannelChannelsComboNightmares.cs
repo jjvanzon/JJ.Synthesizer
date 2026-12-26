@@ -1,17 +1,11 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Wishes.Obsolete;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.ObsoleteEnumWishesMessages;
-using static JJ.Business.Synthesizer.Wishes.SynthWishes;
-
-// ReSharper disable UnusedParameter.Global
+﻿// ReSharper disable UnusedParameter.Global
 // ReSharper disable ArrangeStaticMemberQualifier
-
 
 namespace JJ.Business.Synthesizer.Wishes.Config
 {
+    using static ObsoleteEnumWishesMessages;
+    using static SynthWishes;
+
     /// <inheritdoc cref="_configextensionwishes"/>
     public static class ConfigNightmareExtensions
     {

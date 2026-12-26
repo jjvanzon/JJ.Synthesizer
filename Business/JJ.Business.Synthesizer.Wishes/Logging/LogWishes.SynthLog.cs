@@ -1,12 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using static System.Environment;
-using static System.IO.File;
-using static System.String;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogWishes;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.Text.Core.StringHelperCore;
-
-namespace JJ.Business.Synthesizer.Wishes.Logging
+﻿namespace JJ.Business.Synthesizer.Wishes.Logging
 {
     internal partial class LogWishes
     {

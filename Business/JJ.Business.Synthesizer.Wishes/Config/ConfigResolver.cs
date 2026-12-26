@@ -1,20 +1,4 @@
-﻿using System.Diagnostics;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Wishes.Helpers;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Framework.Collections.Legacy;
-using JJ.Framework.Logging.Core.Config;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Framework.Common.Core.EnvironmentHelper;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.Configuration.Core.CustomConfigManagerCore;
-// TODO: Remove outcommented
-// Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
-//using static JJ.Framework.Testing.Core.TestHelperCore;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
     [DebuggerDisplay("{DebuggerDisplay}")]
     internal class ConfigResolver

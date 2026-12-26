@@ -1,10 +1,7 @@
-﻿using JJ.Business.Synthesizer.Wishes.Logging;
-using static JJ.Business.Synthesizer.Wishes.Helpers.CloneWishes;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Wishes.SynthWishes;
-
-namespace JJ.Business.Synthesizer.Wishes.TapeWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.TapeWishes
 {
+    using static SynthWishes;
+
     internal class StereoTapeRecombiner
     {
         private readonly SynthWishes _synthWishes;

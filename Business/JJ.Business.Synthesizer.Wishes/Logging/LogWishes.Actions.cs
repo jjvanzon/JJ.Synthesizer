@@ -1,19 +1,12 @@
-﻿using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Business.Synthesizer.Wishes.Config;
-using static System.IO.File;
-using static System.String;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogActions;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogCats;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.Text.Core.StringHelperCore;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogWishes;
-using static JJ.Business.Synthesizer.Wishes.TapeWishes.ActionEnum;
+﻿
 // ReSharper disable UnusedParameter.Global
-
 
 namespace JJ.Business.Synthesizer.Wishes.Logging
 {
+    using static LogCats;
+    using static LogActions;
+    using static ActionEnum;
+
     internal partial class LogWishes
     {
         // ActionMessage (On Entities)

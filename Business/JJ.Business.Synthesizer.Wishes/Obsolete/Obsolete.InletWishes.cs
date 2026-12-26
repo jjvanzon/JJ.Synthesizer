@@ -1,13 +1,7 @@
-﻿using JJ.Business.Synthesizer.Calculation;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Names;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.InletObsoleteMessages;
-
-namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
 {
+    using static InletObsoleteMessages;
+
     internal static class InletObsoleteMessages
     {
         public const string ObsoleteMessage =

@@ -1,13 +1,10 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.ObsoleteEnumWishesMessages;
-
-// ReSharper disable UnusedParameter.Global
+﻿// ReSharper disable UnusedParameter.Global
 
 namespace JJ.Business.Synthesizer.Wishes.Config
 {
+    using static ObsoleteEnumWishesMessages;
+    using static AudioFileFormatEnum;
+
     // File Extension: Derived from AudioFormat
     
     /// <inheritdoc cref="_configextensionwishes"/>

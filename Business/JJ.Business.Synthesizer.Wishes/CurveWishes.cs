@@ -1,10 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Factories;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Framework.Collections.Legacy;
-
-// ReSharper disable ParameterHidesMember
+﻿// ReSharper disable ParameterHidesMember
 
 namespace JJ.Business.Synthesizer.Wishes
 {

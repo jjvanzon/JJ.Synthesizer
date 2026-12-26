@@ -1,8 +1,4 @@
-﻿using JJ.Business.Synthesizer.Factories;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
-
-namespace JJ.Business.Synthesizer.Wishes.Helpers
+﻿namespace JJ.Business.Synthesizer.Wishes.Helpers
 {
     public static class ServiceFactory
     {

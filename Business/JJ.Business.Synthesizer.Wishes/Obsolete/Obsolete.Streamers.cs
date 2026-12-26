@@ -1,25 +1,11 @@
-﻿using System.Diagnostics;
-using System.Runtime.CompilerServices;
-using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Helpers;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using static JJ.Framework.Reflection.Legacy.ExpressionHelper;
-using static JJ.Framework.IO.Core.FileHelperCore;
-using static JJ.Business.Synthesizer.Calculation.AudioFileOutputs.AudioFileOutputCalculatorFactory;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Business.Synthesizer.Wishes.SynthWishes;
-using static JJ.Business.Synthesizer.Wishes.Helpers.CloneWishes;
-using static JJ.Business.Synthesizer.Wishes.Helpers.ServiceFactory;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogActions;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.ObsoleteLogWishes;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.MakeBuffLegacyStatics;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.StreamerObsoleteMessages;
-
-namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
 {
+    using static SynthWishes;
+    using static ObsoleteLogWishes;
+    using static MakeBuffLegacyStatics;
+    using static StreamerObsoleteMessages;
+    using static LogActions;
+
     public static class StreamerObsoleteMessages
     {
         public const string ObsoleteMessage =

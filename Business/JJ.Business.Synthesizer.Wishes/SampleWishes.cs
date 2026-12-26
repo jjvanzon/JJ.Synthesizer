@@ -1,15 +1,7 @@
-﻿using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Framework.IO.Legacy.StreamHelper;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Wishes.Helpers.CloneWishes;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogActions;
-
-namespace JJ.Business.Synthesizer.Wishes
+﻿namespace JJ.Business.Synthesizer.Wishes
 {
+    using static LogActions;
+
     // Sample SynthWishes
     
     public partial class SynthWishes

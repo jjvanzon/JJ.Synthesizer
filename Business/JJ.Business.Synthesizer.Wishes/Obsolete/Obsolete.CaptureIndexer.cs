@@ -1,8 +1,7 @@
-﻿using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.CaptureIndexerObsoleteMessages;
-
-namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
 {
+    using static CaptureIndexerObsoleteMessages;
+
     public static class CaptureIndexerObsoleteMessages
     {
         public const string ObsoleteMessage = "CaptureIndex no longer needed. Indexers like _[...] are can be used directly on SynthWishes and FlowNode objects.";

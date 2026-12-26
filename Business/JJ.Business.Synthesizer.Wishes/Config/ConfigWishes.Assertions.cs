@@ -1,12 +1,4 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using static System.IO.File;
-using static System.String;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.Text.Core.StringHelperCore;
-
-namespace JJ.Business.Synthesizer.Wishes.Config
+﻿namespace JJ.Business.Synthesizer.Wishes.Config
 {
     public partial class ConfigWishes
     {

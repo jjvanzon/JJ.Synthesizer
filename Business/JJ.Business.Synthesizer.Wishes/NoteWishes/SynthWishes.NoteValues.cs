@@ -1,4 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.NoteWishes;
+﻿
 
 // ReSharper disable once CheckNamespace
 namespace JJ.Business.Synthesizer.Wishes

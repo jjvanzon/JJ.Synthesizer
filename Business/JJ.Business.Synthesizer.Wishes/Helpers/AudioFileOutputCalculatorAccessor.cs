@@ -1,6 +1,4 @@
-﻿using JJ.Business.Synthesizer.Calculation.AudioFileOutputs;
-
-namespace JJ.Business.Synthesizer.Wishes.Helpers
+﻿namespace JJ.Business.Synthesizer.Wishes.Helpers
 {
     internal class AudioFileOutputCalculatorAccessor
     {

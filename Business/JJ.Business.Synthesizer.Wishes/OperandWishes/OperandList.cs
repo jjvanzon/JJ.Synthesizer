@@ -1,7 +1,4 @@
-﻿using System.Collections;
-using JJ.Business.Synthesizer.LinkTo;
-
-namespace JJ.Business.Synthesizer.Wishes.OperandWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.OperandWishes
 {
     public class OperandList : IList<Outlet>
     {

@@ -1,10 +1,6 @@
-﻿using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using static System.Environment;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogCats;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogWishes;
-
-namespace JJ.Business.Synthesizer.Wishes.Logging
+﻿namespace JJ.Business.Synthesizer.Wishes.Logging
 {
+    using static LogCats;
 
     internal partial class LogWishes
     {

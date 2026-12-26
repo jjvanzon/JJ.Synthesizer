@@ -1,6 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.docs;
-
-namespace JJ.Business.Synthesizer.Wishes.NoteWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.NoteWishes
 {
     /// <inheritdoc cref="_beatsindexer"/>
     public class BeatsIndexer

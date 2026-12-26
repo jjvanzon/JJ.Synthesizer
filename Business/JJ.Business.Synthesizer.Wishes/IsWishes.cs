@@ -1,7 +1,4 @@
-﻿using JJ.Business.Synthesizer.Names;
-using JJ.Business.Synthesizer.Wishes.docs;
-
-namespace JJ.Business.Synthesizer.Wishes
+﻿namespace JJ.Business.Synthesizer.Wishes
 {
     // Is/As
     

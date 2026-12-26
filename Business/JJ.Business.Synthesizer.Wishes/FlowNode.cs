@@ -1,7 +1,4 @@
-﻿using System.Diagnostics;
-using JJ.Business.Synthesizer.Wishes.OperandWishes;
-using static JJ.Business.Synthesizer.Wishes.Helpers.DebuggerDisplayFormatter;
-// ReSharper disable AssignmentInsteadOfDiscard
+﻿// ReSharper disable AssignmentInsteadOfDiscard
 
 namespace JJ.Business.Synthesizer.Wishes
 {

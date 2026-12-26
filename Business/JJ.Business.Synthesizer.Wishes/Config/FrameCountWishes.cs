@@ -1,8 +1,5 @@
-﻿using JetBrains.Annotations;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Framework.Existence.Core.FilledInHelper;
+﻿
+
 // ReSharper disable ArrangeStaticMemberQualifier
 
 namespace JJ.Business.Synthesizer.Wishes.Config

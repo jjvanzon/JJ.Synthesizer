@@ -1,17 +1,10 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Wishes.Helpers;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.ObsoleteEnumWishesMessages;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-// ReSharper disable UnusedParameter.Global
+﻿// ReSharper disable UnusedParameter.Global
 
 namespace JJ.Business.Synthesizer.Wishes.Config
 {
+    using static ObsoleteEnumWishesMessages;
+    using static AudioFileFormatEnum;
+
     /// <inheritdoc cref="_configextensionwishes"/>
     public partial class ConfigWishes
     {

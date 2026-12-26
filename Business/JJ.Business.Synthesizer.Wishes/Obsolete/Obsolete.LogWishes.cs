@@ -1,11 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using static System.Environment;
-using static System.String;
-using static JJ.Framework.Text.Core.StringHelperCore;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
 {
     internal static class ObsoleteLogWishes
     {

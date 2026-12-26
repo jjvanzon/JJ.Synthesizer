@@ -1,8 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.Logging;
-using static System.Environment;
-using static System.String;
-
-namespace JJ.Business.Synthesizer.Wishes.TapeWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.TapeWishes
 {
     internal class StereoTapeMatcher
     {

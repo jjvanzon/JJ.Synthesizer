@@ -1,7 +1,4 @@
-﻿using JJ.Business.Synthesizer.LinkTo;
-using JJ.Business.Synthesizer.Wishes.docs;
-
-namespace JJ.Business.Synthesizer.Wishes.OperandWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.OperandWishes
 {
     // Operands on Entity Objects
 

@@ -1,15 +1,4 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using static System.Environment;
-using static System.String;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogWishes;
-
-namespace JJ.Business.Synthesizer.Wishes.Logging
+﻿namespace JJ.Business.Synthesizer.Wishes.Logging
 {
     internal partial class LogWishes
     {

@@ -1,7 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.Logging;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-// ReSharper disable once CheckNamespace
+﻿// ReSharper disable once CheckNamespace
 namespace JJ.Business.Synthesizer.Wishes
 {
     public partial class SynthWishes

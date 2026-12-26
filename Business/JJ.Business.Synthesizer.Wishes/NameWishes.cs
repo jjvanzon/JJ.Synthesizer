@@ -1,15 +1,4 @@
-﻿using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Resources;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using static System.Environment;
-using static System.IO.Path;
-using static System.String;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.IO.Core.FileHelperCore;
+﻿using static System.IO.Path;
 
 namespace JJ.Business.Synthesizer.Wishes
 {

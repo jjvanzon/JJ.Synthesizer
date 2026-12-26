@@ -1,12 +1,4 @@
-﻿using JJ.Business.Synthesizer.Wishes.Obsolete;
-using JJ.Business.Synthesizer.Wishes.OperandWishes;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static System.Environment;
-using static System.String;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-namespace JJ.Business.Synthesizer.Wishes
+﻿namespace JJ.Business.Synthesizer.Wishes
 {
     // Stringify FlowNode
     

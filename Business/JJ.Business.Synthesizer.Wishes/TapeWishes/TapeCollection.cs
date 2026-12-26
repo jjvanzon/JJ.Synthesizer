@@ -1,13 +1,7 @@
-﻿using System.Collections;
-using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using static System.Math;
-using static JJ.Business.Synthesizer.Wishes.Helpers.CloneWishes;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogActions;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-namespace JJ.Business.Synthesizer.Wishes.TapeWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.TapeWishes
 {
+    using static LogActions;
+
     internal class TapeCollection : IEnumerable<Tape>
     {
         private SynthWishes SynthWishes { get; }
@@ -58,7 +52,7 @@ namespace JJ.Business.Synthesizer.Wishes.TapeWishes
             
             tape.IsTape = actionType == ActionEnum.Tape;
 
-            tape.LogAction(isNew ? LogActions.Create : LogActions.Update);
+            tape.LogAction(isNew ? Create : Update);
             
             return tape;
         }

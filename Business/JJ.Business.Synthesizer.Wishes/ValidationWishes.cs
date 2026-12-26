@@ -1,13 +1,4 @@
-﻿using JJ.Business.CanonicalModel;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Validation;
-using JJ.Business.Synthesizer.Validation.Entities;
-using JJ.Business.Synthesizer.Warnings;
-using JJ.Business.Synthesizer.Warnings.Entities;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-
-// ReSharper disable RedundantNameQualifier
+﻿// ReSharper disable RedundantNameQualifier
 // ReSharper disable CheckNamespace
 
 namespace JJ.Business.Synthesizer.Wishes

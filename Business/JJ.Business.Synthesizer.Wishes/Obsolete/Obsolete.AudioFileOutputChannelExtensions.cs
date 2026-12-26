@@ -1,12 +1,7 @@
-﻿using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.AudioFileOutputChannel_ExtensionObsoleteMessages;
-
-namespace JJ.Business.Synthesizer.Wishes.Obsolete
+﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete
 {
+    using static AudioFileOutputChannel_ExtensionObsoleteMessages;
+
     internal static class AudioFileOutputChannel_ExtensionObsoleteMessages
     {
         public const string ObsoleteMessage = "Use AudioFileOutputChannel.AudioFileOutput instead.";

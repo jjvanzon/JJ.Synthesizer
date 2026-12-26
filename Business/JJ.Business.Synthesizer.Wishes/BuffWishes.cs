@@ -1,24 +1,4 @@
-﻿using System.Diagnostics;
-using System.Runtime.CompilerServices;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.Helpers;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using JJ.Business.Synthesizer.Wishes.Obsolete;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
-using static JJ.Framework.Reflection.Legacy.ExpressionHelper;
-using static JJ.Business.Synthesizer.Calculation.AudioFileOutputs.AudioFileOutputCalculatorFactory;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Business.Synthesizer.Wishes.Helpers.DebuggerDisplayFormatter;
-using static JJ.Framework.IO.Core.FileHelperCore;
-using static JJ.Business.Synthesizer.Wishes.Helpers.ServiceFactory;
-using static JJ.Business.Synthesizer.Wishes.Helpers.CloneWishes;
-using static JJ.Business.Synthesizer.Wishes.Logging.LogActions;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-
-// ReSharper disable MemberCanBePrivate.Global
+﻿// ReSharper disable MemberCanBePrivate.Global
 // ReSharper disable ParameterHidesMember
 // ReSharper disable UseObjectOrCollectionInitializer
 // ReSharper disable AccessToModifiedClosure
@@ -29,6 +9,8 @@ using static JJ.Framework.Existence.Core.FilledInHelper;
 
 namespace JJ.Business.Synthesizer.Wishes
 {
+    using static LogActions;
+
     public class Buff
     {
         public override string ToString() => GetDebuggerDisplay(this);

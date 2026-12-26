@@ -1,6 +1,4 @@
-﻿using System.Collections;
-
-namespace JJ.Business.Synthesizer.Wishes.OperandWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.OperandWishes
 {
     public class FluentOperandList : IList<FlowNode>
     {
