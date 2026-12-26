@@ -11,7 +11,7 @@ public static class ServiceFactory
             context ?? CreateContext(), ConfigResolver.PersistenceConfigurationOrDefault);
 
     public static OperatorFactory CreateOperatorFactory(IContext context)
-        => new OperatorFactory(
+        => new(
             CreateRepository<IOperatorRepository>(context),
             CreateRepository<IInletRepository>(context),
             CreateRepository<IOutletRepository>(context),
@@ -20,13 +20,13 @@ public static class ServiceFactory
             CreateRepository<ISampleOperatorRepository>(context));
 
     public static CurveFactory CreateCurveFactory(IContext context)
-        => new CurveFactory(
+        => new(
             CreateRepository<ICurveRepository>(context),
             CreateRepository<INodeRepository>(context),
             CreateRepository<INodeTypeRepository>(context));
 
     public static SampleManager CreateSampleManager(IContext context)
-        => new SampleManager(
+        => new(
             CreateRepository<ISampleRepository>(context),
             CreateRepository<ISampleDataTypeRepository>(context),
             CreateRepository<ISpeakerSetupRepository>(context),
@@ -34,7 +34,7 @@ public static class ServiceFactory
             CreateRepository<IInterpolationTypeRepository>(context));
 
     public static AudioFileOutputManager CreateAudioFileOutputManager(IContext context)
-        => new AudioFileOutputManager(
+        => new(
             CreateRepository<IAudioFileOutputRepository>(context),
             CreateRepository<IAudioFileOutputChannelRepository>(context),
             CreateRepository<ISampleDataTypeRepository>(context),

@@ -419,7 +419,7 @@ public static class OperandExtensionWishes
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static OperandList Operands(this Operator entity) => new OperandList(entity);
+    public static OperandList Operands(this Operator entity) => new(entity);
         
     /// <inheritdoc cref="_operand"/>
     public static Outlet Operand(this Outlet entity, int index)

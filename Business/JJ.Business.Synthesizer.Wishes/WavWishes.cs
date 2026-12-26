@@ -4,7 +4,7 @@ namespace JJ.Business.Synthesizer.Wishes;
 
 public class WavWishes
 {
-    public static AudioInfoWish ToInfo(SynthWishes entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(SynthWishes entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -12,7 +12,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };
 
-    public static AudioInfoWish ToInfo(FlowNode entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(FlowNode entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -20,7 +20,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };
 
-    internal static AudioInfoWish ToInfo(ConfigResolver entity, SynthWishes synthWishes) => new AudioInfoWish
+    internal static AudioInfoWish ToInfo(ConfigResolver entity, SynthWishes synthWishes) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -28,7 +28,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount(synthWishes)
     };
 
-    internal static AudioInfoWish ToInfo(ConfigSection entity) => new AudioInfoWish
+    internal static AudioInfoWish ToInfo(ConfigSection entity) => new()
     {
         Bits         = entity.Bits        ().CoalesceBits        (),
         Channels     = entity.Channels    ().CoalesceChannels    (),
@@ -36,7 +36,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount  ().CoalesceFrameCount  ()
     };
 
-    public static AudioInfoWish ToInfo(Tape entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(Tape entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -44,7 +44,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };
 
-    public static AudioInfoWish ToInfo(TapeConfig entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(TapeConfig entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -52,7 +52,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };
 
-    public static AudioInfoWish ToInfo(TapeActions entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(TapeActions entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -60,7 +60,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };
 
-    public static AudioInfoWish ToInfo(TapeAction entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(TapeAction entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -68,7 +68,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };
                 
-    public static AudioInfoWish ToInfo(Buff entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(Buff entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -76,7 +76,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };                
                 
-    public static AudioInfoWish ToInfo(AudioFileOutput entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(AudioFileOutput entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -84,7 +84,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };
         
-    public static AudioInfoWish ToInfo(Sample entity) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(Sample entity) => new()
     {
         Bits         = entity.Bits(),
         Channels     = entity.Channels(),
@@ -92,7 +92,7 @@ public class WavWishes
         FrameCount   = entity.FrameCount()
     };
 
-    public static AudioInfoWish ToInfo(AudioFileInfo info) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(AudioFileInfo info) => new()
     {
         Bits         = info.Bits(),
         Channels     = info.Channels(),
@@ -106,7 +106,7 @@ public class WavWishes
         return info.ToInfo();
     }
         
-    public static AudioInfoWish ToInfo(int bits, int channels, int samplingRate, int frameCount) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(int bits, int channels, int samplingRate, int frameCount) => new()
     {
         Bits         = bits        .AssertBits        (),
         Channels     = channels    .AssertChannels    (),
@@ -114,7 +114,7 @@ public class WavWishes
         FrameCount   = frameCount  .AssertFrameCount  ()
     };
 
-    public static AudioInfoWish ToInfo<TBits>(int channels, int samplingRate, int frameCount) => new AudioInfoWish
+    public static AudioInfoWish ToInfo<TBits>(int channels, int samplingRate, int frameCount) => new()
     {
         Bits         = TypeToBits<TBits>(),
         Channels     = channels    .AssertChannels    (),
@@ -122,7 +122,7 @@ public class WavWishes
         FrameCount   = frameCount  .AssertFrameCount  ()
     };
 
-    public static AudioInfoWish ToInfo(Type bitsType, int channels, int samplingRate, int frameCount) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(Type bitsType, int channels, int samplingRate, int frameCount) => new()
     {
         Bits         = bitsType    .ToBits            (),
         Channels     = channels    .AssertChannels    (),
@@ -130,7 +130,7 @@ public class WavWishes
         FrameCount   = frameCount  .AssertFrameCount  ()
     };
         
-    public static AudioInfoWish ToInfo(SampleDataTypeEnum bitsEnum, SpeakerSetupEnum channelsEnum, int samplingRate, int frameCount) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(SampleDataTypeEnum bitsEnum, SpeakerSetupEnum channelsEnum, int samplingRate, int frameCount) => new()
     {
         Bits         = bitsEnum    .ToBits            (),
         Channels     = channelsEnum.ToChannels        (),
@@ -138,7 +138,7 @@ public class WavWishes
         FrameCount   = frameCount  .AssertFrameCount  ()
     };
         
-    public static AudioInfoWish ToInfo(SampleDataType bitsEntity, SpeakerSetup channelsEntity, int samplingRate, int frameCount) => new AudioInfoWish
+    public static AudioInfoWish ToInfo(SampleDataType bitsEntity, SpeakerSetup channelsEntity, int samplingRate, int frameCount) => new()
     {
         Bits         = bitsEntity    .ToBits            (),
         Channels     = channelsEntity.ToChannels        (),

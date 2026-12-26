@@ -49,7 +49,7 @@ public class OperandList : IList<Outlet>
         
     public void RemoveAt(int index) => _inlets[index].LinkTo((Outlet)null);
         
-    public void Clear() => _inlets.ForEach(x => LinkToExtensions.LinkTo((Inlet)x, (Outlet)null));
+    public void Clear() => _inlets.ForEach(x => x.LinkTo((Outlet)null));
         
     public void CopyTo(Outlet[] array, int arrayIndex)
     {

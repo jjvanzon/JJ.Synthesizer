@@ -2,20 +2,20 @@
 
 internal class VersatileActionRunner
 {
-    private readonly ActionRunner _actionRunner = new ActionRunner();
+    private readonly ActionRunner _actionRunner = new();
             
     // Run in Stages of Processing
         
     public void RunBeforeRecord(Tape tape)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
         _actionRunner.InterceptIfNeeded(tape.Actions.BeforeRecordChannel);
         _actionRunner.InterceptIfNeeded(tape.Actions.BeforeRecord);
     }
         
     public void RunAfterRecord(Tape tape)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
         _actionRunner.InterceptIfNeeded(tape.Actions.AfterRecordChannel);
         _actionRunner.InterceptIfNeeded(tape.Actions.AfterRecord);
     }
@@ -39,7 +39,7 @@ internal class ActionRunner
 
     public void InterceptIfNeeded(TapeAction action)
     {
-        if (action == null) throw new NullException(() => action);
+        ThrowIfNull(action);
         if (!action.Active) return;
         action.Done = true;
         action.Intercept();
@@ -47,7 +47,7 @@ internal class ActionRunner
         
     public void SaveIfNeeded(TapeAction action)
     {
-        if (action == null) throw new NullException(() => action);
+        ThrowIfNull(action);
         if (!action.Active) return;
         action.Done = true;
         action.Save();
@@ -55,7 +55,7 @@ internal class ActionRunner
 
     public void PlayIfNeeded(TapeAction action)
     {
-        if (action == null) throw new NullException(() => action);
+        ThrowIfNull(action);
         if (!action.Active) return;
         action.Done = true;
         action.Play();
@@ -65,7 +65,7 @@ internal class ActionRunner
         
     public void RunAfterRecordIfNeeded(IList<Tape> tapes)
     {
-        if (tapes == null) throw new NullException(() => tapes);
+        ThrowIfNull(tapes);
         foreach (Tape tape in tapes)
         {
             InterceptIfNeeded(tape.Actions.AfterRecord);
@@ -75,7 +75,7 @@ internal class ActionRunner
         
     public void SaveIfNeeded(IList<Tape> tapes)
     {
-        if (tapes == null) throw new NullException(() => tapes);
+        ThrowIfNull(tapes);
         foreach (Tape tape in tapes)
         {
             SaveIfNeeded(tape.Actions.Save);
@@ -86,7 +86,7 @@ internal class ActionRunner
         
     public void PlayIfNeeded(IList<Tape> tapes)
     {
-        if (tapes == null) throw new NullException(() => tapes);
+        ThrowIfNull(tapes);
         foreach (Tape tape in tapes)
         {
             PlayIfNeeded(tape.Actions.Play);

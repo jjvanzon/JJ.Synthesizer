@@ -1,4 +1,5 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Config;
+﻿// ReSharper disable CompareOfFloatsByEqualityOperator
+namespace JJ.Business.Synthesizer.Wishes.Config;
 
 [DebuggerDisplay("{DebuggerDisplay}")]
 internal class ConfigResolver
@@ -6,7 +7,7 @@ internal class ConfigResolver
     string DebuggerDisplay => DebuggerDisplayFormatter.GetDebuggerDisplay(this);
         
     /// <summary> For static contexts use this. </summary>
-    internal static ConfigResolver Static { get; } = new ConfigResolver();
+    internal static ConfigResolver Static { get; } = new();
         
     private readonly ConfigSection _section = TryGetSection<ConfigSection>() ?? CreateDefaultConfigSection();
 

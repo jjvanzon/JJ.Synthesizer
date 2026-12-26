@@ -2,11 +2,11 @@
 
 public partial class ConfigWishes
 {
-    public static int                  [] ValidBits            { get; } = { 8, 16, 32   };
-    public static int                  [] ValidChannels        { get; } = { 1, 2        };
-    public static int                  [] ValidChannel         { get; } = { 0, 1        };
-    public static AudioFileFormatEnum  [] ValidAudioFormats    { get; } = { Raw, Wav    };
-    public static InterpolationTypeEnum[] ValidInterpolations  { get; } = { Line, Block };
+    public static int                  [] ValidBits            { get; } = [ 8, 16, 32   ];
+    public static int                  [] ValidChannels        { get; } = [ 1, 2        ];
+    public static int                  [] ValidChannel         { get; } = [ 0, 1        ];
+    public static AudioFileFormatEnum  [] ValidAudioFormats    { get; } = [ Raw, Wav    ];
+    public static InterpolationTypeEnum[] ValidInterpolations  { get; } = [ Line, Block ];
         
     public static int                  [] ValidSizesOfBitDepth { get; } = ValidBits        .Select(x => x.SizeOfBitDepth()).ToArray();
     public static double               [] ValidMaxAmplitudes   { get; } = ValidBits        .Select(MaxAmplitude  ).ToArray();
@@ -125,7 +125,7 @@ public partial class ConfigWishes
         }
             
         long fileSize = new FileInfo(filePath).Length;
-        int maxSize = int.MaxValue;
+        const int maxSize = int.MaxValue;
             
         if (fileSize > maxSize) throw new Exception($"File too large. Max size = {PrettyByteCount(maxSize)}");
             
@@ -155,8 +155,8 @@ public partial class ConfigWishes
         throw NotSupportedException(name, value, validValues);
     }
         
-    public static Exception NotSupportedException<T>(string name, object value, IEnumerable<T> validValues) 
-        => new Exception(NotSupportedMessage(name, value, validValues));
+    public static Exception NotSupportedException<T>(string name, object value, IEnumerable<T> validValues)
+        => new(NotSupportedMessage(name, value, validValues));
         
     public static string NotSupportedMessage<T>(string name, object value, IEnumerable<T> validValues) 
         => $"{name} = {value} not valid. Supported values: " + Join(", ", validValues);

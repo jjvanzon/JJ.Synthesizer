@@ -238,9 +238,13 @@ public partial class ConfigWishes
     internal static int? ByteCount(ConfigSection obj) => GetByteCount(obj);
     internal static int? GetByteCount(ConfigSection obj)
     {
-        if (obj.FrameCount() == null) return null;
-        if (obj.FrameSize() == null) return null;
-        return ByteCountFromFrameCount(obj.FrameCount().Value, obj.FrameSize().Value, CoalesceHeaderLength(obj.HeaderLength()));
+        int? frameCount = obj.FrameCount();
+        int? frameSize = obj.FrameSize();
+
+        if (frameCount == null) return null;
+        if (frameSize == null) return null;
+
+        return ByteCountFromFrameCount(frameCount.Value, frameSize.Value, CoalesceHeaderLength(obj.HeaderLength()));
     }
         
     // Tape-Bound

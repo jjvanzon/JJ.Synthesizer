@@ -201,8 +201,7 @@ namespace JJ.Business.CanonicalModel
 
         }
 
-        public static CanonicalModel.ValidationMessage ToCanonical(this string message) 
-            => new CanonicalModel.ValidationMessage() { Text = message };
+        public static CanonicalModel.ValidationMessage ToCanonical(this string message) => new() { Text = message };
 
         // Assert
         
@@ -236,7 +235,7 @@ namespace JJ.Business.CanonicalModel
         public static string Format(this IList<string> messages)
         {
             if (messages == null) throw new ArgumentNullException(nameof(messages));
-            string formattedMessages = string.Join(Environment.NewLine, messages);
+            string formattedMessages = string.Join(NewLine, messages);
             return formattedMessages;
         }
 

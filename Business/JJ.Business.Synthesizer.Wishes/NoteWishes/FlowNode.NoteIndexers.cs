@@ -1,4 +1,5 @@
 ﻿// ReSharper disable once CheckNamespace
+// ReSharper disable ParameterHidesMember
 namespace JJ.Business.Synthesizer.Wishes;
 
 public partial class FlowNode

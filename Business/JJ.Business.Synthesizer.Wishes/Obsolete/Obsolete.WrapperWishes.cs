@@ -51,8 +51,8 @@ public static class AudioFileWrapperExtension
         return wrapper.Sample.FrameCount();
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_fileextension"/>
+    [Obsolete(ObsoleteMessage)]
     public static string GetFileExtension(this SampleOperatorWrapper wrapper)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
@@ -66,8 +66,8 @@ public static class AudioFileWrapperExtension
         return wrapper.Sample.MaxAmplitude();
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_headerlength"/>
+    [Obsolete(ObsoleteMessage)]
     public static int GetHeaderLength(this SampleOperatorWrapper wrapper)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
@@ -343,8 +343,8 @@ public static class EnumWrapperExtensions
 [Obsolete(ObsoleteMessage)]
 public static class NameWrapperExtension
 {
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_names"/>
+    [Obsolete(ObsoleteMessage)]
     public static CurveInWrapper SetName(this CurveInWrapper wrapper, string name)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
@@ -356,8 +356,8 @@ public static class NameWrapperExtension
         return wrapper;
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_names"/>
+    [Obsolete(ObsoleteMessage)]
     public static SampleOperatorWrapper SetName(this SampleOperatorWrapper wrapper, string name)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
@@ -369,8 +369,8 @@ public static class NameWrapperExtension
         return wrapper;
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_names"/>
+    [Obsolete(ObsoleteMessage)]
     public static OperatorWrapperBase SetName(this OperatorWrapperBase wrapper, string name)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
@@ -384,8 +384,8 @@ public static class NameWrapperExtension
 [Obsolete(ObsoleteMessage)]
 public static class UnderlyingWrapperExtensions
 {
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_underlyingextensions"/>
+    [Obsolete(ObsoleteMessage)]
     public static Operator Operator(this SampleOperatorWrapper wrapper)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
@@ -393,8 +393,8 @@ public static class UnderlyingWrapperExtensions
         return wrapper.Result.Operator;
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_underlyingextensions"/>
+    [Obsolete(ObsoleteMessage)]
     public static Operator Operator(this CurveInWrapper wrapper)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
@@ -402,48 +402,48 @@ public static class UnderlyingWrapperExtensions
         return wrapper.Result.Operator;
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_getcurvewrapper"/>
+    [Obsolete(ObsoleteMessage)]
     public static CurveInWrapper GetCurveWrapper(this Inlet entity)
     {
         if (entity == null) throw new ArgumentNullException(nameof(entity));
         return GetCurveWrapper(entity.Input);
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_getcurvewrapper"/>
+    [Obsolete(ObsoleteMessage)]
     public static CurveInWrapper GetCurveWrapper(this Outlet entity)
     {
         if (entity == null) throw new ArgumentNullException(nameof(entity));
         return GetCurveWrapper(entity.Operator);
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_getcurvewrapper"/>
+    [Obsolete(ObsoleteMessage)]
     public static CurveInWrapper GetCurveWrapper(this Operator entity)
     {
         if (entity == null) throw new ArgumentNullException(nameof(entity));
         return new CurveInWrapper(entity.AsCurveIn);
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_getsamplewrapper" />
+    [Obsolete(ObsoleteMessage)]
     public static SampleOperatorWrapper GetSampleWrapper(this Inlet entity)
     {
         if (entity == null) throw new ArgumentNullException(nameof(entity));
         return GetSampleWrapper(entity.Input);
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_getsamplewrapper" />
+    [Obsolete(ObsoleteMessage)]
     public static SampleOperatorWrapper GetSampleWrapper(this Outlet entity)
     {
         if (entity == null) throw new ArgumentNullException(nameof(entity));
         return GetSampleWrapper(entity.Operator);
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_getsamplewrapper" />
+    [Obsolete(ObsoleteMessage)]
     public static SampleOperatorWrapper GetSampleWrapper(this Operator entity)
     {
         if (entity == null) throw new ArgumentNullException(nameof(entity));
@@ -456,24 +456,24 @@ public static class UnderlyingWrapperExtensions
 [Obsolete(ObsoleteMessage)]
 public static class StringifyWrapperExtensions
 {
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_stringify"/>
+    [Obsolete(ObsoleteMessage)]
     public static string Stringify(this OperatorWrapperBase wrapper, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
         return new Stringifier(singleLine, canOmitNameForBasicMath).StringifyRecursive(wrapper.Operator);
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_stringify"/>
+    [Obsolete(ObsoleteMessage)]
     public static string Stringify(this SampleOperatorWrapper wrapper, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
         return new Stringifier(singleLine, canOmitNameForBasicMath).StringifyRecursive(wrapper.Result);
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_stringify"/>
+    [Obsolete(ObsoleteMessage)]
     public static string Stringify(this CurveInWrapper wrapper, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
         if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));

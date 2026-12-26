@@ -101,7 +101,7 @@ public static class CurveExtensionWishes
         lines2 = lines2.Select(x => x ?? "").ToList();
             
         // Split strings with enters in it.
-        lines2 = lines2.SelectMany(x => x.Split(Environment.NewLine, StringSplitOptions.None)).ToList();
+        lines2 = lines2.SelectMany(x => x.Split(NewLine)).ToList();
             
         // Trim off leading empty lines
         int lineFirstIndex = lines2.TakeWhile(string.IsNullOrWhiteSpace).Count(); // Index of first non-empty line

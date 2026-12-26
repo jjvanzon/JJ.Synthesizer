@@ -882,7 +882,7 @@ public partial class SynthWishes
         if (referenceFrequency == default) referenceFrequency = Notes.E4;
         if (referencePanning == default) referencePanning = 0.6;
 
-        double centerPanning = 0.5;
+        const double centerPanning = 0.5;
 
         // Calculate intervals relative to the center frequency
         double referenceInterval = referenceFrequency / centerFrequency;

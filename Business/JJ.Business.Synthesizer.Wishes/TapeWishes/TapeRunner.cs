@@ -49,7 +49,7 @@ internal class TapeRunner
         _synthWishes.LogTapeTree(tapes);
     }
         
-    private readonly AutoResetEvent _checkForNewLeavesReset = new AutoResetEvent(false);
+    private readonly AutoResetEvent _checkForNewLeavesReset = new(false);
         
     private Tape[] RunTapeLeavesConcurrent()
     {
@@ -102,7 +102,7 @@ internal class TapeRunner
         return originalTapeCollection;
     }
         
-    private readonly object _hierarchyLock = new object();
+    private readonly object _hierarchyLock = new();
         
     internal void RunTape(Tape tape)
     {

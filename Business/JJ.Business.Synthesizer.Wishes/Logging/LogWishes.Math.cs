@@ -1,4 +1,5 @@
 ﻿// ReSharper disable once CheckNamespace
+// ReSharper disable ParameterHidesMember
 namespace JJ.Business.Synthesizer.Wishes.Logging
 {
     internal partial class LogWishes
@@ -54,7 +55,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             IList<FlowNode> terms, IList<FlowNode> flattenedTerms, IList<FlowNode> optimizedTerms,
             IList<FlowNode> consts, double constant, [CallerMemberName] string opName = null)
         {
-            string symbol = "+";
+            const string symbol = "+";
             
             bool wasFlattened = terms.Count != flattenedTerms.Count;
             if (wasFlattened)

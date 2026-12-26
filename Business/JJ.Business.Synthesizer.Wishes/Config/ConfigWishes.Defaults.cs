@@ -67,7 +67,7 @@ public partial class ConfigWishes
     public static int    DefaultByteCount      { get; } = ByteCount(DefaultFrameCount, DefaultFrameSize, DefaultHeaderLength);
         
     internal static PersistenceConfiguration CreateDefaultInMemoryConfiguration()
-        => new PersistenceConfiguration
+        => new()
         {
             ContextType = "Memory",
             ModelAssembly = GetAssemblyName<Persistence.Synthesizer.Operator>(),

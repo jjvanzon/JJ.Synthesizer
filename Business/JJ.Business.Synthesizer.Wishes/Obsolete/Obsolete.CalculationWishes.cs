@@ -25,7 +25,8 @@ public static class ObsoleteCalculationExtensionWishes
     public static double Calculate(this Sample sample, double time, ChannelEnum channelEnum)
     {
         if (sample == null) throw new ArgumentNullException(nameof(sample));
-        return sample.Calculate(time, channelEnum.Channel().Value);
+        if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
+        return sample.Calculate(time, channelEnum.Channel()!.Value);
     }
         
     [Obsolete(ObsoleteMessage)]
@@ -33,7 +34,7 @@ public static class ObsoleteCalculationExtensionWishes
     {
         if (outlet == null) throw new ArgumentNullException(nameof(outlet));
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
-        return outlet.Calculate(time, channelEnum.Channel().Value);
+        return outlet.Calculate(time, channelEnum.Channel()!.Value);
     }
         
     [Obsolete(ObsoleteMessage)]
@@ -41,7 +42,7 @@ public static class ObsoleteCalculationExtensionWishes
     {
         if (op == null) throw new ArgumentNullException(nameof(op));
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
-        return op.Calculate(time, channelEnum.Channel().Value);
+        return op.Calculate(time, channelEnum.Channel()!.Value);
     }
                 
     [Obsolete(ObsoleteMessage)]

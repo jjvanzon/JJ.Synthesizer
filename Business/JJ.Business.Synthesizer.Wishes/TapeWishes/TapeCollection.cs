@@ -6,7 +6,7 @@ internal class TapeCollection : IEnumerable<Tape>
 {
     private SynthWishes SynthWishes { get; }
 
-    private readonly Dictionary<Outlet, Tape> _tapes = new Dictionary<Outlet, Tape>();
+    private readonly Dictionary<Outlet, Tape> _tapes = new();
         
     public TapeCollection(SynthWishes synthWishes)
     {

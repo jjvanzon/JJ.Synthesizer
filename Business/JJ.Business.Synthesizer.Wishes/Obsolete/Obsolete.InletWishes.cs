@@ -44,12 +44,12 @@ public static class InletIsExtensions
     public static bool IsSample(this Inlet entity)
         => HasOperatorTypeName(entity, nameof(PropertyNames.SampleOperator));
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_asconst" />
+    [Obsolete(ObsoleteMessage)]
     public static double? AsConst(this Inlet inlet) => inlet?.Input?.AsConst();
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_asconst" />
+    [Obsolete(ObsoleteMessage)]
     public static bool IsConst(this Inlet inlet) => inlet?.AsConst() != null;
 
     [Obsolete(ObsoleteMessage)]
@@ -124,16 +124,16 @@ public static class InletNameExtensions
 [Obsolete(ObsoleteMessage)]
 public static class UnderlyingInletExtensions 
 {
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_getcurve" />"/>
+    [Obsolete(ObsoleteMessage)]
     public static Curve Curve(this Inlet entity)
     {
         if (entity == null) throw new ArgumentNullException(nameof(entity));
         return entity.Input.UnderlyingCurve();
     }
 
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_getsample" />
+    [Obsolete(ObsoleteMessage)]
     public static Sample Sample(this Inlet entity)
     {
         if (entity == null) throw new ArgumentNullException(nameof(entity));
@@ -146,8 +146,8 @@ public static class UnderlyingInletExtensions
 [Obsolete(ObsoleteMessage)]
 public static class InletStringifyExtensions
 {
-    [Obsolete(ObsoleteMessage)]
     /// <inheritdoc cref="_stringify"/>
+    [Obsolete(ObsoleteMessage)]
     public static string Stringify(this Inlet entity, bool singleLine = false, bool canOmitNameForBasicMath = false)
         => new Stringifier(singleLine, canOmitNameForBasicMath).StringifyRecursive(entity);
 

@@ -1,4 +1,5 @@
 ﻿// ReSharper disable once CheckNamespace
+// ReSharper disable CompareOfFloatsByEqualityOperator
 namespace JJ.Business.Synthesizer.Wishes;
 
 public partial class SynthWishes

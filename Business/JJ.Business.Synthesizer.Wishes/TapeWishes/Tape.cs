@@ -192,8 +192,8 @@ public class Tape
 
     #region Hierarchy
         
-    internal HashSet<Tape> ParentTapes { get; } = new HashSet<Tape>();
-    internal HashSet<Tape> ChildTapes { get; } = new HashSet<Tape>();
+    internal HashSet<Tape> ParentTapes { get; } = new();
+    internal HashSet<Tape> ChildTapes { get; } = new();
     internal int NestingLevel { get; set; }
     internal bool IsRoot => ParentTapes.Count == 0;
         

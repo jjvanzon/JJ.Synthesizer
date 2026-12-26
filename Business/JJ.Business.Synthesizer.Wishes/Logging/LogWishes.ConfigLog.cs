@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Logging
+﻿// ReSharper disable CompareOfFloatsByEqualityOperator
+
+namespace JJ.Business.Synthesizer.Wishes.Logging
 {
     internal partial class LogWishes
     {

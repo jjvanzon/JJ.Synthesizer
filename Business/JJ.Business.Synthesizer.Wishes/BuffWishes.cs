@@ -56,7 +56,7 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     internal void MakeBuff(Tape tape, [CallerMemberName] string callerMemberName = null)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
 
         tape.Actions.DiskCache.FilePathSuggested = tape.Descriptor();
             
@@ -73,7 +73,7 @@ public partial class SynthWishes
     internal AudioFileOutput ConfigureAudioFileOutput(
         Tape tape, [CallerMemberName] string callerMemberName = null)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
             
         // Configure AudioFileOutput (avoid backend, because buggy)
             
@@ -109,7 +109,7 @@ public partial class SynthWishes
                 break;
 
             default:
-                throw new Exception($"Value not supported: {GetText(() => tape.Outlets.Count)} = {tape.Outlets.Count}");;
+                throw new Exception($"Value not supported: {GetText(() => tape.Outlets.Count)} = {tape.Outlets.Count}");
         }
             
         LogAction(audioFileOutput, Create);
@@ -121,7 +121,7 @@ public partial class SynthWishes
     internal static void InternalMakeBuff(
         Tape tape, [CallerMemberName] string callerMemberName = null)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
         if (tape.UnderlyingAudioFileOutput == null) throw new ArgumentNullException(nameof(tape.UnderlyingAudioFileOutput));
             
         var audioFileOutput = tape.UnderlyingAudioFileOutput;
@@ -255,7 +255,7 @@ public partial class SynthWishes
     }
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
-    private static readonly object _stereoSpeakerSetupSubstituteLock = new object();
+    private static readonly object _stereoSpeakerSetupSubstituteLock = new();
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
     private static SpeakerSetup _stereoSpeakerSetupSubstitute;
@@ -307,7 +307,7 @@ public partial class SynthWishes
     }
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
-    private static readonly object _monoSpeakerSetupSubstituteLock = new object();
+    private static readonly object _monoSpeakerSetupSubstituteLock = new();
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
     private static SpeakerSetup _monoSpeakerSetupSubstitute;

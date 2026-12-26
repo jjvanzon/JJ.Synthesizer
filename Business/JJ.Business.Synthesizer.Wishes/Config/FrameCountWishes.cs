@@ -197,9 +197,13 @@ public partial class ConfigWishes
     internal static int? FrameCount(ConfigSection obj) => GetFrameCount(obj);
     internal static int? GetFrameCount(ConfigSection obj)
     {
-        if (obj.AudioLength() == null) return null;
-        if (obj.SamplingRate() == null) return null;
-        return ConfigWishes.FrameCountFromAudioLength(obj.AudioLength().Value, obj.SamplingRate().Value);
+        double? audioLength = obj.AudioLength();
+        int? samplingRate = obj.SamplingRate();
+
+        if (audioLength == null) return null;
+        if (samplingRate == null) return null;
+
+        return ConfigWishes.FrameCountFromAudioLength(audioLength.Value, samplingRate.Value);
     }
         
     // Tape-Bound

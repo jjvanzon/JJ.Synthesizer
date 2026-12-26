@@ -307,7 +307,7 @@ public class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static AudioFileOutput SetNoChannel(AudioFileOutput obj, IContext context)
     {
-        int channelCount = 2;
+        const int channelCount = 2;
             
         obj.SpeakerSetup = GetSubstituteSpeakerSetup(channelCount, context);
         CreateOrRemoveChannels(obj, channelCount, context); 
@@ -323,7 +323,7 @@ public class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static AudioFileOutput SetCenter(AudioFileOutput obj, IContext context)
     {
-        int channelCount = 1;
+        const int channelCount = 1;
 
         obj.SpeakerSetup = GetSubstituteSpeakerSetup(channelCount, context);
         CreateOrRemoveChannels(obj, channelCount, context); 
@@ -338,7 +338,7 @@ public class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static AudioFileOutput SetLeft(AudioFileOutput obj, IContext context)
     {
-        int channelCount = 1;
+        const int channelCount = 1;
             
         // Left channel is represented as mono.
         obj.SpeakerSetup = GetSubstituteSpeakerSetup(channelCount, context);
@@ -354,7 +354,7 @@ public class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static AudioFileOutput SetRight(AudioFileOutput obj, IContext context)
     {
-        int channelCount = 1;
+        const int channelCount = 1;
             
         // Right channel is represented as mono.
         obj.SpeakerSetup = GetSubstituteSpeakerSetup(channelCount, context);

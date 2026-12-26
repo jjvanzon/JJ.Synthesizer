@@ -7,7 +7,7 @@ internal class AudioFileOutputCalculatorAccessor
     public AudioFileOutputCalculatorAccessor(IAudioFileOutputCalculator obj)
     {
         Assembly assembly = typeof(IAudioFileOutputCalculator).Assembly;
-        string typeName = "JJ.Business.Synthesizer.Calculation.AudioFileOutputs.AudioFileOutputCalculatorBase";
+        const string typeName = "JJ.Business.Synthesizer.Calculation.AudioFileOutputs.AudioFileOutputCalculatorBase";
         Type type = assembly.GetType(typeName, true);
         _accessor = new Accessor(obj, type);
     }
