@@ -1,5 +1,4 @@
-﻿using System;
-using JJ.Business.Synthesizer.Wishes.docs;
+﻿using JJ.Business.Synthesizer.Wishes.docs;
 
 namespace JJ.Business.Synthesizer.Wishes
 {

@@ -1,12 +1,5 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Collections;
 using JJ.Business.Synthesizer.LinkTo;
-using JJ.Framework.Common;
-using JJ.Framework.Reflection;
-using JJ.Persistence.Synthesizer;
 
 namespace JJ.Business.Synthesizer.Wishes.OperandWishes
 {

@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using JJ.Business.Synthesizer.Wishes.docs;
-using static JJ.Business.Synthesizer.Wishes.NameWishes;
+﻿using JJ.Business.Synthesizer.Wishes.docs;
+
 // ReSharper disable ParameterHidesMember
 // ReSharper disable once CheckNamespace
 

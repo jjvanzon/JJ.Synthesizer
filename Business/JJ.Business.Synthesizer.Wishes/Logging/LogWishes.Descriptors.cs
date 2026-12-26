@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Persistence.Synthesizer;
+﻿using JJ.Business.Synthesizer.Wishes.TapeWishes;
 using static System.Environment;
 using static System.IO.File;
 using static System.String;

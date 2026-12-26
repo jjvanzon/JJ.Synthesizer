@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Framework.Existence.Core;
+﻿using JJ.Business.Synthesizer.Enums;
 using static JJ.Framework.Existence.Core.FilledInHelper;
 
 namespace JJ.Business.Synthesizer.Wishes.Config

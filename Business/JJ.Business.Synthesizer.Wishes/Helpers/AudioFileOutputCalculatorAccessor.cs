@@ -1,8 +1,4 @@
-﻿using System;
-using System.IO;
-using System.Reflection;
-using JJ.Business.Synthesizer.Calculation.AudioFileOutputs;
-using JJ.Framework.Reflection;
+﻿using JJ.Business.Synthesizer.Calculation.AudioFileOutputs;
 
 namespace JJ.Business.Synthesizer.Wishes.Helpers
 {

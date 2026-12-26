@@ -1,17 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
+﻿using System.Diagnostics;
 using JJ.Business.Synthesizer.Enums;
 using JJ.Business.Synthesizer.Wishes.Helpers;
 using JJ.Business.Synthesizer.Wishes.docs;
 using JJ.Framework.Collections.Legacy;
-using JJ.Framework.Common;
-using JJ.Framework.Existence.Core;
 using JJ.Framework.Logging.Core.Config;
-using JJ.Framework.Persistence;
-using JJ.Framework.Reflection;
 using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
 using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
 using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
@@ -21,7 +13,6 @@ using static JJ.Framework.Configuration.Core.CustomConfigManagerCore;
 // TODO: Remove outcommented
 // Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
 //using static JJ.Framework.Testing.Core.TestHelperCore;
-using FilledInExtensions = JJ.Business.Synthesizer.Wishes.Helpers.FilledInExtensions;
 
 namespace JJ.Business.Synthesizer.Wishes.Config
 {

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using JJ.Framework.Reflection;
-
-namespace JJ.Business.Synthesizer.Wishes.TapeWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.TapeWishes
 {
     internal class VersatileActionRunner
     {

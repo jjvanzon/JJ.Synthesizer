@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using JJ.Persistence.Synthesizer;
-using JJ.Business.Synthesizer.Wishes.docs;
+﻿using JJ.Business.Synthesizer.Wishes.docs;
 using static JJ.Business.Synthesizer.Wishes.Obsolete.CaptureIndexerObsoleteMessages;
 
 namespace JJ.Business.Synthesizer.Wishes.Obsolete

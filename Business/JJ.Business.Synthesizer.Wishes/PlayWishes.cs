@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 using System.Media;
-using JJ.Framework.Reflection;
-using JJ.Persistence.Synthesizer;
 using JJ.Business.Synthesizer.Wishes.Config;
 using JJ.Business.Synthesizer.Wishes.Logging;
 using JJ.Business.Synthesizer.Wishes.TapeWishes;
@@ -12,7 +7,6 @@ using JJ.Business.Synthesizer.Wishes.docs;
 using static System.IO.Path;
 using static JJ.Business.Synthesizer.Wishes.Logging.LogCats;
 using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Wishes.NameWishes;
 using File = System.IO.File;
 
 // ReSharper disable once ParameterHidesMember

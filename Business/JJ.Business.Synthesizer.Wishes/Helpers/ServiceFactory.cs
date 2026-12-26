@@ -1,7 +1,5 @@
 ﻿using JJ.Business.Synthesizer.Factories;
-using JJ.Business.Synthesizer.Managers;
 using JJ.Business.Synthesizer.Wishes.Config;
-using JJ.Framework.Persistence;
 using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
 
 namespace JJ.Business.Synthesizer.Wishes.Helpers

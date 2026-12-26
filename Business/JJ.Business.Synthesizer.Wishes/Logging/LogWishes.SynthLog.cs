@@ -1,17 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using JJ.Framework.Common;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Persistence.Synthesizer;
+﻿using JJ.Business.Synthesizer.Wishes.TapeWishes;
 using static System.Environment;
 using static System.IO.File;
 using static System.String;
 using static JJ.Business.Synthesizer.Wishes.Logging.LogWishes;
 using static JJ.Framework.Existence.Core.FilledInHelper;
 using static JJ.Framework.Text.Core.StringHelperCore;
-using static JJ.Business.Synthesizer.Wishes.NameWishes;
 
 namespace JJ.Business.Synthesizer.Wishes.Logging
 {

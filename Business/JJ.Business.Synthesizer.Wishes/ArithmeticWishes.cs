@@ -1,5 +1,4 @@
-﻿using JJ.Persistence.Synthesizer;
-using System;
+﻿
 // ReSharper disable ExpressionIsAlwaysNull
 
 namespace JJ.Business.Synthesizer.Wishes

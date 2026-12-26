@@ -1,14 +1,10 @@
-﻿using System;
-using JJ.Business.Synthesizer.Calculation;
+﻿using JJ.Business.Synthesizer.Calculation;
 using JJ.Business.Synthesizer.Enums;
 using JJ.Business.Synthesizer.Names;
 using JJ.Business.Synthesizer.Wishes.Config;
 using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Framework.Common;
-using JJ.Persistence.Synthesizer;
 using static JJ.Framework.Existence.Core.FilledInHelper;
 using static JJ.Business.Synthesizer.Wishes.Obsolete.InletObsoleteMessages;
-using static JJ.Business.Synthesizer.Wishes.NameWishes;
 
 namespace JJ.Business.Synthesizer.Wishes.Obsolete
 {

@@ -1,14 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using JJ.Business.Synthesizer.LinkTo;
+﻿using JJ.Business.Synthesizer.LinkTo;
 using JJ.Business.Synthesizer.Wishes.Config;
 using JJ.Business.Synthesizer.Wishes.Logging;
 using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Framework.Common;
-using JJ.Persistence.Synthesizer;
 using static JJ.Framework.Text.Core.StringHelperCore;
 using static JJ.Business.Synthesizer.Wishes.SynthWishes;
 using static JJ.Business.Synthesizer.Wishes.Config.TimeOutActionEnum;

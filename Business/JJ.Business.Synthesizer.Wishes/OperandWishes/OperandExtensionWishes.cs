@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using JJ.Business.Synthesizer.LinkTo;
-using JJ.Persistence.Synthesizer;
+﻿using JJ.Business.Synthesizer.LinkTo;
 using JJ.Business.Synthesizer.Wishes.docs;
 
 namespace JJ.Business.Synthesizer.Wishes.OperandWishes

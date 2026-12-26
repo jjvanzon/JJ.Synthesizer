@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.CompilerServices;
-using JJ.Framework.Reflection;
-using JJ.Persistence.Synthesizer;
+﻿using System.Runtime.CompilerServices;
 using JJ.Business.Synthesizer.Enums;
 using JJ.Business.Synthesizer.Wishes.Config;
 using JJ.Business.Synthesizer.Wishes.Logging;
@@ -12,7 +7,7 @@ using static System.IO.File;
 using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
 using static JJ.Business.Synthesizer.Wishes.Helpers.DebuggerDisplayFormatter;
 using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Wishes.NameWishes;
+
 // ReSharper disable ArrangeAccessorOwnerBody
 
 namespace JJ.Business.Synthesizer.Wishes.TapeWishes

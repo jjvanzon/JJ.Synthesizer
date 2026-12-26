@@ -1,18 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using JJ.Business.Synthesizer.Enums;
+﻿using JJ.Business.Synthesizer.Enums;
 using JJ.Business.Synthesizer.Wishes.docs;
-using JJ.Framework.Logging.Core.Config;
 using JJ.Framework.Logging.Core.Mappers;
-using JJ.Framework.Persistence;
 using static System.ArgumentNullException;
 //using JJ.Framework.Reflection.Core;
 using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
 using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
 using static JJ.Business.Synthesizer.Wishes.Config.TimeOutActionEnum;
-using static JJ.Framework.Logging.Core.Config.LoggerConfigFetcher;
 
 namespace JJ.Business.Synthesizer.Wishes.Config
 {

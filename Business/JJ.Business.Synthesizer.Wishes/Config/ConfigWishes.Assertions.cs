@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using JJ.Business.Synthesizer.Enums;
-using JJ.Framework.Existence.Core;
+﻿using JJ.Business.Synthesizer.Enums;
 using static System.IO.File;
 using static System.String;
 using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;

@@ -1,13 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using JJ.Framework.Reflection;
-using JJ.Persistence.Synthesizer;
-using JJ.Business.Synthesizer.Wishes.Config;
+﻿using JJ.Business.Synthesizer.Wishes.Config;
 using JJ.Business.Synthesizer.Wishes.TapeWishes;
 using JJ.Framework.Logging.Core.Loggers;
 using static System.Environment;
 using static JJ.Business.Synthesizer.Wishes.Logging.LogCats;
-using static JJ.Business.Synthesizer.Wishes.NameWishes;
 using static JJ.Framework.Logging.Core.LoggerFactory;
 using static JJ.Business.Synthesizer.Wishes.Logging.LogWishes;
 

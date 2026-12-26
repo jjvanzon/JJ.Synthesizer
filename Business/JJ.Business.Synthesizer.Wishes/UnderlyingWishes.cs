@@ -1,7 +1,4 @@
-﻿using System;
-using JJ.Framework.Reflection;
-using JJ.Persistence.Synthesizer;
-using JJ.Business.Synthesizer.Wishes.docs;
+﻿using JJ.Business.Synthesizer.Wishes.docs;
 
 namespace JJ.Business.Synthesizer.Wishes
 {

@@ -1,9 +1,4 @@
-﻿using JJ.Framework.Common;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-
-namespace JJ.Business.Synthesizer.Wishes.TapeWishes
+﻿namespace JJ.Business.Synthesizer.Wishes.TapeWishes
 {
     internal class TapeTreeBuilder
     {
