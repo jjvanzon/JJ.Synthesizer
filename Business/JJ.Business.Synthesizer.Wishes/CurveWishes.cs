@@ -90,7 +90,7 @@ public static class CurveExtensionWishes
     }
 
     /// <inheritdoc cref="_trimasciicurves" />
-    private static IList<string> TrimAsciiCurve(string text) => TrimAsciiCurve(new [] { text });
+    private static IList<string> TrimAsciiCurve(string text) => TrimAsciiCurve([ text ]);
 
     /// <inheritdoc cref="_trimasciicurves" />
     private static IList<string> TrimAsciiCurve(IList<string> lines)

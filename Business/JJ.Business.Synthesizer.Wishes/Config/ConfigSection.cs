@@ -3,6 +3,7 @@
 /// <inheritdoc cref="_leafchecktimeout" />
 public enum TimeOutActionEnum
 {
+    // ReSharper disable once UnusedMember.Global
     Undefined,
     Continue,
     Log,

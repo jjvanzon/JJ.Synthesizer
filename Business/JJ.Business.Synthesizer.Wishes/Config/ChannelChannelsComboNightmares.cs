@@ -21,7 +21,7 @@ public static class ConfigNightmareExtensions
 }
 
 /// <inheritdoc cref="_configextensionwishes"/>
-public class ConfigNightmares
+public static class ConfigNightmares
 {
     // Channels (Mono/Stereo)
 

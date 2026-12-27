@@ -145,7 +145,7 @@ public partial class SynthWishes
     {
         if (tape == null) throw new ArgumentNullException(nameof(tape));
             
-        stream = stream ?? ResolveStream(null, tape.Bytes, tape.FilePathResolved);
+        stream ??= ResolveStream(null, tape.Bytes, tape.FilePathResolved);
         Sample sample = _sampleManager.CreateSample(stream);
             
         if (sample.AudioFormat() == Raw)

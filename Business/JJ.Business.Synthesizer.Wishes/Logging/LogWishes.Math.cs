@@ -1,5 +1,6 @@
 ﻿// ReSharper disable once CheckNamespace
 // ReSharper disable ParameterHidesMember
+// ReSharper disable CompareOfFloatsByEqualityOperator
 namespace JJ.Business.Synthesizer.Wishes.Logging
 {
     internal partial class LogWishes
@@ -92,7 +93,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             IList<FlowNode> factors, IList<FlowNode> optimizedFactors,
             IList<FlowNode> consts, double constant, [CallerMemberName] string opName = null)
         {
-            string symbol = "*";
+            const string symbol = "*";
             
             bool hasConst1 = consts.Count >= 1 && constant == 1;
             if (hasConst1)

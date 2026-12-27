@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Config;
+﻿#pragma warning disable IDE0001 // Redundant namespace qualifier
+
+namespace JJ.Business.Synthesizer.Wishes.Config;
 
 using static TimeOutActionEnum;
 

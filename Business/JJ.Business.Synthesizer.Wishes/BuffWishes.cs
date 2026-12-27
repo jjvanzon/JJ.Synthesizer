@@ -17,15 +17,14 @@ public class Buff
         
     /// <inheritdoc cref="_buffbytes"/>
     public byte[] Bytes { get; set; }
-        
-    private string _filePath;
+
     public string FilePath
     {
-        get => Coalesce(UnderlyingAudioFileOutput?.FilePath, _filePath);
+        get => Coalesce(UnderlyingAudioFileOutput?.FilePath, field);
         set
         {
             if (UnderlyingAudioFileOutput != null) UnderlyingAudioFileOutput.FilePath = value;
-            _filePath = value;
+            field = value;
         }
     }
         
@@ -33,17 +32,10 @@ public class Buff
         
     /// <summary> Not always filled in. </summary>
     public Tape Tape { get; internal set; }
-        
-    private SynthWishes _synthWishes;
-        
+
     /// <summary> Not always filled in.</summary>
-    public SynthWishes SynthWishes 
-    {
-        get => _synthWishes ?? Tape?.SynthWishes; 
-        set => _synthWishes = value;
-    }
-        
-        
+    public SynthWishes SynthWishes { get => field ?? Tape?.SynthWishes; set; }
+
     public string Name => ResolveName(UnderlyingAudioFileOutput, FilePath);
 }
 
@@ -60,10 +52,7 @@ public partial class SynthWishes
 
         tape.Actions.DiskCache.FilePathSuggested = tape.Descriptor();
             
-        if (tape.UnderlyingAudioFileOutput == null)
-        {
-            tape.UnderlyingAudioFileOutput = ConfigureAudioFileOutput(tape);
-        }
+        tape.UnderlyingAudioFileOutput ??= ConfigureAudioFileOutput(tape);
             
         InternalMakeBuff(tape, callerMemberName);
             
@@ -139,13 +128,12 @@ public partial class SynthWishes
         bool inMemory = !onDisk;
 
         // Inject stream where back-end originally created it internally.
-        byte[] bytes = null;
         var calculator = CreateAudioFileOutputCalculator(audioFileOutput);
         var calculatorAccessor = new AudioFileOutputCalculatorAccessor(calculator);
         if (inMemory)
         {
             // Inject an in-memory stream
-            bytes = new byte[audioFileOutput.BytesNeeded() + tape.CourtesyBytes()];
+            var bytes = new byte[audioFileOutput.BytesNeeded() + tape.CourtesyBytes()];
             calculatorAccessor._stream = new MemoryStream(bytes);
             audioFileOutput.FilePath = default; // FilePath has no meaning anymore.
             tape.Bytes = bytes;
@@ -156,8 +144,7 @@ public partial class SynthWishes
             // Inject a file stream
             // (CreateSafeFileStream numbers files to prevent file name contention
             //  It does so in a thread-safe, interprocess-safe way.)
-            FileStream fileStream;
-            (resolvedFilePath, fileStream) = CreateSafeFileStream(resolvedFilePath, maxExtensionLength: tape.SynthWishes.GetFileExtensionMaxLength);
+            (resolvedFilePath, Stream fileStream) = CreateSafeFileStream(resolvedFilePath, maxExtensionLength: tape.SynthWishes.GetFileExtensionMaxLength);
             calculatorAccessor._stream = fileStream;
             audioFileOutput.FilePath = resolvedFilePath;
             tape.LogFileAction();
@@ -188,7 +175,7 @@ public partial class SynthWishes
         FlowNode signal, FlowNode duration, bool inMemory, bool mustPad,
         string name, string filePath, [CallerMemberName] string callerMemberName = null)
         => MakeBuffLegacy(
-            new[] { signal }, duration, inMemory, mustPad, name, filePath, callerMemberName);
+            [ signal ], duration, inMemory, mustPad, name, filePath, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     internal Buff MakeBuffLegacy(

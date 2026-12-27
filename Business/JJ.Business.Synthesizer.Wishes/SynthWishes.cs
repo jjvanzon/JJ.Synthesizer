@@ -132,12 +132,12 @@ public partial class SynthWishes
                 
             if (IsMono)
             {
-                return new[] { channel0Signal };
+                return [ channel0Signal ];
             }
             if (IsStereo)
             {
                 WithRight(); var channel1Signal = func();
-                return new[] { channel0Signal, channel1Signal };
+                return [ channel0Signal, channel1Signal ];
             }
                 
             throw new ValueNotSupportedException(GetChannels);

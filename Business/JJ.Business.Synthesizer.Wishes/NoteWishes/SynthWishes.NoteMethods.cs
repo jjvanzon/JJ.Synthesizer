@@ -1,5 +1,6 @@
-﻿// ReSharper disable once CheckNamespace
+﻿#pragma warning disable IDE0130 // Namespace != folder
 // ReSharper disable CompareOfFloatsByEqualityOperator
+
 namespace JJ.Business.Synthesizer.Wishes;
 
 public partial class SynthWishes

@@ -10,160 +10,160 @@ public partial class FlowNode
         
     public static FlowNode operator +(FlowNode a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '+', b);
-        a = a ?? x[0];
-        b = b ?? x[0];
+        var _ = GetSynthWishesOrThrow(a, '+', b);
+        a ??= _[0];
+        b ??= _[0];
         return a.Plus(b);
     }
         
     public static FlowNode operator +(FlowNode a, Outlet b)
     {
-        var x = GetSynthWishesOrThrow(a, '+', b);
-        a = a ?? x[0];
-        b = b ?? x[0];
-        return a.Plus(x[b]);
+        var _ = GetSynthWishesOrThrow(a, '+', b);
+        a ??= _[0];
+        b ??= _[0];
+        return a.Plus(_[b]);
     }
 
     public static FlowNode operator +(Outlet a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '+', b);
-        a = a ?? x[0];
-        b = b ?? x[0];
-        return x[a].Plus(b);
+        var _ = GetSynthWishesOrThrow(a, '+', b);
+        a ??= _[0];
+        b ??= _[0];
+        return _[a].Plus(b);
     }
                 
     public static FlowNode operator +(FlowNode a, double b)
     {
-        var x = GetSynthWishesOrThrow(a, '+', b);
-        a = a ?? x[0];
+        var _ = GetSynthWishesOrThrow(a, '+', b);
+        a ??= _[0];
         return a.Plus(b);
     }
 
     public static FlowNode operator +(double a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '+', b);
-        b = b ?? x[0];
-        return x[a].Plus(b);
+        var _ = GetSynthWishesOrThrow(a, '+', b);
+        b ??= _[0];
+        return _[a].Plus(b);
     }
 
     // Operator -
         
     public static FlowNode operator -(FlowNode a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '-', b);
-        a = a ?? x[0];
-        b = b ?? x[0];
+        var _ = GetSynthWishesOrThrow(a, '-', b);
+        a ??= _[0];
+        b ??= _[0];
         return a.Minus(b);
     }
         
     public static FlowNode operator -(FlowNode a, Outlet b)
     {
-        var x = GetSynthWishesOrThrow(a, '-', b);
-        a = a ?? x[0];
-        b = b ?? x[0];
-        return a.Minus(x[b]);
+        var _ = GetSynthWishesOrThrow(a, '-', b);
+        a ??= _[0];
+        b ??= _[0];
+        return a.Minus(_[b]);
     }
         
     public static FlowNode operator -(Outlet a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '-', b);
-        a = a ?? x[0];
-        b = b ?? x[0];
-        return x[a].Minus(b);
+        var _ = GetSynthWishesOrThrow(a, '-', b);
+        a ??= _[0];
+        b ??= _[0];
+        return _[a].Minus(b);
     }
         
     public static FlowNode operator -(FlowNode a, double b)
     {
-        var x = GetSynthWishesOrThrow(a, '-', b);
-        a = a ?? x[0];
+        var _ = GetSynthWishesOrThrow(a, '-', b);
+        a ??= _[0];
         return a.Minus(b);
     }
         
     public static FlowNode operator -(double a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '-',b);
-        b = b ?? x[0];
-        return x[a].Minus(b);
+        var _ = GetSynthWishesOrThrow(a, '-',b);
+        b ??= _[0];
+        return _[a].Minus(b);
     }
 
     // Operator *
         
     public static FlowNode operator *(FlowNode a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '*', b);
-        a = a ?? x[1];
-        b = b ?? x[1];
+        var _ = GetSynthWishesOrThrow(a, '*', b);
+        a ??= _[1];
+        b ??= _[1];
         return a.Times(b);
     }
         
     public static FlowNode operator *(FlowNode a, Outlet b)
     {
-        var x = GetSynthWishesOrThrow(a, '*', b);
-        a = a ?? x[1];
-        b = b ?? x[1];
-        return a.Times(x[b]);
+        var _ = GetSynthWishesOrThrow(a, '*', b);
+        a ??= _[1];
+        b ??= _[1];
+        return a.Times(_[b]);
     }
         
     public static FlowNode operator *(Outlet a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '*', b);
-        a = a ?? x[1];
-        b = b ?? x[1];
-        return x[a].Times(b);
+        var _ = GetSynthWishesOrThrow(a, '*', b);
+        a ??= _[1];
+        b ??= _[1];
+        return _[a].Times(b);
     }
         
     public static FlowNode operator *(FlowNode a, double b)
     {
-        var x = GetSynthWishesOrThrow(a, '*', b);
-        a = a ?? x[1];
+        var _ = GetSynthWishesOrThrow(a, '*', b);
+        a ??= _[1];
         return a.Times(b);
     }
         
     public static FlowNode operator *(double a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '*', b);
-        b = b ?? x[1];
-        return x[a].Times(b);
+        var _ = GetSynthWishesOrThrow(a, '*', b);
+        b ??= _[1];
+        return _[a].Times(b);
     }
 
     // Operator /
         
     public static FlowNode operator /(FlowNode a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '/', b);
-        a = a ?? x[0];
-        b = b ?? x[1];
+        var _ = GetSynthWishesOrThrow(a, '/', b);
+        a ??= _[0];
+        b ??= _[1];
         return a.Divide(b);
     }
         
     public static FlowNode operator /(FlowNode a, Outlet b)
     {
-        var x = GetSynthWishesOrThrow(a, '/', b);
-        a = a ?? x[0];
-        b = b ?? x[1];
-        return a.Divide(x[b]);
+        var _ = GetSynthWishesOrThrow(a, '/', b);
+        a ??= _[0];
+        b ??= _[1];
+        return a.Divide(_[b]);
     }
                 
     public static FlowNode operator /(Outlet a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '/', b);
-        a = a ?? x[0];
-        b = b ?? x[1];
-        return x[a].Divide(b);
+        var _ = GetSynthWishesOrThrow(a, '/', b);
+        a ??= _[0];
+        b ??= _[1];
+        return _[a].Divide(b);
     }
         
     public static FlowNode operator /(FlowNode a, double b)
     {
-        var x = GetSynthWishesOrThrow(a, '/', b);
-        a = a ?? x[0];
+        var _ = GetSynthWishesOrThrow(a, '/', b);
+        a ??= _[0];
         return a.Divide(b);
     }
         
     public static FlowNode operator /(double a, FlowNode b)
     {
-        var x = GetSynthWishesOrThrow(a, '/', b);
-        b = b ?? x[1];
-        return x[a].Divide(b);
+        var _ = GetSynthWishesOrThrow(a, '/', b);
+        b ??= _[1];
+        return _[a].Divide(b);
     }
     
     // Helpers

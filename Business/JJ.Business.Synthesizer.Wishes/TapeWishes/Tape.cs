@@ -17,14 +17,12 @@ public class Tape
         Actions = new TapeActions(this);
         Buff = new Buff { Tape = this };
     }
-        
-    private SynthWishes _synthWishes;
-        
+
     /// <summary> Must be filled in. In edge-cases it can throw an error if not initialized. </summary>
     internal SynthWishes SynthWishes
     {
-        get => _synthWishes         ?? throw new NullException(() => SynthWishes);
-        set => _synthWishes = value ?? throw new NullException(() => SynthWishes);
+        get => field         ?? throw new NullException(() => SynthWishes);
+        set => field = value ?? throw new NullException(() => SynthWishes);
     }
         
         
@@ -109,7 +107,7 @@ public class Tape
         set
         {
             if (value == null) Outlets = default;
-            Outlets = new [] { value };
+            Outlets = [ value ];
         }
     }
         
@@ -142,32 +140,13 @@ public class Tape
     #endregion
 
     #region Durations
-        
-    private double _duration;
-    public double Duration
-    {
-        get => _duration;
-        set => _duration = AssertAudioLength(value);
-    }
-      
+
+    public double Duration { get; set => field = AssertAudioLength(value); }
     /// <inheritdoc cref="_padding"/>
-    private double _leadingSilence;
+    public double LeadingSilence { get; set => field = AssertAudioLength(value); }
     /// <inheritdoc cref="_padding"/>
-    public double LeadingSilence
-    {
-        get => _leadingSilence;
-        set => _leadingSilence = AssertAudioLength(value);
-    }
-        
-    /// <inheritdoc cref="_padding"/>
-    private double _trailingSilence;
-    /// <inheritdoc cref="_padding"/>
-    public double TrailingSilence
-    {
-        get => _trailingSilence;
-        set => _trailingSilence = AssertAudioLength(value);
-    }
-        
+    public double TrailingSilence { get; set => field = AssertAudioLength(value); }
+
     #endregion
         
     #region Config
@@ -228,63 +207,55 @@ public class TapeConfig
     {
         Tape = tape ?? throw new ArgumentNullException(nameof(tape));
     }
-        
-    private int _samplingRate;
+
     public int SamplingRate
     {
-        get => AssertSamplingRate(_samplingRate);
-        set => _samplingRate = AssertSamplingRate(value);
-    }
-        
-    private int _bits;
-    public int Bits
-    {
-        get => AssertBits(_bits);
-        set => _bits = AssertBits(value);
+        get => AssertSamplingRate(field);
+        set => field = AssertSamplingRate(value);
     }
 
-    private int _channels;
+    public int Bits
+    {
+        get => AssertBits(field);
+        set => field = AssertBits(value);
+    }
+
     public int Channels 
     {
-        get => AssertChannels(_channels); 
-        set => _channels = AssertChannels(value); 
+        get => AssertChannels(field); 
+        set => field = AssertChannels(value); 
     }
-        
-    private int? _channel;
+
     public int? Channel
     {
-        get => AssertChannel(_channel);
-        set => _channel = AssertChannel(value);
+        get => AssertChannel(field);
+        set => field = AssertChannel(value);
     }
-        
-    private AudioFileFormatEnum _audioFormat;
+
     public AudioFileFormatEnum AudioFormat
     {
-        get => AssertAudioFormat(_audioFormat);
-        set => _audioFormat = AssertAudioFormat(value);
+        get => AssertAudioFormat(field);
+        set => field = AssertAudioFormat(value);
     }
-        
-    /// <inheritdoc cref="_tapeinterpolation" />
-    private InterpolationTypeEnum _interpolation;
+
     /// <inheritdoc cref="_tapeinterpolation" />
     public InterpolationTypeEnum Interpolation
     {
-        get => AssertInterpolation(_interpolation);
-        set => _interpolation = AssertInterpolation(value);
+        get => AssertInterpolation(field);
+        set => field = AssertInterpolation(value);
     }
-        
-    private int _courtesyFrames;
+
     public int CourtesyFrames
     {
-        get => AssertCourtesyFrames(_courtesyFrames);
-        set => _courtesyFrames = AssertCourtesyFrames(value);
+        get => AssertCourtesyFrames(field);
+        set => field = AssertCourtesyFrames(value);
     }
         
     // Helpers
         
-    public bool IsMono => Channels == 1;
-    public bool IsStereo => Channels == 2;
-    public bool IsChannel() => Channel != null;
+    public bool IsMono         => Channels == 1;
+    public bool IsStereo       => Channels == 2;
+    public bool IsChannel()    => Channel != null;
     public bool IsChannel(int? channel) => Channel != null && Channel == channel;
     public bool IsLeft         => IsChannel(0)    && IsStereo;
     public bool IsRight        => IsChannel(1)    && IsStereo;
@@ -363,15 +334,9 @@ public class TapeAction
     /// <summary> Not always there </summary>
     internal Action<Tape> Callback { get; set; }
 
-    private string _filePathSuggested;
-
     /// <inheritdoc cref="_tapeactionfilepathsuggested"/>
-    public string FilePathSuggested
-    { 
-        get => Active ? _filePathSuggested : default;
-        set => _filePathSuggested = value; 
-    }
-        
+    public string FilePathSuggested { get => Active ? field : ""; set; }
+
     public string GetFilePath(string filePath, [CallerMemberName] string callerMemberName = null)
         => Tape.GetFilePath(Has(filePath) ? filePath : FilePathSuggested, callerMemberName);
 
@@ -463,19 +428,19 @@ public class TapeActions
 
     public TapeAction TryGet(ActionEnum type)
     {
-        switch (type)
+        return type switch
         {
-            case ActionEnum.Play: return Play;
-            case ActionEnum.Save: return Save;
-            case ActionEnum.BeforeRecord: return BeforeRecord;
-            case ActionEnum.AfterRecord: return AfterRecord;
-            case ActionEnum.PlayChannels: return PlayChannels;
-            case ActionEnum.SaveChannels: return SaveChannels;
-            case ActionEnum.BeforeRecordChannel: return BeforeRecordChannel;
-            case ActionEnum.AfterRecordChannel: return AfterRecordChannel;
-            case ActionEnum.PlayAllTapes: return PlayAllTapes;
-            case ActionEnum.DiskCache: return DiskCache;
-            default: return null;
-        }
+            ActionEnum.Play => Play,
+            ActionEnum.Save => Save,
+            ActionEnum.BeforeRecord => BeforeRecord,
+            ActionEnum.AfterRecord => AfterRecord,
+            ActionEnum.PlayChannels => PlayChannels,
+            ActionEnum.SaveChannels => SaveChannels,
+            ActionEnum.BeforeRecordChannel => BeforeRecordChannel,
+            ActionEnum.AfterRecordChannel => AfterRecordChannel,
+            ActionEnum.PlayAllTapes => PlayAllTapes,
+            ActionEnum.DiskCache => DiskCache,
+            _ => null
+        };
     }
 }

@@ -174,10 +174,10 @@ internal class TapeRunner
             
         IList<Tape> relevantStereoChannelTapes
             = tapes.Where(x => x.Config.IsStereo && x.Config.Channel.HasValue)
-                .Where(x => x.Actions.Play.On || x.Actions.Save.On ||
-                            (x.Actions.BeforeRecord.On && x.Actions.BeforeRecord.Callback != null) ||
-                            (x.Actions.AfterRecord.On  && x.Actions.AfterRecord.Callback != null))
-                .ToArray();
+                   .Where(x => x.Actions.Play.On || x.Actions.Save.On ||
+                               (x.Actions.BeforeRecord.On && x.Actions.BeforeRecord.Callback != null) ||
+                               (x.Actions.AfterRecord.On  && x.Actions.AfterRecord.Callback != null))
+                   .ToArray();
 
         IList<Tape> stereoTapes = Array.Empty<Tape>();
         if (relevantStereoChannelTapes.Count > 0)

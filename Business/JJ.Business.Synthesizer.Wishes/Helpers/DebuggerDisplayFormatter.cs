@@ -49,7 +49,7 @@ internal static class DebuggerDisplayFormatter
             filePathDescriptor = buff.FilePath;
         }
             
-        string[] elements = { bytesDescriptor, buff.ConfigLog(), filePathDescriptor };
+        string[] elements = [ bytesDescriptor, buff.ConfigLog(), filePathDescriptor ];
         string formattedElements = Join(" | ", elements.Where(FilledIn));
 
         return FormatTypeName(buff) + " " + formattedElements;

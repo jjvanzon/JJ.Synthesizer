@@ -510,7 +510,8 @@ public class WavWishes
 
     public static WavHeaderStruct ReadWavHeader(string filePath)
     {
-        using (var fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read)) return ReadWavHeader(fileStream);
+        using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
+        return ReadWavHeader(stream);
     }
         
     public static WavHeaderStruct ReadWavHeader(byte[]       bytes)  => new MemoryStream(bytes).ReadWavHeader();
@@ -636,7 +637,8 @@ public class WavWishes
     public static BinaryWriter    WriteWavHeader(BinaryWriter    dest,      WavHeaderStruct wavHeader) { wavHeader           .Write(dest    ); return dest; }
     public static WavHeaderStruct Write(WavHeaderStruct wavHeader, string filePath)
     {
-        using (var fileStream = new FileStream(filePath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read)) fileStream.Write(wavHeader);
+        using var stream = new FileStream(filePath, FileMode.OpenOrCreate, FileAccess.Write, FileShare.Read);
+        stream.Write(wavHeader);
         return wavHeader;
     }
     public static WavHeaderStruct Write(WavHeaderStruct wavHeader, byte[] dest)

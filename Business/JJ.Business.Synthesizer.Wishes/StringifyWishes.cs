@@ -253,8 +253,8 @@ internal class Stringifier
 
     // Name Formatting
         
-    private static readonly string[] _curveSynonyms = { "Curve", "Envelope", "Bend" };
-    private static readonly string[] _sampleSynonyms = { "Sample", "Audio", "Wav" };
+    private static readonly string[] _curveSynonyms = [ "Curve", "Envelope", "Bend" ];
+    private static readonly string[] _sampleSynonyms = [ "Sample", "Audio", "Wav" ];
 
     private static string FormatName(Operator op)
     {

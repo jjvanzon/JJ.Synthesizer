@@ -46,7 +46,7 @@ internal class TapeCollection : IEnumerable<Tape>
         {
             action.On = true;
             action.FilePathSuggested = filePath;
-            action.Callback = action.Callback ?? callback;
+            action.Callback ??= callback;
             AssertCallback(action, callback);
         }
             

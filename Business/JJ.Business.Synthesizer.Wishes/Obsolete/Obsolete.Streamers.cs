@@ -160,8 +160,7 @@ public static class MakeBuffOldStatics
             // Inject a file stream
             // (CreateSafeFileStream numbers files to prevent file name contention
             //  It does so in a thread-safe, interprocess-safe way.)
-            FileStream fileStream;
-            (resolvedFilePath, fileStream) 
+            (resolvedFilePath, Stream fileStream) 
                 = CreateSafeFileStream(
                     resolvedFilePath, 
                     maxExtensionLength: ConfigResolver.Static.GetFileExtensionMaxLength);
@@ -354,7 +353,7 @@ public static class MakeBuffLegacyStatics
         if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
             
         return synthWishes.MakeBuffLegacy(
-            new[] { channel }, duration, inMemory, mustPad,
+            [ channel ], duration, inMemory, mustPad,
             name, filePath, callerMemberName);
     }
         
@@ -499,7 +498,7 @@ public static class RecordLegacyStatics
     {
         if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
         return synthWishes.MakeBuffLegacy(
-            new[] { signal }, null,
+            [ signal ], null,
             inMemory: true, default, name, null, callerMemberName);
     }
         
@@ -511,7 +510,7 @@ public static class RecordLegacyStatics
     {
         if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
         return synthWishes.MakeBuffLegacy(
-            new[] { signal }, duration,
+            [ signal ], duration,
             inMemory: true, mustPad, name, null, callerMemberName);
     }
         

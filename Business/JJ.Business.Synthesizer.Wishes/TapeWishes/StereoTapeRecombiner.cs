@@ -53,7 +53,7 @@ internal class StereoTapeRecombiner
     private IList<FlowNode> RecombineSignals((Tape Left, Tape Right) tapePair)
     {
         string name = tapePair.Left.GetName();
-        return new [] { tapePair.Left.Sample.SetName(name), tapePair.Right.Sample.SetName(name) };
+        return [ tapePair.Left.Sample.SetName(name), tapePair.Right.Sample.SetName(name) ];
     }
 
     private static Tape CloneStereoTape(Tape sourceTape)

@@ -172,7 +172,7 @@ public partial class ConfigWishes
     private static T? AssertNullOrMin<T>(string name, T? value, T min, bool strict = true)
         where T : struct, IComparable<T>
     {
-        if (!strict && value == null) return value;
+        if (!strict && value == null) return null;
         if (value.HasValue && value.Value.CompareTo(min) < 0) throw new Exception($"{name} {value} below {min}.");
         return value;
     }

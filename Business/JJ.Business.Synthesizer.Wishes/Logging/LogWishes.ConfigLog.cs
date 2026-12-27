@@ -10,7 +10,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(string title, string group1, string group2 = null, string group3 = null, string sep = null)
         {
             string titleElement = Has(title) ? PrettyTitle(title) + NewLine + NewLine : "";
-            string[] groups = { group1, group2, group3 };
+            string[] groups = [ group1, group2, group3 ];
             if (!Has(sep, spaceMatters: true)) sep = NewLine;
             string log = titleElement + Join(sep, groups.Where(FilledIn));
             return log;

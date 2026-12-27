@@ -1,5 +1,5 @@
-﻿// ReSharper disable ParameterHidesMember
-// ReSharper disable once CheckNamespace
+﻿#pragma warning disable IDE0130 // Namespace != folder
+// // ReSharper disable ParameterHidesMember
 
 namespace JJ.Business.Synthesizer.Wishes;
 

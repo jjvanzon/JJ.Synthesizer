@@ -1,5 +1,6 @@
 ﻿// ReSharper disable RedundantNameQualifier
 // ReSharper disable CheckNamespace
+#pragma warning disable IDE0001 // Redundant namespace qualifier
 
 namespace JJ.Business.Synthesizer.Wishes
 {
@@ -254,7 +255,7 @@ namespace JJ.Business.CanonicalModel
             var result = new CanonicalModel.Result<Data>
             {
                 Successful = result1.Successful && result2.Successful,
-                ValidationMessages = validationMessages1.Concat(validationMessages2).ToList(),
+                ValidationMessages = [ .. validationMessages1, .. validationMessages2 ],
                 Data = result1.Data
             };
 
@@ -271,7 +272,7 @@ namespace JJ.Business.CanonicalModel
             var result = new CanonicalModel.Result<Data>
             {
                 Successful = result1.Successful && result2.Successful,
-                ValidationMessages = result1.ValidationMessages.Concat(result2.ValidationMessages).ToList()
+                ValidationMessages = [ .. result1.ValidationMessages, .. result2.ValidationMessages ]
             };
 
             return result;
@@ -287,7 +288,7 @@ namespace JJ.Business.CanonicalModel
             var result = new CanonicalModel.Result<bool>
             {
                 Successful = result1.Successful && result2.Successful,
-                ValidationMessages = result1.ValidationMessages.Concat(result2.ValidationMessages).ToList(),
+                ValidationMessages = [ .. result1.ValidationMessages, .. result2.ValidationMessages ],
                 Data = result1.Data && result2.Data
             };
 

@@ -66,7 +66,7 @@ internal class ConfigResolver
         {
             loggerConfig.Categories = categories.ToList();
             // Remove from exclusions
-            loggerConfig.ExcludedCategories = loggerConfig.ExcludedCategories.Except(x => FilledInHelper.In((string)x, categories)).ToList();
+            loggerConfig.ExcludedCategories = loggerConfig.ExcludedCategories.Except(x => x.In(categories)).ToList();
         }
             
         return this;

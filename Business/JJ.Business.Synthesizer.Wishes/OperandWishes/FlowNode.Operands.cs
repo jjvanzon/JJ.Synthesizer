@@ -1,5 +1,6 @@
-﻿// ReSharper disable once CheckNamespace
+﻿#pragma warning disable IDE0130 // Namespace != folder
 namespace JJ.Business.Synthesizer.Wishes;
+
 // Operands in FlowNode
 
 public partial class FlowNode
