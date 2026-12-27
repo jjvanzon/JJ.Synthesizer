@@ -1,13 +1,4 @@
-﻿using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
-// ReSharper disable ArrangeStaticMemberQualifier
+﻿// ReSharper disable ArrangeStaticMemberQualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -15,6 +6,8 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
     [TestCategory("Config")]
     public class AudioFormatAttributeTests
     {
+        private const AudioFileFormatEnum Undefined = AudioFileFormatEnum.Undefined;
+
         [TestMethod, DataRow(Raw), DataRow(Wav), DataRow(Undefined), DataRow(null)]
         public void Init_AudioFormat(AudioFileFormatEnum? init)
         { 

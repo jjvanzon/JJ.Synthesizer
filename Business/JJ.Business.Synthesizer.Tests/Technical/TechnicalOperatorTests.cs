@@ -1,13 +1,4 @@
-﻿using JJ.Business.Synthesizer.EntityWrappers;
-using JJ.Business.Synthesizer.Factories;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using JJ.Business.Synthesizer.Wishes.Obsolete;
-using JJ.Framework.Text.Core;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestHelper;
-using static JJ.Framework.Testing.Core.AssertCore;
-// ReSharper disable UnusedVariable
+﻿// ReSharper disable UnusedVariable
 // ReSharper disable ExplicitCallerInfoArgument
 
 namespace JJ.Business.Synthesizer.Tests.Technical
@@ -162,7 +153,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             WithAudioLength(3);
             WithStereo();
             
-            var sample = Sample(GetViolin16BitMono44100WavStream(), bytesToSkip: 64);
+            var sample = Sample(TestHelper.GetViolin16BitMono44100WavStream(), bytesToSkip: 64);
             
             var shaped = sample.Stretch(3.4)
                                .Curve(1, 0.9, 0.8, 0.2, 0.1, 0)

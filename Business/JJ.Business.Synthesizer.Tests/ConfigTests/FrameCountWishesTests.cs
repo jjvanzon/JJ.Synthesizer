@@ -1,18 +1,7 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using static System.Array;
-using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntityEnum;
-using static JJ.Framework.Testing.Legacy.AssertHelperEx;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Framework.Testing.Core.DeltaDirectionEnum;
-using JJ.Framework.Testing.Core;
-
-// ReSharper disable ArrangeStaticMemberQualifier
+﻿// ReSharper disable ArrangeStaticMemberQualifier
 #pragma warning disable CS0611
+
+using static JJ.Framework.Testing.Legacy.AssertHelperEx;
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {

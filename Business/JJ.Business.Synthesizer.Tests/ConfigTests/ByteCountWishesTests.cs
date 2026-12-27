@@ -1,17 +1,6 @@
-﻿#pragma warning disable CA1806 // new object not used
-// ReSharper disable CompareOfFloatsByEqualityOperator
+﻿// ReSharper disable CompareOfFloatsByEqualityOperator
 // ReSharper disable ArrangeStaticMemberQualifier
-
-using JetBrains.Annotations;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
-using static JJ.Framework.Testing.Core.DeltaDirectionEnum;
-using JJ.Framework.Testing.Core;
+#pragma warning disable CA1806 // Unused new object
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -45,7 +34,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             };
         }
 
-        static CaseCollection<Case> Cases { get; } = new CaseCollection<Case>();
+        static CaseCollection<Case> Cases { get; } = new();
         
         [UsedImplicitly]
         static CaseCollection<Case> BasicCases { get; } = Cases.FromTemplate(new Case

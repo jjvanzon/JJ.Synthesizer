@@ -1,12 +1,5 @@
-﻿using JJ.Business.Synthesizer.Calculation;
-using JJ.Business.Synthesizer.Calculation.AudioFileOutputs;
-using JJ.Business.Synthesizer.Helpers;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Calculation.Samples.SampleCalculatorFactory;
-using static JJ.Business.Synthesizer.Tests.Helpers.CopiedFromFramework;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestHelper;
-using static JJ.Framework.Testing.Core.AssertCore;
+﻿using static JJ.Business.Synthesizer.Tests.Helpers.CopiedFromFramework;
+
 // ReSharper disable UseObjectOrCollectionInitializer
 // ReSharper disable FieldCanBeMadeReadOnly.Local
 // ReSharper disable once NotAccessedField.Local
@@ -77,17 +70,17 @@ namespace JJ.Business.Synthesizer.Tests.Technical
         void ExceptionsInBackEnd()
         {
             // SampleManager.CreateSample AudioFileFormatEnumNotSupported
-            Throws(() => CreateSampleManager(Context).CreateSample(GetViolin16BitMono44100WavStream(), AudioFileFormatEnum.Undefined));
+            Throws(() => CreateSampleManager(Context).CreateSample(TestHelper.GetViolin16BitMono44100WavStream(), AudioFileFormatEnum.Undefined));
             
             // SampleManager.CreateWavSample WavFileAtLeast44Bytes
-            Throws(() => CreateSampleManager(Context).CreateSample(_emptyStream, AudioFileFormatEnum.Wav));
+            Throws(() => CreateSampleManager(Context).CreateSample(_emptyStream, Wav));
             
             // SampleDataTypeHelper.SizeOf SampleDataTypeInvalid
             Throws(() => SampleDataTypeHelper.SizeOf(SampleDataTypeEnum.Undefined));
 
             // WavHeaderStructToAudioFileInfoConverter ChannelCountCannotBe0
             {
-                WavHeaderStruct wavHeaderStruct = GetValidWavHeaderStruct();
+                WavHeaderStruct wavHeaderStruct = TestHelper.GetValidWavHeaderStruct();
                 wavHeaderStruct.ChannelCount = 0;
                 ThrowsException_OrInnerException<Exception>(
                     () => WavHeaderStructToAudioFileInfoConverterAccessor.Convert(wavHeaderStruct),
@@ -96,7 +89,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             
             // WavHeaderStructToAudioFileInfoConverter BitsPerValueCannotBe0
             {
-                WavHeaderStruct wavHeaderStruct = GetValidWavHeaderStruct();
+                WavHeaderStruct wavHeaderStruct = TestHelper.GetValidWavHeaderStruct();
                 wavHeaderStruct.BitsPerValue = 0;
                 ThrowsException_OrInnerException<Exception>(
                     () => WavHeaderStructToAudioFileInfoConverterAccessor.Convert(wavHeaderStruct),
@@ -105,7 +98,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
 
             // SampleManager.CreateWavSample ChannelCountNotSupported
             {
-                WavHeaderStruct wavHeaderStruct = GetValidWavHeaderStruct();
+                WavHeaderStruct wavHeaderStruct = TestHelper.GetValidWavHeaderStruct();
                 wavHeaderStruct.ChannelCount = short.MaxValue;
                 
                 var accessor = new SampleManagerAccessor(CreateSampleManager(Context));
@@ -115,7 +108,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
 
             // SampleManager.CreateWavSample BytesPerValueNotSupported
             {
-                WavHeaderStruct wavHeaderStruct = GetValidWavHeaderStruct();
+                WavHeaderStruct wavHeaderStruct = TestHelper.GetValidWavHeaderStruct();
                 wavHeaderStruct.BitsPerValue = short.MaxValue;
                 
                 var accessor = new SampleManagerAccessor(CreateSampleManager(Context));
@@ -125,7 +118,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
 
             // SampleCalculatorFactory.CreateSampleCalculator InvalidComboInterpolationAndSampleDataType
             {
-                Sample sample = CreateSampleManager(Context).CreateSample(GetViolin16BitMono44100WavStream());
+                Sample sample = CreateSampleManager(Context).CreateSample(TestHelper.GetViolin16BitMono44100WavStream());
                 sample.SampleDataType = _invalidSampleDataType;
                 sample.InterpolationType = _invalidInterpolationType;
                 Throws(() => CreateSampleCalculator(sample));
@@ -133,7 +126,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
 
             // SampleCalculatorBase.ReadSamples AudioFileFormatNotSupported
             {
-                Sample sample = CreateSampleManager(Context).CreateSample(GetViolin16BitMono44100WavStream());
+                Sample sample = CreateSampleManager(Context).CreateSample(TestHelper.GetViolin16BitMono44100WavStream());
                 sample.AudioFileFormat = _invalidAudioFileFormat;
                 Throws(() => CreateSampleCalculator(sample));
             }

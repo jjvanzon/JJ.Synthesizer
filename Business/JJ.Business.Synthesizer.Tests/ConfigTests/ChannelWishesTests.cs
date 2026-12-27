@@ -1,15 +1,6 @@
 ﻿#pragma warning disable IDE0002 // Redundant static qualifier 
 // ReSharper disable AccessToModifiedClosure
 
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
-using JJ.Framework.Testing.Core;
-
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
     [TestClass]

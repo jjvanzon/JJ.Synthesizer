@@ -1,14 +1,4 @@
-﻿using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
-// ReSharper disable AccessToModifiedClosure
-
+﻿// ReSharper disable AccessToModifiedClosure
 // ReSharper disable ArrangeStaticMemberQualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests

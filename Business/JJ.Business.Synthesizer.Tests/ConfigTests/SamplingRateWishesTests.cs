@@ -1,14 +1,4 @@
-﻿// ReSharper disable ArrangeStaticMemberQualifier
-#pragma warning disable IDE0002 // Redundant static qualifier
-#pragma warning disable CS0611
-
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
+﻿#pragma warning disable IDE0002 // Redundant static qualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -216,14 +206,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             
             // AudioInfoWish
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.AudioInfoWish, value);
@@ -235,28 +223,26 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
 
-                AssertProp(() =>                                       x.Independent.AudioInfoWish.SamplingRate = value);
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SamplingRate    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithSamplingRate(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetSamplingRate (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SamplingRate    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, WithSamplingRate(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SetSamplingRate (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SamplingRate    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithSamplingRate(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetSamplingRate (x.Independent.AudioInfoWish, value)));
+                AssertProp(x =>                                       x.Independent.AudioInfoWish.SamplingRate = value);
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SamplingRate    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithSamplingRate(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetSamplingRate (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SamplingRate    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, WithSamplingRate(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SetSamplingRate (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SamplingRate    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithSamplingRate(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetSamplingRate (x.Independent.AudioInfoWish, value)));
             }
                         
             // AudioFileInfo
             {
-                TestEntities x = default;
-                
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.AudioFileInfo, value);
@@ -268,16 +254,16 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
 
-                AssertProp(() =>                                       x.Independent.AudioFileInfo.SamplingRate = value);
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SamplingRate    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithSamplingRate(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetSamplingRate (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, SamplingRate    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, WithSamplingRate(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, SetSamplingRate (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SamplingRate    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithSamplingRate(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetSamplingRate (x.Independent.AudioFileInfo, value)));
+                AssertProp(x =>                                       x.Independent.AudioFileInfo.SamplingRate = value);
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SamplingRate    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithSamplingRate(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetSamplingRate (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, SamplingRate    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, WithSamplingRate(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, SetSamplingRate (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SamplingRate    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithSamplingRate(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetSamplingRate (x.Independent.AudioFileInfo, value)));
             }
         }
         
@@ -508,61 +494,61 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
         // ncrunch: no coverage start
         
-        static IEnumerable<object[]> TestParametersInit => new[]
-        {
-            new object[] { 0 },
-            new object[] { null },
-            new object[] { 96000 },
-            new object[] { 88200 },
-            new object[] { 48000 },
-            new object[] { 44100 },
-            new object[] { 22050 },
-            new object[] { 11025 },
-            new object[] { 1 },
-            new object[] { 8 },
-            new object[] { 16 },
-            new object[] { 32 },
-            new object[] { 64 },
-            new object[] { 100 },
-            new object[] { 1000 },
-            new object[] { 12345 },
-            new object[] { 1234567 } 
-        };
+        static IEnumerable<object[]> TestParametersInit =>
+        [
+            [ 0       ],
+            [ null    ],
+            [ 96000   ],
+            [ 88200   ],
+            [ 48000   ],
+            [ 44100   ],
+            [ 22050   ],
+            [ 11025   ],
+            [ 1       ],
+            [ 8       ],
+            [ 16      ],
+            [ 32      ],
+            [ 64      ],
+            [ 100     ],
+            [ 1000    ],
+            [ 12345   ],
+            [ 1234567 ]
+        ];
         
-        static IEnumerable<object[]> TestParametersWithEmpty => new[]
-        {
-            new object[] {   22050 ,     0 },
-            new object[] {       0 , 11025 },
-            new object[] { 1234567 ,  null },
-            new object[] {    null , 12345 },
-            
-        }.Concat(TestParameters);
+        static IEnumerable<object[]> TestParametersWithEmpty =>
+        [
+            [ 22050,   0     ],
+            [ 0,       11025 ],
+            [ 1234567, null  ],
+            [ null,    12345 ],
+            .. TestParameters
+        ];
 
-        static IEnumerable<object[]> TestParameters => new[] 
-        {
-            new object[] { 48000, 96000 },
-            new object[] { 48000, 88200 },
-            new object[] { 48000, 48000 },
-            new object[] { 48000, 44100 },
-            new object[] { 48000, 22050 },
-            new object[] { 48000, 11025 },
-            new object[] { 48000, 1 },
-            new object[] { 48000, 8 },
-            new object[] { 96000, 48000 },
-            new object[] { 88200, 44100 },
-            new object[] { 44100, 48000 },
-            new object[] { 22050, 44100 },
-            new object[] { 11025, 44100 },
-            new object[] { 1, 48000 },
-            new object[] { 8, 48000 },
-            new object[] { 48000, 16 },
-            new object[] { 48000, 32 },
-            new object[] { 48000, 64 },
-            new object[] { 48000, 100 },
-            new object[] { 48000, 1000 },
-            new object[] { 48000, 12345 },
-            new object[] { 48000, 1234567 },
-        };
+        static IEnumerable<object[]> TestParameters =>
+        [
+            [ 48000, 96000   ],
+            [ 48000, 88200   ],
+            [ 48000, 48000   ],
+            [ 48000, 44100   ],
+            [ 48000, 22050   ],
+            [ 48000, 11025   ],
+            [ 48000, 1       ],
+            [ 48000, 8       ],
+            [ 96000, 48000   ],
+            [ 88200, 44100   ],
+            [ 44100, 48000   ],
+            [ 22050, 44100   ],
+            [ 11025, 44100   ],
+            [ 1, 48000       ],
+            [ 8, 48000       ],
+            [ 48000, 16      ],
+            [ 48000, 32      ],
+            [ 48000, 64      ],
+            [ 48000, 100     ],
+            [ 48000, 1000    ],
+            [ 48000, 12345   ],
+            [ 48000, 1234567 ],
+        ];
 
         // ncrunch: no coverage end
     } 

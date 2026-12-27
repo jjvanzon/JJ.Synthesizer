@@ -1,16 +1,6 @@
-﻿using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Framework.Testing.Core.AssertCore;
+﻿#pragma warning disable CS0611 
 // ReSharper disable ArrangeStaticMemberQualifier
 // ReSharper disable AccessToModifiedClosure
-
-#pragma warning disable CS0611 
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {

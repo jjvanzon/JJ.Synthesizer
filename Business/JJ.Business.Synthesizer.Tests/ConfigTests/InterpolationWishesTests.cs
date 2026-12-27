@@ -1,15 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
-
-// ReSharper disable ArrangeStaticMemberQualifier
-
+﻿// ReSharper disable ArrangeStaticMemberQualifier
 #pragma warning disable CS0611 
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
@@ -18,6 +7,8 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
     [TestCategory("Config")]
     public class InterpolationWishesTests
     {
+        private const InterpolationTypeEnum Undefined = InterpolationTypeEnum.Undefined;
+
         [TestMethod, DataRow(Line) ,DataRow(Block), DataRow(Undefined), DataRow((InterpolationTypeEnum)0), DataRow(null)]
         public void Init_Interpolation(InterpolationTypeEnum? init)
         { 

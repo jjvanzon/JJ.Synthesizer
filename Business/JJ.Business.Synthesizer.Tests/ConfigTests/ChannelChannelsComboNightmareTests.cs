@@ -1,11 +1,4 @@
-﻿using JJ.Business.Synthesizer.Tests.Helpers;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Business.Synthesizer.Wishes.Helpers.ServiceFactory;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
-
-namespace JJ.Business.Synthesizer.Tests.ConfigTests
+﻿namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
     [TestClass]
     [TestCategory("Config")]
