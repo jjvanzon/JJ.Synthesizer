@@ -1,83 +1,82 @@
 ﻿// ReSharper disable ConvertToConstant.Local
 
-namespace JJ.Business.Synthesizer.Tests.Technical
+namespace JJ.Business.Synthesizer.Tests.Technical;
+
+[TestClass]
+[TestCategory("Technical")]
+public class EnumWishesTests : SynthWishes
 {
-    [TestClass]
-    [TestCategory("Technical")]
-    public class EnumWishesTests : SynthWishes
+    // ToEntity
+
+    [TestMethod]
+    public void ToEntity_AudioFileFormat()
     {
-        // ToEntity
+        var enumValue = AudioFileFormatEnum.Wav;
 
-        [TestMethod]
-        public void ToEntity_AudioFileFormat()
-        {
-            var enumValue = AudioFileFormatEnum.Wav;
+        AudioFileFormat enumEntity = enumValue.ToEntity(Context);
 
-            AudioFileFormat enumEntity = enumValue.ToEntity(Context);
+        IsNotNull(enumEntity);
+        AreEqual((int)enumValue, enumEntity.ID);
+        AreEqual($"{enumValue}", enumEntity.Name);
+    }
 
-            IsNotNull(enumEntity);
-            AreEqual((int)enumValue, enumEntity.ID);
-            AreEqual($"{enumValue}", enumEntity.Name);
-        }
+    [TestMethod]
+    public void ToEntity_Channel()
+    {
+        var enumValue = ChannelEnum.Left;
 
-        [TestMethod]
-        public void ToEntity_Channel()
-        {
-            var enumValue = ChannelEnum.Left;
+        Channel enumEntity = enumValue.ToEntity(Context);
 
-            Channel enumEntity = enumValue.ToEntity(Context);
+        IsNotNull(enumEntity);
+        AreEqual((int)enumValue, enumEntity.ID);
+        AreEqual($"{enumValue}", enumEntity.Name);
+    }
 
-            IsNotNull(enumEntity);
-            AreEqual((int)enumValue, enumEntity.ID);
-            AreEqual($"{enumValue}", enumEntity.Name);
-        }
+    [TestMethod]
+    public void ToEntity_InterpolationType()
+    {
+        var enumValue = InterpolationTypeEnum.Line;
 
-        [TestMethod]
-        public void ToEntity_InterpolationType()
-        {
-            var enumValue = InterpolationTypeEnum.Line;
+        InterpolationType enumEntity = enumValue.ToEntity(Context);
 
-            InterpolationType enumEntity = enumValue.ToEntity(Context);
+        IsNotNull(enumEntity);
+        AreEqual((int)enumValue, enumEntity.ID);
+        AreEqual($"{enumValue}", enumEntity.Name);
+    }
 
-            IsNotNull(enumEntity);
-            AreEqual((int)enumValue, enumEntity.ID);
-            AreEqual($"{enumValue}", enumEntity.Name);
-        }
+    [TestMethod]
+    public void ToEntity_NodeType()
+    {
+        var enumValue = NodeTypeEnum.Line;
 
-        [TestMethod]
-        public void ToEntity_NodeType()
-        {
-            var enumValue = NodeTypeEnum.Line;
+        NodeType enumEntity = enumValue.ToEntity(Context);
 
-            NodeType enumEntity = enumValue.ToEntity(Context);
+        IsNotNull(enumEntity);
+        AreEqual((int)enumValue, enumEntity.ID);
+        AreEqual($"{enumValue}", enumEntity.Name);
+    }
 
-            IsNotNull(enumEntity);
-            AreEqual((int)enumValue, enumEntity.ID);
-            AreEqual($"{enumValue}", enumEntity.Name);
-        }
+    [TestMethod]
+    public void ToEntity_SampleDataType()
+    {
+        var enumValue = SampleDataTypeEnum.Int16;
 
-        [TestMethod]
-        public void ToEntity_SampleDataType()
-        {
-            var enumValue = SampleDataTypeEnum.Int16;
+        SampleDataType enumEntity = enumValue.ToEntity(Context);
 
-            SampleDataType enumEntity = enumValue.ToEntity(Context);
+        IsNotNull(enumEntity);
+        AreEqual((int)enumValue, enumEntity.ID);
+        AreEqual($"{enumValue}", enumEntity.Name);
+    }
 
-            IsNotNull(enumEntity);
-            AreEqual((int)enumValue, enumEntity.ID);
-            AreEqual($"{enumValue}", enumEntity.Name);
-        }
+    [TestMethod]
+    public void ToEntity_SpeakerSetup()
+    {
+        var enumValue = SpeakerSetupEnum.Stereo;
 
-        [TestMethod]
-        public void ToEntity_SpeakerSetup()
-        {
-            var enumValue = SpeakerSetupEnum.Stereo;
+        SpeakerSetup enumEntity = enumValue.ToEntity(Context);
 
-            SpeakerSetup enumEntity = enumValue.ToEntity(Context);
-
-            IsNotNull(enumEntity);
-            AreEqual((int)enumValue, enumEntity.ID);
-            AreEqual($"{enumValue}", enumEntity.Name);
-        }
+        IsNotNull(enumEntity);
+        AreEqual((int)enumValue, enumEntity.ID);
+        AreEqual($"{enumValue}", enumEntity.Name);
     }
 }

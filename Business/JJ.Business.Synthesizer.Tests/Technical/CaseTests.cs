@@ -1,16 +1,15 @@
-﻿namespace JJ.Business.Synthesizer.Tests.Technical
+﻿namespace JJ.Business.Synthesizer.Tests.Technical;
+
+[TestClass]
+[TestCategory("Technical")]
+public class CaseTests : SynthWishes
 {
-    [TestClass]
-    [TestCategory("Technical")]
-    public class CaseTests : SynthWishes
-    {
-        [TestMethod]
-        public void Test_Case_Key()
-        { 
-            var    testCase = new FrameCountWishesTests.Case();
-            string key      = testCase.Key;
-            Log(key);
-            NotNullOrEmpty(key);
-        }
+    [TestMethod]
+    public void Test_Case_Key()
+    { 
+        var    testCase = new FrameCountWishesTests.Case();
+        string key      = testCase.Key;
+        Log(key);
+        NotNullOrEmpty(key);
     }
 }

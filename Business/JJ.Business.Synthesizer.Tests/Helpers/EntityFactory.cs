@@ -35,18 +35,18 @@ namespace JJ.Business.Synthesizer.Tests.Helpers
         public static Outlet CreateEcho(OperatorFactory x, Outlet signal, int count = 15, double denominator = 1.5, double delay = 0.25)
         {
             double cumulativeDenominator = 1;
-            double cumulativeDelay = 0;
+            double cumulativeDelay       = 0;
 
             IList<Outlet> repeats = new List<Outlet>(count);
 
             for (int i = 0; i < count; i++)
             {
-                Outlet divide = x.Divide(signal, x.Value(cumulativeDenominator));
+                Outlet divide  = x.Divide(signal, x.Value(cumulativeDenominator));
                 Outlet timeAdd = x.TimeAdd(divide, x.Value(cumulativeDelay));
                 repeats.Add(timeAdd);
 
                 cumulativeDenominator *= denominator;
-                cumulativeDelay += delay;
+                cumulativeDelay       += delay;
             }
 
             Adder adder = x.Adder(repeats);
@@ -56,7 +56,7 @@ namespace JJ.Business.Synthesizer.Tests.Helpers
         public static Outlet CreateTimePowerEffectWithEcho(OperatorFactory x, Outlet signal)
         {
             Outlet timePower = CreateTimePowerEffect(x, signal);
-            Outlet echo = CreateEcho(x, timePower);
+            Outlet echo      = CreateEcho(x, timePower);
             return echo;
         }
     }

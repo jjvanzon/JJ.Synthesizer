@@ -1,73 +1,72 @@
 ﻿// ReSharper disable RedundantArgumentDefaultValue
 #pragma warning disable IDE0001 // Redundant namespace qualifier
 
-namespace JJ.Business.Synthesizer.Tests.Technical
+namespace JJ.Business.Synthesizer.Tests.Technical;
+
+[TestClass]
+[TestCategory("Technical")]
+public class StringifyWishesTests : SynthWishes
 {
-    [TestClass]
-    [TestCategory("Technical")]
-    public class StringifyWishesTests : SynthWishes
+    [TestMethod]
+    public void Test_Stringify_ShortNotation1()
     {
-        [TestMethod]
-        public void Test_Stringify_ShortNotation1()
-        {
-            WithMathBoost(false);
+        WithMathBoost(false);
 
-            FlowNode flowNode = Sine(A4).Curve(0, 1, 0);
+        FlowNode flowNode = Sine(A4).Curve(0, 1, 0);
 
-            string stringified = flowNode.Stringify(true, true);
+        string stringified = flowNode.Stringify(true, true);
             
-            AreEqual("Sine(1,440) * Curve In", stringified);
-        }
+        AreEqual("Sine(1,440) * Curve In", stringified);
+    }
         
-        [TestMethod]
-        public void Test_Stringify_ShortNotation2()
-        {
-            WithMathBoost();
+    [TestMethod]
+    public void Test_Stringify_ShortNotation2()
+    {
+        WithMathBoost();
 
-            Outlet outlet = Sine(A4).Curve(0, 1, 0).Volume(2);
+        Outlet outlet = Sine(A4).Curve(0, 1, 0).Volume(2);
 
-            string stringified = outlet.Stringify(true, true);
+        string stringified = outlet.Stringify(true, true);
             
-            AreEqual("Curve In * (Sine(1,440) * 2)", stringified);
-        }
+        AreEqual("Curve In * (Sine(1,440) * 2)", stringified);
+    }
         
-        [TestMethod]
-        public void Test_Stringify_LongNotation1()
-        {
-            WithMathBoost(true);
+    [TestMethod]
+    public void Test_Stringify_LongNotation1()
+    {
+        WithMathBoost(true);
             
-            Operator op = Sine(A4).Curve(0, 1, 0).UnderlyingOperator;
+        Operator op = Sine(A4).Curve(0, 1, 0).UnderlyingOperator;
 
-            string actual = op.Stringify();
+        string actual = op.Stringify();
             
-            // Order changed:
-            // It's a commutative multiplication
-            // and curves tend to be shifted upwards,
-            // for higher chance early 0 discovery.
+        // Order changed:
+        // It's a commutative multiplication
+        // and curves tend to be shifted upwards,
+        // for higher chance early 0 discovery.
 
-            string expected = "Multiply(" + NewLine +
-                              "  Curve In * " + NewLine +
-                              "  Sine(1,440))";
+        string expected = "Multiply(" + NewLine +
+                          "  Curve In * " + NewLine +
+                          "  Sine(1,440))";
             
-            AreEqual(expected, actual);
-        }
+        AreEqual(expected, actual);
+    }
         
-        [TestMethod]
-        public void Test_Stringify_LongNotation2()
-        {
-            WithMathBoost(false);
+    [TestMethod]
+    public void Test_Stringify_LongNotation2()
+    {
+        WithMathBoost(false);
 
-            var wrapper = new EntityWrappers.Sine(
-                Sine(A4).Curve(0, 1, 0).Volume(2).UnderlyingOperator);
+        var wrapper = new EntityWrappers.Sine(
+            Sine(A4).Curve(0, 1, 0).Volume(2).UnderlyingOperator);
 
-            string actual = _[wrapper].Stringify();
+        string actual = _[wrapper].Stringify();
 
-            string expected = "Multiply(" + NewLine +
-                              "  Multiply(" + NewLine + 
-                              "    Sine(1,440) * " + NewLine +
-                              "    Curve In) * 2)";
+        string expected = "Multiply(" + NewLine +
+                          "  Multiply(" + NewLine + 
+                          "    Sine(1,440) * " + NewLine +
+                          "    Curve In) * 2)";
             
-            AreEqual(expected, actual);
-        }
+        AreEqual(expected, actual);
     }
 }
