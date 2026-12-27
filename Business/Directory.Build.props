@@ -3,6 +3,10 @@
   <PropertyGroup>
     <LangVersion>latest</LangVersion>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Authors>JJ van Zon</Authors>
+    <Copyright>Copyright © Jan Joost van Zon 2015 - 2026</Copyright>
+    <Version>0.250.$(BuildNum)</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>    
   </PropertyGroup>
   <PropertyGroup>
     <NoWarn>$(NoWarn);CS0618</NoWarn> <!--Type or member is obsolete-->

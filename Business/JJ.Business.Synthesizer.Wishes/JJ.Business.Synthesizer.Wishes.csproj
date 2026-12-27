@@ -3,12 +3,8 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
     <!--<Nullable>enable</Nullable>-->
-    <Version>0.250.$(BuildNum)</Version>
-    <Authors>JJ van Zon</Authors>
-    <Copyright>Copyright © Jan Joost van Zon 2024 - 2025</Copyright>
     <Description>An intuitive API for sound synthesis and music composition.</Description>
     <PackageTags>synth; synthesizer; music; tracker; composition; sound; synthesis additivel; sampling; sample; samples; envelopes</PackageTags>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>    
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>
 

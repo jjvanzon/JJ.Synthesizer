@@ -1,10 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0;netstandard2.1</TargetFrameworks>
-    <OutputType>Library</OutputType>
     <Configurations>Debug;NPDebug;Release</Configurations>
-    <Copyright>Copyright © Jan Joost van Zon 2015 - 2025</Copyright>
-    <Version>0.250.$(BuildNum)</Version>
   </PropertyGroup>
   <ItemGroup>
     <None Remove="NCrunch.JJ.Persistence.Synthesizer.Memory_AnalysisBuild.xml" />

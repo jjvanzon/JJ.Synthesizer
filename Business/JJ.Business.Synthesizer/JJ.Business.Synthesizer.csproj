@@ -1,26 +1,10 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0;netstandard2.1</TargetFrameworks>
-    <Version>0.250.$(BuildNum)</Version>
-    <Authors>JJ van Zon</Authors>
-    <Copyright>Copyright © Jan Joost van Zon 2015 - 2025</Copyright>
     <Description>JJ.Synthesizer's back-end business objects: validations, calculations, CRUD operations, etc.</Description>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>    
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>
-  <ItemGroup>
-    <None Remove="NCrunch.JJ.Business.Synthesizer_AnalysisBuild.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="JJ.AutoIncrementVersion" Version="4.7.6252" />
-    <PackageReference Include="JJ.Business.CanonicalModel" Version="0.250.1905" />
-                                                                                              <PackageReference Include="JJ.Framework.Business.Legacy" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.IO.Legacy" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.Persistence.Legacy" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.Reflection.Legacy" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.StringResources.Legacy" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.Validation.Legacy" Version="0.262.7984" />
-  </ItemGroup>
+
   <ItemGroup>
     <Compile Update="Resources\Messages.Designer.cs">
       <AutoGen>True</AutoGen>
@@ -33,10 +17,7 @@
       <DependentUpon>PropertyDisplayNames.resx</DependentUpon>
     </Compile>
   </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer.DefaultRepositories\JJ.Persistence.Synthesizer.DefaultRepositories.csproj" />
-    <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer\JJ.Persistence.Synthesizer.csproj" />
-  </ItemGroup>
+  
   <ItemGroup>
     <EmbeddedResource Update="Resources\Messages.nl-NL.resx">
       <SubType>Designer</SubType>
@@ -53,5 +34,21 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>PropertyDisplayNames.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+  </ItemGroup>
+      
+  <ItemGroup>
+    <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer.DefaultRepositories\JJ.Persistence.Synthesizer.DefaultRepositories.csproj" />
+    <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer\JJ.Persistence.Synthesizer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JJ.AutoIncrementVersion" Version="4.7.6252" />
+    <PackageReference Include="JJ.Business.CanonicalModel" Version="0.250.1905" />
+    <PackageReference Include="JJ.Framework.Business.Legacy" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.IO.Legacy" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.Persistence.Legacy" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.Reflection.Legacy" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.StringResources.Legacy" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.Validation.Legacy" Version="0.262.7984" />
   </ItemGroup>
 </Project>
