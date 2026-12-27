@@ -483,7 +483,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                 {
                     int?   frameSize  = FrameSize(bits, channels);
                     string descriptor = GetParametersDescriptor(bits, channels);
-                    yield return new object[] { descriptor, frameSize, bits, channels };
+                    yield return [ descriptor, frameSize, bits, channels ];
                 }
             }
         }
@@ -503,8 +503,8 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             {
                 if (initBits == bits && initChannels == channels) continue;
                 
-                yield return new object[]
-                {
+                yield return
+                [
                     GetParametersDescriptor(initBits, initChannels, bits, channels),
                     FrameSize(initBits, initChannels),
                     initBits,
@@ -512,7 +512,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     FrameSize(bits, channels),
                     bits,
                     channels
-                };
+                ];
             }
             
             // Add 1 case where the source and dest values are equal.
@@ -520,8 +520,8 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             int? lastChannels  = channelsValues.Last();
             int? lastFrameSize = FrameSize(lastBits, lastChannels);
             
-            yield return new object[]
-            {
+            yield return
+            [
                 GetParametersDescriptor(lastBits, lastChannels, lastBits, lastChannels),
                 lastFrameSize,
                 lastBits,
@@ -529,7 +529,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                 lastFrameSize,
                 lastBits,
                 lastChannels
-            };
+            ];
         }
         
         static string GetParametersDescriptor(int? initBits, int? initChannels, int? bits, int? channels)

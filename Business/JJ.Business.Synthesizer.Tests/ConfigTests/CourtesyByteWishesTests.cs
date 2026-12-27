@@ -1,5 +1,6 @@
 ﻿// ReSharper disable ArrangeStaticMemberQualifier
 // ReSharper disable UnusedMember.Local
+#pragma warning disable IDE0300 // Collection expression can be simplified (not)
 #pragma warning disable IDE0004 // Redundant cast
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
@@ -413,7 +414,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             GetParameters(_3Frames, 32, StereoChannels, _3Frames,  8, StereoChannels), // 8-bit
         };
         
-        static IEnumerable<object> ParameterSetSmallWithEmpties => new object[][]
+        static IEnumerable<object> ParameterSetSmallWithEmpties => new[]
         {
             GetParameters(_3Frames , 32 , StereoChannels , _2Frames ,   32 , StereoChannels ), // Change frames
             GetParameters(_3Frames , 32 , StereoChannels , _3Frames ,   16 , StereoChannels ), // Change bits
@@ -478,8 +479,8 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
         const int _2Frames = 2;
         const int _3Frames = 3;
-        const int _4Frames = 4;
         
+        #pragma warning disable IDE0051 // Field not used
         static readonly int?[]         _channelsValues          = [ 1, 2 ];
         static readonly int?[]         _channelsValuesWithEmpty = [ 1, 2, 0, null ];
         static readonly int?[]         _bitsValues              = [ 8, 16, 32 ];

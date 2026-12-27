@@ -1,4 +1,6 @@
 ﻿// ReSharper disable once UnusedMember.Local
+// ReSharper disable UnusedType.Global
+#pragma warning disable IDE0051 // Private member unused
 
 namespace JJ.Business.Synthesizer.Tests.Helpers
 {

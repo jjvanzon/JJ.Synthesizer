@@ -3,6 +3,7 @@
 // ReSharper disable ConvertToConstant.Local
 // ReSharper disable RedundantArgumentDefaultValue
 // ReSharper disable InvocationIsCultureSensitive
+// ReSharper disable TooWideLocalVariableScope
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {

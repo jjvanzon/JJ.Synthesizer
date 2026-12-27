@@ -887,7 +887,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         
         private void Assert_Immutable_Getters(int bits, int sizeOfBitDepth)
         {
-            int otherSizeOfBitDepth = 1;
+            const int otherSizeOfBitDepth = 1;
             
             AreEqual(sizeOfBitDepth, bits.SizeOfBitDepth              ());
             AreEqual(sizeOfBitDepth, bits.GetSizeOfBitDepth           ());

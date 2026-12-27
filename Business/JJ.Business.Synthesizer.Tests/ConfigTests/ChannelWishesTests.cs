@@ -694,7 +694,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         {
             Case testCase = Cases[caseKey];
             var init = testCase.Init.Coalesced;
-            var val  = (channels: testCase.Val.Coalesced.channels.Value, testCase.Val.Coalesced.channel);
+            var val  = (channels: testCase.Val.Coalesced.channels!.Value, testCase.Val.Coalesced.channel);
 
             void AssertProp(Action<TapeBoundEntities> setter)
             {
@@ -1377,7 +1377,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         {
             Case testCase = Cases[caseKey];
             var init = testCase.Init.Coalesced;
-            var val  = (channels: testCase.Val.Coalesced.channels.Value, testCase.Val.Coalesced.channel);
+            var val  = (channels: testCase.Val.Coalesced.channels!.Value, testCase.Val.Coalesced.channel);
             IContext context = null;
 
             void AssertProp(Action<BuffBoundEntities> setter)
@@ -1721,7 +1721,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         {
             Case testCase = Cases[caseKey];
             var init = testCase.Init.Coalesced;
-            var val  = (channels: testCase.Val.Coalesced.channels.Value, testCase.Val.Coalesced.channel);
+            var val  = (channels: testCase.Val.Coalesced.channels!.Value, testCase.Val.Coalesced.channel);
             var x = CreateTestEntities(init);
             
             // ChannelEnum
