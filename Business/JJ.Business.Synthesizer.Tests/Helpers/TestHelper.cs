@@ -1,6 +1,15 @@
 ﻿using JJ.Business.Synthesizer.Factories;
+using JJ.Business.Synthesizer.Helpers;
+using JJ.Business.Synthesizer.Managers;
 using JJ.Framework.Common;
+using JJ.Framework.Persistence;
 using JJ.Persistence.Synthesizer.DefaultRepositories.Interfaces;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
 
 namespace JJ.Business.Synthesizer.Tests.Helpers
 {
