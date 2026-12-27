@@ -1,5 +1,4 @@
-﻿using JJ.Business.Synthesizer.Infos;
-// ReSharper disable UnusedMethodReturnValue.Global
+﻿// ReSharper disable UnusedMethodReturnValue.Global
 
 namespace JJ.Business.Synthesizer.Tests.Accessors;
 

@@ -1,7 +1,4 @@
-﻿// ReSharper disable ArrangeStaticMemberQualifier
-#pragma warning disable CS0611
-
-using static JJ.Framework.Testing.Legacy.AssertHelperEx;
+﻿#pragma warning disable IDE0002 // Redundant static qualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -16,8 +13,8 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         internal class Case : CaseBase<int>
         {
             public override IList<object> KeyElements 
-                => new object[] { Name, "~", FrameCount, "f", "(", SamplingRate, "Hz", "+", CourtesyFrames, (",", AudioLength, "s"),
-                                  ByteCount, Bits, Channels, FrameSize, HeaderLength, ")" };
+                => [ Name, "~", FrameCount, "f", "(", SamplingRate, "Hz", "+", CourtesyFrames, (",", AudioLength, "s"),
+                     ByteCount, Bits, Channels, FrameSize, HeaderLength, ")" ];
 
             // FrameCount: The main property being tested, adjusted directly or via dependencies.
             public CaseProp<int> FrameCount => this;
@@ -65,7 +62,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
         // ncrunch: no coverage start
 
-        static CaseCollection<Case> Cases { get; } = new CaseCollection<Case>();
+        static CaseCollection<Case> Cases { get; } = new();
         
         /// <summary> Initializes FrameCount and dependencies, verifies FrameCount values from entities. </summary>
         private static CaseCollection<Case> InitCases { get; } = Cases.FromTemplate(new Case
@@ -319,25 +316,25 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             Case   test         = Cases[caseKey];
             int    frameCount   = test.FrameCount;
             double len          = test.AudioLength;
-            int    Hz           = test.SamplingRate;
+            int    hz           = test.SamplingRate;
             int    byteCount    = test.ByteCount;
             int    bits         = test.Bits;
             int    channels     = test.Channels;
             int    frameSize    = FrameSize(bits, channels);
             int    headerLength = test.HeaderLength;
 
-            AreEqual(frameCount,              len.FrameCountFromAudioLength (Hz), Tolerance);
-            AreEqual(frameCount,              len.GetFrameCount             (Hz), Tolerance);
-            AreEqual(frameCount,              len.ToFrameCount              (Hz), Tolerance);
-            AreEqual(frameCount,              len.FrameCount                (Hz), Tolerance);
-            AreEqual(frameCount,              FrameCountFromAudioLength(len, Hz), Tolerance);
-            AreEqual(frameCount,              GetFrameCount            (len, Hz), Tolerance);
-            AreEqual(frameCount,              ToFrameCount             (len, Hz), Tolerance);
-            AreEqual(frameCount,              FrameCount               (len, Hz), Tolerance);
-            AreEqual(frameCount, ConfigWishes.FrameCountFromAudioLength(len, Hz), Tolerance);
-            AreEqual(frameCount, ConfigWishes.GetFrameCount            (len, Hz), Tolerance);
-            AreEqual(frameCount, ConfigWishes.ToFrameCount             (len, Hz), Tolerance);
-            AreEqual(frameCount, ConfigWishes.FrameCount               (len, Hz), Tolerance);
+            AreEqual(frameCount,              len.FrameCountFromAudioLength (hz), Tolerance);
+            AreEqual(frameCount,              len.GetFrameCount             (hz), Tolerance);
+            AreEqual(frameCount,              len.ToFrameCount              (hz), Tolerance);
+            AreEqual(frameCount,              len.FrameCount                (hz), Tolerance);
+            AreEqual(frameCount,              FrameCountFromAudioLength(len, hz), Tolerance);
+            AreEqual(frameCount,              GetFrameCount            (len, hz), Tolerance);
+            AreEqual(frameCount,              ToFrameCount             (len, hz), Tolerance);
+            AreEqual(frameCount,              FrameCount               (len, hz), Tolerance);
+            AreEqual(frameCount, ConfigWishes.FrameCountFromAudioLength(len, hz), Tolerance);
+            AreEqual(frameCount, ConfigWishes.GetFrameCount            (len, hz), Tolerance);
+            AreEqual(frameCount, ConfigWishes.ToFrameCount             (len, hz), Tolerance);
+            AreEqual(frameCount, ConfigWishes.FrameCount               (len, hz), Tolerance);
             AreEqual(frameCount,              byteCount.FrameCountFromByteCount (bits, channels, headerLength));
             AreEqual(frameCount,              byteCount.GetFrameCount           (bits, channels, headerLength));
             AreEqual(frameCount,              byteCount.ToFrameCount            (bits, channels, headerLength));
@@ -716,12 +713,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         [TestMethod]
         public void FrameCount_EdgeCases()
         {
-            ThrowsException_OrInnerException<Exception>(
+            Throws<Exception>(
                 () => CreateTestEntities(
                     new Case(frameCount: -1)), 
                     "FrameCount -1 below 0.");
             
-            ThrowsException_OrInnerException<Exception>(
+            Throws<Exception>(
                 () => CreateTestEntities(
                     new Case(frameCount:  0) { CourtesyFrames = 2, Strict = false }), 
                     "Duration is not above 0.");

@@ -1,5 +1,4 @@
-﻿using static JJ.Business.Synthesizer.Tests.Helpers.TestHelper;
-// ReSharper disable InvokeAsExtensionMethod
+﻿// ReSharper disable InvokeAsExtensionMethod
 
 namespace JJ.Business.Synthesizer.Tests.Functional
 {
@@ -118,7 +117,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
                 const double fineTuneFactor = 0.94;
                 const double speedFactor    = octaveFactor * intervalFactor * fineTuneFactor;
 
-                field = Sample(GetViolin16BitMono44100WavStream(), bytesToSkip).SpeedUp(speedFactor) * volume;
+                field = Sample(TestHelper.GetViolin16BitMono44100WavStream(), bytesToSkip).SpeedUp(speedFactor) * volume;
 
                 return field;
             }

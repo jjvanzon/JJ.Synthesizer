@@ -1,16 +1,4 @@
-﻿using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using static System.GC;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Tests.Helpers.DebuggerDisplayFormatter;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Framework.IO.Core.FileHelperCore;
-
-namespace JJ.Business.Synthesizer.Tests.Helpers
+﻿namespace JJ.Business.Synthesizer.Tests.Helpers
 {
     internal class SynthBoundEntities
     {
