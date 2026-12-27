@@ -1,19 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0;netstandard2.1</TargetFrameworks>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Configurations>Debug;NPDebug;Release</Configurations>
-    <AssemblyTitle>JJ.Persistence.Synthesizer.DefaultRepositories</AssemblyTitle>
-    <Product>JJ.Persistence.Synthesizer.DefaultRepositories</Product>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>
+  
   <ItemGroup>
-    <None Remove="NCrunch.JJ.Persistence.Synthesizer.DefaultRepositories_AnalysisBuild.xml" />
+    <ProjectReference Include="..\JJ.Persistence.Synthesizer\JJ.Persistence.Synthesizer.csproj" />
   </ItemGroup>
+
   <ItemGroup>
     <PackageReference Include="JJ.Framework.Persistence.Legacy" Version="0.262.7984" />
     <PackageReference Include="JJ.Framework.Reflection.Legacy" Version="0.262.7984" />
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\JJ.Persistence.Synthesizer\JJ.Persistence.Synthesizer.csproj" />
   </ItemGroup>
 </Project>

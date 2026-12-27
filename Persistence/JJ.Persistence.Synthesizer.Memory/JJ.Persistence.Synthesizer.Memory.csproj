@@ -1,17 +1,16 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0;netstandard2.1</TargetFrameworks>
-    <Configurations>Debug;NPDebug;Release</Configurations>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
   </PropertyGroup>
-  <ItemGroup>
-    <None Remove="NCrunch.JJ.Persistence.Synthesizer.Memory_AnalysisBuild.xml" />
-  </ItemGroup>
-  <ItemGroup>
-    <PackageReference Include="JJ.Framework.Persistence.Legacy.Memory" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.Reflection.Legacy" Version="0.262.7984" />
-  </ItemGroup>
+  
   <ItemGroup>
     <ProjectReference Include="..\JJ.Persistence.Synthesizer.DefaultRepositories\JJ.Persistence.Synthesizer.DefaultRepositories.csproj" />
     <ProjectReference Include="..\JJ.Persistence.Synthesizer\JJ.Persistence.Synthesizer.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="JJ.Framework.Persistence.Legacy.Memory" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.Reflection.Legacy" Version="0.262.7984" />
   </ItemGroup>
 </Project>
