@@ -1,4 +1,7 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
+﻿#pragma warning disable IDE0002 // Redundant static qualifier 
+// ReSharper disable AccessToModifiedClosure
+
+using Microsoft.VisualStudio.TestTools.UnitTesting;
 using JJ.Business.Synthesizer.Tests.Accessors;
 using JJ.Business.Synthesizer.Tests.Helpers;
 using static JJ.Framework.Testing.Core.AssertCore;
@@ -6,8 +9,6 @@ using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
 using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
 using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
 using JJ.Framework.Testing.Core;
-// ReSharper disable AccessToModifiedClosure
-// ReSharper disable ArrangeStaticMemberQualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -3915,12 +3916,10 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             => CreateTestEntities(c?.channels, c?.channel, name);
             
         private TestEntities CreateTestEntities(int? channels = null, int? channel = null, [CallerMemberName] string name = null)
-            => new TestEntities(name, x => x.NoLog()
-                                            .WithChannels(channels)
-                                            .WithChannel(channel)
-                                            .WithSamplingRate(HighPerfHz));
-        
-        // ncrunch: no coverage start
+            => new(name, x => x.NoLog()
+                               .WithChannels(channels)
+                               .WithChannel(channel)
+                               .WithSamplingRate(HighPerfHz));
         
         static object CaseKeysWithNullies => _casesWithEmpties.Select(x => new object[] { x.Descriptor }).ToArray();
 
@@ -3937,7 +3936,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                         ((int?, int?) nully, (int?, int?) coalesce) val ) : base(init, val) { }
         }
 
-        static CaseCollection<Case> Cases { get; } = new CaseCollection<Case>();
+        static CaseCollection<Case> Cases { get; } = new();
         
         static CaseCollection<Case> CasesInit { get; } = Cases.Add
         (
@@ -3990,7 +3989,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
         object TransitionCasesWithNullies => TransitionCases.Concat(NullyCases);
         
-        static CaseStruct[] _cases =
+        static readonly CaseStruct[] _cases =
         {
             new ( init:(1,0) , val:(2,0) ),
             new ( init:(1,0) , val:(2,1) ),
@@ -4009,7 +4008,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             new ( init:(2,_) , val:(2,1) ),
         };
 
-        static CaseStruct[] _casesWithEmpties = _cases.Concat(new[]
+        static readonly CaseStruct[] _casesWithEmpties = _cases.Concat(new[]
         {
             // Most vals should all coalesce to Mono: null / 0 / 1 channels => defaults to Mono => ignores the channel.
             new CaseStruct( init: (2,1)          , val: ((_,_), (1,0)) ),
@@ -4018,7 +4017,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             new CaseStruct( init: ((_,_), (1,0)) , val: (2,1)          )
         }).ToArray();
         
-        static Dictionary<string, CaseStruct> _caseDictionary = _casesWithEmpties.ToDictionary(x => x.Descriptor);
+        static readonly Dictionary<string, CaseStruct> _caseDictionary = _casesWithEmpties.ToDictionary(x => x.Descriptor);
 
         struct CaseStruct
         {
@@ -4101,18 +4100,9 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     toChannelsCoalesced = toChannelsNully;
                     toChannelCoalesced  = toChannelNully;
                 }
-
-                int? _fromChannelsNully     = fromChannelsNully;
-                int  _fromChannelsCoalesced = fromChannelsCoalesced ?? 0;
-                int? _fromChannelNully      = fromChannelNully;
-                int? _fromChannelCoalesced  = fromChannelCoalesced;
-                int? _toChannelsNully       = toChannelsNully;
-                int  _toChannelsCoalesced   = toChannelsCoalesced ?? 0;
-                int? _toChannelNully        = toChannelNully;
-                int? _toChannelCoalesced    = toChannelCoalesced;
                 
-                init = new ValuesStruct(_fromChannelsNully, _fromChannelNully, _fromChannelsCoalesced, _fromChannelCoalesced);
-                val  = new ValuesStruct(_toChannelsNully,   _toChannelNully,   _toChannelsCoalesced,   _toChannelCoalesced);
+                init = new(fromChannelsNully, fromChannelNully, fromChannelsCoalesced ?? 0, fromChannelCoalesced);
+                val  = new(toChannelsNully,   toChannelNully,   toChannelsCoalesced   ?? 0, toChannelCoalesced);
                 
                 Descriptor = $"({init.channels.nully},{init.channel.nully}) => ({val.channels.nully},{val.channel.nully})";
             }
@@ -4120,11 +4110,6 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
  
         struct ValuesStruct
         {
-            private readonly int? _channelsNully;
-            private readonly int  _channelsCoalesced;
-            private readonly int? _channelNully;
-            private readonly int? _channelCoalesced;
-            
             public readonly (int? nully   , int  coalesce) channels;
             public readonly (int? nully   , int? coalesce) channel ;
             public readonly (int? channels, int? channel)  nully   ;
@@ -4134,18 +4119,11 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                 int? channelsNully, int? channelNully, 
                 int  channelsCoalesced, int? channelCoalesced )
             {
-                _channelsNully     = channelsNully;
-                _channelNully      = channelNully;
-                _channelsCoalesced = channelsCoalesced;
-                _channelCoalesced  = channelCoalesced;
-                
-                channels = (    _channelsNully, _channelsCoalesced);
-                channel  = (     _channelNully,  _channelCoalesced);
-                nully    = (    _channelsNully,      _channelNully);
-                coalesce = (_channelsCoalesced,  _channelCoalesced);
+                channels = (     channelsNully,  channelsCoalesced);
+                channel  = (      channelNully,   channelCoalesced);
+                nully    = (     channelsNully,       channelNully);
+                coalesce = ( channelsCoalesced,   channelCoalesced);
             }
         }
-       
-        // ncrunch: no coverage end
     } 
 }
