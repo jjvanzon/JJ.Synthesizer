@@ -1,8 +1,4 @@
-﻿using JJ.Business.Synthesizer.Tests.ConfigTests;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Framework.Testing.Core.AssertCore;
-
-namespace JJ.Business.Synthesizer.Tests.Technical
+﻿namespace JJ.Business.Synthesizer.Tests.Technical
 {
     [TestClass]
     [TestCategory("Technical")]

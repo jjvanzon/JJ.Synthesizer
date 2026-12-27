@@ -1,21 +1,4 @@
-﻿using System.Linq.Expressions;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Tests.Accessors;
-using JJ.Business.Synthesizer.Tests.ConfigTests;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.Logging;
-using static System.IO.File;
-using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-using static JJ.Business.Synthesizer.Tests.Accessors.WavWishesAccessor;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestEntityEnum;
-using static JJ.Business.Synthesizer.Wishes.WavWishes;
-using static JJ.Framework.Existence.Core.FilledInHelper;
-using static JJ.Framework.Testing.Core.AssertCore;
-using JJ.Framework.Testing.Core;
-
-// ReSharper disable ArrangeStaticMemberQualifier
+﻿// ReSharper disable ArrangeStaticMemberQualifier
 // ReSharper disable RedundantEmptyObjectOrCollectionInitializer
 
 namespace JJ.Business.Synthesizer.Tests.Technical
@@ -2000,7 +1983,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
         {
             try
             {
-                if (!Exists(filePath)) return;
+                if (!File.Exists(filePath)) return;
                 Delete(filePath);
                 LogAction("File", "Deleted", filePath);
             }

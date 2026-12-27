@@ -1,6 +1,4 @@
-﻿using JJ.Framework.Common;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-// ReSharper disable RedundantAssignment
+﻿// ReSharper disable RedundantAssignment
 // ReSharper disable NotAccessedVariable
 
 namespace JJ.Business.Synthesizer.Tests.Functional

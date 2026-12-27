@@ -1,7 +1,4 @@
-﻿using JJ.Business.Synthesizer.Infos;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-// ReSharper disable FieldCanBeMadeReadOnly.Local
+﻿// ReSharper disable FieldCanBeMadeReadOnly.Local
 // ReSharper disable ExplicitCallerInfoArgument
 
 namespace JJ.Business.Synthesizer.Tests.Functional

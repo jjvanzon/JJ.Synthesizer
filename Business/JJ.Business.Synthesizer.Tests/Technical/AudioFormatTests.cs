@@ -1,17 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using JJ.Business.Synthesizer.Wishes.Obsolete;
-using static System.Environment;
-using static System.IO.Path;
-using static System.Math;
-using static System.MidpointRounding;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
-using static JJ.Framework.IO.Core.FileHelperCore;
-using static JJ.Business.Synthesizer.Wishes.Obsolete.SaveLegacyStatics;
-// ReSharper disable AccessToModifiedClosure
+﻿// ReSharper disable AccessToModifiedClosure
 // ReSharper disable ConditionIsAlwaysTrueOrFalse
 // ReSharper disable ConvertToConstant.Local
 // ReSharper disable RedundantArgumentDefaultValue

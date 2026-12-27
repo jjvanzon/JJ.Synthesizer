@@ -1,10 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static System.Environment;
-using static JJ.Framework.Testing.Core.AssertCore;
-
-#pragma warning disable CS0612
-
-namespace JJ.Business.Synthesizer.Tests.Technical
+﻿namespace JJ.Business.Synthesizer.Tests.Technical
 {
     [TestClass]
     [TestCategory("Technical")]

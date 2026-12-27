@@ -1,6 +1,4 @@
-﻿using JJ.Business.Synthesizer.Tests.ConfigTests;
-
-// ReSharper disable once UnusedMember.Local
+﻿// ReSharper disable once UnusedMember.Local
 
 namespace JJ.Business.Synthesizer.Tests.Helpers
 {

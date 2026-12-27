@@ -1,10 +1,4 @@
-﻿using JJ.Business.Synthesizer.Tests.Helpers;
-using JJ.Business.Synthesizer.Wishes;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using JJ.Business.Synthesizer.Tests.docs;
-using static JJ.Framework.Testing.Core.AssertCore;
-
-// ReSharper disable ParameterHidesMember
+﻿// ReSharper disable ParameterHidesMember
 // ReSharper disable PossibleInvalidOperationException
 
 namespace JJ.Business.Synthesizer.Tests.Technical

@@ -1,10 +1,3 @@
-using JJ.Business.Synthesizer.Tests.Accessors;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using JJ.Business.Synthesizer.Extensions;
-using JJ.Business.Synthesizer.Tests.Helpers;
-using static JJ.Framework.Testing.Core.AssertCore;
-using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
-
 // ReSharper disable ParameterHidesMember
 // ReSharper disable ExplicitCallerInfoArgument
 // ReSharper disable FieldCanBeMadeReadOnly.Local

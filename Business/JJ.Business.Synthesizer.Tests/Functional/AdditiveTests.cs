@@ -1,5 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static JJ.Business.Synthesizer.Tests.Helpers.TestHelper;
+﻿using static JJ.Business.Synthesizer.Tests.Helpers.TestHelper;
 // ReSharper disable InvokeAsExtensionMethod
 
 namespace JJ.Business.Synthesizer.Tests.Functional

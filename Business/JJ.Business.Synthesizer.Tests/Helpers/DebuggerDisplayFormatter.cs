@@ -1,7 +1,4 @@
-﻿
-using JJ.Framework.Existence.Core;
-
-namespace JJ.Business.Synthesizer.Tests.Helpers
+﻿namespace JJ.Business.Synthesizer.Tests.Helpers
 {
     internal static class DebuggerDisplayFormatter
     {

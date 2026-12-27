@@ -1,6 +1,4 @@
-﻿using Microsoft.VisualStudio.TestTools.UnitTesting;
-
-// ReSharper disable LocalizableElement
+﻿// ReSharper disable LocalizableElement
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {

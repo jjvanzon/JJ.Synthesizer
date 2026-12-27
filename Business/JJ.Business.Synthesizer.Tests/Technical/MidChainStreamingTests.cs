@@ -1,10 +1,4 @@
-﻿using JJ.Business.Synthesizer.Tests.Helpers;
-using JJ.Business.Synthesizer.Wishes.TapeWishes;
-using Microsoft.VisualStudio.TestTools.UnitTesting;
-using static System.Threading.Thread;
-using static JJ.Framework.Mathematics.Legacy.RandomizerLegacy;
-using static JJ.Framework.Testing.Core.AssertCore;
-// ReSharper disable ExplicitCallerInfoArgument
+﻿// ReSharper disable ExplicitCallerInfoArgument
 // ReSharper disable ParameterHidesMember
 // ReSharper disable AccessToModifiedClosure
 
