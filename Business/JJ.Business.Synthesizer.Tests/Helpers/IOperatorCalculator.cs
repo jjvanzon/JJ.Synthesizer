@@ -1,4 +1,5 @@
-﻿#pragma warning disable IDE0130 // Namespace != folder
+﻿#pragma warning disable IDE0005 // Redundant using
+#pragma warning disable IDE0130 // Namespace != folder
 
 using JJ.Persistence.Synthesizer;
 using System;

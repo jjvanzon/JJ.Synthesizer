@@ -264,7 +264,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         
         private TestEntities CreateTestEntities(Case test = default, [CallerMemberName] string name = null)
         {
-            test = test ?? new Case();
+            test ??= new Case();
             
             return new TestEntities(name, x =>
             {

@@ -53,7 +53,7 @@ internal static class WavWishesAccessor
         => new(_accessor.Call(entity.Obj, source, synthWishes));
     
     public static string ReadWavHeader(string filePath, ConfigResolverAccessor entity, SynthWishes synthWishes)
-        => (string)_accessor.Call(new[]{ filePath, entity.Obj, synthWishes });
+        => (string)_accessor.Call([ filePath, entity.Obj, synthWishes ]);
     
     public static byte[] ReadWavHeader(byte[] source, ConfigResolverAccessor entity, SynthWishes synthWishes)
         => (byte[])_accessor.Call(source, entity.Obj, synthWishes);
@@ -79,7 +79,7 @@ internal static class WavWishesAccessor
         => new(_accessor.Call(entity.Obj, dest, synthWishes));
     
     public static string WriteWavHeader(string filePath, ConfigResolverAccessor entity, SynthWishes synthWishes)
-        => (string)_accessor.Call(new[] { filePath, entity.Obj, synthWishes });
+        => (string)_accessor.Call([ filePath, entity.Obj, synthWishes ]);
     
     public static byte[] WriteWavHeader(byte[] dest, ConfigResolverAccessor entity, SynthWishes synthWishes)
         => (byte[])_accessor.Call(dest, entity.Obj, synthWishes);

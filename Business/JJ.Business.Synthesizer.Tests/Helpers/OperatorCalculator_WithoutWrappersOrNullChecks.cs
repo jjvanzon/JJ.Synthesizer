@@ -1,4 +1,6 @@
-﻿#pragma warning disable IDE0130 // Namespace != folder
+﻿#pragma warning disable IDE0005 // Redundant using
+#pragma warning disable IDE0130 // Namespace != folder
+#pragma warning disable IDE0044 // Make field readonly
 
 using JJ.Business.Synthesizer.EntityWrappers;
 using JJ.Business.Synthesizer.Names;

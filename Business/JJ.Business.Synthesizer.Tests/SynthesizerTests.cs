@@ -1,4 +1,16 @@
 ﻿// ReSharper disable UnusedVariable
+// ReSharper disable ConvertToConstant.Local
+// ReSharper disable PropertyCanBeMadeInitOnly.Local
+// ReSharper disable RedundantExplicitArrayCreation
+// ReSharper disable UseStringInterpolation
+// ReSharper disable HeuristicUnreachableCode
+#pragma warning disable IDE0005 // Redundant using
+#pragma warning disable CS0162 // Unreachable code detected
+#pragma warning disable IDE0090 // Target-typed nwe preferred
+#pragma warning disable IDE0300 // Collection expressions preferred
+#pragma warning disable IDE0063 // Using without nesting preferred
+#pragma warning disable CS0162 // Unreachable code
+
 using System;
 using System.Linq;
 using System.Collections.Generic;
@@ -81,6 +93,7 @@ namespace JJ.Business.Synthesizer.Tests
                 OperatorFactory factory = TestHelper.CreateOperatorFactory(context);
                 Outlet outlet = EntityFactory.CreateMockOperatorStructure(factory);
 
+                // ReSharper disable once RedundantExplicitArrayCreation
                 IList<PerformanceResult> results = new PerformanceResult[] 
                 {
                     new PerformanceResult { Calculator = new OperatorCalculator_WithWrappersAndNullChecks() },

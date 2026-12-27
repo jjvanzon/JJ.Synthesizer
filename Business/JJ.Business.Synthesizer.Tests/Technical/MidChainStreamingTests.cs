@@ -41,13 +41,13 @@ namespace JJ.Business.Synthesizer.Tests.Technical
         {
             WithAudioLength(0.25);
             
-            RandomNotes = new[]
-            {
+            RandomNotes =
+            [
                 RandomNote, RandomNote, RandomNote, RandomNote, RandomNote,
                 RandomNote, RandomNote, RandomNote, RandomNote, RandomNote,
                 RandomNote, RandomNote, RandomNote, RandomNote, RandomNote,
                 RandomNote, RandomNote, RandomNote, RandomNote, RandomNote
-            };
+            ];
         }
         
         [TestMethod] public void Mono_Play_Test() => Run(Mono_Play);

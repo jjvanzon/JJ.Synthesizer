@@ -1,4 +1,6 @@
-﻿using JJ.Business.Synthesizer.Factories;
+﻿#pragma warning disable IDE0005 // Redundant using
+
+using JJ.Business.Synthesizer.Factories;
 using JJ.Business.Synthesizer.Helpers;
 using JJ.Business.Synthesizer.Managers;
 using JJ.Framework.Common;

@@ -2,7 +2,7 @@
 
 internal static class AudioFormatExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new (typeof(AudioFormatExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(AudioFormatExtensionWishes));
 
     // With ConfigResolver
     
@@ -39,7 +39,7 @@ internal static class AudioFormatExtensionWishesAccessor
     
 internal static class AudioLengthExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(AudioLengthExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(AudioLengthExtensionWishes));
     
     // With ConfigResolver
     
@@ -70,7 +70,7 @@ internal static class AudioLengthExtensionWishesAccessor
 internal static class BitExtensionWishesAccessor
 {
     private static readonly Type _underlyingType = typeof(BitExtensionWishes);
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(_underlyingType);
+    private static readonly ConfigWishesHelperAccessor _accessor = new(_underlyingType);
     
     // With ConfigResolver
 
@@ -106,7 +106,7 @@ internal static class BitExtensionWishesAccessor
         
 internal static class ByteCountExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(ByteCountExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(ByteCountExtensionWishes));
     
     // with ConfigResolver
     
@@ -130,7 +130,7 @@ internal static class ByteCountExtensionWishesAccessor
 
 internal static class ChannelExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(ChannelExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(ChannelExtensionWishes));
     
     // With ConfigResolver
     
@@ -175,7 +175,7 @@ internal static class ChannelExtensionWishesAccessor
 
 internal static class ChannelsExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(ChannelsExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(ChannelsExtensionWishes));
 
     // With ConfigResolver
 
@@ -198,15 +198,15 @@ internal static class ChannelsExtensionWishesAccessor
 
     // With ConfigSection
 
-    public static bool IsMono(this ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj);
-    public static bool IsStereo(this ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj);
+    public static bool IsMono(this ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj)!;
+    public static bool IsStereo(this ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj)!;
     public static int? Channels(this ConfigSectionAccessor obj) => (int?)_accessor.Call(obj.Obj);
     public static int? GetChannels(this ConfigSectionAccessor obj) => (int?)_accessor.Call(obj.Obj);
 }
 
 internal static class CourtesyByteExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(CourtesyByteExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(CourtesyByteExtensionWishes));
 
     // With ConfigResolver
 
@@ -225,7 +225,7 @@ internal static class CourtesyByteExtensionWishesAccessor
 
 internal static class CourtesyFrameExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(CourtesyFrameExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(CourtesyFrameExtensionWishes));
     
     // With ConfigResolver
     
@@ -244,7 +244,7 @@ internal static class CourtesyFrameExtensionWishesAccessor
 
 internal static class FileExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(FileExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(FileExtensionWishes));
     
     // With ConfigResolver
     
@@ -264,7 +264,7 @@ internal static class FileExtensionWishesAccessor
         
 internal static class FrameCountExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(FrameCountExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(FrameCountExtensionWishes));
 
     // With ConfigResolver
     
@@ -284,7 +284,7 @@ internal static class FrameCountExtensionWishesAccessor
 
 internal static class FrameSizeExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(FrameSizeExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(FrameSizeExtensionWishes));
 
     internal static int FrameSize(this ConfigResolverAccessor obj) => _accessor.GetInt(obj);
     internal static int GetFrameSize(this ConfigResolverAccessor obj) => _accessor.GetInt(obj);
@@ -295,7 +295,7 @@ internal static class FrameSizeExtensionWishesAccessor
 
 internal static class HeaderLengthExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(HeaderLengthExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(HeaderLengthExtensionWishes));
     
     // With ConfigResolver
     
@@ -314,7 +314,7 @@ internal static class HeaderLengthExtensionWishesAccessor
 
 internal static class InterpolationExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(InterpolationExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(InterpolationExtensionWishes));
 
     // With ConfigResolver
     
@@ -338,15 +338,15 @@ internal static class InterpolationExtensionWishesAccessor
 
     // With ConfigSection
     
-    public static bool IsLinear(this ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj);
-    public static bool IsBlocky(this ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj);
+    public static bool IsLinear(this ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj)!;
+    public static bool IsBlocky(this ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj)!;
     public static InterpolationTypeEnum? Interpolation(this ConfigSectionAccessor obj) => _accessor.Get<InterpolationTypeEnum?>(obj);
     public static InterpolationTypeEnum? GetInterpolation(this ConfigSectionAccessor obj) => _accessor.Get<InterpolationTypeEnum?>(obj);
 }
 
 internal static class MaxAmplitudeExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(MaxAmplitudeExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(MaxAmplitudeExtensionWishes));
     
     public static double  MaxAmplitude(this ConfigResolverAccessor obj) => _accessor.GetDouble(obj);
     public static double  GetMaxAmplitude(this ConfigResolverAccessor obj) => _accessor.GetDouble(obj);
@@ -357,7 +357,7 @@ internal static class MaxAmplitudeExtensionWishesAccessor
 
 internal static class SamplingRateExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(SamplingRateExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(SamplingRateExtensionWishes));
     
     // With ConfigResolver
     
@@ -375,7 +375,7 @@ internal static class SamplingRateExtensionWishesAccessor
 
 internal static class SizeOfBitDepthExtensionWishesAccessor
 {
-    private static readonly ConfigWishesHelperAccessor _accessor = new ConfigWishesHelperAccessor(typeof(SizeOfBitDepthExtensionWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(SizeOfBitDepthExtensionWishes));
     
     // With ConfigResolver
     

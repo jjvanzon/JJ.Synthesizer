@@ -1,4 +1,5 @@
 ﻿// ReSharper disable ArrangeStaticMemberQualifier
+// ReSharper disable AccessToModifiedClosure
 #pragma warning disable CS0611 
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
@@ -440,14 +441,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, value);
@@ -459,51 +458,49 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.Channels    (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.WithChannels(value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetChannels (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, Channels    (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, WithChannels(x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SetChannels (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.Channels    (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.WithChannels(x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SetChannels (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, x.Independent.Sample.Mono      (x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, x.Independent.Sample.Stereo    (x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, x.Independent.Sample.WithMono  (x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, x.Independent.Sample.WithStereo(x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, x.Independent.Sample.AsMono    (x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, x.Independent.Sample.AsStereo  (x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, x.Independent.Sample.SetMono   (x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, x.Independent.Sample.SetStereo (x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, Mono      (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, Stereo    (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, WithMono  (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, WithStereo(x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, AsMono    (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, AsStereo  (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, SetMono   (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, SetStereo (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, ConfigWishes.Mono      (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, ConfigWishes.Stereo    (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, ConfigWishes.WithMono  (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, ConfigWishes.WithStereo(x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, ConfigWishes.AsMono    (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, ConfigWishes.AsStereo  (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.Sample, ConfigWishes.SetMono   (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 2) AreEqual(x.Independent.Sample, ConfigWishes.SetStereo (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.Channels    (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.WithChannels(value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetChannels (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, Channels    (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, WithChannels(x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SetChannels (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.Channels    (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.WithChannels(x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SetChannels (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, x.Independent.Sample.Mono      (x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, x.Independent.Sample.Stereo    (x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, x.Independent.Sample.WithMono  (x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, x.Independent.Sample.WithStereo(x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, x.Independent.Sample.AsMono    (x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, x.Independent.Sample.AsStereo  (x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, x.Independent.Sample.SetMono   (x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, x.Independent.Sample.SetStereo (x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, Mono      (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, Stereo    (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, WithMono  (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, WithStereo(x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, AsMono    (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, AsStereo  (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, SetMono   (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, SetStereo (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, ConfigWishes.Mono      (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, ConfigWishes.Stereo    (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, ConfigWishes.WithMono  (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, ConfigWishes.WithStereo(x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, ConfigWishes.AsMono    (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, ConfigWishes.AsStereo  (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.Sample, ConfigWishes.SetMono   (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 2) AreEqual(x.Independent.Sample, ConfigWishes.SetStereo (x.Independent.Sample, x.SynthBound.Context)); });
             }
             
             // AudioInfoWish
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.AudioInfoWish, value);
@@ -515,52 +512,50 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
                                                                 
-                AssertProp(() =>                                       x.Independent.AudioInfoWish.Channels   = value);
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Channels    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithChannels(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetChannels (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, Channels    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, WithChannels(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SetChannels (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Channels    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithChannels(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetChannels (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Mono      ());
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Stereo    ()); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithMono  ());
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithStereo()); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.AsMono    ());
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.AsStereo  ()); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetMono   ());
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetStereo ()); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, Mono      (x.Independent.AudioInfoWish));
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, Stereo    (x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, WithMono  (x.Independent.AudioInfoWish));
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, WithStereo(x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, AsMono    (x.Independent.AudioInfoWish));
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, AsStereo  (x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, SetMono   (x.Independent.AudioInfoWish));
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, SetStereo (x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Mono      (x.Independent.AudioInfoWish));
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Stereo    (x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithMono  (x.Independent.AudioInfoWish));
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithStereo(x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.AsMono    (x.Independent.AudioInfoWish));
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.AsStereo  (x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetMono   (x.Independent.AudioInfoWish));
-                                   if (value == 2) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetStereo (x.Independent.AudioInfoWish)); });
+                AssertProp(x =>                                       x.Independent.AudioInfoWish.Channels   = value);
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Channels    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithChannels(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetChannels (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, Channels    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, WithChannels(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SetChannels (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Channels    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithChannels(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetChannels (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Mono      ());
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Stereo    ()); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithMono  ());
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithStereo()); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.AsMono    ());
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.AsStereo  ()); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetMono   ());
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetStereo ()); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, Mono      (x.Independent.AudioInfoWish));
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, Stereo    (x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, WithMono  (x.Independent.AudioInfoWish));
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, WithStereo(x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, AsMono    (x.Independent.AudioInfoWish));
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, AsStereo  (x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, SetMono   (x.Independent.AudioInfoWish));
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, SetStereo (x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Mono      (x.Independent.AudioInfoWish));
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Stereo    (x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithMono  (x.Independent.AudioInfoWish));
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithStereo(x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.AsMono    (x.Independent.AudioInfoWish));
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.AsStereo  (x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetMono   (x.Independent.AudioInfoWish));
+                                  if (value == 2) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetStereo (x.Independent.AudioInfoWish)); });
             }
                         
             // AudioFileInfo
             {
-                TestEntities x = default;
-                
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.AudioFileInfo, value);
@@ -572,40 +567,40 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
                 
-                AssertProp(() =>                                       x.Independent.AudioFileInfo.ChannelCount = value);
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Channels     (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithChannels (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetChannels  (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, Channels    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, WithChannels(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, SetChannels (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Channels    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithChannels(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetChannels (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Mono      ());
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Stereo    ()); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithMono  ());
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithStereo()); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.AsMono    ());
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.AsStereo  ()); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetMono   ());
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetStereo ()); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, Mono      (x.Independent.AudioFileInfo));
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, Stereo    (x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, WithMono  (x.Independent.AudioFileInfo));
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, WithStereo(x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, AsMono    (x.Independent.AudioFileInfo));
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, AsStereo  (x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, SetMono   (x.Independent.AudioFileInfo));
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, SetStereo (x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Mono      (x.Independent.AudioFileInfo));
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Stereo    (x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithMono  (x.Independent.AudioFileInfo));
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithStereo(x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.AsMono    (x.Independent.AudioFileInfo));
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.AsStereo  (x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetMono   (x.Independent.AudioFileInfo));
-                                   if (value == 2) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetStereo (x.Independent.AudioFileInfo)); });
+                AssertProp(x =>                                       x.Independent.AudioFileInfo.ChannelCount = value);
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Channels     (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithChannels (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetChannels  (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, Channels    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, WithChannels(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, SetChannels (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Channels    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithChannels(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetChannels (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Mono      ());
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Stereo    ()); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithMono  ());
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithStereo()); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.AsMono    ());
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.AsStereo  ()); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetMono   ());
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetStereo ()); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, Mono      (x.Independent.AudioFileInfo));
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, Stereo    (x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, WithMono  (x.Independent.AudioFileInfo));
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, WithStereo(x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, AsMono    (x.Independent.AudioFileInfo));
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, AsStereo  (x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, SetMono   (x.Independent.AudioFileInfo));
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, SetStereo (x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Mono      (x.Independent.AudioFileInfo));
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Stereo    (x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithMono  (x.Independent.AudioFileInfo));
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithStereo(x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.AsMono    (x.Independent.AudioFileInfo));
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.AsStereo  (x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value == 1) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetMono   (x.Independent.AudioFileInfo));
+                                  if (value == 2) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetStereo (x.Independent.AudioFileInfo)); });
             }
         }
         
@@ -784,8 +779,8 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             
             var channelEntities = new List<Channel>();
             {
-                Channel channelEntity;
-                IContext context = null;
+                Channel channelEntity = x.Immutable.ChannelEntity;
+                IContext context = x.SynthBound.Context;
                 
                 void AssertProp(Func<Channel> setter)
                 {
@@ -842,7 +837,9 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             
             // Except for our variables
             wavHeaders       .ForEach(w => Assert_Immutable_Getters(w, value));
-            speakerSetupEnums.ForEach(e => Assert_Immutable_Getters(e, value));
+            channelEnums     .ForEach(c => Assert_Immutable_Getters(c, value));
+            channelEntities  .ForEach(c => Assert_Immutable_Getters(c, value));
+            speakerSetupEnums.ForEach(s => Assert_Immutable_Getters(s, value));
             speakerSetups    .ForEach(s => Assert_Immutable_Getters(s, value));
         }
 
@@ -1220,7 +1217,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Test Data Helpers
         
         private TestEntities CreateTestEntities(int? channels, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().WithChannels(channels).SamplingRate(HighPerfHz), name);
+            => new(x => x.NoLog().WithChannels(channels).SamplingRate(HighPerfHz), name);
 
         static object TestParameters => new[] // ncrunch: no coverage
         {

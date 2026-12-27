@@ -1,5 +1,5 @@
 ﻿// ReSharper disable ArrangeStaticMemberQualifier
-#pragma warning disable IDE0002 // Redundant static qualifier
+// ReSharper disable AccessToModifiedClosure
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -998,7 +998,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Data Helpers
 
         private TestEntities CreateTestEntities(int? sizeOfBitDepth, [CallerMemberName] string name = "") 
-            => new TestEntities(x => x.NoLog().SizeOfBitDepth(sizeOfBitDepth).SamplingRate(HighPerfHz), name);
+            => new (x => x.NoLog().SizeOfBitDepth(sizeOfBitDepth).SamplingRate(HighPerfHz), name);
 
         // ncrunch: no coverage start
         

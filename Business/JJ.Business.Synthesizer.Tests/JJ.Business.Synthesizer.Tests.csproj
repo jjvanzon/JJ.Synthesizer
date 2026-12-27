@@ -6,6 +6,10 @@
     <Copyright>Copyright © 2015 - 2025 Jan Joost van Zon</Copyright>
   </PropertyGroup>
   
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);IDE0002</NoWarn> <!-- Redundant static qualifier -->
+  </PropertyGroup>
+  
   <Choose>
     <When Condition="('$(VisualStudioVersion)' == '10.0' or '$(VisualStudioVersion)' == '') and '$(TargetFrameworkVersion)' == 'v3.5'">
       <ItemGroup>
@@ -14,9 +18,6 @@
     </When>
     <Otherwise />
   </Choose>
-  <ItemGroup>
-    <None Remove="NCrunch.JJ.Business.Synthesizer.Tests_AnalysisBuild.xml" />
-  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer.DefaultRepositories\JJ.Persistence.Synthesizer.DefaultRepositories.csproj" />
@@ -44,6 +45,7 @@
   
   <ItemGroup>
     <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7984" />
+    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7984" />
     <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7984" />
     <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7984" />
     <PackageReference Include="MSTest" Version="3.7.3" />

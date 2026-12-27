@@ -1,4 +1,8 @@
-﻿// ReSharper disable UnusedVariable
+﻿#pragma warning disable IDE0063 // Using without nesting preferred
+#pragma warning disable IDE0005 // Redundant using
+// ReSharper disable UnusedVariable
+// ReSharper disable ConvertToConstant.Local
+
 using JJ.Business.Synthesizer.Extensions;
 using JJ.Business.Synthesizer.Calculation;
 using JJ.Business.Synthesizer.EntityWrappers;

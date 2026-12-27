@@ -1,5 +1,6 @@
 ﻿// ReSharper disable ParameterHidesMember
 // ReSharper disable PossibleInvalidOperationException
+// ReSharper disable ConvertToConstant.Local
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {

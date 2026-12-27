@@ -242,8 +242,8 @@ internal static class ConfigWishesAccessor
     public static ConfigResolverAccessor AsInterpolation  (ConfigResolverAccessor obj, InterpolationTypeEnum? value) => _accessor.Set(obj, value);
     public static ConfigResolverAccessor SetInterpolation (ConfigResolverAccessor obj, InterpolationTypeEnum? value) => _accessor.Set(obj, value);
     
-    public static bool IsLinear(ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj);
-    public static bool IsBlocky(ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj);
+    public static bool IsLinear(ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj)!;
+    public static bool IsBlocky(ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj)!;
     public static InterpolationTypeEnum? Interpolation   (ConfigSectionAccessor obj) => _accessor.Get<InterpolationTypeEnum?>(obj);
     public static InterpolationTypeEnum? GetInterpolation(ConfigSectionAccessor obj) => _accessor.Get<InterpolationTypeEnum?>(obj);
 

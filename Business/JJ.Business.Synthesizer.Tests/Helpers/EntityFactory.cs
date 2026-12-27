@@ -1,4 +1,8 @@
-﻿using JJ.Business.Synthesizer.EntityWrappers;
+﻿// ReSharper disable ConvertToStaticClass
+// ReSharper disable ClassNeverInstantiated.Global
+#pragma warning disable IDE0005 // Redundant using
+
+using JJ.Business.Synthesizer.EntityWrappers;
 using JJ.Business.Synthesizer.Factories;
 using JJ.Framework.Reflection;
 using JJ.Persistence.Synthesizer;

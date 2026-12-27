@@ -200,14 +200,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init.headerLength);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init.headerLength);
                     Assert_Independent_Getters(x.Independent.Sample, val.headerLength);
@@ -217,17 +215,17 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init.headerLength);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.HeaderLength    (val.headerLength, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.WithHeaderLength(val.headerLength, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetHeaderLength (val.headerLength, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, HeaderLength    (x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, WithHeaderLength(x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SetHeaderLength (x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.HeaderLength    (x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.WithHeaderLength(x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SetHeaderLength (x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.HeaderLength    (val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.WithHeaderLength(val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetHeaderLength (val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, HeaderLength    (x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, WithHeaderLength(x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SetHeaderLength (x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.HeaderLength    (x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.WithHeaderLength(x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SetHeaderLength (x.Independent.Sample, val.headerLength, x.SynthBound.Context)));
                 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetAudioFormat(val.audioFormat, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetAudioFormat(val.audioFormat, x.SynthBound.Context)));
             }
         }
         
@@ -488,7 +486,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Test Data Helpers
         
         private TestEntities CreateTestEntities((int headerLength, AudioFileFormatEnum? audioFormat) init, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().AudioFormat(init.audioFormat).SamplingRate(HighPerfHz), name);
+            => new(x => x.NoLog().AudioFormat(init.audioFormat).SamplingRate(HighPerfHz), name);
         
         // ncrunch: no coverage start
         

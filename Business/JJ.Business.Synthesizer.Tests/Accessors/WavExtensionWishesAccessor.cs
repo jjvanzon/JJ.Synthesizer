@@ -87,16 +87,16 @@ internal static class WavExtensionWishesAccessor
     // With ConfigSection
     
     internal static ConfigSectionAccessor WriteWavHeader(this ConfigSectionAccessor entity, string filePath)
-        => new ConfigSectionAccessor(_accessor.Call([ entity?.Obj, filePath ]));
+        => new (_accessor.Call([ entity?.Obj, filePath ]));
     
     internal static ConfigSectionAccessor WriteWavHeader(this ConfigSectionAccessor entity, byte[] dest)
-        => new ConfigSectionAccessor(_accessor.Call(entity?.Obj, dest));
+        => new (_accessor.Call(entity?.Obj, dest));
     
     internal static ConfigSectionAccessor WriteWavHeader(this ConfigSectionAccessor entity, BinaryWriter dest)
-        => new ConfigSectionAccessor(_accessor.Call(entity?.Obj, dest));
+        => new (_accessor.Call(entity?.Obj, dest));
     
     internal static ConfigSectionAccessor WriteWavHeader(this ConfigSectionAccessor entity, Stream dest)
-        => new ConfigSectionAccessor(_accessor.Call(entity?.Obj, dest));
+        => new (_accessor.Call(entity?.Obj, dest));
     
     internal static string WriteWavHeader(this string filePath, ConfigSectionAccessor entity)
         => (string)_accessor.Call([ filePath, entity?.Obj ]);

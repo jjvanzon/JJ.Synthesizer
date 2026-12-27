@@ -221,14 +221,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init.fileExtension);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init.fileExtension);
                     Assert_Independent_Getters(x.Independent.Sample, val.fileExtension);
@@ -238,19 +236,19 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init.fileExtension);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.FileExtension    (val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.WithFileExtension(val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.AsFileExtension  (val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetFileExtension (val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, FileExtension    (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, WithFileExtension(x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, AsFileExtension  (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SetFileExtension (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.FileExtension    (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.WithFileExtension(x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.AsFileExtension  (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SetFileExtension (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetAudioFormat(val.audioFormat, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.FileExtension    (val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.WithFileExtension(val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.AsFileExtension  (val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetFileExtension (val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, FileExtension    (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, WithFileExtension(x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, AsFileExtension  (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SetFileExtension (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.FileExtension    (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.WithFileExtension(x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.AsFileExtension  (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SetFileExtension (x.Independent.Sample, val.fileExtension, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetAudioFormat(val.audioFormat, x.SynthBound.Context)));
             }
         }
         
@@ -567,7 +565,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Test Data Helpers
         
         private TestEntities CreateTestEntities((string fileExtension, AudioFileFormatEnum? audioFormat) init, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().AudioFormat(init.audioFormat).SamplingRate(HighPerfHz), name);
+            => new (x => x.NoLog().AudioFormat(init.audioFormat).SamplingRate(HighPerfHz), name);
         
         // ncrunch: no coverage start
         

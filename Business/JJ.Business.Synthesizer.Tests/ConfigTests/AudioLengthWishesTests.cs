@@ -179,15 +179,13 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     LogTolerance(x, init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, value);
@@ -199,28 +197,26 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.AudioLength    (value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.WithAudioLength(value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetAudioLength (value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, AudioLength    (x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, WithAudioLength(x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SetAudioLength (x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.AudioLength    (x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.WithAudioLength(x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SetAudioLength (x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.AudioLength    (value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.WithAudioLength(value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetAudioLength (value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, AudioLength    (x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, WithAudioLength(x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SetAudioLength (x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.AudioLength    (x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.WithAudioLength(x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SetAudioLength (x.Independent.Sample, value)));
             }
             
             // AudioInfoWish
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     LogTolerance(x, init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.AudioInfoWish, value);
@@ -232,28 +228,26 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.AudioLength    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithAudioLength(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetAudioLength (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, AudioLength    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, WithAudioLength(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SetAudioLength (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.AudioLength    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithAudioLength(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetAudioLength (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.AudioLength    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithAudioLength(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetAudioLength (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, AudioLength    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, WithAudioLength(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SetAudioLength (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.AudioLength    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithAudioLength(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetAudioLength (x.Independent.AudioInfoWish, value)));
             }
                         
             // AudioFileInfo
             {
-                TestEntities x = default;
-                
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     LogTolerance(x, init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.AudioFileInfo, value);
@@ -265,15 +259,15 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.AudioLength    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithAudioLength(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetAudioLength (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, AudioLength    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, WithAudioLength(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, SetAudioLength (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.AudioLength    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithAudioLength(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetAudioLength (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.AudioLength    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithAudioLength(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetAudioLength (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, AudioLength    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, WithAudioLength(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, SetAudioLength (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.AudioLength    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithAudioLength(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetAudioLength (x.Independent.AudioFileInfo, value)));
             }
         }
         
@@ -524,59 +518,59 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         private const int _samplingRate = 2000;
         
         private TestEntities CreateTestEntities(double? audioLength = default, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().WithAudioLength(audioLength).WithSamplingRate(_samplingRate), name);
+            => new(x => x.NoLog().WithAudioLength(audioLength).WithSamplingRate(_samplingRate), name);
         
         double Coalesce(double? audioLength) => CoalesceAudioLength(audioLength);
 
         // ncrunch: no coverage start
         
-        static IEnumerable<object[]> TestParametersInit => new[]
+        static IEnumerable<object[]> TestParametersInit => new object[][]
         {
-            new object[] { null },
-            //new object[] {  0.0 }, // Yields "Duration is not above 0." exception.
-            new object[] {  1.6 },
-            new object[] {  2.0 },
-            new object[] {    E },
-            new object[] {   PI },
-            new object[] {  5.0 },
-            new object[] { 17.0 }
+            [ null ],
+          //[  0.0 }, // Yields "Duration is not above 0." exception.
+            [  1.6 ],
+            [  2.0 ],
+            [    E ],
+            [   PI ],
+            [  5.0 ],
+            [ 17.0 ]
         };
         
-        static IEnumerable<object[]> TestParametersWithEmpty => new[]
+        static IEnumerable<object[]> TestParametersWithEmpty => new object[][]
         {
-            new object[] { null, null },
-            //new object[] {  0.0, null }, // Yields "Duration is not above 0." exception.
-            //new object[] { null, 0.0  }, // Yields "Duration is not above 0." exception.
-            new object[] { null, 1.6  },
-            new object[] {  1.6, null },
-            //new object[] {  0.0, 1.6  }, // Yields "Duration is not above 0." exception.
-            //new object[] {  1.6, 0.0  }, // Yields "Duration is not above 0." exception.
+            [ null, null ],
+          //[  0.0, null ], // Yields "Duration is not above 0." exception.
+          //[ null, 0.0  ], // Yields "Duration is not above 0." exception.
+            [ null, 1.6  ],
+            [  1.6, null ],
+          //[  0.0, 1.6  ], // Yields "Duration is not above 0." exception.
+          //[  1.6, 0.0  ], // Yields "Duration is not above 0." exception.
             
         }.Concat(TestParameters);
         
-        static IEnumerable<object[]> TestParameters => new[]
+        static IEnumerable<object[]> TestParameters => new object[][]
         {
-            new object[] {  1.6, 1.6  },
-            new object[] {  1.6, E    },
-            new object[] {  1.6, PI   },
-            new object[] {  1.6, 5.0  },
-            new object[] {  1.6, 17.0 },
-            new object[] {    E, 1.6  },
-            new object[] {    E, PI   },
-            new object[] {    E, 5.0  },
-            new object[] {    E, 17.0 },
-            new object[] {   PI, 1.6  },
-            new object[] {   PI, E    },
-            new object[] {   PI, 5.0  },
-            new object[] {   PI, 17.0 },
-            new object[] {  5.0, 1.6  },
-            new object[] {  5.0, E    },
-            new object[] {  5.0, PI   },
-            new object[] {  5.0, 17.0 },
-            new object[] { 17.0, 1.6  },
-            new object[] { 17.0, E    },
-            new object[] { 17.0, PI   },
-            new object[] { 17.0, 5.0  },
+            [  1.6, 1.6  ],
+            [  1.6, E    ],
+            [  1.6, PI   ],
+            [  1.6, 5.0  ],
+            [  1.6, 17.0 ],
+            [    E, 1.6  ],
+            [    E, PI   ],
+            [    E, 5.0  ],
+            [    E, 17.0 ],
+            [   PI, 1.6  ],
+            [   PI, E    ],
+            [   PI, 5.0  ],
+            [   PI, 17.0 ],
+            [  5.0, 1.6  ],
+            [  5.0, E    ],
+            [  5.0, PI   ],
+            [  5.0, 17.0 ],
+            [ 17.0, 1.6  ],
+            [ 17.0, E    ],
+            [ 17.0, PI   ],
+            [ 17.0, 5.0  ]
         };
         
         // ncrunch: no coverage end

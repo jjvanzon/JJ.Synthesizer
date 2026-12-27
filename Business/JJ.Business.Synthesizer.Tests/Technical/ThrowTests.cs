@@ -1,9 +1,9 @@
-﻿using static JJ.Business.Synthesizer.Tests.Helpers.CopiedFromFramework;
-
-// ReSharper disable UseObjectOrCollectionInitializer
-// ReSharper disable FieldCanBeMadeReadOnly.Local
+﻿// ReSharper disable UseObjectOrCollectionInitializer
 // ReSharper disable once NotAccessedField.Local
+#pragma warning disable IDE0044 // Field readonly
 #pragma warning disable CS0414 // Field is assigned but its value is never used
+
+using static JJ.Business.Synthesizer.Tests.Helpers.CopiedFromFramework;
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {
@@ -12,8 +12,8 @@ namespace JJ.Business.Synthesizer.Tests.Technical
     [TestCategory("Technical")]
     public class ThrowTests : SynthWishes
     {
-        private ChannelEnum       _channelEnum;
-        private Stream            _emptyStream              = new MemoryStream(new byte[] { });
+      //private ChannelEnum       _channelEnum;
+        private Stream            _emptyStream              = new MemoryStream([ ]);
         private SampleDataType    _invalidSampleDataType    = new();
         private AudioFileFormat   _invalidAudioFileFormat   = new();
         private InterpolationType _invalidInterpolationType = new();

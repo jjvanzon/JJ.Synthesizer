@@ -1,5 +1,7 @@
 ﻿// ReSharper disable CompareOfFloatsByEqualityOperator
 // ReSharper disable ArrangeStaticMemberQualifier
+// ReSharper disable PropertyCanBeMadeInitOnly.Local
+// ReSharper disable ObjectCreationAsStatement
 #pragma warning disable CA1806 // Unused new object
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
@@ -25,13 +27,13 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             public CaseProp<int>    CourtesyFrames { get; set; }
             public CaseProp<int>    Plus           { get; set; }
             
-            public override IList<object> KeyElements => new object[] 
-            { 
+            public override IList<object> KeyElements =>
+            [
                 Name, "~",
                 ByteCount, "byte", ("|", AudioLength, "s"), ("|", FrameCount, "f"), 
                 ("[", SamplingRate, "Hz"), Channels, ("x", Bits, "]"),
                 HeaderLength, ("{", CourtesyFrames, "f+"), Plus, "b+", "}"
-            };
+            ];
         }
 
         static CaseCollection<Case> Cases { get; } = new();
@@ -96,10 +98,10 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         
         static TestEntities CreateTestEntities(int init, int sizeOfBitDepthInit, [CallerMemberName] string name = null)
             // Change bit depth first, or it'll change the byte count.
-            => new TestEntities(x => x.NoLog().SizeOfBitDepth(sizeOfBitDepthInit).ByteCount(init).SamplingRate(HighPerfHz), name);
+            => new (x => x.NoLog().SizeOfBitDepth(sizeOfBitDepthInit).ByteCount(init).SamplingRate(HighPerfHz), name);
 
         static TestEntities CreateTestEntities(Case val, [CallerMemberName] string name = null) 
-            => new TestEntities(synth => 
+            => new (synth => 
             {
                 // Change primary properties before ByteCount, or they will change the byte count.
                 

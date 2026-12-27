@@ -205,7 +205,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Test Data Helpers
 
         private TestEntities CreateTestEntities(int? courtesyFrames = default, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().CourtesyFrames(courtesyFrames).SamplingRate(HighPerfHz), name);
+            => new (x => x.NoLog().CourtesyFrames(courtesyFrames).SamplingRate(HighPerfHz), name);
         
         // ncrunch: no coverage start
         

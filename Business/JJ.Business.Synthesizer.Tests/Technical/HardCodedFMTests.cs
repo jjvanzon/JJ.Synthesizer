@@ -1,4 +1,5 @@
 ﻿// ReSharper disable LocalizableElement
+// ReSharper disable ConvertToConstant.Local
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {

@@ -1,5 +1,6 @@
 ﻿// ReSharper disable UnusedVariable
 // ReSharper disable ExplicitCallerInfoArgument
+// ReSharper disable ConvertToConstant.Local
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {

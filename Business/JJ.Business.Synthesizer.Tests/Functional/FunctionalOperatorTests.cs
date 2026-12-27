@@ -1,6 +1,7 @@
 ﻿// ReSharper disable JoinDeclarationAndInitializer
 // ReSharper disable ExplicitCallerInfoArgument
 
+// ReSharper disable ConvertToConstant.Local
 namespace JJ.Business.Synthesizer.Tests.Functional
 {
     [TestClass]

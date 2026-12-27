@@ -1,4 +1,5 @@
-﻿namespace JJ.Business.Synthesizer.Tests.Helpers
+﻿// ReSharper disable UseObjectOrCollectionInitializer
+namespace JJ.Business.Synthesizer.Tests.Helpers
 {
     internal class SynthBoundEntities
     {
@@ -84,9 +85,9 @@
     internal class TapeEntities
     {
         public override string     ToString() => DebuggerDisplay(this);
-        public TapeBoundEntities   TapeBound   { get; set; } = new TapeBoundEntities();
-        public BuffBoundEntities   BuffBound   { get; set; } = new BuffBoundEntities();
-        public IndependentEntities Independent { get; set; } = new IndependentEntities(); // Independent after Taping
+        public TapeBoundEntities   TapeBound   { get; set; } = new();
+        public BuffBoundEntities   BuffBound   { get; set; } = new();
+        public IndependentEntities Independent { get; set; } = new(); // Independent after Taping
         public ImmutableEntities   Immutable   { get; set; } 
     }
     
@@ -95,7 +96,7 @@
         public const int HighPerfHz = 8;
         
         public override string ToString() => DebuggerDisplay(this);
-        public SynthBoundEntities  SynthBound { get; set; } = new SynthBoundEntities();
+        public SynthBoundEntities  SynthBound      { get; set; } = new();
         public IList<TapeEntities> ChannelEntities { get; private set; } // Tape-Bound
 
         public bool Disposed { get; private set; }
@@ -219,33 +220,24 @@
                 LeafCheckTimeOut       = DefaultLeafCheckTimeOut,
                 TimeOutAction          = DefaultTimeOutAction,
                 FileExtensionMaxLength = DefaultFileExtensionMaxLength,
-                // TODO: Remove outcommented
-                // Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
-                //LongTestCategory       = DefaultLongTestCategory,
                 NCrunch = new ConfigToolingElementAccessor
                 {
                     AudioPlayback           = DefaultToolingAudioPlayback,
                     ImpersonationMode       = DefaultToolingImpersonationMode,
                     SamplingRate            = DefaultNCrunchSamplingRate,
-                    // TODO: Remove outcommented
-                    // Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
-                    //SamplingRateLongRunning = DefaultNCrunchSamplingRateLongRunning
                 },
                 AzurePipelines = new ConfigToolingElementAccessor
                 {
                     AudioPlayback           = DefaultToolingAudioPlayback,
                     ImpersonationMode       = DefaultToolingImpersonationMode,
                     SamplingRate            = DefaultAzurePipelinesSamplingRate,
-                    // TODO: Remove outcommented
-                    // Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
-                    //SamplingRateLongRunning = DefaultAzurePipelinesSamplingRateLongRunning
                 }
             };
             
             return configSection;
         }
         
-        private static readonly object _lockAroundFileIOJustInCase = new object();
+        private static readonly Lock _lockAroundFileIOJustInCase = new();
         
         public void Record(bool withDisk = false)
         {

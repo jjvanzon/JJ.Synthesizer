@@ -465,12 +465,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Test Data Helpers
         
         private TestEntities CreateTestEntities((int frameSize, int? bits, int? channels) init, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().WithBits(init.bits).WithChannels(init.channels).SamplingRate(HighPerfHz), name);
+            => new (x => x.NoLog().WithBits(init.bits).WithChannels(init.channels).SamplingRate(HighPerfHz), name);
                  
-        private static readonly int [] _bitsValues = { 8, 16, 32 };
-        private static readonly int?[] _bitsValuesWithEmpty = { null, 0, 8, 16, 32 };
-        private static readonly int [] _channelsValues = { 1, 2 };
-        private static readonly int?[] _channelsValuesWithEmpty = { null, 0, 1, 2 };
+        private static readonly int [] _bitsValues              = [ 8, 16, 32 ];
+        private static readonly int?[] _bitsValuesWithEmpty     = [ null, 0, 8, 16, 32 ];
+        private static readonly int [] _channelsValues          = [ 1, 2 ];
+        private static readonly int?[] _channelsValuesWithEmpty = [ null, 0, 1, 2 ];
 
         // ncrunch: no coverage start
         
@@ -492,8 +492,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             => GetTestParameters(_bitsValuesWithEmpty, _channelsValuesWithEmpty);
         
         static IEnumerable<object[]> TestParameters 
-            => GetTestParameters(_bitsValues.Cast<int?>().ToArray(), _channelsValues.Cast<int?>().ToArray());
-
+            => GetTestParameters([ .. _bitsValues.Cast<int?>() ], [ .. _channelsValues.Cast<int?>() ]);
         
         static IEnumerable<object[]> GetTestParameters(int?[] bitsValues, int?[] channelsValues)
         {

@@ -2,6 +2,7 @@
 // ReSharper disable ConditionIsAlwaysTrueOrFalse
 // ReSharper disable ConvertToConstant.Local
 // ReSharper disable RedundantArgumentDefaultValue
+// ReSharper disable InvocationIsCultureSensitive
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {
@@ -215,8 +216,8 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             {
                 LogTitleStrong("Get Mono Values from Sample Reloaded Old"); double[] actualValuesMonoOld;
                 {
-                    actualValuesMonoOld = new[]
-                    {
+                    actualValuesMonoOld =
+                    [
                         Calculate(reloadedSampleNodeOld, time: 0.0 / 8.0 / freq.Value),
                         Calculate(reloadedSampleNodeOld, time: 1.0 / 8.0 / freq.Value),
                         Calculate(reloadedSampleNodeOld, time: 2.0 / 8.0 / freq.Value),
@@ -226,14 +227,14 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         Calculate(reloadedSampleNodeOld, time: 6.0 / 8.0 / freq.Value),
                         Calculate(reloadedSampleNodeOld, time: 7.0 / 8.0 / freq.Value),
                         Calculate(reloadedSampleNodeOld, time: 8.0 / 8.0 / freq.Value)
-                    };
+                    ];
                     Log("Done");
                 }
                 
                 LogTitleStrong("Get Mono Values from Sample Reloaded New"); double[] actualValuesMonoNew;
                 {
-                    actualValuesMonoNew = new[]
-                    {
+                    actualValuesMonoNew =
+                    [
                         Calculate(reloadedSampleNodeChan0New, time: 0.0 / 8.0 / freq.Value),
                         Calculate(reloadedSampleNodeChan0New, time: 1.0 / 8.0 / freq.Value),
                         Calculate(reloadedSampleNodeChan0New, time: 2.0 / 8.0 / freq.Value),
@@ -243,15 +244,15 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         Calculate(reloadedSampleNodeChan0New, time: 6.0 / 8.0 / freq.Value),
                         Calculate(reloadedSampleNodeChan0New, time: 7.0 / 8.0 / freq.Value),
                         Calculate(reloadedSampleNodeChan0New, time: 8.0 / 8.0 / freq.Value)
-                    };
+                    ];
                     
                     Log("Done");
                 }
                 
                 LogTitleStrong("Values"); double[] expectedValuesMono; double valueTolerance;
                 {
-                    expectedValuesMono = new[]
-                    {
+                    expectedValuesMono =
+                    [
                         VOLUME *       0.0,
                         VOLUME *  Sqrt(.5),
                         VOLUME *       1.0,
@@ -261,8 +262,8 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         VOLUME *      -1.0,
                         VOLUME * -Sqrt(.5),
                         VOLUME *       0.0
-                    };
-                    expectedValuesMono = expectedValuesMono.Select(RoundValue).ToArray();
+                    ];
+                    expectedValuesMono = [ .. expectedValuesMono.Select(RoundValue) ];
 
                     valueTolerance = GetValueTolerance(aligned, interpolation, bits);
                     double valueToleranceRequiredOld = expectedValuesMono.Zip(actualValuesMonoOld, (x,y) => Abs(x - y)).Max();
@@ -310,8 +311,8 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             {
                 LogTitleStrong("Get Values from Reloaded Sample Old"); double[] actualLeftValuesOld, actualRightValuesOld;
                 {
-                    actualLeftValuesOld = new []
-                    {
+                    actualLeftValuesOld =
+                    [
                         reloadedSampleNodeOld.Calculate(time: 0.0 / 8.0 / freq.Value, channel: 0),
                         reloadedSampleNodeOld.Calculate(time: 1.0 / 8.0 / freq.Value, channel: 0),
                         reloadedSampleNodeOld.Calculate(time: 2.0 / 8.0 / freq.Value, channel: 0),
@@ -321,10 +322,10 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         reloadedSampleNodeOld.Calculate(time: 6.0 / 8.0 / freq.Value, channel: 0),
                         reloadedSampleNodeOld.Calculate(time: 7.0 / 8.0 / freq.Value, channel: 0),
                         reloadedSampleNodeOld.Calculate(time: 8.0 / 8.0 / freq.Value, channel: 0)
-                    };
+                    ];
 
-                    actualRightValuesOld = new []
-                    {
+                    actualRightValuesOld =
+                    [
                         reloadedSampleNodeOld.Calculate(time: 0.0 / 8.0 / freq.Value, channel: 1),
                         reloadedSampleNodeOld.Calculate(time: 1.0 / 8.0 / freq.Value, channel: 1),
                         reloadedSampleNodeOld.Calculate(time: 2.0 / 8.0 / freq.Value, channel: 1),
@@ -334,15 +335,15 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         reloadedSampleNodeOld.Calculate(time: 6.0 / 8.0 / freq.Value, channel: 1),
                         reloadedSampleNodeOld.Calculate(time: 7.0 / 8.0 / freq.Value, channel: 1),
                         reloadedSampleNodeOld.Calculate(time: 8.0 / 8.0 / freq.Value, channel: 1)
-                    };
+                    ];
                     
                     Log("Done");
                 }
                 
                 LogTitleStrong("Get Values from Reloaded Sample New"); double[] actualLeftValuesNew, actualRightValuesNew;
                 {
-                    actualLeftValuesNew = new []
-                    {
+                    actualLeftValuesNew =
+                    [
                         reloadedSampleNodeChan0New.Calculate(time: 0.0 / 8.0 / freq.Value, channel: 0),
                         reloadedSampleNodeChan0New.Calculate(time: 1.0 / 8.0 / freq.Value, channel: 0),
                         reloadedSampleNodeChan0New.Calculate(time: 2.0 / 8.0 / freq.Value, channel: 0),
@@ -352,10 +353,10 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         reloadedSampleNodeChan0New.Calculate(time: 6.0 / 8.0 / freq.Value, channel: 0),
                         reloadedSampleNodeChan0New.Calculate(time: 7.0 / 8.0 / freq.Value, channel: 0),
                         reloadedSampleNodeChan0New.Calculate(time: 8.0 / 8.0 / freq.Value, channel: 0)
-                    };
+                    ];
 
-                    actualRightValuesNew = new []
-                    {
+                    actualRightValuesNew =
+                    [
                         reloadedSampleNodeChan1New.Calculate(time: 0.0 / 8.0 / freq.Value, channel: 1),
                         reloadedSampleNodeChan1New.Calculate(time: 1.0 / 8.0 / freq.Value, channel: 1),
                         reloadedSampleNodeChan1New.Calculate(time: 2.0 / 8.0 / freq.Value, channel: 1),
@@ -365,15 +366,15 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         reloadedSampleNodeChan1New.Calculate(time: 6.0 / 8.0 / freq.Value, channel: 1),
                         reloadedSampleNodeChan1New.Calculate(time: 7.0 / 8.0 / freq.Value, channel: 1),
                         reloadedSampleNodeChan1New.Calculate(time: 8.0 / 8.0 / freq.Value, channel: 1)
-                    };
+                    ];
 
                     Log("Done");
                 }
                 
                 LogTitleStrong("Value Info"); double[] expectedLeftValues, expectedRightValues; double valueTolerance;
                 {
-                    expectedLeftValues = new []
-                    {
+                    expectedLeftValues =
+                    [
                         VOLUME * 0.75 *       0.0,
                         VOLUME * 0.75 *  Sqrt(.5),
                         VOLUME * 0.75 *       1.0,
@@ -383,11 +384,11 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         VOLUME * 0.75 *      -1.0,
                         VOLUME * 0.75 * -Sqrt(.5),
                         VOLUME * 0.75 *       0.0
-                    };
-                    expectedLeftValues = expectedLeftValues.Select(RoundValue).ToArray();
+                    ];
+                    expectedLeftValues = [ .. expectedLeftValues.Select(RoundValue) ];
 
-                    expectedRightValues = new []
-                    {
+                    expectedRightValues =
+                    [
                         VOLUME * 0.25 *       0.0,
                         VOLUME * 0.25 *  Sqrt(.5),
                         VOLUME * 0.25 *       1.0,
@@ -397,8 +398,8 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                         VOLUME * 0.25 *      -1.0,
                         VOLUME * 0.25 * -Sqrt(.5),
                         VOLUME * 0.25 *       0.0
-                    };
-                    expectedRightValues = expectedRightValues.Select(RoundValue).ToArray();
+                    ];
+                    expectedRightValues = [ .. expectedRightValues.Select(RoundValue) ];
                 
                     // Value Tolerance
                     valueTolerance = GetValueTolerance(aligned, interpolation, bits);
@@ -528,10 +529,6 @@ namespace JJ.Business.Synthesizer.Tests.Technical
                 
                 (string expectedStart, int number, string expectedEnd) =
                     GetNumberedFilePathParts(filePathExpectation, "", "");
-                
-                // Tame ReSharper
-                expectedStart = expectedStart;
-                number = number;
                 
                 var values = new 
                 { 
@@ -757,6 +754,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
 
         private string FormatValue(double value)
         {
+            // ReSharper disable once LocalVariableHidesMember
             // Length "-0.1234" = sign + 0 + . + decimals 
             const int length    = 1 + 1 + 1 + DECIMALS; 
             double    rounded   = Round(value, DECIMALS, AwayFromZero);

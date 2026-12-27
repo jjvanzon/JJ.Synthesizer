@@ -1,5 +1,7 @@
 ﻿// ReSharper disable FieldCanBeMadeReadOnly.Local
 // ReSharper disable ExplicitCallerInfoArgument
+// ReSharper disable ConvertToConstant.Local
+#pragma warning disable IDE0044 // Make field readonly
 
 namespace JJ.Business.Synthesizer.Tests.Functional
 {
@@ -637,18 +639,18 @@ namespace JJ.Business.Synthesizer.Tests.Functional
 
         (double time, FlowNode freq1, FlowNode freq2, FlowNode freq3)[] _chordFreqs;
 
-        (double time, FlowNode freq1, FlowNode freq2, FlowNode freq3)[] CreateChordFreqs() => new[]
-        {
-            (0.0, E4, A4, C5),
-            (1.0, F4, A4, C5),
-            (2.0, E4, G4, C5),
-            (3.0, D4, G4, B4),
-            (4.0, D4, F4, A4),
-            (5.0, F4, A4, D5),
-            (6.0, E4, A4, C5),
-            (7.0, E4, A5, E5),
-            (8.0, E4, A5, E5)
-        };
+        (double time, FlowNode freq1, FlowNode freq2, FlowNode freq3)[] CreateChordFreqs() =>
+        [
+            ( 0.0, E4, A4, C5 ),
+            ( 1.0, F4, A4, C5 ),
+            ( 2.0, E4, G4, C5 ),
+            ( 3.0, D4, G4, B4 ),
+            ( 4.0, D4, F4, A4 ),
+            ( 5.0, F4, A4, D5 ),
+            ( 6.0, E4, A4, C5 ),
+            ( 7.0, E4, A5, E5 ),
+            ( 8.0, E4, A5, E5 )
+        ];
 
         FlowNode ChordPitchCurve1 => Curve(
             _chordFreqs.Select(x => new NodeInfo(x.time,

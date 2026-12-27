@@ -587,7 +587,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
          // Test Data Helpers
 
         private TestEntities CreateTestEntities((double maxAmplitude, int? bits) init, [CallerMemberName] string name = null)
-            => new TestEntities(x => x.NoLog().Bits(init.bits).SamplingRate(HighPerfHz), name);
+            => new (x => x.NoLog().Bits(init.bits).SamplingRate(HighPerfHz), name);
         
         // ncrunch: no coverage start
         

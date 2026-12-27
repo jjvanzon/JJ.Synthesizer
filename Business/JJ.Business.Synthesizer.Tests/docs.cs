@@ -12,18 +12,18 @@ namespace JJ.Business.Synthesizer.Tests.docs;
 /// <summary>
 /// Allows implicit conversion from CaseProp to int:
 /// </summary>
-public struct _areequalint { }
+public struct _areequalint;
             
 /// <summary>
 /// Copied from newer JJ.Framework version.
 /// </summary>
-public struct _copiedfromframework { }
+public struct _copiedfromframework;
             
 /// <summary>
 /// Beating audible further along the sound.
 /// Mod speed much below sound freq, changes sound freq drastically * [0.5, 1.5]
 /// </summary>
-public struct _createfmnoisebeating { }
+public struct _createfmnoisebeating;
         
 /// <summary> Generates a detuned harmonic sound by altering the frequencies slightly. </summary>
 /// <param name="detuneRate">
@@ -31,7 +31,7 @@ public struct _createfmnoisebeating { }
 /// If not provided, a default value is used.
 /// </param>
 /// <inheritdoc cref="_default" />
-public struct _detune { }
+public struct _detune;
 
 /// <summary>
 /// A detuned note characterized by a rich and slightly eerie sound due to the detuned harmonics.
@@ -53,50 +53,50 @@ public struct _detune { }
 /// 2 gives the newer with a move even fade in and out.
 /// </param>
 /// <inheritdoc cref="_default" />
-public struct _detunica { }
+public struct _detunica;
 
 /// <summary>
 /// Applies an echo effect to the given sound.
 /// </summary>
 /// <param name="sound"> The original sound to which the echo effect will be applied. </param>
 /// <returns> A FlowNode representing the sound with the applied echo effect. </returns>
-public struct _echo { }
+public struct _echo;
 
 /// <summary>
 /// When harmonics thicken near the center, this curve can even out the volume over time.
 /// </summary>
-public struct _evenoutcurve { }
+public struct _evenoutcurve;
         
 /// <summary>
 /// High hard flute: mod speed above sound freq, changes sound freq * [-0.005, 0.005] (erroneously)
 /// </summary>
 /// <inheritdoc cref="_default" />
-public struct _flute1 { }
+public struct _flute1;
 
 /// <summary> Yet another flute: mod speed above sound freq, changes sound freq * 1 +/- 0.005 </summary>
 /// <inheritdoc cref="_default" />
-public struct _flute2 { }
+public struct _flute2;
 
 /// <summary> Yet another flute: mod speed above sound freq, changes sound freq * 1 +/- 0.005 </summary>
 /// <inheritdoc cref="_default" />
-public struct _flute3 { }
+public struct _flute3;
 
 /// <summary> Modulated hard flute: mod speed below sound freq, changes sound freq * [-0.005, 0.005] (erroneously) </summary>
 /// <inheritdoc cref="_default" />
-public struct _flute4 { }
+public struct _flute4;
 
 /// <summary> FM with (faulty) multiplication around 0. </summary>
 /// <inheritdoc cref="_default" />
-public struct _fmaround0 { }
+public struct _fmaround0;
 
 /// <summary> FM with multiplication around 1. </summary>
 /// <inheritdoc cref="_default" />
-public struct _fmaroundfreq { }
+public struct _fmaroundfreq;
             
 /// <summary> FM sound synthesis modulating with addition. Modulates sound freq to +/- a number of Hz. </summary>
 /// <param name="modDepth"> In Hz </param>
 /// <inheritdoc cref="_default" />
-public struct _fminhertz { }
+public struct _fminhertz;
 
 /// <summary>
 /// Tests various algorithms for FM sound synthesis, culminating in an atmospheric FM jingle.
@@ -107,7 +107,7 @@ public struct _fminhertz { }
 /// with more dynamic timbres that can be harder to control.
 /// </para>
 /// </summary>
-public struct _fmtests { }
+public struct _fmtests;
         
 /// <summary>
 /// Sounds like Horn.
@@ -117,27 +117,27 @@ public struct _fmtests { }
 /// </summary>
 /// <param name="freq"> The base frequency of the sound in Hz (default A2/110Hz). </param>
 /// <inheritdoc cref="_default" />
-public struct _horn { }
+public struct _horn;
         
 /// <summary>
 /// An airy sound with harmonics, a high-pitch sample for attack,
 /// separate curves for each partial, triggers a wav header auto-detect.
 /// </summary>
 /// <inheritdoc cref="_default" />
-public struct _metallophone { }
+public struct _metallophone;
 
 /// <summary>
 /// A curve that can be applied to the modulator depth to tame the modulation.
 /// In this version of FM synthesis, the modulation depth accumulates over time without such taming.
 /// This is because of a lack of time tracking in the oscillators in this version.
 /// </summary>
-public struct _modtamingcurve { }
+public struct _modtamingcurve;
         
 /// <summary>
 /// Loads a sample, skip some old header's bytes, maximize volume and tune to 440Hz.
 /// Returns the initialized Sample if already loaded.
 /// </summary>
-public struct _mysample { }
+public struct _mysample;
 
 /// <summary>
 /// <strong> "NullyLen Lullaby" </strong> <br/>
@@ -146,37 +146,37 @@ public struct _mysample { }
 /// or explicit specification in the note commands.
 /// Ends with a soothing lullaby to help this big baby calm down after all the bleeps.
 /// </summary>
-public struct _notelengthfallbacktests { }
+public struct _notelengthfallbacktests;
         
 /// <summary> Mod speed way below sound freq, changes sound freq * 1 ± 0.005 </summary>
 /// <param name="freq"> The base frequency of the sound in Hz (default A1/55Hz). </param>
 /// <inheritdoc cref="_default" />
-public struct _ripplebass { }
+public struct _ripplebass;
 
 /// <summary> Mod speed below sound freq, changes sound freq ±10Hz </summary>
 /// <param name="freq"> The base frequency of the sound in Hz (default A3/220Hz). </param>
 /// <inheritdoc cref="_default" />
-public struct _ripplenotesharpmetallic { }
+public struct _ripplenotesharpmetallic;
 
 /// <summary> Mod speed way below sound freq, changes sound freq * 1 ± 0.005 </summary>
 /// <inheritdoc cref="_default" />
-public struct _ripplesoundclean { }
+public struct _ripplesoundclean;
 
 /// <summary> Mod speed way below sound freq, changes sound freq * 1 ± 0.05 </summary>
 /// <inheritdoc cref="_default" />
-public struct _ripplesoundcooldouble { }
+public struct _ripplesoundcooldouble;
             
 /// <summary> Mod speed way below sound freq, changes sound freq * 1 ± 0.02 </summary>
 /// <param name="duration"> The audioLength of the sound in seconds (default is 2.5). </param>
 /// <inheritdoc cref="_default" />
-public struct _ripplesoundfantasyeffect { }
+public struct _ripplesoundfantasyeffect;
         
 /// <summary>
 /// Generates a mild sawtooth-like waveform by combining multiple sine waves with different frequencies.
 /// </summary>
 /// <returns> A FlowNode representing the semi-sawtooth waveform. </returns>
 /// <inheritdoc cref="_default" />
-public struct _semisaw { }
+public struct _semisaw;
 
 /// <summary>
 /// Changing a property like Channels without re-recording desynchronizes it from
@@ -185,30 +185,30 @@ public struct _semisaw { }
 /// In such cases, use this <c>Simple</c> variation instead of the <c>Complete</c> version
 /// to validate a single tape without channel tapes.
 /// </summary>
-public struct _singletapeassertion { }
+public struct _singletapeassertion;
             
 /// <summary> Shapes a ripple effect sound giving it a volume envelope and a delay, volume and audioLength. </summary>
 /// <param name="duration"> The audioLength of the sound in seconds (default is 2.5). </param>
 /// <param name="fmSignal"> A ripple sound to be shaped </param>
 /// <inheritdoc cref="_default" />
-public struct _shaperipplesound { }
+public struct _shaperipplesound;
 
         
 /// <summary>
 /// Tests if members can be called without a <c>this.</c> qualifier.
 /// </summary>
-public struct _synthwishesderived { }
+public struct _synthwishesderived;
         
 /// <summary>
 /// Testing extension methods in <see cref="JJ.Business.Synthesizer.Wishes.Obsolete.Obsolete_AudioFileExtensionWishes" />
 /// that didn't get any coverage elsewhere.
 /// </summary>
-public struct _testattributewishesold { }
+public struct _testattributewishesold;
 
 /// <summary>
 /// Aims to test rare exception for code coverage.
 /// </summary>
-public struct _throwtests { }
+public struct _throwtests;
         
 /// <summary>
 /// Sounds like Trombone at beginning.
@@ -219,7 +219,7 @@ public struct _throwtests { }
 /// <param name="freq"> The base frequency of the sound in Hz (default A1/55Hz). </param>
 /// <param name="durationFactor"> Duration varies with pitch, but can be multiplied by this factor (default is 1). </param>
 /// <inheritdoc cref="_default" />
-public struct _trombone { }
+public struct _trombone;
 
 /// <summary>
 /// Applies a jitter effect to notes, with adjustable depths.
@@ -231,4 +231,4 @@ public struct _trombone { }
 /// <param name="depthAdjust1"> The first depth adjustment for the jitter effect. Defaults to 0.005 if not provided. </param>
 /// <param name="depthAdjust2"> The second depth adjustment for the jitter effect. Defaults to 0.250 if not provided. </param>
 /// <inheritdoc cref="_default" />
-public struct _vibraphase { }
+public struct _vibraphase;

@@ -1,6 +1,8 @@
 // ReSharper disable ParameterHidesMember
 // ReSharper disable ExplicitCallerInfoArgument
 // ReSharper disable FieldCanBeMadeReadOnly.Local
+// ReSharper disable ConvertToConstant.Local
+#pragma warning disable IDE0044 // Make field readonly
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {
@@ -24,7 +26,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
         [TestMethod] public void Tape_Sines_Test() => Run(Tape_Sines);
         void Tape_Sines()
         {
-            var freq = E4.VibratoFreq();;
+            var freq = E4.VibratoFreq();
 
             var added = Add
             (

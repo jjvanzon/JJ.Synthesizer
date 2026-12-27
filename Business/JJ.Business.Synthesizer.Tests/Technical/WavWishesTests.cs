@@ -1,5 +1,7 @@
-﻿// ReSharper disable ArrangeStaticMemberQualifier
-// ReSharper disable RedundantEmptyObjectOrCollectionInitializer
+﻿// ReSharper disable RedundantEmptyObjectOrCollectionInitializer
+// ReSharper disable AccessToModifiedClosure
+// ReSharper disable AccessToDisposedClosure
+#pragma warning disable IDE0063 // Using without nesting preferred
 
 namespace JJ.Business.Synthesizer.Tests.Technical
 {
@@ -21,7 +23,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             public CaseProp<int> FrameCount     { get; set; }
         }
         
-        static CaseCollection<Case> Cases { get; } = new CaseCollection<Case> 
+        static CaseCollection<Case> Cases { get; } = new()
         
             { AllowDuplicates = true };
         
@@ -61,7 +63,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             new Case { CourtesyFrames = { To =     4 } }
         );
 
-        static Case DefaultsCase { get; } = new Case
+        static Case DefaultsCase { get; } = new()
         {
             SamplingRate   = 48000,
             Bits           = 32,
@@ -70,7 +72,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             FrameCount     = 48000+4
         };
                 
-        static Case NonDefaultCase { get; } = new Case
+        static Case NonDefaultCase { get; } = new()
         {
             SamplingRate   = 44100,
             Bits           = 16,
@@ -79,7 +81,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             FrameCount     = 100
         };
         
-        static Case EdgeCase { get; } = new Case
+        static Case EdgeCase { get; } = new()
         {
             SamplingRate   = 48000,
             Bits           = 32,
@@ -1724,6 +1726,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             }
                 
             // By Design: Mocked ConfigSection has default settings.
+            // ReSharper disable once PossibleNullReferenceException
             TestSetter(() => { AreEqual(configSection,    configSection.WriteWavHeader(bin.DestFilePath )); AssertEntity(bin.DestFilePath, DefaultsCase); });
             TestSetter(() => { AreEqual(configSection,    configSection.WriteWavHeader(bin.DestBytes    )); AssertEntity(bin.DestBytes,    DefaultsCase); });
             TestSetter(() => { AreEqual(configSection,    configSection.WriteWavHeader(bin.DestStream   )); AssertEntity(bin.DestStream,   DefaultsCase); });

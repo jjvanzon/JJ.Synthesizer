@@ -1,5 +1,6 @@
 ﻿// ReSharper disable ArrangeStaticMemberQualifier
 // ReSharper disable UnusedMember.Local
+#pragma warning disable IDE0004 // Redundant cast
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -158,7 +159,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         [TestMethod]
         public void Default_CourtesyBytes()
         {
-            int expected = DefaultCourtesyFrames * DefaultBits / 8 * DefaultChannels;
+            const int expected = DefaultCourtesyFrames * DefaultBits / 8 * DefaultChannels;
             AreEqual(expected, DefaultCourtesyBytes);
         }
 
@@ -372,7 +373,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Test Data Helpers
 
         private static TestEntities CreateTestEntities((int courtesyBytes, int? courtesyFrames, int? bits, int? channels) init = default, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().CourtesyFrames(init.courtesyFrames).Bits(init.bits).Channels(init.channels).SamplingRate(HighPerfHz), name);
+            => new (x => x.NoLog().CourtesyFrames(init.courtesyFrames).Bits(init.bits).Channels(init.channels).SamplingRate(HighPerfHz), name);
 
         // ncrunch: no coverage start
         
@@ -412,7 +413,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             GetParameters(_3Frames, 32, StereoChannels, _3Frames,  8, StereoChannels), // 8-bit
         };
         
-        static IEnumerable<object> ParameterSetSmallWithEmpties => new[]
+        static IEnumerable<object> ParameterSetSmallWithEmpties => new object[][]
         {
             GetParameters(_3Frames , 32 , StereoChannels , _2Frames ,   32 , StereoChannels ), // Change frames
             GetParameters(_3Frames , 32 , StereoChannels , _3Frames ,   16 , StereoChannels ), // Change bits
@@ -431,29 +432,26 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         static object[] GetParameters(
             int? frames1, int? bits1, int? channels1, 
             int? frames2, int? bits2, int? channels2)
-            => new object[]
-            {
+            =>
+            [
                 Descriptor(frames1, bits1, channels1, frames2, bits2, channels2),
                 GetExpectedCourtesyBytes(frames1, bits1, channels1), 
                 frames1, bits1, channels1,
                 GetExpectedCourtesyBytes(frames2, bits2, channels2), 
                 frames2, bits2, channels2
-            };
+            ];
         
-        static object[] GetParameters(int? frames, int? bits, int? channels)
-        {
-            return new object[]
-            {
-                Descriptor(frames, bits, channels),
-                GetExpectedCourtesyBytes(frames, bits, channels),
-                frames, bits, channels
-            };
-        }
-        
+        static object[] GetParameters(int? frames, int? bits, int? channels) =>
+        [
+            Descriptor(frames, bits, channels),
+            GetExpectedCourtesyBytes(frames, bits, channels),
+            frames, bits, channels
+        ];
+
         static int GetExpectedCourtesyBytes(int? courtesyFrames, int? bits, int? channels)
         {
             // Immutable. Get-only.
-            var x = CreateTestEntities(default);
+            var x = CreateTestEntities();
             var configSection = x.SynthBound.ConfigSection;
 
             int? courtesyFramesSetting = configSection.CourtesyFrames;
@@ -482,14 +480,14 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         const int _3Frames = 3;
         const int _4Frames = 4;
         
-        static readonly int?[]         _channelsValues          = { 1, 2 };
-        static readonly int?[]         _channelsValuesWithEmpty = { 1, 2, 0, null };
-        static readonly int?[]         _bitsValues              = { 8, 16, 32 };
-        static readonly int?[]         _bitsValuesWithEmpty     = { 8, 16, 32, 0, null };
-        static readonly int?[]         _framesValues            = { 3, 4, 8 };
-        static readonly int?[]         _framesValuesWithEmpty   = { 3, 4, 8, null };
-        static readonly int?[]         _bytesValues             = { 8, 12, 16, 20, 24, 28, 32 };
-        static readonly (int?, int?)[] _bitsChannelsCombos      = { (8, 1), (16, 2), (32, 1), (32, 2) };
+        static readonly int?[]         _channelsValues          = [ 1, 2 ];
+        static readonly int?[]         _channelsValuesWithEmpty = [ 1, 2, 0, null ];
+        static readonly int?[]         _bitsValues              = [ 8, 16, 32 ];
+        static readonly int?[]         _bitsValuesWithEmpty     = [ 8, 16, 32, 0, null ];
+        static readonly int?[]         _framesValues            = [ 3, 4, 8 ];
+        static readonly int?[]         _framesValuesWithEmpty   = [ 3, 4, 8, null ];
+        static readonly int?[]         _bytesValues             = [ 8, 12, 16, 20, 24, 28, 32 ];
+        static readonly (int?, int?)[] _bitsChannelsCombos      = [ (8, 1), (16, 2), (32, 1), (32, 2) ];
 
         // ncrunch: no coverage end
     } 

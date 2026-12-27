@@ -1,4 +1,7 @@
-﻿namespace JJ.Business.Synthesizer.Tests.Technical
+﻿// ReSharper disable RedundantArgumentDefaultValue
+#pragma warning disable IDE0001 // Redundant namespace qualifier
+
+namespace JJ.Business.Synthesizer.Tests.Technical
 {
     [TestClass]
     [TestCategory("Technical")]

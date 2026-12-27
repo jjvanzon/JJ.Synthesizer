@@ -478,14 +478,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-                
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, value);
@@ -497,57 +495,55 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
                 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.Bits     (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.WithBits (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.AsBits   (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetBits  (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, Bits    (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, WithBits(x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, AsBits  (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SetBits (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.Bits    (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.WithBits(x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.AsBits  (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SetBits (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, x.Independent.Sample.With8Bit (x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, x.Independent.Sample.With16Bit(x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, x.Independent.Sample.With32Bit(x.SynthBound.Context)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, x.Independent.Sample.As8Bit   (x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, x.Independent.Sample.As16Bit  (x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, x.Independent.Sample.As32Bit  (x.SynthBound.Context)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, x.Independent.Sample.Set8Bit  (x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, x.Independent.Sample.Set16Bit (x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, x.Independent.Sample.Set32Bit (x.SynthBound.Context)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, With8Bit (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, With16Bit(x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, With32Bit(x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, As8Bit   (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, As16Bit  (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, As32Bit  (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, Set8Bit  (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, Set16Bit (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, Set32Bit (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, ConfigWishes.With8Bit (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, ConfigWishes.With16Bit(x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, ConfigWishes.With32Bit(x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, ConfigWishes.As8Bit   (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, ConfigWishes.As16Bit  (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, ConfigWishes.As32Bit  (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.Sample, ConfigWishes.Set8Bit  (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 16) AreEqual(x.Independent.Sample, ConfigWishes.Set16Bit (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == 32) AreEqual(x.Independent.Sample, ConfigWishes.Set32Bit (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.Bits     (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.WithBits (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.AsBits   (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetBits  (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, Bits    (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, WithBits(x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, AsBits  (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SetBits (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.Bits    (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.WithBits(x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.AsBits  (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SetBits (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, x.Independent.Sample.With8Bit (x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, x.Independent.Sample.With16Bit(x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, x.Independent.Sample.With32Bit(x.SynthBound.Context)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, x.Independent.Sample.As8Bit   (x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, x.Independent.Sample.As16Bit  (x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, x.Independent.Sample.As32Bit  (x.SynthBound.Context)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, x.Independent.Sample.Set8Bit  (x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, x.Independent.Sample.Set16Bit (x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, x.Independent.Sample.Set32Bit (x.SynthBound.Context)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, With8Bit (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, With16Bit(x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, With32Bit(x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, As8Bit   (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, As16Bit  (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, As32Bit  (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, Set8Bit  (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, Set16Bit (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, Set32Bit (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, ConfigWishes.With8Bit (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, ConfigWishes.With16Bit(x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, ConfigWishes.With32Bit(x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, ConfigWishes.As8Bit   (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, ConfigWishes.As16Bit  (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, ConfigWishes.As32Bit  (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.Sample, ConfigWishes.Set8Bit  (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 16) AreEqual(x.Independent.Sample, ConfigWishes.Set16Bit (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == 32) AreEqual(x.Independent.Sample, ConfigWishes.Set32Bit (x.Independent.Sample, x.SynthBound.Context)); });
             }
             
             // AudioInfoWish
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, init);
@@ -559,58 +555,56 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
                 
-                AssertProp(() =>                                       x.Independent.AudioInfoWish.Bits   = value);
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Bits    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithBits(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.AsBits  (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetBits (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, Bits    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, WithBits(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, AsBits  (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SetBits (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Bits    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithBits(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.AsBits  (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetBits (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.With8Bit ());
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.With16Bit());
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.With32Bit()); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.As8Bit   ());
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.As16Bit  ());
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.As32Bit  ()); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Set8Bit  ());
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Set16Bit ());
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Set32Bit ()); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, With8Bit (x.Independent.AudioInfoWish));
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, With16Bit(x.Independent.AudioInfoWish));
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, With32Bit(x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, As8Bit   (x.Independent.AudioInfoWish));
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, As16Bit  (x.Independent.AudioInfoWish));
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, As32Bit  (x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, Set8Bit  (x.Independent.AudioInfoWish));
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, Set16Bit (x.Independent.AudioInfoWish));
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, Set32Bit (x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.With8Bit (x.Independent.AudioInfoWish));
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.With16Bit(x.Independent.AudioInfoWish));
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.With32Bit(x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.As8Bit   (x.Independent.AudioInfoWish));
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.As16Bit  (x.Independent.AudioInfoWish));
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.As32Bit  (x.Independent.AudioInfoWish)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Set8Bit  (x.Independent.AudioInfoWish));
-                                   if (value == 16) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Set16Bit (x.Independent.AudioInfoWish));
-                                   if (value == 32) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Set32Bit (x.Independent.AudioInfoWish)); });
+                AssertProp(x =>                                       x.Independent.AudioInfoWish.Bits   = value);
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Bits    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithBits(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.AsBits  (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetBits (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, Bits    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, WithBits(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, AsBits  (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SetBits (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Bits    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithBits(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.AsBits  (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetBits (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.With8Bit ());
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.With16Bit());
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.With32Bit()); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.As8Bit   ());
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.As16Bit  ());
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.As32Bit  ()); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Set8Bit  ());
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Set16Bit ());
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Set32Bit ()); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, With8Bit (x.Independent.AudioInfoWish));
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, With16Bit(x.Independent.AudioInfoWish));
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, With32Bit(x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, As8Bit   (x.Independent.AudioInfoWish));
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, As16Bit  (x.Independent.AudioInfoWish));
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, As32Bit  (x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, Set8Bit  (x.Independent.AudioInfoWish));
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, Set16Bit (x.Independent.AudioInfoWish));
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, Set32Bit (x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.With8Bit (x.Independent.AudioInfoWish));
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.With16Bit(x.Independent.AudioInfoWish));
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.With32Bit(x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.As8Bit   (x.Independent.AudioInfoWish));
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.As16Bit  (x.Independent.AudioInfoWish));
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.As32Bit  (x.Independent.AudioInfoWish)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Set8Bit  (x.Independent.AudioInfoWish));
+                                  if (value == 16) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Set16Bit (x.Independent.AudioInfoWish));
+                                  if (value == 32) AreEqual(x.Independent.AudioInfoWish, ConfigWishes.Set32Bit (x.Independent.AudioInfoWish)); });
             }
                         
             // AudioFileInfo
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, init);
@@ -623,45 +617,45 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                 }
                 
 
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Bits    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithBits(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.AsBits  (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetBits (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, Bits    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, WithBits(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, AsBits  (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, SetBits (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Bits    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithBits(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.AsBits  (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetBits (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.With8Bit ());
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.With16Bit());
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.With32Bit()); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.As8Bit   ());
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.As16Bit  ());
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.As32Bit  ()); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Set8Bit  ());
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Set16Bit ());
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Set32Bit ()); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, With8Bit (x.Independent.AudioFileInfo));
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, With16Bit(x.Independent.AudioFileInfo));
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, With32Bit(x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, As8Bit   (x.Independent.AudioFileInfo));
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, As16Bit  (x.Independent.AudioFileInfo));
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, As32Bit  (x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, Set8Bit  (x.Independent.AudioFileInfo));
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, Set16Bit (x.Independent.AudioFileInfo));
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, Set32Bit (x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.With8Bit (x.Independent.AudioFileInfo));
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.With16Bit(x.Independent.AudioFileInfo));
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.With32Bit(x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.As8Bit   (x.Independent.AudioFileInfo));
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.As16Bit  (x.Independent.AudioFileInfo));
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.As32Bit  (x.Independent.AudioFileInfo)); });
-                AssertProp(() => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Set8Bit  (x.Independent.AudioFileInfo));
-                                   if (value == 16) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Set16Bit (x.Independent.AudioFileInfo));
-                                   if (value == 32) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Set32Bit (x.Independent.AudioFileInfo)); });
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Bits    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithBits(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.AsBits  (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetBits (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, Bits    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, WithBits(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, AsBits  (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, SetBits (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Bits    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithBits(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.AsBits  (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetBits (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.With8Bit ());
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.With16Bit());
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.With32Bit()); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.As8Bit   ());
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.As16Bit  ());
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.As32Bit  ()); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Set8Bit  ());
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Set16Bit ());
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Set32Bit ()); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, With8Bit (x.Independent.AudioFileInfo));
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, With16Bit(x.Independent.AudioFileInfo));
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, With32Bit(x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, As8Bit   (x.Independent.AudioFileInfo));
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, As16Bit  (x.Independent.AudioFileInfo));
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, As32Bit  (x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, Set8Bit  (x.Independent.AudioFileInfo));
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, Set16Bit (x.Independent.AudioFileInfo));
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, Set32Bit (x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.With8Bit (x.Independent.AudioFileInfo));
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.With16Bit(x.Independent.AudioFileInfo));
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.With32Bit(x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.As8Bit   (x.Independent.AudioFileInfo));
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.As16Bit  (x.Independent.AudioFileInfo));
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.As32Bit  (x.Independent.AudioFileInfo)); });
+                AssertProp(x => { if (value ==  8) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Set8Bit  (x.Independent.AudioFileInfo));
+                                  if (value == 16) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Set16Bit (x.Independent.AudioFileInfo));
+                                  if (value == 32) AreEqual(x.Independent.AudioFileInfo, ConfigWishes.Set32Bit (x.Independent.AudioFileInfo)); });
             }
         }
         
@@ -851,9 +845,6 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // int / SizeOfBitDepth
 
-            // TODO
-
-            
             var sizeOfBitDepthList = new List<int>();
             {
                 void AssertProp(Func<int> setter)
@@ -951,6 +942,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
             wavHeaders         .ForEach(w => Assert_Immutable_Getters(w, value));
             sampleDataTypeEnums.ForEach(e => Assert_Immutable_Getters(e, value));
             sampleDataTypes    .ForEach(s => Assert_Immutable_Getters(s, value));
+            sizeOfBitDepthList .ForEach(s => Assert_Immutable_Getters(s, value));
             types              .ForEach(t => Assert_Immutable_Getters(t, value));
         }
 
@@ -1504,33 +1496,33 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Test Data Helpers
 
         private TestEntities CreateTestEntities(int? bits, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().Bits(bits).SamplingRate(HighPerfHz), name);
+            => new(x => x.NoLog().Bits(bits).SamplingRate(HighPerfHz), name);
                 
-        static object TestParametersInit => new[] // ncrunch: no coverage
-        { 
-            new object[] { null },
-            new object[] { 0 },
-            new object[] { 8 },
-            new object[] { 16 },
-            new object[] { 32 },
+        static object TestParametersInit => new object[][] // ncrunch: no coverage
+        {
+            [ null ],
+            [ 0    ],
+            [ 8    ],
+            [ 16   ],
+            [ 32   ],
         };
 
-        static object TestParameters => new[] // ncrunch: no coverage
+        static object TestParameters => new object[][] // ncrunch: no coverage
         {
-            new object[] { 32, 8 },
-            new object[] { 32, 16 },
-            new object[] { 16, 32 },
+            [ 32, 8  ],
+            [ 32, 16 ],
+            [ 16, 32 ]
         };
 
-        static object TestParametersWithEmpty => new[] // ncrunch: no coverage
+        static object TestParametersWithEmpty => new object[][] // ncrunch: no coverage
         {
-            new object[] { 32, 8 },
-            new object[] { 32, 16 },
-            new object[] { 16, 32 },
-            new object[] { 16, null },
-            new object[] { 16, 0 },
-            new object[] { null, 16 },
-            new object[] { 0, 16 },
+            [ 32,   8    ],
+            [ 32,   16   ],
+            [ 16,   32   ],
+            [ 16,   null ],
+            [ 16,   0    ],
+            [ null, 16   ],
+            [ 0,    16   ]
         };
     } 
 }

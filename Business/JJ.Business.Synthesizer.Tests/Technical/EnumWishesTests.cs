@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Tests.Technical
+﻿// ReSharper disable ConvertToConstant.Local
+
+namespace JJ.Business.Synthesizer.Tests.Technical
 {
     [TestClass]
     [TestCategory("Technical")]

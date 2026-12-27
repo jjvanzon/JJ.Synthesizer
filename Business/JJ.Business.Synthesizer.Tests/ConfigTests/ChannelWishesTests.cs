@@ -3981,7 +3981,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         object TransitionCasesWithNullies => TransitionCases.Concat(NullyCases);
         
         static readonly CaseStruct[] _cases =
-        {
+        [
             new ( init:(1,0) , val:(2,0) ),
             new ( init:(1,0) , val:(2,1) ),
             new ( init:(1,0) , val:(2,_) ),
@@ -3996,17 +3996,18 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             new ( init:(2,_) , val:(1,0) ),
             new ( init:(2,_) , val:(2,0) ),
-            new ( init:(2,_) , val:(2,1) ),
-        };
+            new ( init:(2,_) , val:(2,1) )
+        ];
 
-        static readonly CaseStruct[] _casesWithEmpties = _cases.Concat(new[]
-        {
+        static readonly CaseStruct[] _casesWithEmpties =
+        [
+            .. _cases,
             // Most vals should all coalesce to Mono: null / 0 / 1 channels => defaults to Mono => ignores the channel.
-            new CaseStruct( init: (2,1)          , val: ((_,_), (1,0)) ),
-            new CaseStruct( init: (2,0)          , val: ((0,_), (1,0)) ),
-            new CaseStruct( init: (2,_)          , val: ((1,1), (1,0)) ),
-            new CaseStruct( init: ((_,_), (1,0)) , val: (2,1)          )
-        }).ToArray();
+            new ( init: (2, 1)           , val: ((_, _), (1, 0)) ),
+            new ( init: (2, 0)           , val: ((0, _), (1, 0)) ),
+            new ( init: (2, _)           , val: ((1, 1), (1, 0)) ),
+            new ( init: ((_, _), (1, 0)) , val: (2, 1)           ),
+        ];
         
         static readonly Dictionary<string, CaseStruct> _caseDictionary = _casesWithEmpties.ToDictionary(x => x.Descriptor);
 

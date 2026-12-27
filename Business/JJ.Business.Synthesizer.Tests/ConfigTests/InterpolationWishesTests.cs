@@ -1,5 +1,5 @@
 ﻿// ReSharper disable ArrangeStaticMemberQualifier
-#pragma warning disable CS0611 
+#pragma warning disable IDE0004 // Redundant cast
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -358,14 +358,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, value);
@@ -375,42 +373,42 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.Interpolation    (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.WithInterpolation(value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.AsInterpolation  (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetInterpolation (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, Interpolation    (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, WithInterpolation(x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, AsInterpolation  (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SetInterpolation (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.Interpolation    (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.WithInterpolation(x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.AsInterpolation  (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SetInterpolation (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, x.Independent.Sample.Blocky    (x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, x.Independent.Sample.Linear    (x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, x.Independent.Sample.WithBlocky(x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, x.Independent.Sample.WithLinear(x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, x.Independent.Sample.AsBlocky  (x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, x.Independent.Sample.AsLinear  (x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, x.Independent.Sample.SetBlocky (x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, x.Independent.Sample.SetLinear (x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, Blocky    (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, Linear    (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, WithBlocky(x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, WithLinear(x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, AsBlocky  (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, AsLinear  (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, SetBlocky (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, SetLinear (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, ConfigWishes.Blocky    (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, ConfigWishes.Linear    (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, ConfigWishes.WithBlocky(x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, ConfigWishes.WithLinear(x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, ConfigWishes.AsBlocky  (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, ConfigWishes.AsLinear  (x.Independent.Sample, x.SynthBound.Context)); });
-                AssertProp(() => { if (value == Block) AreEqual(x.Independent.Sample, ConfigWishes.SetBlocky (x.Independent.Sample, x.SynthBound.Context));
-                                   if (value == Line ) AreEqual(x.Independent.Sample, ConfigWishes.SetLinear (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.Interpolation    (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.WithInterpolation(value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.AsInterpolation  (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetInterpolation (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, Interpolation    (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, WithInterpolation(x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, AsInterpolation  (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SetInterpolation (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.Interpolation    (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.WithInterpolation(x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.AsInterpolation  (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SetInterpolation (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, x.Independent.Sample.Blocky    (x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, x.Independent.Sample.Linear    (x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, x.Independent.Sample.WithBlocky(x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, x.Independent.Sample.WithLinear(x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, x.Independent.Sample.AsBlocky  (x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, x.Independent.Sample.AsLinear  (x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, x.Independent.Sample.SetBlocky (x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, x.Independent.Sample.SetLinear (x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, Blocky    (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, Linear    (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, WithBlocky(x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, WithLinear(x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, AsBlocky  (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, AsLinear  (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, SetBlocky (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, SetLinear (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, ConfigWishes.Blocky    (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, ConfigWishes.Linear    (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, ConfigWishes.WithBlocky(x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, ConfigWishes.WithLinear(x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, ConfigWishes.AsBlocky  (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, ConfigWishes.AsLinear  (x.Independent.Sample, x.SynthBound.Context)); });
+                AssertProp(x => { if (value == Block) AreEqual(x.Independent.Sample, ConfigWishes.SetBlocky (x.Independent.Sample, x.SynthBound.Context));
+                                  if (value == Line ) AreEqual(x.Independent.Sample, ConfigWishes.SetLinear (x.Independent.Sample, x.SynthBound.Context)); });
             }
         }
         
@@ -775,24 +773,24 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         // Test Data Helpers
         
         private TestEntities CreateTestEntities(InterpolationTypeEnum? interpolation, [CallerMemberName] string name = null) 
-            => new TestEntities(x => x.NoLog().WithInterpolation(interpolation).SamplingRate(HighPerfHz), name);
+            => new (x => x.NoLog().WithInterpolation(interpolation).SamplingRate(HighPerfHz), name);
         
-        static object TestParametersWithEmpty => new [] // ncrunch: no coverage
+        static object TestParametersWithEmpty => new object[][] // ncrunch: no coverage
         {
-            new object[] {  null         , (int)Block     },
-            new object[] { (int)Block    ,  null          },
-            new object[] { (int)0        , (int)Block     },
-            new object[] { (int)Block    , (int)0         },
-            new object[] { (int)Undefined, (int)Block     },
-            new object[] { (int)Block    , (int)Undefined },
-            new object[] { (int)Block    , (int)Line      },
-            new object[] { (int)Line     , (int)Block     }
+            [  null         , (int)Block     ],
+            [ (int)Block    ,  null          ],
+            [ (int)0        , (int)Block     ],
+            [ (int)Block    , (int)0         ],
+            [ (int)Undefined, (int)Block     ],
+            [ (int)Block    , (int)Undefined ],
+            [ (int)Block    , (int)Line      ],
+            [ (int)Line     , (int)Block     ]
         };
 
-        static object TestParameters => new [] // ncrunch: no coverage
+        static object TestParameters => new object[][] // ncrunch: no coverage
         {
-            new object[] { (int)Block, (int)Line },
-            new object[] { (int)Line, (int)Block }
+            [ (int)Block, (int)Line  ],
+            [ (int)Line,  (int)Block ]
         };
    } 
 } 

@@ -1,4 +1,8 @@
 ﻿// ReSharper disable UnusedVariable
+// ReSharper disable RedundantArgumentDefaultValue
+#pragma warning disable IDE0005 // Redundant using
+#pragma warning disable IDE0063 // Using without nesting preferred
+
 using JJ.Business.Synthesizer.Extensions;
 using JJ.Business.Synthesizer.LinkTo;
 using JJ.Business.Synthesizer.Enums;
