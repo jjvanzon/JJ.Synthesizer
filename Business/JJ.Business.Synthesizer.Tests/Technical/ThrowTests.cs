@@ -3,8 +3,6 @@
 #pragma warning disable IDE0044 // Field readonly
 #pragma warning disable CS0414 // Field is assigned but its value is never used
 
-using static JJ.Business.Synthesizer.Tests.Helpers.CopiedFromFramework;
-
 namespace JJ.Business.Synthesizer.Tests.Technical
 {
     /// <inheritdoc cref="_throwtests"/>
@@ -82,7 +80,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             {
                 WavHeaderStruct wavHeaderStruct = TestHelper.GetValidWavHeaderStruct();
                 wavHeaderStruct.ChannelCount = 0;
-                ThrowsException_OrInnerException<Exception>(
+                Throws<Exception>(
                     () => WavHeaderStructToAudioFileInfoConverterAccessor.Convert(wavHeaderStruct),
                     "wavHeaderStruct.ChannelCount cannot be 0.");
             }
@@ -91,7 +89,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             {
                 WavHeaderStruct wavHeaderStruct = TestHelper.GetValidWavHeaderStruct();
                 wavHeaderStruct.BitsPerValue = 0;
-                ThrowsException_OrInnerException<Exception>(
+                Throws<Exception>(
                     () => WavHeaderStructToAudioFileInfoConverterAccessor.Convert(wavHeaderStruct),
                     "wavHeaderStruct.BitsPerValue cannot be 0.");
             }

@@ -2,8 +2,11 @@
 // ReSharper disable ExplicitCallerInfoArgument
 // ReSharper disable ConvertToConstant.Local
 
+using JJ.Framework.Collections.Legacy;
+
 namespace JJ.Business.Synthesizer.Tests.Technical
 {
+
     [TestClass]
     [TestCategory("Technical")]
     public class TechnicalOperatorTests : MySynthWishes

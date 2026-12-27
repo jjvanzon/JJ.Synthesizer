@@ -15,11 +15,6 @@ namespace JJ.Business.Synthesizer.Tests.docs;
 public struct _areequalint;
             
 /// <summary>
-/// Copied from newer JJ.Framework version.
-/// </summary>
-public struct _copiedfromframework;
-            
-/// <summary>
 /// Beating audible further along the sound.
 /// Mod speed much below sound freq, changes sound freq drastically * [0.5, 1.5]
 /// </summary>
