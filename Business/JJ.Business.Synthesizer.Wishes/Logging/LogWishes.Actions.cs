@@ -14,7 +14,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string ActionMessage(FlowNode        entity, object action                             ) => ActionMessage(entity, action    , ""     );
         public   string ActionMessage(FlowNode        entity, object action,              string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return ActionMessage<Operator>(action, entity.Name, message);
         }
         
@@ -35,21 +35,21 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string ActionMessage(Tape            entity, object action                             ) => ActionMessage(entity, action    , ""     );
         public   string ActionMessage(Tape            entity, object action,              string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return ActionMessage(entity, action, entity.Descriptor, message);
         }
         
         public   string ActionMessage(TapeConfig      entity, object action                             ) => ActionMessage(entity, action    , ""     );
         public   string ActionMessage(TapeConfig      entity, object action,              string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return ActionMessage(entity.Tape, action, message);
         }
         
         public   string ActionMessage(TapeActions     entity, object action                             ) => ActionMessage(entity, action    , ""     );
         public   string ActionMessage(TapeActions     entity, object action,              string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return ActionMessage(entity.Tape, action, message);
         }
         
@@ -62,28 +62,28 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         /// <inheritdoc cref="_logtapeaction" />
         public   string ActionMessage(TapeAction      action,                             string message)
         {
-            if (action == null) throw new NullException(() => action);
+            ThrowIfNull(action);
             return ActionMessage(Actions, action.Type, action.Tape.Descriptor(), message);
         }
         
         public   string ActionMessage(Buff            entity, object action                             ) => ActionMessage(entity, action    , ""      );
         public   string ActionMessage(Buff            entity, object action,              string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return ActionMessage(entity, action, entity.Name, message);
         }
         
         public   string ActionMessage(AudioFileOutput entity, object action                             ) => ActionMessage(entity, action    , ""      );
         public   string ActionMessage(AudioFileOutput entity, object action,              string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return ActionMessage("Out", action, entity.Name, message ?? ConfigLog(entity));
         }
         
         public   string ActionMessage(Sample          entity, object action                             ) => ActionMessage(entity, action    , ""      );
         public   string ActionMessage(Sample          entity, object action,              string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return ActionMessage(entity, action, entity.Name, message ?? ConfigLog(entity));
         }
 
@@ -94,7 +94,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ActionMessage(object entity,        object action,              string message) => ActionMessage(entity,          action, ""  , message);
         public string ActionMessage(object entity,        object action, string name, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return ActionMessage(entity.GetType().Name, action, name, message);
         }
 
@@ -117,7 +117,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ActionMessage(Type entityType,      object action,              string message) => ActionMessage(entityType,      action, ""  , message);
         public string ActionMessage(Type entityType,      object action, string name, string message)
         {
-            if (entityType == null) throw new NullException(() => entityType);
+            ThrowIfNull(entityType);
             return ActionMessage(entityType.Name, action, name, message);
         }
         
@@ -182,7 +182,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string MemoryActionMessage(FlowNode        entity, byte[] bytes,                             string message) => MemoryActionMessage(entity, bytes, Write,        message);
         public   string MemoryActionMessage(FlowNode        entity, byte[] bytes, object action,              string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return MemoryActionMessage(bytes, action, entity.Name, message);
         }
 
@@ -200,7 +200,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string MemoryActionMessage(Tape            entity,                string message) => MemoryActionMessage(entity, Write, message);
         public   string MemoryActionMessage(Tape            entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return MemoryActionMessage(entity.Bytes, action, entity.Descriptor, Coalesce(message, PrettyByteCount(entity.Bytes)));
         }
 
@@ -208,7 +208,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string MemoryActionMessage(TapeConfig      entity,                string message) => MemoryActionMessage(entity, Write, message);
         public   string MemoryActionMessage(TapeConfig      entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return MemoryActionMessage(entity.Tape, action, message);
         }
         
@@ -216,7 +216,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string MemoryActionMessage(TapeActions     entity,                string message) => MemoryActionMessage(entity, Write, message);
         public   string MemoryActionMessage(TapeActions     entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return MemoryActionMessage(entity.Tape, action, message);
         }
         
@@ -224,7 +224,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string MemoryActionMessage(TapeAction      entity,                string message) => MemoryActionMessage(entity, Write, message);
         public   string MemoryActionMessage(TapeAction      entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return MemoryActionMessage(entity.Tape, action, message);
         }
 
@@ -232,7 +232,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string MemoryActionMessage(Buff            entity,                string message) => MemoryActionMessage(entity, Write, message);
         public   string MemoryActionMessage(Buff            entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             
             if (entity.Tape != null)
             {
@@ -253,7 +253,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string MemoryActionMessage(AudioFileOutput entity, byte[] bytes,                string message) => MemoryActionMessage(entity, bytes, Write, message);
         public   string MemoryActionMessage(AudioFileOutput entity, byte[] bytes, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return MemoryActionMessage(bytes, action, entity.Name, message);
         }
         
@@ -261,7 +261,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string MemoryActionMessage(Sample          entity,                string message) => MemoryActionMessage(entity, Write, message);
         public   string MemoryActionMessage(Sample          entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return MemoryActionMessage(entity.Bytes, action, entity.Name, message);
         }
         
@@ -307,7 +307,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string FileActionMessage(Tape            entity,                string message) => FileActionMessage(entity, Save, message);
         public string FileActionMessage(Tape            entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return FileActionMessage(entity.FilePathResolved, action, message);
         }
         
@@ -315,7 +315,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string FileActionMessage(TapeConfig      entity,                string message) => FileActionMessage(entity, Save, message);
         public string FileActionMessage(TapeConfig      entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return FileActionMessage(entity.Tape, action, message);
         }
 
@@ -323,7 +323,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string FileActionMessage(TapeActions     entity,                string message) => FileActionMessage(entity, Save, message);
         public string FileActionMessage(TapeActions     entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return FileActionMessage(entity.Tape, action, message);
         }
 
@@ -331,7 +331,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string FileActionMessage(TapeAction      entity,                string message) => FileActionMessage(entity, Save, message);
         public string FileActionMessage(TapeAction      entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return FileActionMessage(entity.Tape, Coalesce(action, $"{entity.Type}"), message);
         }
         
@@ -339,7 +339,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string FileActionMessage(Buff            entity,                string message) => FileActionMessage(entity, Save, message);
         public string FileActionMessage(Buff            entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             
             if (entity.Tape != null)
             {
@@ -355,7 +355,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string FileActionMessage(AudioFileOutput entity,                string message) => FileActionMessage(entity, Save, message);
         public string FileActionMessage(AudioFileOutput entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return FileActionMessage(entity.FilePath, action, message);
         }
                 
@@ -363,7 +363,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string FileActionMessage(Sample          entity,                string message) => FileActionMessage(entity, Save, message);
         public string FileActionMessage(Sample          entity, object action, string message)
         {
-            if (entity == null) throw new NullException(() => entity);
+            ThrowIfNull(entity);
             return FileActionMessage(entity.Location, action, message);
         }
 
@@ -531,7 +531,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         private void LogActionBase<TEntity>(TEntity entity, string actionMessage) => Log(typeof(TEntity).Name, actionMessage);
         private void LogActionBase(Type entityType,         string actionMessage)
         {
-            if (entityType == null) throw new NullException(() => entityType);
+            ThrowIfNull(entityType);
             Log(entityType.Name, actionMessage);
         }
     }

@@ -160,7 +160,7 @@ public class WavWishes
     public static AudioInfoWish ApplyInfo(AudioInfoWish infoWish, SynthWishes entity) { entity.ApplyInfo(infoWish); return infoWish; }
     public static SynthWishes ApplyInfo(SynthWishes entity, AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -171,7 +171,7 @@ public class WavWishes
     public static AudioInfoWish ApplyInfo(AudioInfoWish infoWish, FlowNode entity) { entity.ApplyInfo(infoWish); return infoWish; }
     public static FlowNode ApplyInfo(FlowNode entity, AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -183,7 +183,7 @@ public class WavWishes
     { entity.ApplyInfo(infoWish, synthWishes); return infoWish; }
     internal static ConfigResolver ApplyInfo(ConfigResolver entity, AudioInfoWish infoWish, SynthWishes synthWishes)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -194,7 +194,7 @@ public class WavWishes
     public static AudioInfoWish ApplyInfo(AudioInfoWish infoWish, Tape entity) { entity.ApplyInfo(infoWish); return infoWish; }
     public static Tape ApplyInfo(Tape entity, AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -205,7 +205,7 @@ public class WavWishes
     public static AudioInfoWish ApplyInfo(AudioInfoWish infoWish, TapeConfig entity) { entity.ApplyInfo(infoWish); return infoWish; }
     public static TapeConfig ApplyInfo(TapeConfig entity, AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -216,7 +216,7 @@ public class WavWishes
     public static AudioInfoWish ApplyInfo(AudioInfoWish infoWish, TapeActions entity) { entity.ApplyInfo(infoWish); return infoWish; }
     public static TapeActions ApplyInfo(TapeActions entity, AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -227,7 +227,7 @@ public class WavWishes
     public static AudioInfoWish ApplyInfo(AudioInfoWish infoWish, TapeAction entity) { entity.ApplyInfo(infoWish); return infoWish; }
     public static TapeAction ApplyInfo(TapeAction entity, AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -239,7 +239,7 @@ public class WavWishes
     { entity.ApplyInfo(infoWish, context); return infoWish; }
     public static Buff ApplyInfo(Buff entity, AudioInfoWish infoWish, IContext context)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits, context);
         entity.SetChannels    (infoWish.Channels, context);
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -251,7 +251,7 @@ public class WavWishes
     { entity.ApplyInfo(infoWish, context); return infoWish; }
     public static AudioFileOutput ApplyInfo(AudioFileOutput entity, AudioInfoWish infoWish, IContext context)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits, context);
         entity.SetChannels    (infoWish.Channels, context);
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -263,7 +263,7 @@ public class WavWishes
     { entity.ApplyInfo(infoWish, context); return infoWish; }
     public static Sample ApplyInfo(Sample entity, AudioInfoWish infoWish, IContext context)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits, context);
         entity.SetChannels    (infoWish.Channels, context);
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -274,7 +274,7 @@ public class WavWishes
     public static AudioInfoWish ApplyInfo(AudioInfoWish infoWish, AudioFileInfo entity) { entity.ApplyInfo(infoWish); return infoWish; }
     public static AudioFileInfo ApplyInfo(AudioFileInfo entity, AudioInfoWish infoWish) 
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );
         entity.SetSamplingRate(infoWish.SamplingRate);
@@ -285,7 +285,7 @@ public class WavWishes
     public static AudioInfoWish ApplyTo(AudioInfoWish source, AudioInfoWish dest) { ApplyFrom(dest, source); return source; }
     public static AudioInfoWish ApplyFrom(AudioInfoWish dest, AudioInfoWish source) 
     {
-        if (source == null) throw new NullException(() => source);
+        ThrowIfNull(source);
         dest.SetBits        (source.Bits        );
         dest.SetChannels    (source.Channels    );
         dest.SetSamplingRate(source.SamplingRate);

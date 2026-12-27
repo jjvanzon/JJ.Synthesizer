@@ -252,7 +252,7 @@ public partial class ConfigWishes
     public static int ByteCount(Tape obj) => GetByteCount(obj);
     public static int GetByteCount(Tape obj)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
             
         if (obj.IsBuff)
         {
@@ -274,48 +274,42 @@ public partial class ConfigWishes
     public static int ByteCount(TapeConfig obj) => GetByteCount(obj);
     public static int GetByteCount(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.ByteCount();
+        return obj.NotNull().Tape.ByteCount();
     }
 
     public static TapeConfig ByteCount(TapeConfig obj, int value) => SetByteCount(obj, value);
     public static TapeConfig WithByteCount(TapeConfig obj, int value) => SetByteCount(obj, value);
     public static TapeConfig SetByteCount(TapeConfig obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.ByteCount(value);
+        obj.NotNull().Tape.ByteCount(value);
         return obj;
     }
         
     public static int ByteCount(TapeActions obj) => GetByteCount(obj);
     public static int GetByteCount(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.ByteCount();
+        return obj.NotNull().Tape.ByteCount();
     }
 
     public static TapeActions ByteCount(TapeActions obj, int value) => SetByteCount(obj, value);
     public static TapeActions WithByteCount(TapeActions obj, int value) => SetByteCount(obj, value);
     public static TapeActions SetByteCount(TapeActions obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.ByteCount(value);
+        obj.NotNull().Tape.ByteCount(value);
         return obj;
     }
 
     public static int ByteCount(TapeAction obj) => GetByteCount(obj);
     public static int GetByteCount(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.ByteCount();
+        return obj.NotNull().Tape.ByteCount();
     }
 
     public static TapeAction ByteCount(TapeAction obj, int value) => SetByteCount(obj, value);
     public static TapeAction WithByteCount(TapeAction obj, int value) => SetByteCount(obj, value);
     public static TapeAction SetByteCount(TapeAction obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.ByteCount(value);
+        obj.NotNull().Tape.ByteCount(value);
         return obj;
     }
 
@@ -324,7 +318,7 @@ public partial class ConfigWishes
     public static int ByteCount(   Buff obj) => GetByteCount(obj);
     public static int GetByteCount(Buff obj)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
 
         int byteCount = ConfigWishes.ByteCountFromBuff(obj.Bytes, obj.FilePath);
 
@@ -345,17 +339,16 @@ public partial class ConfigWishes
     public static Buff WithByteCount(Buff obj, int value) => SetByteCount(obj, value);
     public static Buff SetByteCount(Buff obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
         // Buff is too Buff to change his ByteCount,
         // but he can still send the message to his buddy "Out", who does the books.
-        obj.UnderlyingAudioFileOutput.SetByteCount(value);
+        obj.NotNull().UnderlyingAudioFileOutput.SetByteCount(value);
         return obj;
     }
 
     public static int ByteCount(AudioFileOutput obj) => GetByteCount(obj);
     public static int GetByteCount(AudioFileOutput obj)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         return Coalesce(AssertFileSize(obj.FilePath), GetBytesNeeded(obj));
     }
 
@@ -377,7 +370,7 @@ public partial class ConfigWishes
     public static int ByteCount(Sample obj) => GetByteCount(obj);
     public static int GetByteCount(Sample obj)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         return ConfigWishes.ByteCountFromBuff(obj.Bytes, obj.Location);
     }
 

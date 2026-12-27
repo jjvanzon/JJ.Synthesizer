@@ -25,14 +25,14 @@ public static class UnderlyingExtensionWishes
     /// <inheritdoc cref="_underlyingcurve" />"/>
     public static Curve UnderlyingCurve(this Outlet outlet)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         return UnderlyingCurve(outlet.Operator);
     }
         
     /// <inheritdoc cref="_underlyingcurve" />"/>
     public static Outlet UnderlyingCurve(this Outlet outlet, Curve curve)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         UnderlyingCurve(outlet.Operator, curve);
         return outlet;
     }
@@ -40,48 +40,36 @@ public static class UnderlyingExtensionWishes
     /// <inheritdoc cref="_underlyingsample" />
     public static Sample UnderlyingSample(this Outlet outlet)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         return UnderlyingSample(outlet.Operator);
     }
         
     public static Outlet UnderlyingSample(this Outlet outlet, Sample sample)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         UnderlyingSample(outlet.Operator, sample);
         return outlet;
     }
 
     /// <inheritdoc cref="_underlyingcurve" />"/>
-    public static Curve UnderlyingCurve(this Operator op)
-    {
-        if (op == null) throw new ArgumentNullException(nameof(op));
-        if (op.AsCurveIn == null) throw new NullException(() => op.AsCurveIn);
-        return op.AsCurveIn.Curve;
-    }
-        
+    public static Curve UnderlyingCurve(this Operator op) 
+        => op.NotNull().AsCurveIn.NotNull().Curve;
+
     /// <inheritdoc cref="_underlyingcurve" />
     public static Operator UnderlyingCurve(this Operator op, Curve curve)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
-        if (op.AsCurveIn == null) throw new NullException(() => op.AsCurveIn);
-        op.AsCurveIn.Curve = curve;
+        op.NotNull().AsCurveIn.NotNull().Curve = curve;
         return op;
     }
         
     /// <inheritdoc cref="_underlyingsample" />
-    public static Sample UnderlyingSample(this Operator op)
-    {
-        if (op == null) throw new ArgumentNullException(nameof(op));
-        if (op.AsSampleOperator == null) throw new NullException(() => op.AsSampleOperator);
-        return op.AsSampleOperator.Sample;
-    }
+    public static Sample UnderlyingSample(this Operator op) 
+        => op.NotNull().AsSampleOperator.NotNull().Sample;
 
     /// <inheritdoc cref="_underlyingsample" />
     public static Operator UnderlyingSample(this Operator op, Sample sample)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
-        if (op.AsSampleOperator == null) throw new NullException(() => op.AsSampleOperator);
-        op.AsSampleOperator.Sample = sample;
+        op.NotNull().AsSampleOperator.NotNull().Sample = sample;
         return op;
     }
 }

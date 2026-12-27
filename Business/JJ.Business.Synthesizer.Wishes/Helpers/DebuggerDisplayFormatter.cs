@@ -57,7 +57,7 @@ internal static class DebuggerDisplayFormatter
         
     public static string GetDebuggerDisplay(SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         string typeString = FormatTypeName(synthWishes) + " ";
         string tapesString = synthWishes.TapeCount + " Tapes | ";
         string configString = synthWishes.ConfigLog(title: "", sep: " | ");

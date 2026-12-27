@@ -91,7 +91,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(              SynthWishes synthWishes, string sep = default) => ConfigLog("Options", synthWishes, sep);
         public string ConfigLog(string title, SynthWishes synthWishes, string sep = default)
         {
-            if (synthWishes == null) throw new NullException(() => synthWishes);
+            ThrowIfNull(synthWishes);
             
             string audioFormatDescriptor = AudioFormatDescriptor(
                 synthWishes.GetSamplingRate,
@@ -127,7 +127,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(              FlowNode flowNode, string sep = " | ") => ConfigLog("FlowNode Options", flowNode, sep);
         public string ConfigLog(string title, FlowNode flowNode, string sep = " | ")
         {
-            if (flowNode == null) throw new NullException(() => flowNode);
+            ThrowIfNull(flowNode);
             return ConfigLog(title, flowNode.SynthWishes, sep);
         }
                 
@@ -136,7 +136,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         internal string ConfigLog(string title, ConfigResolver configWishes,                          string sep = " | ") => ConfigLog(title, configWishes, null,        sep);
         internal string ConfigLog(string title, ConfigResolver configWishes, SynthWishes synthWishes, string sep = " | ")
         {
-            if (configWishes == null) throw new NullException(() => configWishes);
+            ThrowIfNull(configWishes);
             
             string audioFormatDescriptor = AudioFormatDescriptor(
                 configWishes.GetSamplingRate,
@@ -172,7 +172,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         internal string ConfigLog(              ConfigSection configSection, string sep = " | ") => ConfigLog("", configSection, sep);
         internal string ConfigLog(string title, ConfigSection configSection, string sep = " | ")
         {
-            if (configSection == null) throw new NullException(() => configSection);
+            ThrowIfNull(configSection);
             
             string featuresDescriptor = FeaturesDescriptor(
                 configSection.AudioPlayback,
@@ -208,7 +208,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(              Tape tape, string sep = " | ") => ConfigLog("", tape, sep);
         public string ConfigLog(string title, Tape tape, string sep = " | ")
         {
-            if (tape == null) throw new NullException(() => tape);
+            ThrowIfNull(tape);
                         
             string durationsDescriptor = DurationsDescriptor(
                 tape.Duration,
@@ -253,21 +253,21 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(              TapeActions tapeActions, string sep = " | ") => ConfigLog("", tapeActions, sep);
         public string ConfigLog(string title, TapeActions tapeActions, string sep = " | ")
         {
-            if (tapeActions == null) throw new NullException(() => tapeActions);
+            ThrowIfNull(tapeActions);
             return ConfigLog(title, tapeActions.Tape, sep);
         }
 
         public string ConfigLog(              TapeAction tapeAction, string sep = " | ") => ConfigLog("", tapeAction, sep);
         public string ConfigLog(string title, TapeAction tapeAction, string sep = " | ")
         {
-            if (tapeAction == null) throw new NullException(() => tapeAction);
+            ThrowIfNull(tapeAction);
             return ConfigLog(title, tapeAction.Tape, sep);
         }
         
         public string ConfigLog(              Buff buff, string sep = " | ") => ConfigLog("", buff, sep);
         public string ConfigLog(string title, Buff buff, string sep = " | ")
         {
-            if (buff == null) throw new NullException(() => buff);
+            ThrowIfNull(buff);
             if (buff.UnderlyingAudioFileOutput == null) return default;
             return ConfigLog(title, buff.UnderlyingAudioFileOutput, sep);
         }
@@ -275,7 +275,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(              AudioFileOutput audioFileOutput, string sep = " | ") => ConfigLog("", audioFileOutput, sep);
         public string ConfigLog(string title, AudioFileOutput audioFileOutput, string sep = " | ")
         {
-            if (audioFileOutput == null) throw new NullException(() => audioFileOutput);
+            ThrowIfNull(audioFileOutput);
             
             string durationsDescriptor = DurationsDescriptor(
                 audioFileOutput.Duration);
@@ -297,7 +297,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(              Sample sample, string sep = " | ") => ConfigLog("", sample, sep);
         public string ConfigLog(string title, Sample sample, string sep = " | ")
         {
-            if (sample == null) throw new NullException(() => sample);
+            ThrowIfNull(sample);
             
             string durationsDescriptor = DurationsDescriptor(
                 sample.GetDuration());
@@ -320,7 +320,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(              AudioInfoWish audioInfoWish, string sep = " | ") => ConfigLog("", audioInfoWish, sep);
         public string ConfigLog(string title, AudioInfoWish audioInfoWish, string sep = " | ")
         {
-            if (audioInfoWish == null) throw new NullException(()  => audioInfoWish);
+            ThrowIfNull(audioInfoWish);
             
             if (!Has(sep, spaceMatters: true)) sep = NewLine;
             
@@ -342,7 +342,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(              AudioFileInfo audioFileInfo, string sep = " | ") => ConfigLog("Audio Info", audioFileInfo, sep);
         public string ConfigLog(string title, AudioFileInfo audioFileInfo, string sep = " | ")
         {
-            if (audioFileInfo == null) throw new NullException(() => audioFileInfo);
+            ThrowIfNull(audioFileInfo);
             
             if (!Has(sep, spaceMatters: true)) sep = NewLine;
             

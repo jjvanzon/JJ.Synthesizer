@@ -89,13 +89,11 @@ public class OperandList : IList<Outlet>
         
     private void Initialize(Outlet outlet)
     {
-        if (outlet == null) throw new NullException(() => outlet);
-        Initialize(outlet.Operator);
+        Initialize(outlet.NotNull().Operator);
     }
         
     private void Initialize(Operator op)
     {
-        if (op == null) throw new NullException(() => op);
-        _inlets = op.Inlets;
+        _inlets = op.NotNull().Inlets;
     }
 }

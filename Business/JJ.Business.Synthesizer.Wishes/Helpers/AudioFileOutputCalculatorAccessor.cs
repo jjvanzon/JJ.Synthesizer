@@ -2,19 +2,20 @@
 
 internal class AudioFileOutputCalculatorAccessor
 {
-    private readonly Accessor _accessor;
+    private readonly AccessorCore _accessor;
         
     public AudioFileOutputCalculatorAccessor(IAudioFileOutputCalculator obj)
     {
+        // TODO: AccessorCore constructor might not require this explicit reflection.
         Assembly assembly = typeof(IAudioFileOutputCalculator).Assembly;
         const string typeName = "JJ.Business.Synthesizer.Calculation.AudioFileOutputs.AudioFileOutputCalculatorBase";
-        Type type = assembly.GetType(typeName, true);
-        _accessor = new Accessor(obj, type);
+        Type type = assembly.GetType(typeName, true).NotNull();
+        _accessor = new AccessorCore(obj, type);
     }
 
     public Stream _stream
     {
-        get => (Stream)_accessor.GetFieldValue(nameof(_stream));
-        set => _accessor.SetFieldValue(nameof(_stream), value);
+        get => _accessor.Get<Stream>();
+        set => _accessor.Set(value);
     }
 }

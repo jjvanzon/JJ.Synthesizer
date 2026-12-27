@@ -131,209 +131,121 @@ public static class EnumWrapperExtensions
     // SampleOperatorWrapper.AudioFileFormat
 
     [Obsolete(ObsoleteMessage)]
-    public static AudioFileFormat GetAudioFormatEnumEntity(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        return wrapper.Sample.AudioFileFormat;
-    }
+    public static AudioFileFormat GetAudioFormatEnumEntity(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.NotNull().AudioFileFormat;
 
     [Obsolete(ObsoleteMessage)]
-    public static AudioFileFormatEnum GetAudioFormat(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        return wrapper.Sample.GetAudioFileFormatEnum();
-    }
+    public static AudioFileFormatEnum GetAudioFormat(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.NotNull().GetAudioFileFormatEnum();
 
     [Obsolete(ObsoleteMessage)]
-    public static void SetAudioFormatEnumEntity(this SampleOperatorWrapper wrapper, AudioFileFormat enumEntity)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.AudioFileFormat = enumEntity;
-    }
+    public static void SetAudioFormatEnumEntity(this SampleOperatorWrapper wrapper, AudioFileFormat enumEntity) 
+        => wrapper.NotNull().Sample.NotNull().AudioFileFormat = enumEntity;
 
     [Obsolete(ObsoleteMessage)]
     public static void SetAudioFormat(
         this SampleOperatorWrapper wrapper, AudioFileFormatEnum enumValue, IAudioFileFormatRepository repository)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SetAudioFileFormatEnum(enumValue, repository);
-    }
+        => wrapper.NotNull().Sample.NotNull().SetAudioFileFormatEnum(enumValue, repository);
 
     [Obsolete(ObsoleteMessage)]
     public static void SetAudioFormat(
         this SampleOperatorWrapper wrapper, AudioFileFormatEnum enumValue, IContext context = null)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.AudioFormat(enumValue, context);
-    }
+        => wrapper.NotNull().Sample.NotNull().AudioFormat(enumValue, context);
 
     // SampleOperatorWrapper.InterpolationType
 
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType GetInterpolationEnumEntity(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        return wrapper.Sample.InterpolationType;
-    }
+    public static InterpolationType GetInterpolationEnumEntity(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.NotNull().InterpolationType;
 
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationTypeEnum GetInterpolation(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        return wrapper.Sample.GetInterpolationTypeEnum();
-    }
+    public static InterpolationTypeEnum GetInterpolation(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.NotNull().GetInterpolationTypeEnum();
 
     [Obsolete(ObsoleteMessage)]
-    public static void SetInterpolationEnumEntity(this SampleOperatorWrapper wrapper, InterpolationType enumEntity)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.InterpolationType = enumEntity;
-    }
+    public static void SetInterpolationEnumEntity(this SampleOperatorWrapper wrapper, InterpolationType enumEntity) 
+        => wrapper.NotNull().Sample.NotNull().InterpolationType = enumEntity;
 
     [Obsolete(ObsoleteMessage)]
     public static void SetInterpolation(
         this SampleOperatorWrapper wrapper, InterpolationTypeEnum enumValue, IInterpolationTypeRepository repository)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SetInterpolationTypeEnum(enumValue, repository);
-    }
+        => wrapper.NotNull().Sample.NotNull().SetInterpolationTypeEnum(enumValue, repository);
 
     [Obsolete(ObsoleteMessage)]
     public static void SetInterpolation(
         this SampleOperatorWrapper wrapper, InterpolationTypeEnum enumValue, IContext context = null)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SetInterpolationTypeEnum(enumValue, context);
-    }
+        => wrapper.NotNull().Sample.NotNull().SetInterpolationTypeEnum(enumValue, context);
 
     // SampleOperatorWrapper.SampleDataType
 
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType GetSampleDataTypeEnumEntity(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        return wrapper.Sample.SampleDataType;
-    }
+    public static SampleDataType GetSampleDataTypeEnumEntity(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.NotNull().SampleDataType;
 
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataTypeEnum GetSampleDataTypeEnum(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        return wrapper.Sample.GetSampleDataTypeEnum();
-    }
+    public static SampleDataTypeEnum GetSampleDataTypeEnum(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.NotNull().GetSampleDataTypeEnum();
 
     [Obsolete(ObsoleteMessage)]
-    public static void SetSampleDataTypeEnumEntity(this SampleOperatorWrapper wrapper, SampleDataType enumEntity)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SampleDataType = enumEntity;
-    }
+    public static void SetSampleDataTypeEnumEntity(this SampleOperatorWrapper wrapper, SampleDataType enumEntity) 
+        => wrapper.NotNull().Sample.NotNull().SampleDataType = enumEntity;
 
     [Obsolete(ObsoleteMessage)]
     public static void SetSampleDataTypeEnum(
         this SampleOperatorWrapper wrapper, SampleDataTypeEnum enumValue, ISampleDataTypeRepository repository)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SetSampleDataTypeEnum(enumValue, repository);
-    }
+        => wrapper.NotNull().Sample.NotNull().SetSampleDataTypeEnum(enumValue, repository);
 
     [Obsolete(ObsoleteMessage)]
     public static void SetSampleDataTypeEnum(
         this SampleOperatorWrapper wrapper, SampleDataTypeEnum enumValue, IContext context = null)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SetSampleDataTypeEnum(enumValue, context);
-    }
+        => wrapper.NotNull().Sample.NotNull().SetSampleDataTypeEnum(enumValue, context);
 
     // SampleOperatorWrapper.SpeakerSetup
 
     [Obsolete(ObsoleteMessage)]
-    public static SpeakerSetup GetSpeakerSetupEnumEntity(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        return wrapper.Sample.SpeakerSetup;
-    }
+    public static SpeakerSetup GetSpeakerSetupEnumEntity(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.NotNull().SpeakerSetup;
 
     [Obsolete(ObsoleteMessage)]
-    public static SpeakerSetupEnum GetSpeakerSetup(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        return wrapper.Sample.GetSpeakerSetupEnum();
-    }
+    public static SpeakerSetupEnum GetSpeakerSetup(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.NotNull().GetSpeakerSetupEnum();
 
     [Obsolete(ObsoleteMessage)]
-    public static void SetSpeakerSetupEnumEntity(this SampleOperatorWrapper wrapper, SpeakerSetup enumEntity)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SpeakerSetup = enumEntity;
-    }
+    public static void SetSpeakerSetupEnumEntity(this SampleOperatorWrapper wrapper, SpeakerSetup enumEntity) 
+        => wrapper.NotNull().Sample.NotNull().SpeakerSetup = enumEntity;
 
     [Obsolete(ObsoleteMessage)]
     public static void SetSpeakerSetup(
         this SampleOperatorWrapper wrapper, SpeakerSetupEnum enumValue, ISpeakerSetupRepository repository)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SetSpeakerSetupEnum(enumValue, repository);
-    }
+        => wrapper.NotNull().Sample.NotNull().SetSpeakerSetupEnum(enumValue, repository);
 
     [Obsolete(ObsoleteMessage)]
     public static void SetSpeakerSetup(
         this SampleOperatorWrapper wrapper, SpeakerSetupEnum enumValue, IContext context = null)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Sample == null) throw new NullException(() => wrapper.Sample);
-        wrapper.Sample.SetSpeakerSetupEnum(enumValue, context);
-    }
+        => wrapper.NotNull().Sample.NotNull().SetSpeakerSetupEnum(enumValue, context);
 
     // CurveInWrapper.NodeType
 
     [Obsolete(ObsoleteMessage)]
-    public static NodeType TryGetNodeTypeEnumEntity(this CurveInWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Curve == null) throw new NullException(() => wrapper.Curve);
-        return wrapper.Curve.TryGetNodeTypeEnumEntity();
-    }
+    public static NodeType TryGetNodeTypeEnumEntity(this CurveInWrapper wrapper) 
+        => wrapper.NotNull().Curve.NotNull().TryGetNodeTypeEnumEntity();
 
     [Obsolete(ObsoleteMessage)]
     public static NodeTypeEnum TryGetNodeType(this CurveInWrapper wrapper)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return EnumExtensionWishes.TryGetNodeType(wrapper.Curve);
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static void SetNodeTypeEnumEntity(this CurveInWrapper wrapper, NodeType nodeType)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Curve == null) throw new NullException(() => wrapper.Curve);
-        wrapper.Curve.SetNodeTypeEnumEntity(nodeType);
-    }
+    public static void SetNodeTypeEnumEntity(this CurveInWrapper wrapper, NodeType nodeType) 
+        => wrapper.NotNull().Curve.NotNull().SetNodeTypeEnumEntity(nodeType);
 
     [Obsolete(ObsoleteMessage)]
     public static void SetNodeType(
         this CurveInWrapper wrapper, NodeTypeEnum nodeTypeEnum, IContext context = null)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         EnumExtensionWishes.SetNodeType(wrapper.Curve, nodeTypeEnum, context);
     }
 }
@@ -386,69 +298,43 @@ public static class UnderlyingWrapperExtensions
 {
     /// <inheritdoc cref="_underlyingextensions"/>
     [Obsolete(ObsoleteMessage)]
-    public static Operator Operator(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Result == null) throw new NullException(() => wrapper.Result);
-        return wrapper.Result.Operator;
-    }
+    public static Operator Operator(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Result.NotNull().Operator;
 
     /// <inheritdoc cref="_underlyingextensions"/>
     [Obsolete(ObsoleteMessage)]
-    public static Operator Operator(this CurveInWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Result == null) throw new NullException(() => wrapper.Result);
-        return wrapper.Result.Operator;
-    }
+    public static Operator Operator(this CurveInWrapper wrapper) 
+        => wrapper.NotNull().Result.NotNull().Operator;
 
     /// <inheritdoc cref="_getcurvewrapper"/>
     [Obsolete(ObsoleteMessage)]
-    public static CurveInWrapper GetCurveWrapper(this Inlet entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return GetCurveWrapper(entity.Input);
-    }
+    public static CurveInWrapper GetCurveWrapper(this Inlet entity) 
+        => GetCurveWrapper(entity.NotNull().Input);
 
     /// <inheritdoc cref="_getcurvewrapper"/>
     [Obsolete(ObsoleteMessage)]
-    public static CurveInWrapper GetCurveWrapper(this Outlet entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return GetCurveWrapper(entity.Operator);
-    }
+    public static CurveInWrapper GetCurveWrapper(this Outlet entity) 
+        => GetCurveWrapper(entity.NotNull().Operator);
 
     /// <inheritdoc cref="_getcurvewrapper"/>
     [Obsolete(ObsoleteMessage)]
-    public static CurveInWrapper GetCurveWrapper(this Operator entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return new CurveInWrapper(entity.AsCurveIn);
-    }
+    public static CurveInWrapper GetCurveWrapper(this Operator entity) 
+        => new (entity.NotNull().AsCurveIn);
 
     /// <inheritdoc cref="_getsamplewrapper" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleOperatorWrapper GetSampleWrapper(this Inlet entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return GetSampleWrapper(entity.Input);
-    }
+    public static SampleOperatorWrapper GetSampleWrapper(this Inlet entity) 
+        => GetSampleWrapper(entity.NotNull().Input);
 
     /// <inheritdoc cref="_getsamplewrapper" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleOperatorWrapper GetSampleWrapper(this Outlet entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return GetSampleWrapper(entity.Operator);
-    }
+    public static SampleOperatorWrapper GetSampleWrapper(this Outlet entity) 
+        => GetSampleWrapper(entity.NotNull().Operator);
 
     /// <inheritdoc cref="_getsamplewrapper" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleOperatorWrapper GetSampleWrapper(this Operator entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return new SampleOperatorWrapper(entity.AsSampleOperator);
-    }
+    public static SampleOperatorWrapper GetSampleWrapper(this Operator entity) 
+        => new (entity.NotNull().AsSampleOperator);
 }
 
 // WrapperWishes From StringifyWishes
@@ -460,7 +346,7 @@ public static class StringifyWrapperExtensions
     [Obsolete(ObsoleteMessage)]
     public static string Stringify(this OperatorWrapperBase wrapper, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return new Stringifier(singleLine, canOmitNameForBasicMath).StringifyRecursive(wrapper.Operator);
     }
 
@@ -468,7 +354,7 @@ public static class StringifyWrapperExtensions
     [Obsolete(ObsoleteMessage)]
     public static string Stringify(this SampleOperatorWrapper wrapper, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return new Stringifier(singleLine, canOmitNameForBasicMath).StringifyRecursive(wrapper.Result);
     }
 
@@ -476,7 +362,7 @@ public static class StringifyWrapperExtensions
     [Obsolete(ObsoleteMessage)]
     public static string Stringify(this CurveInWrapper wrapper, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return new Stringifier(singleLine, canOmitNameForBasicMath).StringifyRecursive(wrapper.Result);
     }
 }
@@ -489,63 +375,63 @@ public static class ValidationWrapperExtension
     [Obsolete(ObsoleteMessage)]
     public static Result Validate(this OperatorWrapperBase wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return wrapper.Operator.Validate(recursive);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static Result Validate(this CurveInWrapper wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return wrapper.Result.Validate(recursive);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static Result Validate(this SampleOperatorWrapper wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return wrapper.Result.Validate(recursive);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static void Assert(this OperatorWrapperBase wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         wrapper.Operator.Assert(recursive);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static void Assert(this CurveInWrapper wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         wrapper.Result.Assert(recursive);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static void Assert(this SampleOperatorWrapper wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         wrapper.Result.Assert(recursive);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static IList<string> GetWarnings(this OperatorWrapperBase wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return wrapper.Operator.GetWarnings(recursive);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static IList<string> GetWarnings(this CurveInWrapper wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return wrapper.Result.GetWarnings(recursive);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static IList<string> GetWarnings(this SampleOperatorWrapper wrapper, bool recursive = true)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return wrapper.Result.GetWarnings(recursive);
     }
 }
@@ -558,14 +444,14 @@ public static class WavHeaderWrapperExtensions
     [Obsolete(ObsoleteMessage)]
     public static WavHeaderStruct GetWavHeader(this SampleOperatorWrapper wrapper)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return wrapper.GetInfo().ToWavHeader();
     }
 
     [Obsolete(ObsoleteMessage)]
     public static AudioInfoWish GetInfo(this SampleOperatorWrapper wrapper)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         return wrapper.Sample.ToInfo();
     }
 }

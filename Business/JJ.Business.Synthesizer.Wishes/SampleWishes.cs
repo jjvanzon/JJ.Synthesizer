@@ -18,7 +18,7 @@ public partial class SynthWishes
         Buff buff,
         int bytesToSkip = 0, string name = null, [CallerMemberName] string callerMemberName = null)
     {
-        if (buff == null) throw new NullException(() => buff);
+        ThrowIfNull(buff);
         return SampleBase(
             null, buff.Bytes, buff.FilePath, 
             bytesToSkip, name, callerMemberName);

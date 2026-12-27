@@ -140,7 +140,7 @@ public partial class ConfigWishes
     {
         if (obj.CourtesyFrames() == null) return null;
         if (obj.FrameSize() == null) return null;
-        return CourtesyFramesToBytes(obj.CourtesyFrames().Value, obj.FrameSize().Value);
+        return CourtesyFramesToBytes(obj.CourtesyFrames()!.Value, obj.FrameSize()!.Value);
     }
         
     // Tape-Bound
@@ -161,55 +161,49 @@ public partial class ConfigWishes
     public static int CourtesyBytes(TapeConfig obj) => GetCourtesyBytes(obj);
     public static int GetCourtesyBytes(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.GetCourtesyBytes();
+        return obj.NotNull().Tape.GetCourtesyBytes();
     }
         
     public static TapeConfig CourtesyBytes(TapeConfig obj, int value) => SetCourtesyBytes(obj, value);
     public static TapeConfig WithCourtesyBytes(TapeConfig obj, int value) => SetCourtesyBytes(obj, value);
     public static TapeConfig SetCourtesyBytes(TapeConfig obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.SetCourtesyBytes(value);
+        obj.NotNull().Tape.SetCourtesyBytes(value);
         return obj;
     }
         
     public static int CourtesyBytes(TapeActions obj) => GetCourtesyBytes(obj);
     public static int GetCourtesyBytes(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.GetCourtesyBytes();
+        return obj.NotNull().Tape.GetCourtesyBytes();
     }
         
     public static TapeActions CourtesyBytes(TapeActions obj, int value) => SetCourtesyBytes(obj, value);
     public static TapeActions WithCourtesyBytes(TapeActions obj, int value) => SetCourtesyBytes(obj, value);
     public static TapeActions SetCourtesyBytes(TapeActions obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.SetCourtesyBytes(value);
+        obj.NotNull().Tape.SetCourtesyBytes(value);
         return obj;
     }
         
     public static int CourtesyBytes(TapeAction obj) => GetCourtesyBytes(obj);
     public static int GetCourtesyBytes(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.GetCourtesyBytes();
+        return obj.NotNull().Tape.GetCourtesyBytes();
     }
         
     public static TapeAction CourtesyBytes(TapeAction obj, int value) => SetCourtesyBytes(obj, value);
     public static TapeAction WithCourtesyBytes(TapeAction obj, int value) => SetCourtesyBytes(obj, value);
     public static TapeAction SetCourtesyBytes(TapeAction obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.SetCourtesyBytes(value);
+        obj.NotNull().Tape.SetCourtesyBytes(value);
         return obj;
     }
         
     public static int CourtesyBytes(AudioFileOutput obj, int courtesyFrames) => GetCourtesyBytes(obj, courtesyFrames);
     public static int GetCourtesyBytes(AudioFileOutput obj, int courtesyFrames)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         AssertCourtesyFrames(courtesyFrames);
         return courtesyFrames * obj.FrameSize();
     }
@@ -217,7 +211,7 @@ public partial class ConfigWishes
     public static int CourtesyBytes(Buff obj, int courtesyFrames) => GetCourtesyBytes(obj, courtesyFrames);
     public static int GetCourtesyBytes(Buff obj, int courtesyFrames)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         return GetCourtesyBytes(obj.UnderlyingAudioFileOutput, courtesyFrames);
     }
 

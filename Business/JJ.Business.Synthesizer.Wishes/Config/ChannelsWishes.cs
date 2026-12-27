@@ -390,8 +390,7 @@ public partial class ConfigWishes
     public static int Channels(SynthWishes obj) => GetChannels(obj);
     public static int GetChannels(SynthWishes obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetChannels;
+        return obj.NotNull().GetChannels;
     }
 
     public static SynthWishes Mono(SynthWishes obj) => SetChannels(obj, MonoChannels);
@@ -406,8 +405,7 @@ public partial class ConfigWishes
     public static SynthWishes SetStereo(SynthWishes obj) => SetChannels(obj, StereoChannels);
     public static SynthWishes SetChannels(SynthWishes obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithChannels(value);
+        return obj.NotNull().WithChannels(value);
     }
 
     public static bool IsMono(FlowNode obj) => GetChannels(obj) == MonoChannels;
@@ -415,8 +413,7 @@ public partial class ConfigWishes
     public static int Channels(FlowNode obj) => GetChannels(obj);
     public static int GetChannels(FlowNode obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetChannels;
+        return obj.NotNull().GetChannels;
     }
         
     public static FlowNode Mono(FlowNode obj) => SetChannels(obj, MonoChannels);
@@ -431,8 +428,7 @@ public partial class ConfigWishes
     public static FlowNode SetStereo(FlowNode obj) => SetChannels(obj, StereoChannels);
     public static FlowNode SetChannels(FlowNode obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithChannels(value);
+        return obj.NotNull().WithChannels(value);
     }
         
     internal static bool IsMono(ConfigResolver obj) => GetChannels(obj) == MonoChannels;
@@ -440,8 +436,7 @@ public partial class ConfigWishes
     internal static int Channels(ConfigResolver obj) => GetChannels(obj);
     internal static int GetChannels(ConfigResolver obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetChannels;
+        return obj.NotNull().GetChannels;
     }
 
     [UsedImplicitly] internal static ConfigResolver Mono(ConfigResolver obj) => SetChannels(obj, MonoChannels);
@@ -456,8 +451,7 @@ public partial class ConfigWishes
     [UsedImplicitly] internal static ConfigResolver SetStereo(ConfigResolver obj) => SetChannels(obj, StereoChannels);
     [UsedImplicitly] internal static ConfigResolver SetChannels(ConfigResolver obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithChannels(value);
+        return obj.NotNull().WithChannels(value);
     }
 
     // Global-Bound
@@ -467,8 +461,7 @@ public partial class ConfigWishes
     [UsedImplicitly] internal static int? Channels(ConfigSection obj) => GetChannels(obj);
     [UsedImplicitly] internal static int? GetChannels(ConfigSection obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Channels;
+        return obj.NotNull().Channels;
     }
         
     // Tape Bound
@@ -478,8 +471,7 @@ public partial class ConfigWishes
     public static int Channels(Tape obj) => GetChannels(obj);
     public static int GetChannels(Tape obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Config.Channels;
+        return obj.NotNull().Config.Channels;
     }
         
     public static Tape Mono(Tape obj) => SetChannels(obj, MonoChannels);
@@ -494,7 +486,7 @@ public partial class ConfigWishes
     public static Tape SetStereo(Tape obj) => SetChannels(obj, StereoChannels);
     public static Tape SetChannels(Tape obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         obj.Config.Channels = value;
         return obj;
     }
@@ -504,8 +496,7 @@ public partial class ConfigWishes
     public static int Channels(TapeConfig obj) => GetChannels(obj);
     public static int GetChannels(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Channels;
+        return obj.NotNull().Channels;
     }
         
     public static TapeConfig Mono(TapeConfig obj) => SetChannels(obj, MonoChannels);
@@ -520,7 +511,7 @@ public partial class ConfigWishes
     public static TapeConfig SetStereo(TapeConfig obj) => SetChannels(obj, StereoChannels);
     public static TapeConfig SetChannels(TapeConfig obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         obj.Channels = value;
         return obj;
     }
@@ -530,8 +521,7 @@ public partial class ConfigWishes
     public static int Channels(TapeActions obj) => GetChannels(obj);
     public static int GetChannels(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.Channels;
+        return obj.NotNull().Tape.Config.Channels;
     }
         
         
@@ -547,7 +537,7 @@ public partial class ConfigWishes
     public static TapeActions SetStereo(TapeActions obj) => SetChannels(obj, StereoChannels);
     public static TapeActions SetChannels(TapeActions obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         obj.Tape.Config.Channels = value;
         return obj;
     }
@@ -557,8 +547,7 @@ public partial class ConfigWishes
     public static int Channels(TapeAction obj) => GetChannels(obj);
     public static int GetChannels(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.Channels;
+        return obj.NotNull().Tape.Config.Channels;
     }
         
     public static TapeAction Mono(TapeAction obj) => SetChannels(obj, MonoChannels);
@@ -573,8 +562,7 @@ public partial class ConfigWishes
     public static TapeAction SetStereo(TapeAction obj) => SetChannels(obj, StereoChannels);
     public static TapeAction SetChannels(TapeAction obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.Channels = value;
+        obj.NotNull().Tape.Config.Channels = value;
         return obj;
     }
         
@@ -677,8 +665,7 @@ public partial class ConfigWishes
     public static int Channels(AudioInfoWish obj) => GetChannels(obj);
     public static int GetChannels(AudioInfoWish obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Channels;
+        return obj.NotNull().Channels;
     }
        
     public static AudioInfoWish Mono(AudioInfoWish obj) => SetChannels(obj, MonoChannels);
@@ -693,7 +680,7 @@ public partial class ConfigWishes
     public static AudioInfoWish SetStereo(AudioInfoWish obj) => SetChannels(obj, StereoChannels);
     public static AudioInfoWish SetChannels(AudioInfoWish obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         obj.Channels = AssertChannels(value);
         return obj;
     }
@@ -703,8 +690,7 @@ public partial class ConfigWishes
     public static int Channels(AudioFileInfo obj) => GetChannels(obj);
     public static int GetChannels(AudioFileInfo obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.ChannelCount;
+        return obj.NotNull().ChannelCount;
     }
         
     public static AudioFileInfo Mono(AudioFileInfo obj) => SetChannels(obj, MonoChannels);
@@ -719,7 +705,7 @@ public partial class ConfigWishes
     public static AudioFileInfo SetStereo(AudioFileInfo obj) => SetChannels(obj, StereoChannels);
     public static AudioFileInfo SetChannels(AudioFileInfo obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         obj.ChannelCount = AssertChannels(value);
         return obj;
     }

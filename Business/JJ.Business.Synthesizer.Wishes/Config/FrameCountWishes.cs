@@ -231,48 +231,42 @@ public partial class ConfigWishes
     public static int FrameCount(TapeConfig obj) => GetFrameCount(obj);
     public static int GetFrameCount(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.FrameCount();
+        return obj.NotNull().Tape.FrameCount();
     }
         
     public static TapeConfig FrameCount(TapeConfig obj, int value) => SetFrameCount(obj, value);
     public static TapeConfig WithFrameCount(TapeConfig obj, int value) => SetFrameCount(obj, value);
     public static TapeConfig SetFrameCount(TapeConfig obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.FrameCount(value);
+        obj.NotNull().Tape.FrameCount(value);
         return obj;
     }
         
     public static int FrameCount(TapeAction obj) => GetFrameCount(obj);
     public static int GetFrameCount(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.FrameCount();
+        return obj.NotNull().Tape.FrameCount();
     }
         
     public static TapeAction FrameCount(TapeAction obj, int value) => SetFrameCount(obj, value);
     public static TapeAction WithFrameCount(TapeAction obj, int value) => SetFrameCount(obj, value);
     public static TapeAction SetFrameCount(TapeAction obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.FrameCount(value);
+        obj.NotNull().Tape.FrameCount(value);
         return obj;
     }
         
     public static int FrameCount(TapeActions obj) => GetFrameCount(obj);
     public static int GetFrameCount(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.FrameCount();
+        return obj.NotNull().Tape.FrameCount();
     }
         
     public static TapeActions FrameCount(TapeActions obj, int value) => SetFrameCount(obj, value);
     public static TapeActions WithFrameCount(TapeActions obj, int value) => SetFrameCount(obj, value);
     public static TapeActions SetFrameCount(TapeActions obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.FrameCount(value);
+        obj.NotNull().Tape.FrameCount(value);
         return obj;
     }
         
@@ -281,7 +275,7 @@ public partial class ConfigWishes
     public static int FrameCount(Buff obj) => GetFrameCount(obj);
     public static int GetFrameCount(Buff obj)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
             
         int frameCount = ConfigWishes.FrameCountFromBytes(obj.Bytes, obj.FilePath, obj.FrameSize(), obj.HeaderLength());
             
@@ -302,10 +296,9 @@ public partial class ConfigWishes
     public static Buff WithFrameCount(Buff obj, int value) => SetFrameCount(obj, value);
     public static Buff SetFrameCount(Buff obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
         // Buff is too Buff to change his FrameCount,
         // but he can still send the message to his buddy "Out", who does the books.
-        obj.UnderlyingAudioFileOutput.FrameCount(value);
+        obj.NotNull().UnderlyingAudioFileOutput.FrameCount(value);
         return obj;
     }
         
@@ -327,39 +320,35 @@ public partial class ConfigWishes
     public static int FrameCount(Sample obj) => GetFrameCount(obj);
     public static int GetFrameCount(Sample obj)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         return ConfigWishes.FrameCountFromBytes(obj.Bytes, obj.Location, obj.FrameSize(), obj.HeaderLength());
     }
                 
     public static int FrameCount(AudioInfoWish infoWish) => GetFrameCount(infoWish);
     public static int GetFrameCount(AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
-        return infoWish.FrameCount;
+        return infoWish.NotNull().FrameCount;
     }
         
     public static AudioInfoWish FrameCount(AudioInfoWish infoWish, int value) => SetFrameCount(infoWish, value);
     public static AudioInfoWish WithFrameCount(AudioInfoWish infoWish, int value) => SetFrameCount(infoWish, value);
     public static AudioInfoWish SetFrameCount(AudioInfoWish infoWish, int value)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
-        infoWish.FrameCount = AssertFrameCount(value);
+        infoWish.NotNull().FrameCount = AssertFrameCount(value);
         return infoWish;
     }
         
     public static int FrameCount(AudioFileInfo info) => GetFrameCount(info);
     public static int GetFrameCount(AudioFileInfo info)
     {
-        if (info == null) throw new NullException(() => info);
-        return info.SampleCount;
+        return info.NotNull().SampleCount;
     }
         
     public static AudioFileInfo FrameCount(AudioFileInfo info, int value) => SetFrameCount(info, value);
     public static AudioFileInfo WithFrameCount(AudioFileInfo info, int value) => SetFrameCount(info, value);
     public static AudioFileInfo SetFrameCount(AudioFileInfo info, int value)
     {
-        if (info == null) throw new NullException(() => info);
-        info.SampleCount = AssertFrameCount(value);
+        info.NotNull().SampleCount = AssertFrameCount(value);
         return info;
     }
 

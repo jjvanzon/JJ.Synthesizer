@@ -30,8 +30,9 @@
     <PackageReference Include="JJ.Business.CanonicalModel" Version="0.250.1905" />
     <PackageReference Include="JJ.Framework.IO.Core" Version="5.4.7984" />
     <PackageReference Include="JJ.Framework.Logging.Core" Version="5.4.7984" />
+    <PackageReference Include="JJ.Framework.Exceptions.Core" Version="5.4.7984" />
+    <PackageReference Include="JJ.Framework.Reflection.Core" Version="5.4.7984" />
     <PackageReference Include="JJ.Framework.Mathematics.Legacy" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.Reflection.Legacy" Version="0.262.7984" />
     <PackageReference Include="JJ.Framework.Text.Legacy" Version="0.262.7984" />
     <PackageReference Include="System.Windows.Extensions" Version="9.0.3" />
   </ItemGroup>

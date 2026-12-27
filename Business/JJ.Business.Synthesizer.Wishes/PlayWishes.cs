@@ -54,8 +54,8 @@ public partial class SynthWishes
         
     internal static TapeAction InternalPlay(SynthWishes synthWishes, TapeAction action)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
-        if (action == null) throw new NullException(() => action);
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(action);
         action.Log();
         InternalPlayBase(synthWishes, action.Tape.FilePathResolved, action.Tape.Bytes, action.Tape.Config.AudioFormat.FileExtension());
         return action;
@@ -63,8 +63,8 @@ public partial class SynthWishes
 
     internal static Tape InternalPlay(SynthWishes synthWishes, Tape tape)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
-        if (tape == null) throw new NullException(() => tape);
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(tape);
         tape.LogAction(ActionEnum.Play);
         InternalPlayBase(synthWishes, tape.FilePathResolved, tape.Bytes, tape.Config.AudioFormat.FileExtension());
         return tape;
@@ -72,8 +72,8 @@ public partial class SynthWishes
         
     internal static Buff InternalPlay(SynthWishes synthWishes, Buff buff)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
-        if (buff == null) throw new NullException(() => buff);
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(buff);
         buff.LogAction(ActionEnum.Play);
         InternalPlayBase(synthWishes, buff.FilePath, buff.Bytes);
         return buff;
@@ -81,30 +81,30 @@ public partial class SynthWishes
         
     internal static Buff InternalPlay(SynthWishes synthWishes, AudioFileOutput entity)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
-        if (entity == null) throw new NullException(() => entity);
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(entity);
         synthWishes.LogAction(entity, ActionEnum.Play);
         return InternalPlayBase(synthWishes, entity.FilePath, null, entity.FileExtension());
     }
         
     internal static Buff InternalPlay(SynthWishes synthWishes, Sample entity)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
-        if (entity == null) throw new NullException(() => entity);
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(entity);
         synthWishes.LogAction(entity, ActionEnum.Play);
         return InternalPlayBase(synthWishes, entity.Location, entity.Bytes, entity.FileExtension());
     }
         
     internal static Buff InternalPlay(SynthWishes synthWishes, byte[] bytes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         synthWishes.LogAction(bytes, ActionEnum.Play);
         return InternalPlayBase(synthWishes, null, bytes);
     }
         
     internal static Buff InternalPlay(SynthWishes synthWishes, string filePath)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         synthWishes.LogAction("File", ActionEnum.Play, filePath);
         return InternalPlayBase(synthWishes, filePath, null, GetExtension(filePath));
     }

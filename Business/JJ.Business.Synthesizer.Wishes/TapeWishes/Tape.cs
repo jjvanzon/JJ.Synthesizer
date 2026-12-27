@@ -21,8 +21,8 @@ public class Tape
     /// <summary> Must be filled in. In edge-cases it can throw an error if not initialized. </summary>
     internal SynthWishes SynthWishes
     {
-        get => field         ?? throw new NullException(() => SynthWishes);
-        set => field = value ?? throw new NullException(() => SynthWishes);
+        get => field.NotNull();
+        set => field = value.NotNull();
     }
         
         

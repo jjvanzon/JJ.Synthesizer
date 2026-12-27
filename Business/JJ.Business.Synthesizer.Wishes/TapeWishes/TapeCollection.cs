@@ -87,8 +87,8 @@ internal class TapeCollection : IEnumerable<Tape>
         
     public void Remove(Tape tape)
     {
-        if (tape == null) throw new NullException(() => tape);
-        if (tape.Outlet == null) throw new NullException(() => tape.Outlet);
+        ThrowIfNull(tape);
+        ThrowIfNull(tape.Outlet);
             
         _tapes.Remove(tape.Outlet);
             

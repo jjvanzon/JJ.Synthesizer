@@ -89,7 +89,7 @@ public static class ObsoleteEnumSetterWishes
     [Obsolete(ObsoleteMessage)]
     public static void SetSampleDataTypeEnum(this AudioFileOutput audioFileOutput, SampleDataTypeEnum enumValue, IContext context = null)
     {
-        if (audioFileOutput == null) throw new NullException(() => audioFileOutput);
+        ThrowIfNull(audioFileOutput);
         var repository = CreateRepository<ISampleDataTypeRepository>(context);
         audioFileOutput.SetSampleDataTypeEnum(enumValue, repository);
     }
@@ -99,7 +99,7 @@ public static class ObsoleteEnumSetterWishes
     [Obsolete(ObsoleteMessage)]
     public static void SetSampleDataTypeEnum(this Sample sample, SampleDataTypeEnum enumValue, IContext context = null)
     {
-        if (sample == null) throw new NullException(() => sample);
+        ThrowIfNull(sample);
         var repository = CreateRepository<ISampleDataTypeRepository>(context);
         sample.SetSampleDataTypeEnum(enumValue, repository);
     }
@@ -107,7 +107,7 @@ public static class ObsoleteEnumSetterWishes
     [Obsolete(ObsoleteMessage)]
     public static void SetSpeakerSetupEnum(this Sample sample, SpeakerSetupEnum enumValue, IContext context = null)
     {
-        if (sample == null) throw new NullException(() => sample);
+        ThrowIfNull(sample);
         var repository = CreateRepository<ISpeakerSetupRepository>(context);
         sample.SetSpeakerSetupEnum(enumValue, repository);
     }

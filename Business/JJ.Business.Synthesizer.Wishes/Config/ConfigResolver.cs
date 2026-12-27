@@ -60,7 +60,7 @@ internal class ConfigResolver
     public ConfigResolver OnlyLogCats(params string[] categories) => OnlyLogCats((IList<string>)categories);
     public ConfigResolver OnlyLogCats(IList<string> categories)
     {
-        if (categories == null) throw new NullException(() => categories);
+        ThrowIfNull(categories);
             
         foreach (LoggerConfig loggerConfig in LoggerConfig.Loggers)
         {
@@ -271,7 +271,7 @@ internal class ConfigResolver
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLength(SynthWishes synthWishes, FlowNode noteLength)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return noteLength ?? _noteLength ?? _beatLength ?? synthWishes[Coalesce(_section.NoteLength, DefaultNoteLength)];
     }
         
@@ -281,7 +281,7 @@ internal class ConfigResolver
     /// <inheritdoc cref="_notelength" />
     public ConfigResolver WithNoteLength(double noteLength, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return WithNoteLength(synthWishes[noteLength]);
     }
         
@@ -317,7 +317,7 @@ internal class ConfigResolver
         
     public FlowNode GetBarLength(SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
             
         if (_barLength != null)
         {
@@ -334,13 +334,13 @@ internal class ConfigResolver
         
     public ConfigResolver WithBarLength(FlowNode barLength)
     {
-        _barLength = barLength ?? throw new NullException(() => barLength);
+        _barLength = barLength.NotNull();
         return this;
     }
         
     public ConfigResolver WithBarLength(double barLength, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return WithBarLength(synthWishes[barLength]);
     }
         
@@ -352,7 +352,7 @@ internal class ConfigResolver
         
     public FlowNode GetBeatLength(SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
             
         if (_beatLength != null)
         {
@@ -369,13 +369,13 @@ internal class ConfigResolver
         
     public ConfigResolver WithBeatLength(FlowNode beatLength)
     {
-        _beatLength = beatLength ?? throw new NullException(() => beatLength);
+        _beatLength = beatLength.NotNull();
         return this;
     }
         
     public ConfigResolver WithBeatLength(double beatLength, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return WithBeatLength(synthWishes[beatLength]);
     }
         
@@ -389,7 +389,7 @@ internal class ConfigResolver
     /// <inheritdoc cref="_audiolength" />
     public FlowNode GetAudioLength(SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
             
         if (_audioLength != null) // && _audioLength.Calculate(time: 0) != 0
         {
@@ -405,7 +405,7 @@ internal class ConfigResolver
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolver WithAudioLength(double? newAudioLength, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         if (newAudioLength == default) return WithAudioLength(default);
         return WithAudioLength(synthWishes[newAudioLength.Value]);
     }
@@ -420,19 +420,19 @@ internal class ConfigResolver
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolver AddAudioLength(double additionalLength, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return AddAudioLength(synthWishes[additionalLength], synthWishes);
     }
         
     public ConfigResolver AddEchoDuration(int count, FlowNode delay, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return AddAudioLength(synthWishes.EchoDuration(count, delay), synthWishes);
     }
         
     public ConfigResolver AddEchoDuration(int count, double delay, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return AddAudioLength(synthWishes.EchoDuration(count, delay), synthWishes);
     }
         
@@ -465,7 +465,7 @@ internal class ConfigResolver
     /// <inheritdoc cref="_padding"/>
     public FlowNode GetLeadingSilence(SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
             
         if (_leadingSilence != null)
         {
@@ -478,14 +478,14 @@ internal class ConfigResolver
     /// <inheritdoc cref="_padding"/>
     public ConfigResolver WithLeadingSilence(FlowNode seconds)
     {
-        _leadingSilence = seconds ?? throw new NullException(() => seconds);
+        _leadingSilence = seconds.NotNull();
         return this;
     }
         
     /// <inheritdoc cref="_padding"/>
     public ConfigResolver WithLeadingSilence(double seconds, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return WithLeadingSilence(synthWishes[seconds]);
     }
         
@@ -504,7 +504,7 @@ internal class ConfigResolver
     /// <inheritdoc cref="_padding"/>
     public FlowNode GetTrailingSilence(SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
             
         if (_trailingSilence != null)
         {
@@ -517,14 +517,14 @@ internal class ConfigResolver
     /// <inheritdoc cref="_padding"/>
     public ConfigResolver WithTrailingSilence(FlowNode seconds)
     {
-        _trailingSilence = seconds ?? throw new NullException(() => seconds);
+        _trailingSilence = seconds.NotNull();
         return this;
     }
         
     /// <inheritdoc cref="_padding"/>
     public ConfigResolver WithTrailingSilence(double seconds, SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
         return WithTrailingSilence(synthWishes[seconds]);
     }
         
@@ -536,7 +536,7 @@ internal class ConfigResolver
     /// <inheritdoc cref="_padding"/>
     public FlowNode GetPaddingOrNull(SynthWishes synthWishes)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
+        ThrowIfNull(synthWishes);
             
         FlowNode leadingSilence = GetLeadingSilence(synthWishes);
         FlowNode trailingSilence = GetTrailingSilence(synthWishes);

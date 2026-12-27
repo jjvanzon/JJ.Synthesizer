@@ -235,8 +235,8 @@ public static class MakeBuffOldStatics
     [Obsolete(ObsoleteMessage)]
     public static void ApplyPaddingOld(SynthWishes synthWishes, IList<FlowNode> channelSignals)
     {
-        if (synthWishes    == null) throw new NullException(() => synthWishes);
-        if (channelSignals == null) throw new NullException(() => channelSignals);
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(channelSignals);
             
         FlowNode leadingSilence = synthWishes.GetLeadingSilence;
         FlowNode trailingSilence = synthWishes.GetTrailingSilence;
@@ -268,8 +268,8 @@ public static class MakeBuffOldStatics
     [Obsolete(ObsoleteMessage)]
     public static FlowNode ApplyPaddingDelayOld(SynthWishes synthWishes, FlowNode outlet)
     {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
-        if (outlet      == null) throw new NullException(() => outlet);
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(outlet);
             
         FlowNode leadingSilence = synthWishes.GetLeadingSilence;
             
@@ -364,7 +364,7 @@ public static class MakeBuffLegacyStatics
         IList<FlowNode> channelSignals, FlowNode duration, 
         string name, string filePath)
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
             
         Tape dummyTape = CloneTape(synthWishes);
             

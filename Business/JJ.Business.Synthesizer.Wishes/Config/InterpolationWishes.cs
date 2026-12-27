@@ -278,8 +278,7 @@ public partial class ConfigWishes
     public static InterpolationTypeEnum Interpolation(SynthWishes obj) => GetInterpolation(obj);
     public static InterpolationTypeEnum GetInterpolation(SynthWishes obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetInterpolation;
+        return obj.NotNull().GetInterpolation;
     }
         
     public static SynthWishes Linear(SynthWishes obj) => SetInterpolation(obj, Line);
@@ -295,8 +294,7 @@ public partial class ConfigWishes
     public static SynthWishes AsInterpolation(SynthWishes obj, InterpolationTypeEnum? value) => SetInterpolation(obj, value);
     public static SynthWishes SetInterpolation(SynthWishes obj, InterpolationTypeEnum? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithInterpolation(value);
+        return obj.NotNull().WithInterpolation(value);
     }
         
     public static bool IsLinear(FlowNode obj) => GetInterpolation(obj) == Line;
@@ -304,8 +302,7 @@ public partial class ConfigWishes
     public static InterpolationTypeEnum Interpolation(FlowNode obj) => GetInterpolation(obj);
     public static InterpolationTypeEnum GetInterpolation(FlowNode obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetInterpolation;
+        return obj.NotNull().GetInterpolation;
     }
         
     public static FlowNode Linear(FlowNode obj) => SetInterpolation(obj, Line);
@@ -321,8 +318,7 @@ public partial class ConfigWishes
     public static FlowNode AsInterpolation(FlowNode obj, InterpolationTypeEnum? value) => SetInterpolation(obj, value);
     public static FlowNode SetInterpolation(FlowNode obj, InterpolationTypeEnum? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithInterpolation(value);
+        return obj.NotNull().WithInterpolation(value);
     }
 
     [UsedImplicitly] internal static bool IsLinear(ConfigResolver obj) => GetInterpolation(obj) == Line;
@@ -330,8 +326,7 @@ public partial class ConfigWishes
     [UsedImplicitly] internal static InterpolationTypeEnum Interpolation(ConfigResolver obj) => GetInterpolation(obj);
     [UsedImplicitly] internal static InterpolationTypeEnum GetInterpolation(ConfigResolver obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetInterpolation;
+        return obj.NotNull().GetInterpolation;
     }
         
     [UsedImplicitly] internal static ConfigResolver Linear(ConfigResolver obj) => SetInterpolation(obj, Line);
@@ -347,8 +342,7 @@ public partial class ConfigWishes
     [UsedImplicitly] internal static ConfigResolver AsInterpolation(ConfigResolver obj, InterpolationTypeEnum? value) => SetInterpolation(obj, value);
     [UsedImplicitly] internal static ConfigResolver SetInterpolation(ConfigResolver obj, InterpolationTypeEnum? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithInterpolation(value);
+        return obj.NotNull().WithInterpolation(value);
     }
 
     // Global-Bound
@@ -358,8 +352,7 @@ public partial class ConfigWishes
     [UsedImplicitly] internal static InterpolationTypeEnum? Interpolation(ConfigSection obj) => GetInterpolation(obj);
     [UsedImplicitly] internal static InterpolationTypeEnum? GetInterpolation(ConfigSection obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Interpolation;
+        return obj.NotNull().Interpolation;
     }
         
     // Tape-Bound
@@ -369,8 +362,7 @@ public partial class ConfigWishes
     public static InterpolationTypeEnum Interpolation(Tape obj) => GetInterpolation(obj);
     public static InterpolationTypeEnum GetInterpolation(Tape obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Config.Interpolation;
+        return obj.NotNull().Config.Interpolation;
     }
         
     public static Tape Linear(Tape obj) => SetInterpolation(obj, Line);
@@ -386,8 +378,7 @@ public partial class ConfigWishes
     public static Tape AsInterpolation(Tape obj, InterpolationTypeEnum value) => SetInterpolation(obj, value);
     public static Tape SetInterpolation(Tape obj, InterpolationTypeEnum value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Config.Interpolation = value;
+        obj.NotNull().Config.Interpolation = value;
         return obj;
     }
         
@@ -396,8 +387,7 @@ public partial class ConfigWishes
     public static InterpolationTypeEnum Interpolation(TapeConfig obj) => GetInterpolation(obj);
     public static InterpolationTypeEnum GetInterpolation(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Interpolation;
+        return obj.NotNull().Interpolation;
     }
         
     public static TapeConfig Linear(TapeConfig obj) => SetInterpolation(obj, Line);
@@ -413,8 +403,7 @@ public partial class ConfigWishes
     public static TapeConfig AsInterpolation(TapeConfig obj, InterpolationTypeEnum value) => SetInterpolation(obj, value);
     public static TapeConfig SetInterpolation(TapeConfig obj, InterpolationTypeEnum value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Interpolation = value;
+        obj.NotNull().Interpolation = value;
         return obj;
     }
         
@@ -423,8 +412,7 @@ public partial class ConfigWishes
     public static InterpolationTypeEnum Interpolation(TapeAction obj) => GetInterpolation(obj);
     public static InterpolationTypeEnum GetInterpolation(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.Interpolation;
+        return obj.NotNull().Tape.Config.Interpolation;
     }
         
     public static TapeAction Linear(TapeAction obj) => SetInterpolation(obj, Line);
@@ -440,8 +428,7 @@ public partial class ConfigWishes
     public static TapeAction AsInterpolation(TapeAction obj, InterpolationTypeEnum value) => SetInterpolation(obj, value);
     public static TapeAction SetInterpolation(TapeAction obj, InterpolationTypeEnum value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.Interpolation = value;
+        obj.NotNull().Tape.Config.Interpolation = value;
         return obj;
     }
         
@@ -450,8 +437,7 @@ public partial class ConfigWishes
     public static InterpolationTypeEnum Interpolation(TapeActions obj) => GetInterpolation(obj);
     public static InterpolationTypeEnum GetInterpolation(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.Interpolation;
+        return obj.NotNull().Tape.Config.Interpolation;
     }
         
     public static TapeActions Linear(TapeActions obj) => SetInterpolation(obj, Line);
@@ -467,8 +453,7 @@ public partial class ConfigWishes
     public static TapeActions AsInterpolation(TapeActions obj, InterpolationTypeEnum value) => SetInterpolation(obj, value);
     public static TapeActions SetInterpolation(TapeActions obj, InterpolationTypeEnum value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.Interpolation = value;
+        obj.NotNull().Tape.Config.Interpolation = value;
         return obj;
     }
         
@@ -495,8 +480,7 @@ public partial class ConfigWishes
     public static Sample AsInterpolation(Sample obj, InterpolationTypeEnum value, IContext context) => SetInterpolation(obj, value, context);
     public static Sample SetInterpolation(Sample obj, InterpolationTypeEnum value, IContext context)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.SetInterpolationTypeEnum(value, context);
+        obj.NotNull().SetInterpolationTypeEnum(value, context);
         return obj;
     }
         
@@ -571,8 +555,7 @@ public partial class ConfigWishes
     [Obsolete(ObsoleteMessage)] public static InterpolationTypeEnum EntityAsEnum(InterpolationType obj) => EntityToEnum(obj);
     [Obsolete(ObsoleteMessage)] public static InterpolationTypeEnum EntityToEnum(InterpolationType obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return (InterpolationTypeEnum)obj.ID;
+        return (InterpolationTypeEnum)obj.NotNull().ID;
     }
 
     /// <inheritdoc cref="_quasisetter" />

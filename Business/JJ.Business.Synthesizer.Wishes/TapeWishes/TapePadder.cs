@@ -32,8 +32,8 @@ internal class TapePadder
     /// <inheritdoc cref="_tapepadder" />
     public Tape PadIfNeeded(Tape tape)
     {
-        if (tape == null) throw new NullException(() => tape);
-        if (tape.Outlet == null) throw new NullException(() => tape.Outlet);
+        ThrowIfNull(tape);
+        ThrowIfNull(tape.Outlet);
             
         // Padding only applies to Play and Save actions.
         if (!tape.Actions.Play.On && 

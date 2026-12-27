@@ -208,8 +208,8 @@ namespace JJ.Business.CanonicalModel
         
         public static void Assert<TData>(this CanonicalModel.Result<TData> result)
         {
-            if (result == null) throw new NullException(() => result);
-            if (result.Data == null) throw new NullException(() => result.Data);
+            ThrowIfNull(result);
+            ThrowIfNull(result.Data);
             if (!result.Successful)
             {
                 string formattedMessages = Format(result.ValidationMessages);

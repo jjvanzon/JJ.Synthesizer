@@ -211,8 +211,7 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode GetAudioLength(SynthWishes obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetAudioLength;
+        return obj.NotNull().GetAudioLength;
     }
         
     /// <inheritdoc cref="_audiolength" />
@@ -226,15 +225,13 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     public static SynthWishes SetAudioLength(SynthWishes obj, double? newLength)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.WithAudioLength(newLength);
+        obj.NotNull().WithAudioLength(newLength);
         return obj;
     }
     /// <inheritdoc cref="_audiolength" />
     public static SynthWishes SetAudioLength(SynthWishes obj, FlowNode newLength)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.WithAudioLength(newLength);
+        obj.NotNull().WithAudioLength(newLength);
         return obj;
     }
         
@@ -243,8 +240,7 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode GetAudioLength(FlowNode obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetAudioLength;
+        return obj.NotNull().GetAudioLength;
     }
         
     /// <inheritdoc cref="_audiolength" />
@@ -258,15 +254,13 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode SetAudioLength(FlowNode obj, double? newLength)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.WithAudioLength(newLength);
+        obj.NotNull().WithAudioLength(newLength);
         return obj;
     }
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode SetAudioLength(FlowNode obj, FlowNode newLength)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.WithAudioLength(newLength);
+        obj.NotNull().WithAudioLength(newLength);
         return obj;
     }
         
@@ -275,8 +269,7 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     internal static FlowNode GetAudioLength(ConfigResolver obj, SynthWishes synthWishes)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetAudioLength(synthWishes);
+        return obj.NotNull().GetAudioLength(synthWishes);
     }
         
     /// <inheritdoc cref="_audiolength" />
@@ -290,15 +283,13 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     internal static ConfigResolver SetAudioLength(ConfigResolver obj, double? newLength, SynthWishes synthWishes)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.WithAudioLength(newLength, synthWishes);
+        obj.NotNull().WithAudioLength(newLength, synthWishes);
         return obj;
     }
     /// <inheritdoc cref="_audiolength" />
     internal static ConfigResolver SetAudioLength(ConfigResolver obj, FlowNode newLength)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.WithAudioLength(newLength);
+        obj.NotNull().WithAudioLength(newLength);
         return obj;
     }
         
@@ -307,8 +298,7 @@ public partial class ConfigWishes
     internal static double? AudioLength(ConfigSection obj) => GetAudioLength(obj);
     internal static double? GetAudioLength(ConfigSection obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.AudioLength;
+        return obj.NotNull().AudioLength;
     }
 
     // Tape-Bound
@@ -316,64 +306,56 @@ public partial class ConfigWishes
     public static double AudioLength(Tape obj) => GetAudioLength(obj);
     public static double GetAudioLength(Tape obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Duration;
+        return obj.NotNull().Duration;
     }
         
     public static Tape AudioLength(Tape obj, double value) => SetAudioLength(obj, value);
     public static Tape WithAudioLength(Tape obj, double value) => SetAudioLength(obj, value);
     public static Tape SetAudioLength(Tape obj, double value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Duration = value;
+        obj.NotNull().Duration = value;
         return obj;
     }
         
     public static double AudioLength(TapeConfig obj) => GetAudioLength(obj);
     public static double GetAudioLength(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Duration;
+        return obj.NotNull().Tape.Duration;
     }
         
     public static TapeConfig AudioLength(TapeConfig obj, double value) => SetAudioLength(obj, value);
     public static TapeConfig WithAudioLength(TapeConfig obj, double value) => SetAudioLength(obj, value);
     public static TapeConfig SetAudioLength(TapeConfig obj, double value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Duration = value;
+        obj.NotNull().Tape.Duration = value;
         return obj;
     }
         
     public static double AudioLength(TapeAction obj) => GetAudioLength(obj);
     public static double GetAudioLength(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Duration;
+        return obj.NotNull().Tape.Duration;
     }
         
     public static TapeAction AudioLength(TapeAction obj, double value) => SetAudioLength(obj, value);
     public static TapeAction WithAudioLength(TapeAction obj, double value) => SetAudioLength(obj, value);
     public static TapeAction SetAudioLength(TapeAction obj, double value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Duration = value;
+        obj.NotNull().Tape.Duration = value;
         return obj;
     }
         
     public static double AudioLength(TapeActions obj) => GetAudioLength(obj);
     public static double GetAudioLength(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Duration;
+        return obj.NotNull().Tape.Duration;
     }
         
     public static TapeActions AudioLength(TapeActions obj, double value) => SetAudioLength(obj, value);
     public static TapeActions WithAudioLength(TapeActions obj, double value) => SetAudioLength(obj, value);
     public static TapeActions SetAudioLength(TapeActions obj, double value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Duration = value;
+        obj.NotNull().Tape.Duration = value;
         return obj;
     }
         
@@ -382,33 +364,29 @@ public partial class ConfigWishes
     public static double AudioLength(Buff obj) => GetAudioLength(obj);
     public static double GetAudioLength(Buff obj)
     {
-        if (obj == null) throw new NullException(() => obj);
         // TODO: From bytes[] / filePath?
-        return AudioLength(obj.UnderlyingAudioFileOutput);
+        return AudioLength(obj.NotNull().UnderlyingAudioFileOutput);
     }
         
     public static Buff AudioLength(Buff obj, double value) => SetAudioLength(obj, value);
     public static Buff WithAudioLength(Buff obj, double value) => SetAudioLength(obj, value);
     public static Buff SetAudioLength(Buff obj, double value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.UnderlyingAudioFileOutput.AudioLength(AssertAudioLength(value));
+        obj.NotNull().UnderlyingAudioFileOutput.AudioLength(AssertAudioLength(value));
         return obj;
     }
         
     public static double AudioLength(AudioFileOutput obj) => GetAudioLength(obj);
     public static double GetAudioLength(AudioFileOutput obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Duration;
+        return obj.NotNull().Duration;
     }
         
     public static AudioFileOutput AudioLength(AudioFileOutput obj, double value) => SetAudioLength(obj, value);
     public static AudioFileOutput WithAudioLength(AudioFileOutput obj, double value) => SetAudioLength(obj, value);
     public static AudioFileOutput SetAudioLength(AudioFileOutput obj, double value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Duration = value;
+        obj.NotNull().Duration = value;
         return obj;
     }
         
@@ -427,7 +405,7 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_sampleaudiolength" />
     public static Sample SetAudioLength(Sample obj, double newLength)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
             
         double oldLength       = obj.AudioLength();
         int    oldSamplingRate = obj.SamplingRate;
@@ -446,15 +424,14 @@ public partial class ConfigWishes
     public static double AudioLength(AudioInfoWish infoWish) => GetAudioLength(infoWish);
     public static double GetAudioLength(AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
-        return AudioLengthFromFrameCount(infoWish.FrameCount, infoWish.SamplingRate);
+        return AudioLengthFromFrameCount(infoWish.NotNull().FrameCount, infoWish.SamplingRate);
     }
         
     public static AudioInfoWish AudioLength(AudioInfoWish infoWish, double value) => SetAudioLength(infoWish, value);
     public static AudioInfoWish WithAudioLength(AudioInfoWish infoWish, double value) => SetAudioLength(infoWish, value);
     public static AudioInfoWish SetAudioLength(AudioInfoWish infoWish, double value)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
+        ThrowIfNull(infoWish);
         infoWish.FrameCount = FrameCountFromAudioLength(value, infoWish.SamplingRate);
         return infoWish;
     }
@@ -469,8 +446,7 @@ public partial class ConfigWishes
     public static AudioFileInfo WithAudioLength(AudioFileInfo info, double value) => SetAudioLength(info, value);
     public static AudioFileInfo SetAudioLength(AudioFileInfo info, double value)
     {
-        if (info == null) throw new NullException(() => info);
-        info.SampleCount = FrameCountFromAudioLength(value, info.SamplingRate);
+        info.NotNull().SampleCount = FrameCountFromAudioLength(value, info.SamplingRate);
         return info;
     }
 

@@ -12,7 +12,7 @@ internal partial class LogWishes
         
     public void UpdateLogger(ConfigResolver configResolver)
     {
-        if (configResolver == null) throw new NullException(() => configResolver);
+        ThrowIfNull(configResolver);
         Logger = CreateLogger(configResolver.LoggerConfig);
     }
 
@@ -40,48 +40,27 @@ internal partial class LogWishes
         LogSpaced(category, PrettyTitle(upperCase, underlineChar: '='));
     }
 
-    internal static LogWishes ResolveLogging(SynthWishes synthWishes)
-    {
-        if (synthWishes == null) throw new NullException(() => synthWishes);
-        return synthWishes.Logging;
-    }
-        
-    internal static LogWishes ResolveLogging(FlowNode flowNode)
-    {
-        if (flowNode == null) throw new NullException(() => flowNode);
-        return flowNode.SynthWishes.Logging;
-    }
+    internal static LogWishes ResolveLogging(SynthWishes synthWishes) 
+        => synthWishes.NotNull().Logging;
 
-    internal static LogWishes ResolveLogging(Tape tape)
-    {
-        if (tape == null) throw new NullException(() => tape);
-        return tape.SynthWishes.Logging;
-    }
-        
-    internal static LogWishes ResolveLogging(TapeConfig tapeConfig)
-    {
-        if (tapeConfig == null) throw new NullException(() => tapeConfig);
-        return tapeConfig.SynthWishes.Logging;
-    }
-        
+    internal static LogWishes ResolveLogging(FlowNode flowNode) 
+        => flowNode.NotNull().SynthWishes.Logging;
+
+    internal static LogWishes ResolveLogging(Tape tape) 
+        => tape.NotNull().SynthWishes.Logging;
+
+    internal static LogWishes ResolveLogging(TapeConfig tapeConfig) 
+        => tapeConfig.NotNull().SynthWishes.Logging;
+
     internal static LogWishes ResolveLogging(TapeActions tapeActions)
-    {
-        if (tapeActions == null) throw new NullException(() => tapeActions);
-        return tapeActions.SynthWishes.Logging;
-    }
-        
+        => tapeActions.NotNull().SynthWishes.Logging;
+
     internal static LogWishes ResolveLogging(TapeAction tapeAction)
-    {
-        if (tapeAction == null) throw new NullException(() => tapeAction);
-        return tapeAction.SynthWishes.Logging;
-    }
-        
-    internal static LogWishes ResolveLogging(Buff buff)
-    {
-        if (buff == null) throw new NullException(() => buff);
-        return buff.SynthWishes?.Logging ?? _static;
-    }
-        
+        => tapeAction.NotNull().SynthWishes.Logging;
+
+    internal static LogWishes ResolveLogging(Buff buff) 
+        => buff.NotNull().SynthWishes?.Logging ?? _static;
+
     // ReSharper disable UnusedParameter.Global
         
     internal static LogWishes ResolveLogging(object entity                         ) =>                         _static;
@@ -92,7 +71,7 @@ internal partial class LogWishes
     internal static LogWishes Resolve(IList<Tape> tapes) => ResolveLogging(tapes);
     internal static LogWishes ResolveLogging(IList<Tape> tapes)
     {
-        if (tapes == null) throw new NullException(() => tapes);
+        ThrowIfNull(tapes);
         if (tapes.Count == 0) return _static;
         if (tapes[0] == null) return _static;
         return tapes[0].SynthWishes.Logging;

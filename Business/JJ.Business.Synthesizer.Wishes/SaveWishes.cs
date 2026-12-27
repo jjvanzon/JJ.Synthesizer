@@ -10,7 +10,7 @@ public partial class SynthWishes
         TapeAction action, 
         string filePath = null, [CallerMemberName] string callerMemberName = null)
     {
-        if (action == null) throw new NullException(() => action);
+        ThrowIfNull(action);
         action.Log();
         InternalSave(action.Tape.Buff, action.GetFilePath(filePath, callerMemberName), callerMemberName);
         return action;
@@ -20,7 +20,7 @@ public partial class SynthWishes
         Tape tape, 
         string filePath = null, [CallerMemberName] string callerMemberName = null)
     {
-        if (tape == null) throw new NullException(() => tape);
+        ThrowIfNull(tape);
         tape.LogAction(ActionEnum.Save);
         string filePathResolved = tape.GetFilePath(filePath, callerMemberName);
         InternalSave(tape.Buff, filePathResolved, callerMemberName);
@@ -31,7 +31,7 @@ public partial class SynthWishes
         Buff buff,
         string filePath = null, [CallerMemberName] string callerMemberName = null)
     {
-        if (buff == null) throw new ArgumentNullException(nameof(buff));
+        ThrowIfNull(buff);
         buff.LogAction(ActionEnum.Save);
         string filePathResolved = ResolveFilePath(buff.AudioFormat(), filePath, callerMemberName); // Resolve to use AudioFormat
         buff.FilePath = InternalSave(buff, filePathResolved, callerMemberName);
@@ -42,7 +42,7 @@ public partial class SynthWishes
         AudioFileOutput audioFileOutput,
         string filePath = null, [CallerMemberName] string callerMemberName = null)
     {
-        if (audioFileOutput == null) throw new ArgumentNullException(nameof(audioFileOutput));
+        ThrowIfNull(audioFileOutput);
             
         audioFileOutput.LogAction(ActionEnum.Save);
             

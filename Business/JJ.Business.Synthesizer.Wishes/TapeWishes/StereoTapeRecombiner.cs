@@ -38,8 +38,8 @@ internal class StereoTapeRecombiner
 
     private void AssertTapePair((Tape Left, Tape Right) tapePair)
     {
-        if (tapePair.Left == null) throw new NullException(() => tapePair.Left);
-        if (tapePair.Right == null) throw new NullException(() => tapePair.Right);
+        ThrowIfNull(tapePair.Left);
+        ThrowIfNull(tapePair.Right);
     }
 
     private Tape CreateStereoTape((Tape Left, Tape Right) tapePair)

@@ -434,8 +434,7 @@ public partial class ConfigWishes
     public static int Bits(SynthWishes obj) => GetBits(obj);
     public static int GetBits(SynthWishes obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetBits;
+        return obj.NotNull().GetBits;
     }
         
     public static SynthWishes With8Bit(SynthWishes obj) => SetBits(obj, 8);
@@ -452,8 +451,7 @@ public partial class ConfigWishes
     public static SynthWishes AsBits(SynthWishes obj, int? value) => SetBits(obj, value);
     public static SynthWishes SetBits(SynthWishes obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithBits(value);
+        return obj.NotNull().WithBits(value);
     }
         
     public static bool Is8Bit(FlowNode obj) => GetBits(obj) == 8;
@@ -462,8 +460,7 @@ public partial class ConfigWishes
     public static int Bits(FlowNode obj) => GetBits(obj);
     public static int GetBits(FlowNode obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetBits;
+        return obj.NotNull().GetBits;
     }
         
     public static FlowNode With8Bit(FlowNode obj) => SetBits(obj, 8);
@@ -480,8 +477,7 @@ public partial class ConfigWishes
     public static FlowNode AsBits(FlowNode obj, int? value) => SetBits(obj, value);
     public static FlowNode SetBits(FlowNode obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithBits(value);
+        return obj.NotNull().WithBits(value);
     }
 
     [UsedImplicitly] internal static bool Is8Bit(ConfigResolver obj) => GetBits(obj) == 8;
@@ -490,8 +486,7 @@ public partial class ConfigWishes
     internal static int Bits(ConfigResolver obj) => GetBits(obj);
     internal static int GetBits(ConfigResolver obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetBits;
+        return obj.NotNull().GetBits;
     }
         
     [UsedImplicitly] internal static ConfigResolver With8Bit(ConfigResolver obj) => SetBits(obj, 8);
@@ -508,8 +503,7 @@ public partial class ConfigWishes
     internal static ConfigResolver AsBits(ConfigResolver obj, int? value) => SetBits(obj, value);
     internal static ConfigResolver SetBits(ConfigResolver obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithBits(value);
+        return obj.NotNull().WithBits(value);
     }
 
     // Global-Bound
@@ -520,8 +514,7 @@ public partial class ConfigWishes
     internal static int? Bits(ConfigSection obj) => GetBits(obj);
     internal static int? GetBits(ConfigSection obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Bits;
+        return obj.NotNull().Bits;
     }
         
     // Tape-Bound
@@ -532,8 +525,7 @@ public partial class ConfigWishes
     public static int Bits(Tape obj) => GetBits(obj);
     public static int GetBits(Tape obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Config.Bits;
+        return obj.NotNull().Config.Bits;
     }
         
     public static Tape With8Bit(Tape obj) => SetBits(obj, 8);
@@ -550,8 +542,7 @@ public partial class ConfigWishes
     public static Tape AsBits(Tape obj, int value) => SetBits(obj, value);
     public static Tape SetBits(Tape obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Config.Bits = value;
+        obj.NotNull().Config.Bits = value;
         return obj;
     }
         
@@ -561,8 +552,7 @@ public partial class ConfigWishes
     public static int Bits(TapeConfig obj) => GetBits(obj);
     public static int GetBits(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Bits;
+        return obj.NotNull().Bits;
     }
         
     public static TapeConfig With8Bit(TapeConfig obj) => SetBits(obj, 8);
@@ -579,8 +569,7 @@ public partial class ConfigWishes
     public static TapeConfig AsBits(TapeConfig obj, int value) => SetBits(obj, value);
     public static TapeConfig SetBits(TapeConfig obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Bits = value;
+        obj.NotNull().Bits = value;
         return obj;
     }
         
@@ -590,8 +579,7 @@ public partial class ConfigWishes
     public static int Bits(TapeActions obj) => GetBits(obj);
     public static int GetBits(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.Bits;
+        return obj.NotNull().Tape.Config.Bits;
     }
         
     public static TapeActions With8Bit(TapeActions obj) => SetBits(obj, 8);
@@ -608,8 +596,7 @@ public partial class ConfigWishes
     public static TapeActions AsBits(TapeActions obj, int value) => SetBits(obj, value);
     public static TapeActions SetBits(TapeActions obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.Bits = value;
+        obj.NotNull().Tape.Config.Bits = value;
         return obj;
     }
         
@@ -619,8 +606,7 @@ public partial class ConfigWishes
     public static int Bits(TapeAction obj) => GetBits(obj);
     public static int GetBits(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.Bits;
+        return obj.NotNull().Tape.Config.Bits;
     }
         
     public static TapeAction With8Bit(TapeAction obj) => SetBits(obj, 8);
@@ -637,8 +623,7 @@ public partial class ConfigWishes
     public static TapeAction AsBits(TapeAction obj, int value) => SetBits(obj, value);
     public static TapeAction SetBits(TapeAction obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.Bits = value;
+        obj.NotNull().Tape.Config.Bits = value;
         return obj;
     }
         
@@ -650,8 +635,7 @@ public partial class ConfigWishes
     public static int Bits(Buff obj) => GetBits(obj);
     public static int GetBits(Buff obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.UnderlyingAudioFileOutput.Bits();
+        return obj.NotNull().UnderlyingAudioFileOutput.Bits();
     }
         
     public static Buff With8Bit(Buff obj, IContext context) => SetBits(obj, 8, context);
@@ -668,8 +652,7 @@ public partial class ConfigWishes
     public static Buff AsBits(Buff obj, int value, IContext context) => SetBits(obj, value, context);
     public static Buff SetBits(Buff obj, int value, IContext context)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.UnderlyingAudioFileOutput.Bits(value, context);
+        obj.NotNull().UnderlyingAudioFileOutput.Bits(value, context);
         return obj;
     }
         
@@ -679,8 +662,7 @@ public partial class ConfigWishes
     public static int Bits(AudioFileOutput obj) => GetBits(obj);
     public static int GetBits(AudioFileOutput obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetSampleDataTypeEnum().EnumToBits();
+        return obj.NotNull().GetSampleDataTypeEnum().EnumToBits();
     }
         
     public static AudioFileOutput With8Bit(AudioFileOutput obj, IContext context) => SetBits(obj, 8, context);
@@ -697,8 +679,7 @@ public partial class ConfigWishes
     public static AudioFileOutput WithBits(AudioFileOutput obj, int value, IContext context) => SetBits(obj, value, context);
     public static AudioFileOutput SetBits(AudioFileOutput obj, int value, IContext context)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.SetSampleDataTypeEnum(BitsToEnum(value), context);
+        obj.NotNull().SetSampleDataTypeEnum(BitsToEnum(value), context);
         return obj;
     }
         
@@ -710,8 +691,7 @@ public partial class ConfigWishes
     public static int Bits(Sample obj) => GetBits(obj);
     public static int GetBits(Sample obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetSampleDataTypeEnum().EnumToBits();
+        return obj.NotNull().GetSampleDataTypeEnum().EnumToBits();
     }
         
     public static Sample With8Bit(Sample obj, IContext context) => SetBits(obj, 8, context);
@@ -728,8 +708,7 @@ public partial class ConfigWishes
     public static Sample AsBits(Sample obj, int value, IContext context) => SetBits(obj, value, context);
     public static Sample SetBits(Sample obj, int value, IContext context)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.SetSampleDataTypeEnum(BitsToEnum(value), context);
+        obj.NotNull().SetSampleDataTypeEnum(BitsToEnum(value), context);
         return obj;
     }
         
@@ -739,8 +718,7 @@ public partial class ConfigWishes
     public static int Bits(AudioInfoWish obj) => GetBits(obj);
     public static int GetBits(AudioInfoWish obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Bits;
+        return obj.NotNull().Bits;
     }
         
     public static AudioInfoWish With8Bit(AudioInfoWish obj) => SetBits(obj, 8);
@@ -757,7 +735,7 @@ public partial class ConfigWishes
     public static AudioInfoWish AsBits(AudioInfoWish obj, int value) => SetBits(obj, value);
     public static AudioInfoWish SetBits(AudioInfoWish obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         obj.Bits = AssertBits(value, strict: false);
         return obj;
     }
@@ -768,8 +746,7 @@ public partial class ConfigWishes
     public static int Bits(AudioFileInfo obj) => GetBits(obj);
     public static int GetBits(AudioFileInfo obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.BytesPerValue.Bits();
+        return obj.NotNull().BytesPerValue.Bits();
     }
         
     public static AudioFileInfo With8Bit(AudioFileInfo obj) => SetBits(obj, 8);
@@ -786,7 +763,7 @@ public partial class ConfigWishes
     public static AudioFileInfo AsBits(AudioFileInfo obj, int bits) => SetBits(obj, bits);
     public static AudioFileInfo SetBits(AudioFileInfo obj, int bits)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         obj.BytesPerValue = bits.SizeOfBitDepth();
         return obj;
     }

@@ -79,46 +79,40 @@ public partial class ConfigWishes
     public static int CourtesyFrames(SynthWishes obj) => GetCourtesyFrames(obj);
     public static int GetCourtesyFrames(SynthWishes obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetCourtesyFrames;
+        return obj.NotNull().GetCourtesyFrames;
     }
         
     public static SynthWishes CourtesyFrames(SynthWishes obj, int? value) => SetCourtesyFrames(obj, value);
     public static SynthWishes WithCourtesyFrames(SynthWishes obj, int? value) => SetCourtesyFrames(obj, value);
     public static SynthWishes SetCourtesyFrames(SynthWishes obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithCourtesyFrames(value);
+        return obj.NotNull().WithCourtesyFrames(value);
     }
         
     public static int CourtesyFrames(FlowNode obj) => GetCourtesyFrames(obj);
     public static int GetCourtesyFrames(FlowNode obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetCourtesyFrames;
+        return obj.NotNull().GetCourtesyFrames;
     }
         
     public static FlowNode CourtesyFrames(FlowNode obj, int? value) => SetCourtesyFrames(obj, value);
     public static FlowNode WithCourtesyFrames(FlowNode obj, int? value) => SetCourtesyFrames(obj, value);
     public static FlowNode SetCourtesyFrames(FlowNode obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithCourtesyFrames(value);
+        return obj.NotNull().WithCourtesyFrames(value);
     }
         
     internal static int CourtesyFrames(ConfigResolver obj) => GetCourtesyFrames(obj);
     internal static int GetCourtesyFrames(ConfigResolver obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetCourtesyFrames;
+        return obj.NotNull().GetCourtesyFrames;
     }
         
     internal static ConfigResolver CourtesyFrames(ConfigResolver obj, int? value) => SetCourtesyFrames(obj, value);
     internal static ConfigResolver WithCourtesyFrames(ConfigResolver obj, int? value) => SetCourtesyFrames(obj, value);
     internal static ConfigResolver SetCourtesyFrames(ConfigResolver obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithCourtesyFrames(value);
+        return obj.NotNull().WithCourtesyFrames(value);
     }
         
     // Global-Bound
@@ -126,8 +120,7 @@ public partial class ConfigWishes
     internal static int? CourtesyFrames(ConfigSection obj) => GetCourtesyFrames(obj);
     internal static int? GetCourtesyFrames(ConfigSection obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.CourtesyFrames;
+        return obj.NotNull().CourtesyFrames;
     }
         
     // Tape-Bound
@@ -135,64 +128,56 @@ public partial class ConfigWishes
     public static int CourtesyFrames(Tape obj) => GetCourtesyFrames(obj);
     public static int GetCourtesyFrames(Tape obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Config.CourtesyFrames;
+        return obj.NotNull().Config.CourtesyFrames;
     }
        
     public static Tape CourtesyFrames(Tape obj, int value) => SetCourtesyFrames(obj, value);
     public static Tape WithCourtesyFrames(Tape obj, int value) => SetCourtesyFrames(obj, value);
     public static Tape SetCourtesyFrames(Tape obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Config.CourtesyFrames = value;
+        obj.NotNull().Config.CourtesyFrames = value;
         return obj;
     }
        
     public static int CourtesyFrames(TapeConfig obj) => GetCourtesyFrames(obj);
     public static int GetCourtesyFrames(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.CourtesyFrames;
+        return obj.NotNull().CourtesyFrames;
     }
         
     public static TapeConfig CourtesyFrames(TapeConfig obj, int value) => SetCourtesyFrames(obj, value);
     public static TapeConfig WithCourtesyFrames(TapeConfig obj, int value) => SetCourtesyFrames(obj, value);
     public static TapeConfig SetCourtesyFrames(TapeConfig obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.CourtesyFrames = value;
+        obj.NotNull().CourtesyFrames = value;
         return obj;
     }
         
     public static int CourtesyFrames(TapeActions obj) => GetCourtesyFrames(obj);
     public static int GetCourtesyFrames(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.CourtesyFrames();
+        return obj.NotNull().Tape.CourtesyFrames();
     }
         
     public static TapeActions CourtesyFrames(TapeActions obj, int value) => SetCourtesyFrames(obj, value);
     public static TapeActions WithCourtesyFrames(TapeActions obj, int value) => SetCourtesyFrames(obj, value);
     public static TapeActions SetCourtesyFrames(TapeActions obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.CourtesyFrames(value);
+        obj.NotNull().Tape.CourtesyFrames(value);
         return obj;
     }
         
     public static int CourtesyFrames(TapeAction obj) => GetCourtesyFrames(obj);
     public static int GetCourtesyFrames(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.CourtesyFrames();
+        return obj.NotNull().Tape.CourtesyFrames();
     }
         
     public static TapeAction CourtesyFrames(TapeAction obj, int value) => SetCourtesyFrames(obj, value);
     public static TapeAction WithCourtesyFrames(TapeAction obj, int value) => SetCourtesyFrames(obj, value);
     public static TapeAction SetCourtesyFrames(TapeAction obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.CourtesyFrames(value);
+        obj.NotNull().Tape.CourtesyFrames(value);
         return obj;
     }
  

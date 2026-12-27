@@ -17,8 +17,7 @@ public partial class ConfigWishes
     public static AudioFileFormatEnum AudioFormat(SynthWishes obj) => GetAudioFormat(obj);
     public static AudioFileFormatEnum GetAudioFormat(SynthWishes obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetAudioFormat;
+        return obj.NotNull().GetAudioFormat;
     }
 
     public static SynthWishes WithWav(SynthWishes obj) => SetAudioFormat(obj, Wav);
@@ -38,8 +37,7 @@ public partial class ConfigWishes
     public static SynthWishes ToAudioFormat(SynthWishes obj, AudioFileFormatEnum? value) => SetAudioFormat(obj, value);
     public static SynthWishes SetAudioFormat(SynthWishes obj, AudioFileFormatEnum? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithAudioFormat(value);
+        return obj.NotNull().WithAudioFormat(value);
     }
 
     public static bool IsWav(FlowNode obj) => GetAudioFormat(obj) == Wav;
@@ -47,8 +45,7 @@ public partial class ConfigWishes
     public static AudioFileFormatEnum AudioFormat(FlowNode obj) => GetAudioFormat(obj);
     public static AudioFileFormatEnum GetAudioFormat(FlowNode obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetAudioFormat;
+        return obj.NotNull().GetAudioFormat;
     }
         
     public static FlowNode WithWav(FlowNode obj) => SetAudioFormat(obj, Wav);
@@ -68,8 +65,7 @@ public partial class ConfigWishes
     public static FlowNode ToAudioFormat(FlowNode obj, AudioFileFormatEnum? value) => SetAudioFormat(obj, value);
     public static FlowNode SetAudioFormat(FlowNode obj, AudioFileFormatEnum? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithAudioFormat(value);
+        return obj.NotNull().WithAudioFormat(value);
     }
 
     internal static bool IsWav(ConfigResolver obj) => GetAudioFormat(obj) == Wav;
@@ -77,8 +73,7 @@ public partial class ConfigWishes
     internal static AudioFileFormatEnum AudioFormat(ConfigResolver obj) => GetAudioFormat(obj);
     internal static AudioFileFormatEnum GetAudioFormat(ConfigResolver obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetAudioFormat;
+        return obj.NotNull().GetAudioFormat;
     }
 
     internal static ConfigResolver WithWav(ConfigResolver obj) => SetAudioFormat(obj, Wav);
@@ -98,8 +93,7 @@ public partial class ConfigWishes
     internal static ConfigResolver ToAudioFormat(ConfigResolver obj, AudioFileFormatEnum? value) => SetAudioFormat(obj, value);
     internal static ConfigResolver SetAudioFormat(ConfigResolver obj, AudioFileFormatEnum? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithAudioFormat(value);
+        return obj.NotNull().WithAudioFormat(value);
     }
         
     // Global-Bound
@@ -109,8 +103,7 @@ public partial class ConfigWishes
     internal static AudioFileFormatEnum? AudioFormat(ConfigSection obj) => GetAudioFormat(obj);
     internal static AudioFileFormatEnum? GetAudioFormat(ConfigSection obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.AudioFormat;
+        return obj.NotNull().AudioFormat;
     }
         
     // Tape-Bound
@@ -120,8 +113,7 @@ public partial class ConfigWishes
     public static AudioFileFormatEnum AudioFormat(Tape obj) => GetAudioFormat(obj);
     public static AudioFileFormatEnum GetAudioFormat(Tape obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Config.AudioFormat;
+        return obj.NotNull().Config.AudioFormat;
     }
         
     public static Tape WithWav(Tape obj) => SetAudioFormat(obj, Wav);
@@ -141,8 +133,7 @@ public partial class ConfigWishes
     public static Tape AsAudioFormat(Tape obj, AudioFileFormatEnum value) => SetAudioFormat(obj, value);
     public static Tape SetAudioFormat(Tape obj, AudioFileFormatEnum value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Config.AudioFormat = value;
+        obj.NotNull().Config.AudioFormat = value;
         return obj;
     }
         
@@ -151,8 +142,7 @@ public partial class ConfigWishes
     public static AudioFileFormatEnum AudioFormat(TapeConfig obj) => GetAudioFormat(obj);
     public static AudioFileFormatEnum GetAudioFormat(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.AudioFormat;
+        return obj.NotNull().AudioFormat;
     }
         
     public static TapeConfig WithWav(TapeConfig obj) => SetAudioFormat(obj, Wav);
@@ -172,8 +162,7 @@ public partial class ConfigWishes
     public static TapeConfig AsAudioFormat(TapeConfig obj, AudioFileFormatEnum value) => SetAudioFormat(obj, value);
     public static TapeConfig SetAudioFormat(TapeConfig obj, AudioFileFormatEnum value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.AudioFormat = value;
+        obj.NotNull().AudioFormat = value;
         return obj;
     }
                 
@@ -182,8 +171,7 @@ public partial class ConfigWishes
     public static AudioFileFormatEnum AudioFormat(TapeActions obj) => GetAudioFormat(obj);
     public static AudioFileFormatEnum GetAudioFormat(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.AudioFormat;
+        return obj.NotNull().Tape.Config.AudioFormat;
     }
         
     public static TapeActions WithWav(TapeActions obj) => SetAudioFormat(obj, Wav);
@@ -203,8 +191,7 @@ public partial class ConfigWishes
     public static TapeActions ToAudioFormat(TapeActions obj, AudioFileFormatEnum value) => SetAudioFormat(obj, value);
     public static TapeActions SetAudioFormat(TapeActions obj, AudioFileFormatEnum value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.AudioFormat = value;
+        obj.NotNull().Tape.Config.AudioFormat = value;
         return obj;
     }
 
@@ -213,8 +200,7 @@ public partial class ConfigWishes
     public static AudioFileFormatEnum AudioFormat(TapeAction obj) => GetAudioFormat(obj);
     public static AudioFileFormatEnum GetAudioFormat(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.AudioFormat;
+        return obj.NotNull().Tape.Config.AudioFormat;
     }
         
     public static TapeAction WithWav(TapeAction obj) => SetAudioFormat(obj, Wav);
@@ -234,8 +220,7 @@ public partial class ConfigWishes
     public static TapeAction ToAudioFormat(TapeAction obj, AudioFileFormatEnum value) => SetAudioFormat(obj, value);
     public static TapeAction SetAudioFormat(TapeAction obj, AudioFileFormatEnum value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.AudioFormat = value;
+        obj.NotNull().Tape.Config.AudioFormat = value;
         return obj;
     }
         
@@ -246,7 +231,7 @@ public partial class ConfigWishes
     public static AudioFileFormatEnum AudioFormat(Buff obj) => GetAudioFormat(obj);
     public static AudioFileFormatEnum GetAudioFormat(Buff obj)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         if (obj.UnderlyingAudioFileOutput == null) return Undefined;
         return obj.UnderlyingAudioFileOutput.AudioFormat();
     }
@@ -268,9 +253,7 @@ public partial class ConfigWishes
     public static Buff ToAudioFormat(Buff obj, AudioFileFormatEnum value, IContext context) => SetAudioFormat(obj, value, context);
     public static Buff SetAudioFormat(Buff obj, AudioFileFormatEnum value, IContext context)
     {
-        if (obj == null) throw new NullException(() => obj);
-        if (obj.UnderlyingAudioFileOutput == null) throw new NullException(() => obj.UnderlyingAudioFileOutput);
-        obj.UnderlyingAudioFileOutput.AudioFormat(value, context);
+        obj.NotNull().UnderlyingAudioFileOutput.NotNull().AudioFormat(value, context);
         return obj;
     }
 
@@ -296,8 +279,7 @@ public partial class ConfigWishes
     public static AudioFileOutput ToAudioFormat(AudioFileOutput obj, AudioFileFormatEnum value, IContext context) => SetAudioFormat(obj, value, context);
     public static AudioFileOutput SetAudioFormat(AudioFileOutput obj, AudioFileFormatEnum value, IContext context)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.SetAudioFileFormatEnum(value, context);
+        obj.NotNull().SetAudioFileFormatEnum(value, context);
         return obj;
     }
         
@@ -328,8 +310,7 @@ public partial class ConfigWishes
     public static Sample ToAudioFormat(Sample obj, AudioFileFormatEnum value, IContext context) => SetAudioFormat(obj, value, context);
     public static Sample SetAudioFormat(Sample obj, AudioFileFormatEnum value, IContext context)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.SetAudioFileFormatEnum(value, context);
+        obj.NotNull().SetAudioFileFormatEnum(value, context);
         return obj;
     }
 

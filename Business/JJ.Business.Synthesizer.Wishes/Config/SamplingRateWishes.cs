@@ -121,46 +121,40 @@ public partial class ConfigWishes
     public static int SamplingRate(SynthWishes obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(SynthWishes obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetSamplingRate;
+        return obj.NotNull().GetSamplingRate;
     }
         
     public static SynthWishes SamplingRate(SynthWishes obj, int? value) => SetSamplingRate(obj, value);
     public static SynthWishes WithSamplingRate(SynthWishes obj, int? value) => SetSamplingRate(obj, value);
     public static SynthWishes SetSamplingRate(SynthWishes obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithSamplingRate(value);
+        return obj.NotNull().WithSamplingRate(value);
     }
         
     public static int SamplingRate(FlowNode obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(FlowNode obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetSamplingRate;
+        return obj.NotNull().GetSamplingRate;
     }
         
     public static FlowNode SamplingRate(FlowNode obj, int? value) => SetSamplingRate(obj, value);
     public static FlowNode WithSamplingRate(FlowNode obj, int? value) => SetSamplingRate(obj, value);
     public static FlowNode SetSamplingRate(FlowNode obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithSamplingRate(value);
+        return obj.NotNull().WithSamplingRate(value);
     }
         
     internal static int SamplingRate(ConfigResolver obj) => GetSamplingRate(obj);
     internal static int GetSamplingRate(ConfigResolver obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.GetSamplingRate;
+        return obj.NotNull().GetSamplingRate;
     }
         
     [UsedImplicitly] internal static ConfigResolver SamplingRate(ConfigResolver obj, int? value) => SetSamplingRate(obj, value);
     [UsedImplicitly] internal static ConfigResolver WithSamplingRate(ConfigResolver obj, int? value) => SetSamplingRate(obj, value);
     [UsedImplicitly] internal static ConfigResolver SetSamplingRate(ConfigResolver obj, int? value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.WithSamplingRate(value);
+        return obj.NotNull().WithSamplingRate(value);
     }
 
     // Global-Bound
@@ -168,8 +162,7 @@ public partial class ConfigWishes
     internal static int? SamplingRate(ConfigSection obj) => GetSamplingRate(obj);
     internal static int? GetSamplingRate(ConfigSection obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.SamplingRate;
+        return obj.NotNull().SamplingRate;
     }
 
     // Tape-Bound
@@ -177,64 +170,56 @@ public partial class ConfigWishes
     public static int SamplingRate(Tape obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(Tape obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Config.SamplingRate;
+        return obj.NotNull().Config.SamplingRate;
     }
         
     public static Tape SamplingRate(Tape obj, int value) => SetSamplingRate(obj, value);
     public static Tape WithSamplingRate(Tape obj, int value) => SetSamplingRate(obj, value);
     public static Tape SetSamplingRate(Tape obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Config.SamplingRate = value;
+        obj.NotNull().Config.SamplingRate = value;
         return obj;
     }
         
     public static int SamplingRate(TapeConfig obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(TapeConfig obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.SamplingRate;
+        return obj.NotNull().SamplingRate;
     }
         
     public static TapeConfig SamplingRate(TapeConfig obj, int value) => SetSamplingRate(obj, value);
     public static TapeConfig WithSamplingRate(TapeConfig obj, int value) => SetSamplingRate(obj, value);
     public static TapeConfig SetSamplingRate(TapeConfig obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.SamplingRate = value;
+        obj.NotNull().SamplingRate = value;
         return obj;
     }
         
     public static int SamplingRate(TapeActions obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(TapeActions obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.SamplingRate;
+        return obj.NotNull().Tape.Config.SamplingRate;
     }
         
     public static TapeActions SamplingRate(TapeActions obj, int value) => SetSamplingRate(obj, value);
     public static TapeActions WithSamplingRate(TapeActions obj, int value) => SetSamplingRate(obj, value);
     public static TapeActions SetSamplingRate(TapeActions obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.SamplingRate = value;
+        obj.NotNull().Tape.Config.SamplingRate = value;
         return obj;
     }
         
     public static int SamplingRate(TapeAction obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(TapeAction obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.Tape.Config.SamplingRate;
+        return obj.NotNull().Tape.Config.SamplingRate;
     }
         
     public static TapeAction SamplingRate(TapeAction obj, int value) => SetSamplingRate(obj, value);
     public static TapeAction WithSamplingRate(TapeAction obj, int value) => SetSamplingRate(obj, value);
     public static TapeAction SetSamplingRate(TapeAction obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.Tape.Config.SamplingRate = value;
+        obj.NotNull().Tape.Config.SamplingRate = value;
         return obj;
     }
 
@@ -243,32 +228,28 @@ public partial class ConfigWishes
     public static int SamplingRate(Buff obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(Buff obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.UnderlyingAudioFileOutput.SamplingRate();
+        return obj.NotNull().UnderlyingAudioFileOutput.SamplingRate();
     }
         
     public static Buff SamplingRate(Buff obj, int value) => SetSamplingRate(obj, value);
     public static Buff WithSamplingRate(Buff obj, int value) => SetSamplingRate(obj, value);
     public static Buff SetSamplingRate(Buff obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.UnderlyingAudioFileOutput.SamplingRate(value);
+        obj.NotNull().UnderlyingAudioFileOutput.SamplingRate(value);
         return obj;
     }
         
     public static int SamplingRate(AudioFileOutput obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(AudioFileOutput obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.SamplingRate;
+        return obj.NotNull().SamplingRate;
     }
         
     public static AudioFileOutput SamplingRate(AudioFileOutput obj, int value) => SetSamplingRate(obj, value);
     public static AudioFileOutput WithSamplingRate(AudioFileOutput obj, int value) => SetSamplingRate(obj, value);
     public static AudioFileOutput SetSamplingRate(AudioFileOutput obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.SamplingRate = AssertSamplingRate(value);
+        obj.NotNull().SamplingRate = AssertSamplingRate(value);
         return obj;
     }
 
@@ -277,48 +258,42 @@ public partial class ConfigWishes
     public static int SamplingRate(Sample obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(Sample obj)
     {
-        if (obj == null) throw new NullException(() => obj);
-        return obj.SamplingRate;
+        return obj.NotNull().SamplingRate;
     }
         
     public static Sample SamplingRate(Sample obj, int value) => SetSamplingRate(obj, value);
     public static Sample WithSamplingRate(Sample obj, int value) => SetSamplingRate(obj, value);
     public static Sample SetSamplingRate(Sample obj, int value)
     {
-        if (obj == null) throw new NullException(() => obj);
-        obj.SamplingRate = AssertSamplingRate(value);
+        obj.NotNull().SamplingRate = AssertSamplingRate(value);
         return obj;
     }
         
     public static int SamplingRate(AudioInfoWish infoWish) => GetSamplingRate(infoWish);
     public static int GetSamplingRate(AudioInfoWish infoWish)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
-        return infoWish.SamplingRate;
+        return infoWish.NotNull().SamplingRate;
     }
         
     public static AudioInfoWish SamplingRate(AudioInfoWish infoWish, int value) => SetSamplingRate(infoWish, value);
     public static AudioInfoWish WithSamplingRate(AudioInfoWish infoWish, int value) => SetSamplingRate(infoWish, value);
     public static AudioInfoWish SetSamplingRate(AudioInfoWish infoWish, int value)
     {
-        if (infoWish == null) throw new NullException(() => infoWish);
-        infoWish.SamplingRate = AssertSamplingRate(value);
+        infoWish.NotNull().SamplingRate = AssertSamplingRate(value);
         return infoWish;
     }
         
     public static int SamplingRate(AudioFileInfo info) => GetSamplingRate(info);
     public static int GetSamplingRate(AudioFileInfo info)
     {
-        if (info == null) throw new NullException(() => info);
-        return info.SamplingRate;
+        return info.NotNull().SamplingRate;
     }
         
     public static AudioFileInfo SamplingRate(AudioFileInfo info, int value) => SetSamplingRate(info, value);
     public static AudioFileInfo WithSamplingRate(AudioFileInfo info, int value) => SetSamplingRate(info, value);
     public static AudioFileInfo SetSamplingRate(AudioFileInfo info, int value)
     {
-        if (info == null) throw new NullException(() => info);
-        info.SamplingRate = AssertSamplingRate(value);
+        info.NotNull().SamplingRate = AssertSamplingRate(value);
         return info;
     }
         

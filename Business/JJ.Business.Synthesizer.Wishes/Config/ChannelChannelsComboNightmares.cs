@@ -276,7 +276,7 @@ public static class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static int  GetChannels(AudioFileOutput obj)
     {
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
            
         SpeakerSetupEnum speakerSetupEnum = obj.GetSpeakerSetupEnum();
         switch (speakerSetupEnum)
@@ -294,8 +294,7 @@ public static class ConfigNightmares
         // But stereo can also be a single channel (Left of Right), which is Mono in the back-end.
         // Maybe here an explicit SetChannels should mean 1 = Mono, 2 = Stereo,
         // differentiating it from specific behavior in methods like SetLeft and SetRight.
-            
-        if (obj == null) throw new NullException(() => obj);
+        ThrowIfNull(obj);
         obj.SpeakerSetup = GetSubstituteSpeakerSetup(value, context);
         // Do not adjust channels, to accommodate Left-Only and Right-Only scenarios with 1 channel, but Stereo speaker setup.
         CreateOrRemoveChannels(obj, value, context); 
@@ -416,8 +415,8 @@ public static class ConfigNightmares
         
     private static void AssertEntities(AudioFileOutput obj, int? channelCount = null)
     {
-        if (obj == null) throw new NullException(() => obj);
-        if (obj.AudioFileOutputChannels == null) throw new NullException(() => obj.AudioFileOutputChannels);
+        ThrowIfNull(obj);
+        ThrowIfNull(obj.AudioFileOutputChannels);
         if (obj.AudioFileOutputChannels.Contains(null)) throw new Exception("obj.AudioFileOutputChannels contains nulls.");
         if (channelCount != null)
         {
