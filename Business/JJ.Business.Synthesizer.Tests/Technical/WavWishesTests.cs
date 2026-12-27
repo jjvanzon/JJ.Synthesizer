@@ -1989,9 +1989,9 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             AssertEntity(writer.BaseStream.ReadWavHeader(), test);
         }
 
-        /// <inheritdoc cref="_areequalint />
+        /// <inheritdoc cref="_areequalint" />
         private static void AreEqualInt(int expected, int actual) => AreEqual(expected, actual);
-        /// <inheritdoc cref="_areequalint />
+        /// <inheritdoc cref="_areequalint" />
         private static void AreEqualInt(int expected, int actual, int delta) => AreEqual(expected, actual, delta);
         ///// <inheritdoc cref="_areequalint />
         //private static void AreEqualInt(int expected, int actual) => AreEqual(expected, actual);

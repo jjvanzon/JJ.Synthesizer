@@ -75,8 +75,8 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_metallophone"/>
         FlowNode Metallophone(FlowNode freq, FlowNode duration = null)
         {
-            freq = freq ?? A4;
-            duration = duration ?? NoteDuration;
+            freq     ??= A4;
+            duration ??= NoteDuration;
             
             EnsureAudioLength(duration);
 
@@ -98,14 +98,11 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         }
 
         /// <inheritdoc cref="_mysample"/>
-        FlowNode _mySample;
-
-        /// <inheritdoc cref="_mysample"/>
         FlowNode MySample
         {
             get
             {
-                if (_mySample != null) return _mySample;
+                if (field != null) return field;
 
                 // Skip over Header (from some other file format, that slipped into the audio data).
                 int bytesToSkip = 62;
@@ -114,17 +111,17 @@ namespace JJ.Business.Synthesizer.Tests.Functional
                 bytesToSkip += 1000;
 
                 // Maximize Volume
-                double volume = 1.467;
+                const double volume = 1.467;
 
                 // Tune to A 440Hz
-                double octaveFactor   = 0.5;
-                double intervalFactor = 4.0 / 5.0;
-                double fineTuneFactor = 0.94;
-                double speedFactor    = octaveFactor * intervalFactor * fineTuneFactor;
+                const double octaveFactor   = 0.5;
+                const double intervalFactor = 4.0 / 5.0;
+                const double fineTuneFactor = 0.94;
+                const double speedFactor    = octaveFactor * intervalFactor * fineTuneFactor;
 
-                _mySample = Sample(GetViolin16BitMono44100WavStream(), bytesToSkip).SpeedUp(speedFactor) * volume;
+                field = Sample(GetViolin16BitMono44100WavStream(), bytesToSkip).SpeedUp(speedFactor) * volume;
 
-                return _mySample;
+                return field;
             }
         }
         

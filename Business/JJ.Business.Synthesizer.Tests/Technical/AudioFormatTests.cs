@@ -2,7 +2,6 @@
 using JJ.Business.Synthesizer.Extensions;
 using JJ.Business.Synthesizer.Wishes.TapeWishes;
 using JJ.Business.Synthesizer.Wishes.Obsolete;
-using JJ.Framework.Text.Core;
 using static System.Environment;
 using static System.IO.Path;
 using static System.Math;
@@ -12,7 +11,7 @@ using static JJ.Business.Synthesizer.Enums.AudioFileFormatEnum;
 using static JJ.Business.Synthesizer.Enums.InterpolationTypeEnum;
 using static JJ.Framework.IO.Core.FileHelperCore;
 using static JJ.Business.Synthesizer.Wishes.Obsolete.SaveLegacyStatics;
-
+// ReSharper disable AccessToModifiedClosure
 // ReSharper disable ConditionIsAlwaysTrueOrFalse
 // ReSharper disable ConvertToConstant.Local
 // ReSharper disable RedundantArgumentDefaultValue
@@ -772,11 +771,11 @@ namespace JJ.Business.Synthesizer.Tests.Technical
         private string FormatValue(double value)
         {
             // Length "-0.1234" = sign + 0 + . + decimals 
-            int    length    = 1 + 1 + 1 + DECIMALS; 
-            double rounded   = Round(value, DECIMALS, AwayFromZero);
-            string formatted = rounded.ToString("F" + DECIMALS);
-            string padded    = formatted.PadLeft(length) + " "; 
-            return padded;
+            const int length    = 1 + 1 + 1 + DECIMALS; 
+            double    rounded   = Round(value, DECIMALS, AwayFromZero);
+            string    formatted = rounded.ToString("F" + DECIMALS);
+            string    padded    = formatted.PadLeft(length) + " "; 
+            return    padded;
         }
     }
 } 

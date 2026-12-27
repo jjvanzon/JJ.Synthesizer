@@ -30,40 +30,40 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     
     // Bits
 
-    public bool Is8Bit  => (bool)Get();
-    public bool Is16Bit => (bool)Get();
-    public bool Is32Bit => (bool)Get();
-    public int  GetBits => (int )Get();
-    public int? _bits { get => (int?)Get(); set => Set(value); }
+    public bool Is8Bit  => Get<bool>();
+    public bool Is16Bit => Get<bool>();
+    public bool Is32Bit => Get<bool>();
+    public int  GetBits => Get<int>();
+    public int? _bits { get => Get<int?>(); set => Set(value); }
 
     public ConfigResolverAccessor WithBits(int? value) => new (Call(value));
     
     // Channels
     
-    public int  NoChannels      => (int) Get();
-    public int  MonoChannels    => (int) Get();
-    public int  StereoChannels  => (int) Get();
-    public bool IsMono          => (bool)Get();
-    public bool IsStereo        => (bool)Get();
-    public int  GetChannels     => (int) Get();
+    public int  NoChannels      => Get<int>();
+    public int  MonoChannels    => Get<int>();
+    public int  StereoChannels  => Get<int>();
+    public bool IsMono          => Get<bool>();
+    public bool IsStereo        => Get<bool>();
+    public int  GetChannels     => Get<int>();
     public int? _channels { get => (int?)Get(); set => Set(value); }
     
     public ConfigResolverAccessor WithChannels(int? channels) => new(Call(channels));
             
     // Channel
     
-    public int  CenterChannel  => (int) Get();
-    public int  LeftChannel    => (int) Get();
-    public int  RightChannel   => (int) Get();
-    public int? EmptyChannel   => (int?)Get();
-    public bool IsCenter       => (bool)Get();
-    public bool IsLeft         => (bool)Get();
-    public bool IsRight        => (bool)Get();
-    public bool IsAnyChannel   => (bool)Get();
-    public bool IsEveryChannel => (bool)Get();
-    public bool IsNoChannel    => (bool)Get();
-    public int? GetChannel     => (int?)Get();
-    public int _channel  { get => (int) Get(); set => Set(value); }
+    public int  CenterChannel  => Get<int> ();
+    public int  LeftChannel    => Get<int> ();
+    public int  RightChannel   => Get<int> ();
+    public int? EmptyChannel   => Get<int?>();
+    public bool IsCenter       => Get<bool>();
+    public bool IsLeft         => Get<bool>();
+    public bool IsRight        => Get<bool>();
+    public bool IsAnyChannel   => Get<bool>();
+    public bool IsEveryChannel => Get<bool>();
+    public bool IsNoChannel    => Get<bool>();
+    public int? GetChannel     => Get<int?>();
+    public int _channel  { get => Get<int>(); set => Set(value); }
 
     public ConfigResolverAccessor WithCenter   () => new(Call());
     public ConfigResolverAccessor WithLeft     () => new(Call());
@@ -80,14 +80,14 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public ConfigResolverAccessor WithSamplingRate(int? value) => new (Call(value));
     
     /// <inheritdoc cref="_getsamplingrate" />
-    public int GetSamplingRate => (int)Get();
+    public int GetSamplingRate => Get<int>();
     
-    public int ResolveSamplingRate() => (int)Call();
+    public int ResolveSamplingRate() => (int)Call()!;
 
     // AudioFormat
 
-    public bool IsRaw => (bool)Get();
-    public bool IsWav => (bool)Get();
+    public bool IsRaw => Get<bool>();
+    public bool IsWav => Get<bool>();
 
     public AudioFileFormatEnum? _audioFormat { get => Get(() => _audioFormat); set => Set(value); }
 
@@ -97,8 +97,8 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
 
     // Interpolation
     
-    public bool IsLinear => (bool)Get();
-    public bool IsBlocky => (bool)Get();
+    public bool IsLinear => Get<bool>();
+    public bool IsBlocky => Get<bool>();
     public InterpolationTypeEnum? _interpolation { get => Get(() => _interpolation); set => Set(value); }
     public InterpolationTypeEnum GetInterpolation => Get(() => GetInterpolation);
     public ConfigResolverAccessor WithLinear() => new(Call());
@@ -299,12 +299,12 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public ConfigResolverAccessor WithAudioPlayback(bool? enabled = true) => new (Call(enabled));
     
     /// <inheritdoc cref="_audioplayback" />
-    public bool GetAudioPlayback(string fileExtension = null) => (bool)Call(fileExtension);
+    public bool GetAudioPlayback(string fileExtension = null) => (bool)Call(Name(), fileExtension)!;
 
     // DiskCache
 
     /// <inheritdoc cref="_diskcache" />
-    public bool? _diskCache { get => (bool?)Get(); set => Set(value); }
+    public bool? _diskCache { get => Get<bool?>(); set => Set(value); }
 
     /// <inheritdoc cref="_diskcache" />
     public bool GetDiskCache => Get<bool>();
@@ -316,14 +316,14 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     
     public bool? _mathBoost { get => (bool?)Get(); set => Set(value); }
     
-    public bool GetMathBoost => (bool)Get(); 
+    public bool GetMathBoost => Get<bool>(); 
     
     public ConfigResolverAccessor WithMathBoost(bool? enabled = true) => new (Call(enabled));
 
     // ParallelProcessing
 
     /// <inheritdoc cref="_parallelprocessing" />
-    public bool? _parallelProcessing { get => (bool?)Get(); set => Set(value); }
+    public bool? _parallelProcessing { get => Get<bool?>(); set => Set(value); }
     
     /// <inheritdoc cref="_parallelprocessing" />
     public bool GetParallelProcessing => Get<bool>();
@@ -334,10 +334,10 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     // PlayAllTapes
 
     /// <inheritdoc cref="_playalltapes" />
-    public bool? _playAllTapes { get => (bool)Get(); set => Set(value);
+    public bool? _playAllTapes { get => Get<bool>(); set => Set(value);
     }
     /// <inheritdoc cref="_playalltapes" />
-    public bool GetPlayAllTapes => (bool)Get();
+    public bool GetPlayAllTapes => Get<bool>();
     
     /// <inheritdoc cref="_playalltapes" />
     public ConfigResolverAccessor WithPlayAllTapes(bool? enabled = true) => new (Call(enabled));
@@ -345,7 +345,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     // Misc Settings
 
     /// <inheritdoc cref="_leafchecktimeout" />
-    public double? _leafCheckTimeOut { get => (double?)Get(); set => Set(value); }
+    public double? _leafCheckTimeOut { get => Get<double?>(); set => Set(value); }
     /// <inheritdoc cref="_leafchecktimeout" />
     public double GetLeafCheckTimeOut => Get<double>();
     /// <inheritdoc cref="_leafchecktimeout" />
@@ -354,15 +354,15 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     /// <inheritdoc cref="_leafchecktimeout" />
     public TimeOutActionEnum? _timeOutAction { get => Get(() => _timeOutAction); set => Set(value); }
     /// <inheritdoc cref="_leafchecktimeout" />
-    public TimeOutActionEnum GetTimeOutAction => (TimeOutActionEnum)Get();
+    public TimeOutActionEnum GetTimeOutAction => Get<TimeOutActionEnum>();
     /// <inheritdoc cref="_leafchecktimeout" />
     public ConfigResolverAccessor WithTimeOutAction(TimeOutActionEnum? action) => new (Call(action));
 
     public int? _courtesyFrames { get => (int?)Get(); set => Set(value); }
-    public int GetCourtesyFrames => (int)Get();
+    public int GetCourtesyFrames => Get<int>();
     public ConfigResolverAccessor WithCourtesyFrames(int? value) => new (Call(value));
 
-    public int GetFileExtensionMaxLength => (int)Get();
+    public int GetFileExtensionMaxLength => Get<int>();
 
     // TODO: Remove outcommented
     // Removing "IsLongTestCategory" feature gets rid of Testing.Core dependency
@@ -377,13 +377,13 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public static string AzurePipelinesEnvironmentVariableValue => (string)_staticAccessor.Get();
     public static string AzurePipelinesEnvironmentVariableName  => (string)_staticAccessor.Get();
 
-    public bool IsUnderNCrunch                   => (bool) Get();
-    public bool? GetNCrunchImpersonationMode     => (bool?)Get();
-    public bool? _ncrunchImpersonationMode { get => (bool?)Get(); set => Set(value); }
+    public bool IsUnderNCrunch                   => Get<bool>();
+    public bool? GetNCrunchImpersonationMode     => Get<bool?>();
+    public bool? _ncrunchImpersonationMode { get => Get<bool?>(); set => Set(value); }
     
-    public bool  IsUnderAzurePipelines                  => (bool) Get();
-    public bool? GetAzurePipelinesImpersonationMode     => (bool?)Get();
-    public bool? _azurePipelinesImpersonationMode { get => (bool?)Get(); set => Set(value); }
+    public bool  IsUnderAzurePipelines                  => Get<bool>();
+    public bool? GetAzurePipelinesImpersonationMode     => Get<bool?>();
+    public bool? _azurePipelinesImpersonationMode { get => Get<bool?>(); set => Set(value); }
 
     // Persistence
 

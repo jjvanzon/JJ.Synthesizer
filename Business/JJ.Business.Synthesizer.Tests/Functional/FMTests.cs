@@ -270,7 +270,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_flute1" />
         FlowNode Flute1(FlowNode freq = null, FlowNode duration = null)
         {
-            freq = freq ?? A4;
+            freq ??= A4;
 
             var fmSignal = FMAround0(Divide(freq, 2), freq, _[0.005]);
             var envelope = Stretch(FluteCurve, duration);
@@ -282,7 +282,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_flute2" />
         FlowNode Flute2(FlowNode freq = null, FlowNode duration = null)
         {
-            freq = freq ?? A4;
+            freq ??= A4;
 
             var fmSignal       = FMAroundFreq(freq, Multiply(freq, 2), _[0.005]);
             var envelope       = Stretch(FluteCurve, duration);
@@ -295,7 +295,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_flute3" />
         FlowNode Flute3(FlowNode freq = null, FlowNode duration = null)
         {
-            freq   = freq ?? A4;
+            freq ??= A4;
 
             var fmSignal       = FMAroundFreq(freq, Multiply(freq, 4), _[0.005]);
             var envelope       = Stretch(FluteCurve, duration);
@@ -308,7 +308,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_flute4" />
         FlowNode Flute4(FlowNode freq = null, FlowNode duration = null)
         {
-            freq   = freq ?? A4;
+            freq ??= A4;
 
             var fmSignal       = FMAround0(Multiply(freq, 2), freq, _[0.005]);
             var envelope       = Stretch(FluteCurve, duration);
@@ -321,8 +321,8 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_default" />
         FlowNode Organ(FlowNode freq = null, FlowNode duration = null)
         {
-            freq     = freq ?? A4;
-            duration = duration ?? GetAudioLength;
+            freq     ??= A4;
+            duration ??= GetAudioLength;
 
             var modCurve = Stretch(ModTamingCurve, duration);
             var modDepth = Multiply(0.0001, modCurve);
@@ -337,8 +337,8 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_default" />
         FlowNode Organ2(FlowNode delay = null, FlowNode freq = null, FlowNode volume = null, FlowNode duration = null)
         {
-            freq     = freq ?? A4;
-            duration = duration ?? GetAudioLength;
+            freq     ??= A4;
+            duration ??= GetAudioLength;
             
             var modCurve = Stretch(ModTamingCurve, duration);
             var modDepth = Multiply(0.0001, modCurve);
@@ -355,8 +355,8 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_default" />
         FlowNode Pad(FlowNode freq = null, FlowNode duration = null)
         {
-            freq     = freq ?? A4;
-            duration = duration ?? GetAudioLength;
+            freq     ??= A4;
+            duration ??= GetAudioLength;
 
             // Tame modulation
             var modCurve = Stretch(ModTamingCurve8Times, duration);
@@ -378,8 +378,8 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_default" />
         FlowNode DistortedNote(FlowNode delay = null, FlowNode freq = null, FlowNode volume = null, FlowNode duration = null)
         {
-            freq     = freq ?? A4;
-            duration = duration ?? GetAudioLength;
+            freq     ??= A4;
+            duration ??= GetAudioLength;
             
             // Tame modulation
             var modCurve = Stretch(ModTamingCurve8Times, duration);
@@ -403,7 +403,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_horn" />
         FlowNode Horn(FlowNode freq = null, FlowNode duration = null)
         {
-            freq = freq ?? A2;
+            freq ??= A2;
 
             var tamedMod = Multiply(5, Stretch(ModTamingCurve2, duration));
 
@@ -417,8 +417,8 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_trombone" />
         FlowNode Trombone(FlowNode freq = null, FlowNode durationFactor = null)
         {
-            freq           = freq ?? A1;
-            durationFactor = durationFactor ?? _[1];
+            freq           ??= A1;
+            durationFactor ??= _[1];
 
             var fmSignal = FMInHertz(Multiply(freq, 2), freq, _[5]);
 
@@ -437,8 +437,8 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_default" />
         FlowNode ElectricNote(FlowNode freq = null, FlowNode duration = null)
         {
-            freq   = freq ?? A4;
-            duration = duration ?? GetAudioLength;
+            freq     ??= A4;
+            duration ??= GetAudioLength;
 
             var modDepth = 0.02 * Stretch(LineDownCurve, duration);
             var fmSignal = Add
@@ -458,7 +458,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_ripplebass" />
         FlowNode RippleBass(FlowNode freq = null, FlowNode duration = null)
         {
-            freq = freq ?? A1;
+            freq ??= A1;
             var fmSignal = FMAroundFreq(freq * 8, freq / 2, _[0.005]);
             var note     = ShapeRippleSound(fmSignal, duration);
             return note.SetName();
@@ -467,7 +467,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_ripplenotesharpmetallic" />
         FlowNode RippleNote_SharpMetallic(FlowNode freq = null, FlowNode duration = null)
         {
-            freq = freq ?? A3;
+            freq ??= A3;
             var fmSignal = FMInHertz(freq, freq / 2, _[10]);
             var sound    = ShapeRippleSound(fmSignal, duration);
             return sound.SetName();
@@ -476,7 +476,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_ripplesoundclean" />
         FlowNode RippleSound_Clean(FlowNode freq = null, FlowNode duration = null)
         {
-            freq = freq ?? A4;
+            freq ??= A4;
             var fmSignal = FMAroundFreq(freq, _[20], _[0.005]);
             var sound    = ShapeRippleSound(fmSignal, duration);
             return sound.SetName();
@@ -485,7 +485,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_ripplesoundfantasyeffect" />
         FlowNode RippleSound_FantasyEffect(FlowNode freq = null, FlowNode duration = null)
         {
-            freq = freq ?? A5;
+            freq ??= A5;
             var fmSignal = FMAroundFreq(freq, _[10], _[0.02]);
             var sound    = ShapeRippleSound(fmSignal, duration);
             return sound.SetName();
@@ -494,7 +494,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_ripplesoundcooldouble" />
         FlowNode RippleSound_CoolDouble(FlowNode freq = null, FlowNode duration = null)
         {
-            freq = freq ?? A5;
+            freq ??= A5;
             var fmSignal = FMAroundFreq(freq, _[10], _[0.05]);
             var sound    = ShapeRippleSound(fmSignal, duration);
             return sound.SetName();
@@ -513,7 +513,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_createfmnoisebeating" />
         FlowNode Create_FM_Noise_Beating(FlowNode pitch = null, FlowNode duration = null)
         {
-            duration = duration ?? GetAudioLength;
+            duration ??= GetAudioLength;
             
             var signal = FMAroundFreq(pitch ?? A4, _[55], _[0.5]);
             

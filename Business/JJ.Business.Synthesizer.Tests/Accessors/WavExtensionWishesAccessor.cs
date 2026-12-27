@@ -2,7 +2,7 @@
 
 internal static class WavExtensionWishesAccessor
 {
-    private static AccessorCore _accessor = new (typeof(WavExtensionWishes));
+    private static readonly AccessorCore _accessor = new (typeof(WavExtensionWishes));
 
     // ToInfo
     
@@ -23,10 +23,10 @@ internal static class WavExtensionWishesAccessor
     // ToWavHeader
     
     internal static WavHeaderStruct ToWavHeader(this ConfigResolverAccessor entity, SynthWishes synthWishes)
-        => (WavHeaderStruct)_accessor.Call(entity?.Obj, synthWishes);
+        => (WavHeaderStruct)_accessor.Call(entity?.Obj, synthWishes)!;
     
     internal static WavHeaderStruct ToWavHeader(this ConfigSectionAccessor entity)            
-        => (WavHeaderStruct)_accessor.Call(entity?.Obj);
+        => (WavHeaderStruct)_accessor.Call(entity?.Obj)!;
 
     // ApplyWavHeader
     
@@ -34,7 +34,7 @@ internal static class WavExtensionWishesAccessor
         => new(_accessor.Call(entity?.Obj, wavHeader, synthWishes));
     
     internal static WavHeaderStruct ApplyWavHeader(this WavHeaderStruct wavHeader, ConfigResolverAccessor entity, SynthWishes synthWishes)
-        => (WavHeaderStruct)_accessor.Call(wavHeader, entity?.Obj, synthWishes);
+        => (WavHeaderStruct)_accessor.Call(wavHeader, entity?.Obj, synthWishes)!;
 
     // ReadWavHeader
 

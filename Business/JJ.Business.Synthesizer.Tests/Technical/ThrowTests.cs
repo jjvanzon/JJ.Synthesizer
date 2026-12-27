@@ -19,12 +19,12 @@ namespace JJ.Business.Synthesizer.Tests.Technical
     [TestCategory("Technical")]
     public class ThrowTests : SynthWishes
     {
-        private ChannelEnum _channelEnum;
-        private Stream _emptyStream = new MemoryStream(new byte[] { });
-        private SampleDataType _invalidSampleDataType = new SampleDataType();
-        private AudioFileFormat _invalidAudioFileFormat = new AudioFileFormat();
-        private InterpolationType _invalidInterpolationType = new InterpolationType();
-        private NodeType _invalidNodeType = new NodeType();
+        private ChannelEnum       _channelEnum;
+        private Stream            _emptyStream              = new MemoryStream(new byte[] { });
+        private SampleDataType    _invalidSampleDataType    = new();
+        private AudioFileFormat   _invalidAudioFileFormat   = new();
+        private InterpolationType _invalidInterpolationType = new();
+        private NodeType          _invalidNodeType          = new();
 
         [TestMethod] public void Test_Exceptions_InWishes() => Run(ExceptionsInWishes);
         void ExceptionsInWishes()

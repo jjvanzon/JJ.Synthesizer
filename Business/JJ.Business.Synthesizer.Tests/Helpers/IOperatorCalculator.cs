@@ -1,4 +1,6 @@
-﻿using JJ.Persistence.Synthesizer;
+﻿#pragma warning disable IDE0130 // Namespace != folder
+
+using JJ.Persistence.Synthesizer;
 using System;
 using System.Collections.Generic;
 using System.Linq;

@@ -1,4 +1,8 @@
-﻿using JetBrains.Annotations;
+﻿#pragma warning disable CA1806 // new object not used
+// ReSharper disable CompareOfFloatsByEqualityOperator
+// ReSharper disable ArrangeStaticMemberQualifier
+
+using JetBrains.Annotations;
 using JJ.Business.Synthesizer.Tests.Accessors;
 using JJ.Business.Synthesizer.Tests.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -7,10 +11,7 @@ using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
 using static JJ.Framework.Testing.Core.AssertCore;
 using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
 using static JJ.Framework.Testing.Core.DeltaDirectionEnum;
-using JJ.Framework.Existence.Core;
 using JJ.Framework.Testing.Core;
-
-// ReSharper disable ArrangeStaticMemberQualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -204,7 +205,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         [TestMethod]
         public void ByteCount_Basic_Getters()
         {
-            int byteCount = 100;
+            const int byteCount = 100;
             var entities = new TestEntities(x => x.ByteCount(byteCount).NoLog());
             int courtesy = entities.Immutable.CourtesyBytes;
             
@@ -252,10 +253,10 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
         [TestMethod]
         public void ByteCount_Basic_Setters()
         {
-            int init = 100;
-            int value = 200;
-            int sizeOfBitDepthInit = 4;
-            int sizeOfBitDepthValue = 2;
+            const int init = 100;
+            const int value = 200;
+            const int sizeOfBitDepthInit = 4;
+            const int sizeOfBitDepthValue = 2;
 
             var x = CreateTestEntities(init, sizeOfBitDepthInit);
             

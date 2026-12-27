@@ -130,7 +130,7 @@ namespace JJ.Business.Synthesizer.Tests.Technical
             
             FlowNode instrument(FlowNode freq = null, FlowNode noteLength = null)
             {
-                freq = freq ?? A4;
+                freq ??= A4;
                 return Sine(freq) * RecorderCurve.Stretch(GetNoteLengthSnapShot(noteLength));
             }
             

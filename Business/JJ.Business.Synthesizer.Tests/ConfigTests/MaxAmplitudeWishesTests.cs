@@ -125,14 +125,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-                
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init.maxAmplitude);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init.maxAmplitude);
                     Assert_Independent_Getters(x.Independent.Sample, val.maxAmplitude);
@@ -144,19 +142,17 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init.maxAmplitude);
                 }
                 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetBits(val.bits, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetBits(val.bits, x.SynthBound.Context)));
             }
             
             // AudioInfoWish
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init.maxAmplitude);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init.maxAmplitude);
                     Assert_Independent_Getters(x.Independent.Sample, init.maxAmplitude);
@@ -168,19 +164,17 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init.maxAmplitude);
                 }
                 
-                AssertProp(() => x.Independent.AudioInfoWish.Bits = val.bits);
+                AssertProp(x => x.Independent.AudioInfoWish.Bits = val.bits);
             }
                         
             // AudioFileInfo
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init.maxAmplitude);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init.maxAmplitude);
                     Assert_Independent_Getters(x.Independent.Sample, init.maxAmplitude);
@@ -192,8 +186,8 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init.maxAmplitude);
                 }
 
-                AssertProp(() => x.Independent.AudioFileInfo.SetBits(val.bits));
-                AssertProp(() => x.Independent.AudioFileInfo.BytesPerValue = val.bits / 8);
+                AssertProp(x => x.Independent.AudioFileInfo.SetBits(val.bits));
+                AssertProp(x => x.Independent.AudioFileInfo.BytesPerValue = val.bits / 8);
             }
         }
         

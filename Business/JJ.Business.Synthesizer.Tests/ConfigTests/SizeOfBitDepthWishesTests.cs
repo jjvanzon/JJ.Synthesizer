@@ -7,6 +7,7 @@ using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
 using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
 using static JJ.Framework.Testing.Core.AssertCore;
 
+#pragma warning disable IDE0002 // Redundant static qualifier
 // ReSharper disable ArrangeStaticMemberQualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
@@ -197,14 +198,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-                
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, value);
@@ -216,29 +215,27 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
                 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SizeOfBitDepth    (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.WithSizeOfBitDepth(value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetSizeOfBitDepth (value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SizeOfBitDepth    (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, WithSizeOfBitDepth(x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SetSizeOfBitDepth (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SizeOfBitDepth    (x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.WithSizeOfBitDepth(x.Independent.Sample, value, x.SynthBound.Context)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SetSizeOfBitDepth (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SizeOfBitDepth    (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.WithSizeOfBitDepth(value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetSizeOfBitDepth (value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SizeOfBitDepth    (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, WithSizeOfBitDepth(x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SetSizeOfBitDepth (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SizeOfBitDepth    (x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.WithSizeOfBitDepth(x.Independent.Sample, value, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SetSizeOfBitDepth (x.Independent.Sample, value, x.SynthBound.Context)));
                 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetBits(value * 8, x.SynthBound.Context)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetBits(value * 8, x.SynthBound.Context)));
             }
             
             // AudioInfoWish
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, init);
@@ -250,32 +247,30 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
                 
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SizeOfBitDepth    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithSizeOfBitDepth(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetSizeOfBitDepth (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SizeOfBitDepth    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, WithSizeOfBitDepth(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SetSizeOfBitDepth (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SizeOfBitDepth    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, WithSizeOfBitDepth(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, SetSizeOfBitDepth (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SizeOfBitDepth    (x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithSizeOfBitDepth(x.Independent.AudioInfoWish, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetSizeOfBitDepth (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SizeOfBitDepth    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.WithSizeOfBitDepth(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetSizeOfBitDepth (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SizeOfBitDepth    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, WithSizeOfBitDepth(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SetSizeOfBitDepth (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SizeOfBitDepth    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, WithSizeOfBitDepth(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, SetSizeOfBitDepth (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SizeOfBitDepth    (x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.WithSizeOfBitDepth(x.Independent.AudioInfoWish, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, ConfigWishes.SetSizeOfBitDepth (x.Independent.AudioInfoWish, value)));
 
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetBits(value * 8)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.SetBits(value * 8)));
             }
                         
             // AudioFileInfo
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.AudioFileInfo, value);
@@ -287,17 +282,17 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
                 
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SizeOfBitDepth    (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithSizeOfBitDepth(value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetSizeOfBitDepth (value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, SizeOfBitDepth    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, WithSizeOfBitDepth(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, SetSizeOfBitDepth (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SizeOfBitDepth    (x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithSizeOfBitDepth(x.Independent.AudioFileInfo, value)));
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetSizeOfBitDepth (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SizeOfBitDepth    (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.WithSizeOfBitDepth(value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetSizeOfBitDepth (value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, SizeOfBitDepth    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, WithSizeOfBitDepth(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, SetSizeOfBitDepth (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SizeOfBitDepth    (x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.WithSizeOfBitDepth(x.Independent.AudioFileInfo, value)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, ConfigWishes.SetSizeOfBitDepth (x.Independent.AudioFileInfo, value)));
                 
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetBits(value * 8)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.SetBits(value * 8)));
             }
         }
         

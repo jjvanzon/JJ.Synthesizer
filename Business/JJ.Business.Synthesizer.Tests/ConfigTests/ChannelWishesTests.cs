@@ -4,10 +4,9 @@ using JJ.Business.Synthesizer.Tests.Helpers;
 using static JJ.Framework.Testing.Core.AssertCore;
 using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
 using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
-using JJ.Framework.Common;
 using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
 using JJ.Framework.Testing.Core;
-
+// ReSharper disable AccessToModifiedClosure
 // ReSharper disable ArrangeStaticMemberQualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
@@ -16,7 +15,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
     [TestCategory("Config")]
     public class ChannelWishesTests
     {
-        private static int? _ = null;
+        private static readonly int? _ = null;
 
         [TestMethod]
         [DynamicData(nameof(CasesInit))]
@@ -3991,24 +3990,23 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
         object TransitionCasesWithNullies => TransitionCases.Concat(NullyCases);
         
-        
         static CaseStruct[] _cases =
         {
-            new CaseStruct( init:(1,0) , val:(2,0) ),
-            new CaseStruct( init:(1,0) , val:(2,1) ),
-            new CaseStruct( init:(1,0) , val:(2,_) ),
+            new ( init:(1,0) , val:(2,0) ),
+            new ( init:(1,0) , val:(2,1) ),
+            new ( init:(1,0) , val:(2,_) ),
 
-            new CaseStruct( init:(2,0) , val:(1,0) ),
-            new CaseStruct( init:(2,0) , val:(2,1) ),
-            new CaseStruct( init:(2,0) , val:(2,_) ),
+            new ( init:(2,0) , val:(1,0) ),
+            new ( init:(2,0) , val:(2,1) ),
+            new ( init:(2,0) , val:(2,_) ),
 
-            new CaseStruct( init:(2,1) , val:(1,0) ),
-            new CaseStruct( init:(2,1) , val:(2,0) ),
-            new CaseStruct( init:(2,1) , val:(2,_) ),
+            new ( init:(2,1) , val:(1,0) ),
+            new ( init:(2,1) , val:(2,0) ),
+            new ( init:(2,1) , val:(2,_) ),
 
-            new CaseStruct( init:(2,_) , val:(1,0) ),
-            new CaseStruct( init:(2,_) , val:(2,0) ),
-            new CaseStruct( init:(2,_) , val:(2,1) ),
+            new ( init:(2,_) , val:(1,0) ),
+            new ( init:(2,_) , val:(2,0) ),
+            new ( init:(2,_) , val:(2,1) ),
         };
 
         static CaseStruct[] _casesWithEmpties = _cases.Concat(new[]
@@ -4024,15 +4022,6 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
         struct CaseStruct
         {
-            private int? _fromChannelsNully;
-            private int  _fromChannelsCoalesced;
-            private int? _fromChannelNully;
-            private int? _fromChannelCoalesced;
-            private int? _toChannelsNully;
-            private int  _toChannelsCoalesced;
-            private int? _toChannelNully;
-            private int? _toChannelCoalesced;
-            
             public readonly ValuesStruct init;
             public readonly ValuesStruct val;
             
@@ -4113,14 +4102,14 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     toChannelCoalesced  = toChannelNully;
                 }
 
-                _fromChannelsNully     = fromChannelsNully;
-                _fromChannelsCoalesced = fromChannelsCoalesced ?? 0;
-                _fromChannelNully      = fromChannelNully;
-                _fromChannelCoalesced  = fromChannelCoalesced;
-                _toChannelsNully       = toChannelsNully;
-                _toChannelsCoalesced   = toChannelsCoalesced ?? 0;
-                _toChannelNully        = toChannelNully;
-                _toChannelCoalesced    = toChannelCoalesced;
+                int? _fromChannelsNully     = fromChannelsNully;
+                int  _fromChannelsCoalesced = fromChannelsCoalesced ?? 0;
+                int? _fromChannelNully      = fromChannelNully;
+                int? _fromChannelCoalesced  = fromChannelCoalesced;
+                int? _toChannelsNully       = toChannelsNully;
+                int  _toChannelsCoalesced   = toChannelsCoalesced ?? 0;
+                int? _toChannelNully        = toChannelNully;
+                int? _toChannelCoalesced    = toChannelCoalesced;
                 
                 init = new ValuesStruct(_fromChannelsNully, _fromChannelNully, _fromChannelsCoalesced, _fromChannelCoalesced);
                 val  = new ValuesStruct(_toChannelsNully,   _toChannelNully,   _toChannelsCoalesced,   _toChannelCoalesced);

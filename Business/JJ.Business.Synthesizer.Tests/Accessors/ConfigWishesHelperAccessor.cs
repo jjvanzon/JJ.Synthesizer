@@ -56,19 +56,19 @@ internal class ConfigWishesHelperAccessor(Type type) : AccessorCore(type)
     public bool GetBool(ConfigResolverAccessor obj, [CallerMemberName] string name = "")
     {
         if (obj == null) throw new NullException(() => obj);
-        return (bool)Call(obj.Obj, name);
+        return (bool)Call(obj.Obj, name)!;
     }
     
     public int GetInt(ConfigResolverAccessor obj, [CallerMemberName] string name = "")
     {
         if (obj == null) throw new NullException(() => obj);
-        return (int)Call(obj.Obj, name);
+        return (int)Call(obj.Obj, name)!;
     }
     
     public int GetInt(ConfigResolverAccessor obj, SynthWishes synthWishes, [CallerMemberName] string name = "")
     {
         if (obj == null) throw new NullException(() => obj);
-        return (int)Call(obj.Obj, synthWishes, name);
+        return (int)Call(obj.Obj, synthWishes, name)!;
     }
     
     public int? GetNullyInt(ConfigResolverAccessor obj, [CallerMemberName] string name = "")
@@ -86,7 +86,7 @@ internal class ConfigWishesHelperAccessor(Type type) : AccessorCore(type)
     public double GetDouble(ConfigResolverAccessor obj, [CallerMemberName] string name = "")
     {
         if (obj == null) throw new NullException(() => obj);
-        return (double)Call(obj.Obj, name);
+        return (double)Call(obj.Obj, name)!;
     }
     
     public double? GetNullyDouble(ConfigResolverAccessor obj, [CallerMemberName] string name = "")
@@ -106,7 +106,7 @@ internal class ConfigWishesHelperAccessor(Type type) : AccessorCore(type)
     public bool GetBool(ConfigSectionAccessor obj, [CallerMemberName] string name = "")
     {
         if (obj == null) throw new NullException(() => obj);
-        return (bool)Call(obj.Obj, name);
+        return (bool)Call(obj.Obj, name)!;
     }
     
     public int? GetNullyInt(ConfigSectionAccessor obj, [CallerMemberName] string name = "")

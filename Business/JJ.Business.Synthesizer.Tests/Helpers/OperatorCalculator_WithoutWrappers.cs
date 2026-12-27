@@ -1,4 +1,6 @@
-﻿using JJ.Business.Synthesizer.EntityWrappers;
+﻿#pragma warning disable IDE0130 // Namespace != folder
+
+using JJ.Business.Synthesizer.EntityWrappers;
 using JJ.Business.Synthesizer.Names;
 using JJ.Persistence.Synthesizer;
 using System;

@@ -82,7 +82,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_detunica" />
         FlowNode DetunicaBass(FlowNode freq, FlowNode duration = null)
         {
-            duration = duration ?? GetAudioLength;
+            duration ??= GetAudioLength;
 
             FlowNode depth;
             FlowNode chorusRate;
@@ -174,7 +174,7 @@ namespace JJ.Business.Synthesizer.Tests.Functional
             FlowNode interferenceRate = null, FlowNode chorusRate = null,
             bool patchyEnvelope = true)
         {
-            duration = duration ?? _[1];
+            duration ??= _[1];
 
             var baseHarmonics    = BaseHarmonics(freq, duration);
             var detunedHarmonics = DetunedHarmonics(freq, duration, churnRate, interferenceRate, chorusRate);
@@ -268,8 +268,8 @@ namespace JJ.Business.Synthesizer.Tests.Functional
         /// <inheritdoc cref="_vibraphase" />
         FlowNode Jitter(FlowNode sound, FlowNode depthAdjust1 = null, FlowNode depthAdjust2 = null)
         {
-            depthAdjust1 = depthAdjust1 ?? _[0.005];
-            depthAdjust2 = depthAdjust2 ?? _[0.250];
+            depthAdjust1 ??= _[0.005];
+            depthAdjust2 ??= _[0.250];
 
             var tremoloWave1 = Sine(5.5) * depthAdjust1.Add(1); // 5.5 Hz _tremolo
             sound *= tremoloWave1;

@@ -1,13 +1,14 @@
-﻿using JJ.Business.Synthesizer.Infos;
+﻿// ReSharper disable ArrangeStaticMemberQualifier
+#pragma warning disable IDE0002 // Redundant static qualifier
+#pragma warning disable CS0611
+
+using JJ.Business.Synthesizer.Infos;
 using JJ.Business.Synthesizer.Tests.Accessors;
 using JJ.Business.Synthesizer.Tests.Helpers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using static JJ.Business.Synthesizer.Tests.Accessors.ConfigWishesAccessor;
 using static JJ.Framework.Testing.Core.AssertCore;
 using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
-// ReSharper disable ArrangeStaticMemberQualifier
-
-#pragma warning disable CS0611
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests
 {
@@ -184,14 +185,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init);
                     Assert_Independent_Getters(x.Independent.Sample, value);
@@ -203,16 +202,16 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init);
                 }
 
-                AssertProp(() =>                                x.Independent.Sample.SamplingRate = value);
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SamplingRate    (value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.WithSamplingRate(value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.SetSamplingRate (value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SamplingRate    (x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, WithSamplingRate(x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, SetSamplingRate (x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SamplingRate    (x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.WithSamplingRate(x.Independent.Sample, value)));
-                AssertProp(() => AreEqual(x.Independent.Sample, ConfigWishes.SetSamplingRate (x.Independent.Sample, value)));
+                AssertProp(x =>                                x.Independent.Sample.SamplingRate = value);
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SamplingRate    (value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.WithSamplingRate(value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.SetSamplingRate (value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SamplingRate    (x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, WithSamplingRate(x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, SetSamplingRate (x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SamplingRate    (x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.WithSamplingRate(x.Independent.Sample, value)));
+                AssertProp(x => AreEqual(x.Independent.Sample, ConfigWishes.SetSamplingRate (x.Independent.Sample, value)));
             }
             
             // AudioInfoWish

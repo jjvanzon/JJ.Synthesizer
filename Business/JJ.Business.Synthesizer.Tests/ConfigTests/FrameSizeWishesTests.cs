@@ -8,6 +8,7 @@ using static JJ.Business.Synthesizer.Tests.Helpers.TestEntities;
 using static JJ.Business.Synthesizer.Wishes.Config.ConfigWishes;
 using static JJ.Framework.Testing.Core.AssertCore;
 // ReSharper disable ArrangeStaticMemberQualifier
+// ReSharper disable AccessToModifiedClosure
 
 #pragma warning disable CS0611 
 
@@ -127,14 +128,12 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
 
             // Sample
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init.frameSize);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init.frameSize);
                     Assert_Independent_Getter(x.Independent.Sample, val.frameSize);
@@ -146,20 +145,18 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init.frameSize);
                 }
                 
-                AssertProp(() => AreEqual(x.Independent.Sample, x.Independent.Sample.Bits(val.bits, x.SynthBound.Context)
+                AssertProp(x => AreEqual(x.Independent.Sample, x.Independent.Sample.Bits(val.bits, x.SynthBound.Context)
                                                                                     .Channels(val.channels, x.SynthBound.Context)));
             }
             
             // AudioInfoWish
             {
-                TestEntities x = default;
-
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init.frameSize);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init.frameSize);
                     Assert_Independent_Getter(x.Independent.AudioInfoWish, val.frameSize);
@@ -171,19 +168,17 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init.frameSize);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Bits(val.bits).Channels(val.channels)));
+                AssertProp(x => AreEqual(x.Independent.AudioInfoWish, x.Independent.AudioInfoWish.Bits(val.bits).Channels(val.channels)));
             }
                         
             // AudioFileInfo
             {
-                TestEntities x = default;
-                
-                void AssertProp(Action setter)
+                void AssertProp(Action<TestEntities> setter)
                 {
-                    x = CreateTestEntities(init);
+                    var x = CreateTestEntities(init);
                     Assert_All_Getters(x, init.frameSize);
                     
-                    setter();
+                    setter(x);
                     
                     Assert_Bound_Getters(x, init.frameSize);
                     Assert_Independent_Getter(x.Independent.AudioFileInfo, val.frameSize);
@@ -195,7 +190,7 @@ namespace JJ.Business.Synthesizer.Tests.ConfigTests
                     Assert_All_Getters(x, init.frameSize);
                 }
 
-                AssertProp(() => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Bits(val.bits).Channels(val.channels)));
+                AssertProp(x => AreEqual(x.Independent.AudioFileInfo, x.Independent.AudioFileInfo.Bits(val.bits).Channels(val.channels)));
             }
         }
         

@@ -2,8 +2,7 @@
 
 internal static class ConfigWishesAccessor
 {
-    private static ConfigWishesHelperAccessor _accessor = new(typeof(ConfigWishes));
-    private static AccessorCore _accessorCore = new(typeof(ConfigWishes));
+    private static readonly ConfigWishesHelperAccessor _accessor = new(typeof(ConfigWishes));
 
     // AudioFormat
 
@@ -156,8 +155,8 @@ internal static class ConfigWishesAccessor
     public static ConfigResolverAccessor SetStereo   (ConfigResolverAccessor obj) => _accessor.Call(obj);
     public static ConfigResolverAccessor SetChannels (ConfigResolverAccessor obj, int? channels) => _accessor.Set(obj, channels);
 
-    public static bool IsMono     (ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj);
-    public static bool IsStereo   (ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj);
+    public static bool IsMono     (ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj)!;
+    public static bool IsStereo   (ConfigSectionAccessor obj) => (bool)_accessor.Call(obj.Obj)!;
     public static int? Channels   (ConfigSectionAccessor obj) => (int?)_accessor.Call(obj.Obj);
     public static int? GetChannels(ConfigSectionAccessor obj) => (int?)_accessor.Call(obj.Obj);
 
