@@ -265,12 +265,12 @@ public static class ChannelsExtensionWishes
     [Obsolete(ObsoleteMessage)] public static SpeakerSetupEnum SetChannels(this SpeakerSetupEnum oldEnumValue, int newChannels) => ConfigWishes.SetChannels(oldEnumValue, newChannels);
     [Obsolete(ObsoleteMessage)] public static SpeakerSetupEnum ChannelsToEnum(this int channels) => ConfigWishes.ChannelsToEnum(channels);
 
-    [Obsolete(ObsoleteMessage)] public static bool IsMono(this SpeakerSetup obj) => ConfigWishes.IsMono(obj);
-    [Obsolete(ObsoleteMessage)] public static bool IsStereo(this SpeakerSetup obj) => ConfigWishes.IsStereo(obj);
-    [Obsolete(ObsoleteMessage)] public static int Channels(this SpeakerSetup obj) => ConfigWishes.Channels(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetChannels(this SpeakerSetup obj) => ConfigWishes.GetChannels(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToChannels(this SpeakerSetup obj) => ConfigWishes.ToChannels(obj);
-    [Obsolete(ObsoleteMessage)] public static int EntityToChannels(this SpeakerSetup entity) => ConfigWishes.EntityToChannels(entity);
+    [Obsolete(ObsoleteMessage)] public static bool IsMono(this SpeakerSetup? obj) => ConfigWishes.IsMono(obj);
+    [Obsolete(ObsoleteMessage)] public static bool IsStereo(this SpeakerSetup? obj) => ConfigWishes.IsStereo(obj);
+    [Obsolete(ObsoleteMessage)] public static int Channels(this SpeakerSetup? obj) => ConfigWishes.Channels(obj);
+    [Obsolete(ObsoleteMessage)] public static int GetChannels(this SpeakerSetup? obj) => ConfigWishes.GetChannels(obj);
+    [Obsolete(ObsoleteMessage)] public static int ToChannels(this SpeakerSetup? obj) => ConfigWishes.ToChannels(obj);
+    [Obsolete(ObsoleteMessage)] public static int EntityToChannels(this SpeakerSetup? entity) => ConfigWishes.EntityToChannels(entity);
 
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] public static SpeakerSetup Mono(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.Mono(oldSpeakerSetup, context);
@@ -780,12 +780,12 @@ public partial class ConfigWishes
         }
     }
 
-    [Obsolete(ObsoleteMessage)] public static bool IsMono(SpeakerSetup obj) => obj.ToEnum().IsMono();
-    [Obsolete(ObsoleteMessage)] public static bool IsStereo(SpeakerSetup obj) => obj.ToEnum().IsStereo();
-    [Obsolete(ObsoleteMessage)] public static int Channels(SpeakerSetup obj) => EntityToChannels(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetChannels(SpeakerSetup obj) => EntityToChannels(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToChannels(SpeakerSetup obj) => EntityToChannels(obj);
-    [Obsolete(ObsoleteMessage)] public static int EntityToChannels(SpeakerSetup entity) => entity.ToEnum().EnumToChannels();
+    [Obsolete(ObsoleteMessage)] public static bool IsMono(SpeakerSetup? obj) => obj.ToEnum().IsMono();
+    [Obsolete(ObsoleteMessage)] public static bool IsStereo(SpeakerSetup? obj) => obj.ToEnum().IsStereo();
+    [Obsolete(ObsoleteMessage)] public static int Channels(SpeakerSetup? obj) => EntityToChannels(obj);
+    [Obsolete(ObsoleteMessage)] public static int GetChannels(SpeakerSetup? obj) => EntityToChannels(obj);
+    [Obsolete(ObsoleteMessage)] public static int ToChannels(SpeakerSetup? obj) => EntityToChannels(obj);
+    [Obsolete(ObsoleteMessage)] public static int EntityToChannels(SpeakerSetup? entity) => entity.ToEnum().EnumToChannels();
         
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] public static SpeakerSetup Mono(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context)!;

@@ -4,15 +4,15 @@ namespace JJ.Business.Synthesizer.Tests.Helpers;
 internal class SynthBoundEntities
 {
     public override string ToString() => DebuggerDisplay(this);
-    public required SynthWishes            SynthWishes         { get; set; }
+    public required SynthWishes            SynthWishes         { get; init; }
     /// <inheritdoc cref="_synthwishesderived" />
-    public required SynthWishesDerived     Derived             { get; set; }
-    public required SynthWishesAccessor    SynthWishesAccessor { get; set; }
-    public required IContext               Context             { get; set; }
-    public required FlowNode               FlowNode            { get; set; }
-    public required FlowNode               FlowNode2           { get; set; }
-    public required ConfigResolverAccessor ConfigResolver      { get; set; }
-    public required ConfigSectionAccessor  ConfigSection       { get; set; }
+    public required SynthWishesDerived     Derived             { get; init; }
+    public required SynthWishesAccessor    SynthWishesAccessor { get; set;  }
+    public required IContext               Context             { get; init; }
+    public required FlowNode               FlowNode            { get; init; }
+    public required FlowNode               FlowNode2           { get; init; }
+    public required ConfigResolverAccessor ConfigResolver      { get; init; }
+    public required ConfigSectionAccessor  ConfigSection       { get; init; }
 }
 
 internal class TapeBoundEntities
@@ -29,14 +29,14 @@ internal class BuffBoundEntities
     public override string ToString() => DebuggerDisplay(this);
     public required Buff            Buff            { get; init; }
     public required AudioFileOutput AudioFileOutput { get; init; }
-    public string          SourceFilePath  { get; set; } = "";
-    public byte[]          SourceBytes     { get; set; } = [ ];
-    public Stream          SourceStream    { get; set; }
-    public BinaryReader    BinaryReader    { get; set; }
-    public string          DestFilePath    { get; set; } = "";
-    public byte[]          DestBytes       { get; set; } = [ ];
-    public Stream          DestStream      { get; set; }
-    public BinaryWriter    BinaryWriter    { get; set; }
+    public          string          SourceFilePath  { get; set;  } = "";
+    public required byte[]          SourceBytes     { get; init; }
+    public required Stream          SourceStream    { get; init; }
+    public required BinaryReader    BinaryReader    { get; init; }
+    public          string          DestFilePath    { get; set;  } = "";
+    public required byte[]          DestBytes       { get; init; }
+    public required Stream          DestStream      { get; init; }
+    public required BinaryWriter    BinaryWriter    { get; init; }
 }
         
 internal class IndependentEntities
@@ -282,6 +282,12 @@ internal class TestEntities : TapeEntities, IDisposable
                 {
                     Buff            = t.Buff,
                     AudioFileOutput = t.UnderlyingAudioFileOutput.NotNull(),
+                    SourceBytes     = t.Buff.Bytes,
+                    SourceStream    = new MemoryStream(t.Buff.Bytes),
+                    BinaryReader    = new BinaryReader(new MemoryStream(t.Buff.Bytes)),
+                    DestBytes       = new byte[t.Buff.Bytes.Length],
+                    DestStream      = new MemoryStream(),
+                    BinaryWriter    = new BinaryWriter(new MemoryStream())
                 };
                 
                 independent = new IndependentEntities
@@ -339,6 +345,12 @@ internal class TestEntities : TapeEntities, IDisposable
                     {
                         Buff            = t.Buff,
                         AudioFileOutput = t.UnderlyingAudioFileOutput.NotNull(),
+                        SourceBytes     = t.Buff.Bytes,
+                        SourceStream    = new MemoryStream(t.Buff.Bytes),
+                        BinaryReader    = new BinaryReader(new MemoryStream(t.Buff.Bytes)),
+                        DestBytes       = new byte[t.Buff.Bytes.Length],
+                        DestStream      = new MemoryStream(),
+                        BinaryWriter    = new BinaryWriter(new MemoryStream())
                     },
                     
                     // Independent after Taping Channel
@@ -407,10 +419,11 @@ internal class TestEntities : TapeEntities, IDisposable
         IsNotNull(immutable.InterpolationEntity);
         IsNotNull(immutable.AudioFormatEntity);
         // TODO: Assert other types of being filled in.
+        // Isolate in Assert method and execute once for this tape results and once for the synth-central ones below.
         
-        independent.AudioInfoWish = synthBound.SynthWishes.ToInfo();
-        independent.AudioFileInfo = synthBound.SynthWishes.ToInfo().ToLegacy();
-        
+        // Written by tape
+        independent.AudioInfoWish         = synthBound.SynthWishes.ToInfo();
+        independent.AudioFileInfo         = synthBound.SynthWishes.ToInfo().ToLegacy();
         immutable  .Bits                  = synthBound.SynthWishes.GetBits;
         immutable  .SizeOfBitDepth        = synthBound.SynthWishes.GetSizeOfBitDepth();
         immutable  .SampleDataTypeEnum    = synthBound.SynthWishes.GetBits.BitsToEnum();
@@ -438,15 +451,6 @@ internal class TestEntities : TapeEntities, IDisposable
         immutable  .InfoTupleWithoutBits  = (synthBound.SynthWishes.GetChannels, synthBound.SynthWishes.GetSamplingRate, synthBound.SynthWishes.FrameCount());
         immutable  .InfoTupleWithEnums    = (synthBound.SynthWishes.GetBits.BitsToEnum(), synthBound.SynthWishes.GetChannels.ChannelsToEnum(), synthBound.SynthWishes.GetSamplingRate, synthBound.SynthWishes.FrameCount());
         immutable  .InfoTupleWithEntities = (synthBound.SynthWishes.GetBits.BitsToEntity(synthBound.Context), synthBound.SynthWishes.GetChannels.ChannelsToEntity(synthBound.Context), synthBound.SynthWishes.GetSamplingRate, synthBound.SynthWishes.FrameCount());
-                   
-        // TODO: Move some to initializer in the callback and make properties required and defauld assignment-less.
-        buffBound  .SourceBytes  = buffBound.Buff.Bytes;
-        buffBound  .SourceStream = new MemoryStream(buffBound.Buff.Bytes);
-        buffBound  .BinaryReader = new BinaryReader(new MemoryStream(buffBound.Buff.Bytes));
-                   
-        buffBound  .DestBytes = new byte[buffBound.Buff.Bytes.Length];
-        buffBound  .DestStream = new MemoryStream();
-        buffBound  .BinaryWriter = new BinaryWriter(new MemoryStream());
         
         // Save as files after
         if (withDisk)

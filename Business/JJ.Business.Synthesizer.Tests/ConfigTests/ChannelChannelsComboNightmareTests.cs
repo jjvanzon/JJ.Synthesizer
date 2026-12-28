@@ -97,9 +97,9 @@ public class ChannelChannelsComboNightmareTests
         AreEqual(channels == 2, channelEnum.IsStereo());
     }
         
-    private void Assert_Channels_Getters(Channel channel, int? channels)
+    private void Assert_Channels_Getters([NotNull]Channel? channel, int? channels)
     {
-        if (channel == null) throw new NullException(() => channel);
+        NotNull (channel);
         AreEqual(channels,      channel.Channels());
         AreEqual(channels == 1, channel.IsMono());
         AreEqual(channels == 2, channel.IsStereo());

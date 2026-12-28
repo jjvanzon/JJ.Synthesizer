@@ -450,7 +450,7 @@ public class HeaderLengthWishesTests
         AreEqual(headerLength, ConfigWishes.AudioFormatToHeaderLength(audioFileFormatEnum));
     }
     
-    private void Assert_Immutable_Getters(AudioFileFormat audioFormatEntity, int headerLength)
+    private void Assert_Immutable_Getters([NotNull]AudioFileFormat? audioFormatEntity, int headerLength)
     {
         IsNotNull(audioFormatEntity);
         AreEqual(headerLength, audioFormatEntity.HeaderLength());

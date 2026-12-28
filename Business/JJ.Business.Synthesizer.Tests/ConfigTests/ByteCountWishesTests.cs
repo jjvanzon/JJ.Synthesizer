@@ -214,10 +214,10 @@ public class ByteCountWishesTests
         AreEqual(byteCount, entities.Independent.Sample       .GetByteCount(), courtesy);
         AreEqual(byteCount, entities.Immutable.WavHeader      .GetByteCount(), courtesy);
         
-        AreEqual(DefaultSizeOfBitDepth, entities.Immutable.Bits              .GetByteCount());
-        AreEqual(DefaultSizeOfBitDepth, entities.Immutable.Type              .GetByteCount());
-        AreEqual(DefaultSizeOfBitDepth, entities.Immutable.SampleDataType    .GetByteCount());
-        AreEqual(DefaultSizeOfBitDepth, entities.Immutable.SampleDataTypeEnum.GetByteCount());
+        AreEqual(DefaultSizeOfBitDepth, entities.Immutable.Bits                    .GetByteCount());
+        AreEqual(DefaultSizeOfBitDepth, entities.Immutable.Type                    .GetByteCount());
+        AreEqual(DefaultSizeOfBitDepth, entities.Immutable.SampleDataType.NotNull().GetByteCount());
+        AreEqual(DefaultSizeOfBitDepth, entities.Immutable.SampleDataTypeEnum      .GetByteCount());
         
         foreach (var channelEntities in entities.ChannelEntities)
         {
@@ -231,10 +231,10 @@ public class ByteCountWishesTests
             AreEqual(byteCount, channelEntities.Independent.Sample       .GetByteCount(), courtesy);
             AreEqual(byteCount, channelEntities.Immutable.WavHeader      .GetByteCount(), courtesy);
 
-            AreEqual(DefaultSizeOfBitDepth, channelEntities.Immutable.Bits              .GetByteCount());
-            AreEqual(DefaultSizeOfBitDepth, channelEntities.Immutable.Type              .GetByteCount());
-            AreEqual(DefaultSizeOfBitDepth, channelEntities.Immutable.SampleDataType    .GetByteCount());
-            AreEqual(DefaultSizeOfBitDepth, channelEntities.Immutable.SampleDataTypeEnum.GetByteCount());
+            AreEqual(DefaultSizeOfBitDepth, channelEntities.Immutable.Bits                    .GetByteCount());
+            AreEqual(DefaultSizeOfBitDepth, channelEntities.Immutable.Type                    .GetByteCount());
+            AreEqual(DefaultSizeOfBitDepth, channelEntities.Immutable.SampleDataType.NotNull().GetByteCount());
+            AreEqual(DefaultSizeOfBitDepth, channelEntities.Immutable.SampleDataTypeEnum      .GetByteCount());
         }
     }
     

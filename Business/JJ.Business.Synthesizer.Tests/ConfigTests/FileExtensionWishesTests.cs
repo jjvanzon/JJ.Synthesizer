@@ -525,7 +525,7 @@ public class FileExtensionWishesTests
         AreEqual(fileExtension.Is(".wav"), audioFileFormatEnum.IsWav());
     }
         
-    private void Assert_Immutable_Getters(AudioFileFormat audioFormatEntity, string fileExtension)
+    private void Assert_Immutable_Getters([NotNull]AudioFileFormat? audioFormatEntity, string fileExtension)
     {
         IsNotNull(audioFormatEntity);
         IsTrue(audioFormatEntity.FileExtension   ().Is(fileExtension));

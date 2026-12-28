@@ -202,23 +202,23 @@ public static class FileExtensionWishes
 
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)]
-    public static AudioFileFormat FileExtension(this AudioFileFormat oldAudioFormat, string newExtension, IContext context)
+    public static AudioFileFormat FileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.FileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)] 
-    public static AudioFileFormat WithFileExtension(this AudioFileFormat oldAudioFormat, string newExtension, IContext context)
+    public static AudioFileFormat WithFileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.WithFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)] 
-    public static AudioFileFormat AsFileExtension(this AudioFileFormat oldAudioFormat, string newExtension, IContext context)
+    public static AudioFileFormat AsFileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.AsFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)] 
-    public static AudioFileFormat ToFileExtension(this AudioFileFormat oldAudioFormat, string newExtension, IContext context)
+    public static AudioFileFormat ToFileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.ToFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)] 
-    public static AudioFileFormat SetFileExtension(this AudioFileFormat oldAudioFormat, string newExtension, IContext context)
+    public static AudioFileFormat SetFileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.SetFileExtension(oldAudioFormat, newExtension, context);
 }
 
@@ -507,19 +507,19 @@ public partial class ConfigWishes
         
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)]
-    public static AudioFileFormat FileExtension(AudioFileFormat oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
+    public static AudioFileFormat FileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)] 
-    public static AudioFileFormat WithFileExtension(AudioFileFormat oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
+    public static AudioFileFormat WithFileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)] 
-    public static AudioFileFormat AsFileExtension(AudioFileFormat oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
+    public static AudioFileFormat AsFileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)] 
-    public static AudioFileFormat ToFileExtension(AudioFileFormat oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
+    public static AudioFileFormat ToFileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)] 
-    public static AudioFileFormat SetFileExtension(AudioFileFormat oldAudioFormat, string newExtension, IContext context)
+    public static AudioFileFormat SetFileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
     {
         return FileExtensionToAudioFormat(newExtension).ToEntity(context);
     }
