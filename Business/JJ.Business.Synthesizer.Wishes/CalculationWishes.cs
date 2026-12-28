@@ -7,35 +7,23 @@
 public partial class SynthWishes
 {
     /// <inheritdoc cref="_synthwishescalculate"/>
-    public double Calculate(Outlet outlet, double time)
-    {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
-        return outlet.Calculate(time, GetChannel ?? default);
-    }
+    public double Calculate(Outlet outlet, double time) 
+        => outlet.NotNull().Calculate(time, GetChannel ?? default);
 }
 
 public static class CalculationExtensionWishes
 {
     // FlowNode
         
-    public static double Calculate(this FlowNode flowNode)
-    {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
-        return flowNode.UnderlyingOutlet.Calculate();
-    }
-        
-    public static double Calculate(this FlowNode flowNode, double time)
-    {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
-        return flowNode.UnderlyingOutlet.Calculate(time);
-    }
+    public static double Calculate(this FlowNode flowNode) 
+        => flowNode.NotNull().UnderlyingOutlet.Calculate();
 
-    public static double Calculate(this FlowNode flowNode, double time, int channel)
-    {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
-        return flowNode.UnderlyingOutlet.Calculate(time, channel);
-    }
-        
+    public static double Calculate(this FlowNode flowNode, double time) 
+        => flowNode.NotNull().UnderlyingOutlet.Calculate(time);
+
+    public static double Calculate(this FlowNode flowNode, double time, int channel) 
+        => flowNode.NotNull().UnderlyingOutlet.Calculate(time, channel);
+
     // Curve
 
     public static double Calculate(this Curve curve, double time = 0)
@@ -53,7 +41,7 @@ public static class CalculationExtensionWishes
 
     public static double Calculate(this Operator op, double time = 0, int channel = 0)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
+        ThrowIfNull(op);
 
         Outlet outlet;
         switch (op.Outlets.Count)
@@ -78,52 +66,34 @@ public static class CalculationExtensionWishes
     
 public static class ComplexityExtensionWishes
 {
-    public static int Complexity(this Outlet outlet)
-    {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
-        return Complexity(outlet.Operator);
-    }
+    public static int Complexity(this Outlet outlet) 
+        => Complexity(outlet.NotNull().Operator);
 
     public static int Complexity(this Operator op)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
+        ThrowIfNull(op);
 
         var operators = new[] { op }.UnionRecursive(x => x.Operands()
             .Where(y => y != null)
-            .Select(y => y.Operator)
-            .Where(y => y.IsVar()));
+            .Select(y => y!.Operator)
+            .Where(z => z.IsVar()));
         return operators.Count();
     }
         
-    public static int Complexity(this FlowNode flowNode)
-    {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
-        return Complexity(flowNode.UnderlyingOutlet);
-    }
+    public static int Complexity(this FlowNode flowNode) 
+        => flowNode.NotNull().UnderlyingOutlet.Complexity();
 
-    internal static int Complexity(this Tape tape)
-    {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
-        return tape.Outlets.Sum(Complexity);
-    }
+    internal static int Complexity(this Tape tape) 
+        => tape.NotNull().Outlets.Sum(Complexity);
 
-    public static int Complexity(this Buff buff)
-    {
-        if (buff == null) throw new ArgumentNullException(nameof(buff));
-        return Complexity(buff.UnderlyingAudioFileOutput);
-    }
-        
-    public static int Complexity(this AudioFileOutput entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return entity.AudioFileOutputChannels.Sum(x => x.Complexity());
-    }
-        
-    public static int Complexity(this AudioFileOutputChannel entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return entity.Outlet?.Complexity() ?? 0;
-    }
+    public static int Complexity(this Buff buff) 
+        => Complexity(buff.NotNull().UnderlyingAudioFileOutput.NotNull());
+
+    public static int Complexity(this AudioFileOutput entity) 
+        => entity.NotNull().AudioFileOutputChannels.Sum(x => x.Complexity());
+
+    public static int Complexity(this AudioFileOutputChannel entity) 
+        => entity.NotNull().Outlet?.Complexity() ?? 0;
 }
 
 public partial class FlowNode

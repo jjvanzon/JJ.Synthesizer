@@ -20,7 +20,7 @@ public static class ConfigCoalesceExtensionWishes
     public static int CoalesceFrameSize(this int? frameSize, int? defaultValue = null) => ConfigWishes.CoalesceFrameSize(frameSize, defaultValue);
     public static int CoalesceFrameSize(this int? frameSize, int? bits, int? channels) => ConfigWishes.CoalesceFrameSize(frameSize, bits, channels);
     public static int CoalesceHeaderLength(this int? headerLength, int? defaultValue = null) => ConfigWishes.CoalesceHeaderLength(headerLength, defaultValue);
-    public static string CoalesceFileExtension(this string fileExtension, string defaultValue = null) => ConfigWishes.CoalesceFileExtension(fileExtension, defaultValue);
+    public static string CoalesceFileExtension(this string fileExtension, string defaultValue = "") => ConfigWishes.CoalesceFileExtension(fileExtension, defaultValue);
     public static int CoalesceCourtesyBytes(this int? courtesyBytes, int? defaultValue = null) => ConfigWishes.CoalesceCourtesyBytes(courtesyBytes, defaultValue);
 
     // Durations
@@ -83,7 +83,7 @@ public partial class ConfigWishes
     public static int CoalesceHeaderLength(int? headerLength, int? defaultValue = default)
         => (headerLength ?? defaultValue ?? DefaultHeaderLength).AssertHeaderLength();
         
-    public static string CoalesceFileExtension(string fileExtension, string defaultValue = default)
+    public static string CoalesceFileExtension(string fileExtension, string defaultValue = "")
         => AssertFileExtension(Has(fileExtension) ? fileExtension : Has(defaultValue) ? defaultValue : DefaultFileExtension);
         
     public static int CoalesceCourtesyBytes(int? courtesyBytes, int? defaultValue = default)

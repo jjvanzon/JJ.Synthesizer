@@ -9,8 +9,8 @@ public partial class SynthWishes
         
     /// <inheritdoc cref="_note" />
     public FlowNode Note(
-        FlowNode sound, FlowNode delay = default, FlowNode volume = default, FlowNode noteLength = default, 
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        FlowNode sound, FlowNode? delay = default, FlowNode? volume = default, FlowNode? noteLength = default, 
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
         // A little optimization, because so slow...
         bool delayFilledIn = delay != null && delay.AsConst != 0;
@@ -29,14 +29,14 @@ public partial class SynthWishes
         // Apply Volume
         if (volumeFilledIn)
         {
-            sound *= volume.Stretch(noteLength / GetVolumeDuration(volume));
+            sound *= volume.NotNull().Stretch(noteLength / GetVolumeDuration(volume));
         }
             
         // Defer Taping
         sound = sound.Tape(noteLength).SetName(resolvedName);
             
         // Apply Delay
-        if (delayFilledIn) sound = Delay(sound, delay);
+        if (delayFilledIn) sound = Delay(sound, delay!);
             
         // Extend AudioLength
         EnsureAudioLength(delay + noteLength);
@@ -46,14 +46,14 @@ public partial class SynthWishes
         
     /// <inheritdoc cref="_note" />
     public FlowNode Note(
-        FlowNode sound, FlowNode delay, double volume, FlowNode noteLength, 
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        FlowNode sound, FlowNode? delay, double volume, FlowNode noteLength, 
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => Note(sound, delay, _[volume], noteLength, name, callerMemberName);
         
     /// <inheritdoc cref="_note" />
     public FlowNode Note(
         FlowNode sound, FlowNode delay, double volume,
-        string name = null, [CallerMemberName] string callerMemberName = null) 
+        string name = "", [CallerMemberName] string callerMemberName = "") 
         => Note(sound, delay, _[volume], default, name, callerMemberName);
                
     private static double GetVolumeDuration(FlowNode volume)

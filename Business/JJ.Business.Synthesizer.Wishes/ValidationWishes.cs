@@ -8,18 +8,18 @@ namespace JJ.Business.Synthesizer.Wishes
     
     public partial class SynthWishes
     {
-        internal static void Assert(Tape tape) => Assert(tape, default);
+        internal static void Assert(Tape tape) => Assert(tape, "");
         
         internal static void Assert(Tape tape, string message)
         {
-            if (tape == null) throw new ArgumentNullException(nameof(tape));
+            ThrowIfNull(tape);
             tape.LogAction("Validate", message);
             tape.Outlets.ForEach(x => x.Assert());
         }
         
         internal static void Assert(FlowNode flowNode)
         {
-            if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
+            ThrowIfNull(flowNode);
             flowNode.LogAction("Validate");
             flowNode.Assert();
         }
@@ -76,7 +76,7 @@ namespace JJ.Business.Synthesizer.Wishes
 
         public static Result Validate(this Outlet entity, bool recursive = true)
         {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
+            ThrowIfNull(entity);
             return Validate(entity.Operator, recursive);
         }
 
@@ -116,7 +116,7 @@ namespace JJ.Business.Synthesizer.Wishes
 
         public static IList<string> GetWarnings(this Outlet entity, bool recursive = true)
         {
-            if (entity == null) throw new ArgumentNullException(nameof(entity));
+            ThrowIfNull(entity);
             return GetWarnings(entity.Operator, recursive);
         }
     }
@@ -134,7 +134,7 @@ namespace JJ.Business.CanonicalModel
             this IList<Framework.Validation.Legacy.ValidationMessage> frameworkValidationMessages, 
             TData data, bool successful = true)
         {
-            if (frameworkValidationMessages == null) throw new ArgumentNullException(nameof(frameworkValidationMessages));
+            ThrowIfNull(frameworkValidationMessages);
             var messages = frameworkValidationMessages.Select(x => x.Text).ToArray();
             return ToResult(messages, data, successful);
         }
@@ -142,8 +142,8 @@ namespace JJ.Business.CanonicalModel
         public static CanonicalModel.Result<TData> ToResult<TData>(
             this IList<string> messages, TData data, bool successful = true)
         {
-            if (messages == null) throw new ArgumentNullException(nameof(messages));
-            
+            ThrowIfNull(messages);
+
             return new CanonicalModel.Result<TData>
             {
                 Data = data,
@@ -158,7 +158,7 @@ namespace JJ.Business.CanonicalModel
             this List<Framework.Validation.Legacy.ValidationMessage> frameworkValidationMessages, 
             bool successful = true)
         {
-            if (frameworkValidationMessages == null) throw new ArgumentNullException(nameof(frameworkValidationMessages));
+            ThrowIfNull(frameworkValidationMessages);
             return new CanonicalModel.Result
             {
                 ValidationMessages = frameworkValidationMessages.ToCanonical(),
@@ -170,22 +170,16 @@ namespace JJ.Business.CanonicalModel
             this Framework.Validation.Legacy.ValidationMessages frameworkValidationMessages,
             bool successful = true)
         {
-            if (frameworkValidationMessages == null) throw new ArgumentNullException(nameof(frameworkValidationMessages));
+            ThrowIfNull(frameworkValidationMessages);
             return frameworkValidationMessages.ToList().ToResult(successful);
         }
 
-        public static CanonicalModel.Result ToResult(
-            this Framework.Validation.Legacy.IValidator validator)
-        {
-            if (validator == null) throw new ArgumentNullException(nameof(validator));
-            return validator.ValidationMessages.ToResult(validator.IsValid);
-        }
+        public static CanonicalModel.Result ToResult(this Framework.Validation.Legacy.IValidator validator)
+            => validator.NotNull().ValidationMessages.ToResult(validator.IsValid);
 
         public static CanonicalModel.Result ToResult(
             this IList<string> messages, bool successful = true)
         {
-            if (messages == null) throw new ArgumentNullException(nameof(messages));
-            
             return new CanonicalModel.Result
             {
                 ValidationMessages = ToCanonical(messages),
@@ -197,9 +191,8 @@ namespace JJ.Business.CanonicalModel
 
         public static List<CanonicalModel.ValidationMessage> ToCanonical(this IList<string> messages)
         {
-            if (messages == null) throw new ArgumentNullException(nameof(messages));
+            ThrowIfNull(messages);
             return messages.Select(ToCanonical).ToList();
-
         }
 
         public static CanonicalModel.ValidationMessage ToCanonical(this string message) => new() { Text = message };
@@ -219,7 +212,7 @@ namespace JJ.Business.CanonicalModel
         
         public static void Assert(this CanonicalModel.Result result)
         {
-            if (result == null) throw new ArgumentNullException(nameof(result));
+            ThrowIfNull(result);
             if (!result.Successful)
             {
                 string formattedMessages = Format(result.ValidationMessages);
@@ -229,14 +222,13 @@ namespace JJ.Business.CanonicalModel
 
         public static string Format(this IList<CanonicalModel.ValidationMessage> validationMessages)
         {
-            if (validationMessages == null) throw new ArgumentNullException(nameof(validationMessages));
+            ThrowIfNull(validationMessages);
             return Format(validationMessages.Select(x => x.Text).ToArray());
         }
 
         public static string Format(this IList<string> messages)
         {
-            if (messages == null) throw new ArgumentNullException(nameof(messages));
-            string formattedMessages = string.Join(NewLine, messages);
+            string formattedMessages = Join(NewLine, messages);
             return formattedMessages;
         }
 
@@ -246,8 +238,8 @@ namespace JJ.Business.CanonicalModel
             this CanonicalModel.Result<Data> result1,
             CanonicalModel.Result result2)
         {
-            if (result1 == null) throw new ArgumentNullException(nameof(result1));
-            if (result2 == null) throw new ArgumentNullException(nameof(result2));
+            ThrowIfNull(result1);
+            ThrowIfNull(result2);
             
             List<ValidationMessage> validationMessages1 = result1.ValidationMessages ?? new List<ValidationMessage>();
             List<ValidationMessage> validationMessages2 = result2.ValidationMessages ?? new List<ValidationMessage>();
@@ -266,8 +258,8 @@ namespace JJ.Business.CanonicalModel
             this CanonicalModel.Result result1,
             CanonicalModel.Result result2)
         {
-            if (result1 == null) throw new ArgumentNullException(nameof(result1));
-            if (result2 == null) throw new ArgumentNullException(nameof(result2));
+            ThrowIfNull(result1);
+            ThrowIfNull(result2);
 
             var result = new CanonicalModel.Result<Data>
             {
@@ -282,8 +274,8 @@ namespace JJ.Business.CanonicalModel
             this CanonicalModel.Result<bool> result1,
             CanonicalModel.Result<bool> result2)
         {
-            if (result1 == null) throw new ArgumentNullException(nameof(result1));
-            if (result2 == null) throw new ArgumentNullException(nameof(result2));
+            ThrowIfNull(result1);
+            ThrowIfNull(result2);
 
             var result = new CanonicalModel.Result<bool>
             {

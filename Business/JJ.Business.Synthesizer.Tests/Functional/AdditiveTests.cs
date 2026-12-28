@@ -71,7 +71,7 @@ public class AdditiveTests : SynthWishes
     [ Fs4, Metallophone, 0.4, NoteDuration ];
 
     /// <inheritdoc cref="_metallophone"/>
-    FlowNode Metallophone(FlowNode freq, FlowNode duration = null)
+    FlowNode Metallophone(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq     ??= A4;
         duration ??= NoteDuration;

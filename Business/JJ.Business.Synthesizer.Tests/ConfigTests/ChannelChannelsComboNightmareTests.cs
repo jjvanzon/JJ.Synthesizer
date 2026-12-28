@@ -78,16 +78,16 @@ public class ChannelChannelsComboNightmareTests
         //AreEqual(ChannelEnum.Undefined, ChannelEnum.Right.Channels(channelsMono));
     }
                 
-    private TestEntities CreateTestEntities(int channels, [CallerMemberName] string name = null)
+    private TestEntities CreateTestEntities(int channels, [CallerMemberName] string name = "")
         => new (x => x.NoLog().WithChannels(channels), name);
         
-    private TestEntities CreateTestEntities(int channels, IContext context, [CallerMemberName] string name = null)
+    private TestEntities CreateTestEntities(int channels, IContext context, [CallerMemberName] string name = "")
         => new (x => x.NoLog().WithChannels(channels), context, name);
         
-    private TestEntities CreateTestEntities(int channels, int? channel, [CallerMemberName] string name = null)
+    private TestEntities CreateTestEntities(int channels, int? channel, [CallerMemberName] string name = "")
         => new (x => x.NoLog().WithChannels(channels).WithChannel(channel), name);
         
-    private TestEntities CreateTestEntities(int channels, int? channel, IContext context, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities(int channels, int? channel, IContext context, [CallerMemberName] string name = "") 
         => new (x => x.NoLog().WithChannels(channels).WithChannel(channel).SamplingRate(HighPerfHz), context, name);
 
     private void Assert_Channels_Getters(ChannelEnum channelEnum, int? channels)

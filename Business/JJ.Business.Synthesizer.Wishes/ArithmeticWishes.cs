@@ -7,8 +7,10 @@ public partial class FlowNode
     // C# Operators
         
     // Operator +
+
+    // TODO: Reconsider if these parameters need to be nullable.
         
-    public static FlowNode operator +(FlowNode a, FlowNode b)
+    public static FlowNode operator +(FlowNode? a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '+', b);
         a ??= _[0];
@@ -16,7 +18,7 @@ public partial class FlowNode
         return a.Plus(b);
     }
         
-    public static FlowNode operator +(FlowNode a, Outlet b)
+    public static FlowNode operator +(FlowNode? a, Outlet? b)
     {
         var _ = GetSynthWishesOrThrow(a, '+', b);
         a ??= _[0];
@@ -24,7 +26,7 @@ public partial class FlowNode
         return a.Plus(_[b]);
     }
 
-    public static FlowNode operator +(Outlet a, FlowNode b)
+    public static FlowNode operator +(Outlet? a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '+', b);
         a ??= _[0];
@@ -32,14 +34,14 @@ public partial class FlowNode
         return _[a].Plus(b);
     }
                 
-    public static FlowNode operator +(FlowNode a, double b)
+    public static FlowNode operator +(FlowNode? a, double b)
     {
         var _ = GetSynthWishesOrThrow(a, '+', b);
         a ??= _[0];
         return a.Plus(b);
     }
 
-    public static FlowNode operator +(double a, FlowNode b)
+    public static FlowNode operator +(double a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '+', b);
         b ??= _[0];
@@ -48,7 +50,7 @@ public partial class FlowNode
 
     // Operator -
         
-    public static FlowNode operator -(FlowNode a, FlowNode b)
+    public static FlowNode operator -(FlowNode? a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '-', b);
         a ??= _[0];
@@ -56,7 +58,7 @@ public partial class FlowNode
         return a.Minus(b);
     }
         
-    public static FlowNode operator -(FlowNode a, Outlet b)
+    public static FlowNode operator -(FlowNode? a, Outlet? b)
     {
         var _ = GetSynthWishesOrThrow(a, '-', b);
         a ??= _[0];
@@ -64,7 +66,7 @@ public partial class FlowNode
         return a.Minus(_[b]);
     }
         
-    public static FlowNode operator -(Outlet a, FlowNode b)
+    public static FlowNode operator -(Outlet? a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '-', b);
         a ??= _[0];
@@ -72,14 +74,14 @@ public partial class FlowNode
         return _[a].Minus(b);
     }
         
-    public static FlowNode operator -(FlowNode a, double b)
+    public static FlowNode operator -(FlowNode? a, double b)
     {
         var _ = GetSynthWishesOrThrow(a, '-', b);
         a ??= _[0];
         return a.Minus(b);
     }
         
-    public static FlowNode operator -(double a, FlowNode b)
+    public static FlowNode operator -(double a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '-',b);
         b ??= _[0];
@@ -88,7 +90,7 @@ public partial class FlowNode
 
     // Operator *
         
-    public static FlowNode operator *(FlowNode a, FlowNode b)
+    public static FlowNode operator *(FlowNode? a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '*', b);
         a ??= _[1];
@@ -96,7 +98,7 @@ public partial class FlowNode
         return a.Times(b);
     }
         
-    public static FlowNode operator *(FlowNode a, Outlet b)
+    public static FlowNode operator *(FlowNode? a, Outlet? b)
     {
         var _ = GetSynthWishesOrThrow(a, '*', b);
         a ??= _[1];
@@ -104,7 +106,7 @@ public partial class FlowNode
         return a.Times(_[b]);
     }
         
-    public static FlowNode operator *(Outlet a, FlowNode b)
+    public static FlowNode operator *(Outlet? a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '*', b);
         a ??= _[1];
@@ -112,14 +114,14 @@ public partial class FlowNode
         return _[a].Times(b);
     }
         
-    public static FlowNode operator *(FlowNode a, double b)
+    public static FlowNode operator *(FlowNode? a, double b)
     {
         var _ = GetSynthWishesOrThrow(a, '*', b);
         a ??= _[1];
         return a.Times(b);
     }
         
-    public static FlowNode operator *(double a, FlowNode b)
+    public static FlowNode operator *(double a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '*', b);
         b ??= _[1];
@@ -128,7 +130,7 @@ public partial class FlowNode
 
     // Operator /
         
-    public static FlowNode operator /(FlowNode a, FlowNode b)
+    public static FlowNode operator /(FlowNode? a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '/', b);
         a ??= _[0];
@@ -136,7 +138,7 @@ public partial class FlowNode
         return a.Divide(b);
     }
         
-    public static FlowNode operator /(FlowNode a, Outlet b)
+    public static FlowNode operator /(FlowNode? a, Outlet? b)
     {
         var _ = GetSynthWishesOrThrow(a, '/', b);
         a ??= _[0];
@@ -144,7 +146,7 @@ public partial class FlowNode
         return a.Divide(_[b]);
     }
                 
-    public static FlowNode operator /(Outlet a, FlowNode b)
+    public static FlowNode operator /(Outlet? a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '/', b);
         a ??= _[0];
@@ -152,14 +154,14 @@ public partial class FlowNode
         return _[a].Divide(b);
     }
         
-    public static FlowNode operator /(FlowNode a, double b)
+    public static FlowNode operator /(FlowNode? a, double b)
     {
         var _ = GetSynthWishesOrThrow(a, '/', b);
         a ??= _[0];
         return a.Divide(b);
     }
         
-    public static FlowNode operator /(double a, FlowNode b)
+    public static FlowNode operator /(double a, FlowNode? b)
     {
         var _ = GetSynthWishesOrThrow(a, '/', b);
         b ??= _[1];
@@ -168,14 +170,14 @@ public partial class FlowNode
     
     // Helpers
                         
-    private static SynthWishes GetSynthWishesOrThrow(object a, char op, object b)
+    private static SynthWishes GetSynthWishesOrThrow(object? a, char op, object? b)
     {
         if (a is FlowNode fluentA) return fluentA._synthWishes;
         if (b is FlowNode fluentB) return fluentB._synthWishes;
         throw new Exception(GetNoFlowNodeMessage(a, op, b));
     }
 
-    private static string GetNoFlowNodeMessage(object a, char op, object b)
+    private static string GetNoFlowNodeMessage(object? a, char op, object? b)
     {
         string aString = a == null ? "null" : $"{a}";
         string bString = b == null ? "null" : $"{b}";

@@ -11,15 +11,17 @@ public partial class SynthWishes
 {
     // Helpers
         
-    private bool MathAllowed(params FlowNode[] operands)
-        => MathAllowed((IList<FlowNode>)operands);
+    private bool MathAllowed(params FlowNode?[] operands)
+        => MathAllowed((IList<FlowNode?>)operands);
         
-    private bool MathAllowed(IList<FlowNode> operands)
+    private bool MathAllowed(IList<FlowNode?> operands)
     {
         if (!GetMathBoost) return false;
             
-        foreach (var term in operands)
+        foreach (FlowNode? term in operands)
         {
+            if (term == null) continue;
+
             if (_tapes.IsTape(term))
             {
                 return false;
@@ -60,8 +62,9 @@ public partial class SynthWishes
        
     // Tape
     
-    public FlowNode Tape(FlowNode signal, FlowNode duration = null, [CallerMemberName] string callerMemberName = "")
+    public FlowNode Tape(FlowNode signal, FlowNode? duration = null, [CallerMemberName] string callerMemberName = "")
     {
+        ThrowIfNull(signal);
         _tapes.Upsert(ActionEnum.Tape, signal, duration, callerMemberName);
         return signal;
     }
@@ -72,27 +75,27 @@ public partial class SynthWishes
     // Add
 
     /// <inheritdoc cref="_add"/>
-    public FlowNode Add(IList<FlowNode> terms)
+    public FlowNode Add(IList<FlowNode?> terms)
     {
-        if (terms == null) throw new ArgumentNullException(nameof(terms));
-            
-        var optimizedTerms = terms;
-            
-        if (MathAllowed(terms))
+        ThrowIfNull(terms);
+        
+        var flattenedTerms = FlattenTerms(terms); // Flatten Nested Sums. Removes empties.
+        
+        var optimizedTerms = flattenedTerms;
+        bool mathAllowed = MathAllowed((IList<FlowNode?>)flattenedTerms);
+        if (mathAllowed)
         {
-            // Flatten Nested Sums
-            var flattenedTerms = FlattenTerms(terms);
-                
             // Consts
-            var vars = flattenedTerms.Where(x => x.IsVar).ToArray();
+            var vars   = flattenedTerms.Where(x => x.IsVar  ).ToArray();
             var consts = flattenedTerms.Where(x => x.IsConst).ToArray();
             double constant = consts.Sum(x => x.Value);
                 
-            optimizedTerms = vars.ToList();
+            optimizedTerms = new List<FlowNode>();
             if (constant != 0) // Skip Identity 0
             {
                 optimizedTerms.Add(_[constant]);
             }
+            optimizedTerms.Add(vars);
                 
             LogAdditionOptimizations(terms, flattenedTerms, optimizedTerms, consts, constant);
         }
@@ -112,24 +115,24 @@ public partial class SynthWishes
 
             default:
                 // Make Normal Adder
-                return _[_operatorFactory.Adder(optimizedTerms.Select(x => x.UnderlyingOutlet).ToArray())];
+                return _[_operatorFactory.Adder([ .. optimizedTerms.Select(x => x.UnderlyingOutlet) ])];
         }
     }
         
     /// <inheritdoc cref="_add"/>
-    public FlowNode Add(params FlowNode[] operands) => Add((IList<FlowNode>)operands);
+    public FlowNode Add(params FlowNode?[] operands) => Add((IList<FlowNode?>)operands);
     /// <inheritdoc cref="_add"/>
     public FlowNode Add(double a, double b) => Add(_[a], _[b]);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Add(FlowNode a, double b) => Add(a, _[b]);
+    public FlowNode Add(FlowNode? a, double b) => Add(a, _[b]);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Add(double a, FlowNode b) => Add(_[a], b);
+    public FlowNode Add(double a, FlowNode? b) => Add(_[a], b);
 
     /// <inheritdoc cref="_flattentermswithsumoradd"/>
     [UsedImplicitly]
-    private IList<FlowNode> FlattenTerms(FlowNode sumOrAdd)
+    private IList<FlowNode> FlattenTerms(FlowNode? sumOrAdd)
     {
-        if (sumOrAdd == null) throw new ArgumentNullException(nameof(sumOrAdd));
+        ThrowIfNull(sumOrAdd);
 
         if (sumOrAdd.IsAdd)
         {
@@ -144,40 +147,44 @@ public partial class SynthWishes
         throw new Exception("sumOrAdd is not a Sum / Adder or Add operator.");
     }
 
-    private IList<FlowNode> FlattenTerms(params FlowNode[] operands)
-        => FlattenTerms((IList<FlowNode>)operands);
+    private IList<FlowNode> FlattenTerms(params FlowNode?[] operands)
+        => FlattenTerms((IList<FlowNode?>)operands);
 
-    private IList<FlowNode> FlattenTerms(IList<FlowNode> operands)
+    private IList<FlowNode> FlattenTerms(IEnumerable<FlowNode?> operands)
     {
-        return operands.SelectMany(x =>
+        return operands.Where(FilledIn).SelectMany(x =>
         {
-            if (x.IsAdder || x.IsAdd)
+            if (x == null)
+            {
+                return [ ];
+            }
+            else if (x.IsAdder || x.IsAdd)
             {
                 return FlattenTerms(x.Operands);
             }
             else
             {
                 // Wrap the single operand in a list
-                return new List<FlowNode> { x };
+                return [ x ];
             }
         }).ToList();
     }
 
     /// <inheritdoc cref="_add"/>
-    public FlowNode Plus(params FlowNode[] operands) => Add(operands);
+    public FlowNode Plus(params FlowNode?[] operands) => Add(operands);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Plus(IList<FlowNode> operands) => Add(operands);
+    public FlowNode Plus(IList<FlowNode?> operands) => Add(operands);
     /// <inheritdoc cref="_add"/>
     public FlowNode Plus(double a, double b) => Add(a, b);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Plus(FlowNode a, double b) => Add(a, b);
+    public FlowNode Plus(FlowNode? a, double b) => Add(a, b);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Plus(double a, FlowNode b) => Add(a, b);
+    public FlowNode Plus(double a, FlowNode? b) => Add(a, b);
 
     // Multiply
 
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Multiply(FlowNode a, FlowNode b)
+    public FlowNode Multiply(FlowNode? a, FlowNode? b)
     {
         a ??= _[1];
         b ??= _[1];
@@ -190,29 +197,36 @@ public partial class SynthWishes
         // Reverse operands increasing likelihood to have a 0-valued (volume) curve first.
         (a, b) = (b, a);
 
+        // TODO: Move to overload that takes IList?
         // Flatten Nested Products
         var flattenedFactors = FlattenFactors(a, b);
 
-        return Multiply(flattenedFactors);
+        return Multiply((IList<FlowNode?>)flattenedFactors);
     }
 
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Multiply(IList<FlowNode> factors)
+    public FlowNode Multiply(IList<FlowNode?> factors)
     {
-        var optimizedFactors = factors;
-            
-        if (MathAllowed(factors))
+        ThrowIfNull(factors);
+
+        bool mathAllowed = MathAllowed(factors);
+
+        var filledFactors = (IList<FlowNode>)factors.Where(x => x != null).ToList();
+       
+        var optimizedFactors = filledFactors;
+        if (mathAllowed)
         {
             // Consts
-            var vars = factors.Where(x => x.IsVar).ToArray();
-            var consts = factors.Where(x => x.IsConst).ToArray();
+            var vars   = filledFactors.Where(x => x.IsVar).ToArray();
+            var consts = filledFactors.Where(x => x.IsConst).ToArray();
             double constant = consts.Product(x => x.Value);
-                
-            optimizedFactors = new List<FlowNode>(vars);
+
+            optimizedFactors = new List<FlowNode>();
             if (constant != 1) // Skip Identity 1
             {
                 optimizedFactors.Add(_[constant]);
             }
+            optimizedFactors.Add(vars);
                 
             LogMultiplicationOptimizations(factors, optimizedFactors, consts, constant);
         }
@@ -231,9 +245,12 @@ public partial class SynthWishes
                 // Simple Multiply for 2 Operands
                 var multiply = _[_operatorFactory.Multiply(optimizedFactors[0], optimizedFactors[1])];
 
-                // Fancy math optimization for stuff like:
-                // ((sin * 0.8) + 1) * 2000 => sin * (0.8 * 2000) + (1 * 2000)
-                multiply = TryOptimizeMultiplicationByDistributionOverAddition(multiply);
+                if (mathAllowed)
+                {
+                    // Fancy math optimization for stuff like:
+                    // ((sin * 0.8) + 1) * 2000 => sin * (0.8 * 2000) + (1 * 2000)
+                    multiply = TryOptimizeMultiplicationByDistributionOverAddition(multiply);
+                }
 
                 return multiply;
 
@@ -335,35 +352,35 @@ public partial class SynthWishes
     }
 
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Multiply(FlowNode a, double b) => Multiply(a, _[b]);
+    public FlowNode Multiply(FlowNode? a, double b) => Multiply(a, _[b]);
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Multiply(double a, FlowNode b) => Multiply(_[a], b);
+    public FlowNode Multiply(double a, FlowNode? b) => Multiply(_[a], b);
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Multiply(params FlowNode[] factors) => Multiply((IList<FlowNode>)factors);
+    public FlowNode Multiply(params FlowNode?[] factors) => Multiply((IList<FlowNode?>)factors);
 
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Times(FlowNode a, FlowNode b) => Multiply(a, b);
+    public FlowNode Times(FlowNode? a, FlowNode? b) => Multiply(a, b);
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Times(FlowNode a, double b) => Multiply(a, b);
+    public FlowNode Times(FlowNode? a, double b) => Multiply(a, b);
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Times(double a, FlowNode b) => Multiply(a, b);
+    public FlowNode Times(double a, FlowNode? b) => Multiply(a, b);
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Times(IList<FlowNode> factors) => Multiply(factors);
+    public FlowNode Times(IList<FlowNode?> factors) => Multiply(factors);
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Times(params FlowNode[] factors) => Multiply((IList<FlowNode>)factors);
+    public FlowNode Times(params FlowNode?[] factors) => Multiply((IList<FlowNode?>)factors);
 
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Volume(FlowNode a, FlowNode b) => Multiply(a, b);
+    public FlowNode Volume(FlowNode? a, FlowNode? b) => Multiply(a, b);
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Volume(FlowNode a, double b) => Multiply(a, b);
+    public FlowNode Volume(FlowNode? a, double b) => Multiply(a, b);
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Volume(double a, FlowNode b) => Multiply(a, b);
+    public FlowNode Volume(double a, FlowNode? b) => Multiply(a, b);
 
     /// <inheritdoc cref="_flattenfactorswithmultiplyoutlet"/>
     [UsedImplicitly]
-    private IList<FlowNode> FlattenFactors(FlowNode multiplyOutlet)
+    private IList<FlowNode> FlattenFactors(FlowNode? multiplyOutlet)
     {
-        if (multiplyOutlet == null) throw new ArgumentNullException(nameof(multiplyOutlet));
+        ThrowIfNull(multiplyOutlet);
 
         if (!multiplyOutlet.IsMultiply)
         {
@@ -373,21 +390,25 @@ public partial class SynthWishes
         return FlattenFactors(multiplyOutlet.A, multiplyOutlet.B);
     }
 
-    private IList<FlowNode> FlattenFactors(params FlowNode[] operands)
-        => FlattenFactors((IList<FlowNode>)operands);
+    private IList<FlowNode> FlattenFactors(params FlowNode?[] operands)
+        => FlattenFactors((IList<FlowNode?>)operands);
 
-    private IList<FlowNode> FlattenFactors(IList<FlowNode> operands)
+    private IList<FlowNode> FlattenFactors(IList<FlowNode?> operands)
     {
         return operands.SelectMany(x =>
         {
-            if (x.IsMultiply)
+            if (x == null)
+            {
+                return [ ];
+            }
+            else if (x.IsMultiply)
             {
                 return FlattenFactors(x.A, x.B);
             }
             else
             {
                 // Wrap the single operand in a list
-                return new List<FlowNode> { x };
+                return [ x ];
             }
         }).ToList();
     }
@@ -411,7 +432,7 @@ public partial class SynthWishes
     
     // Subtract
     
-    public FlowNode Subtract(FlowNode a, FlowNode b)
+    public FlowNode Subtract(FlowNode? a, FlowNode? b)
     {
         a ??= _[0];
         b ??= _[0];
@@ -421,7 +442,7 @@ public partial class SynthWishes
             double? constA = a.AsConst;
             double? constB = b.AsConst;
                 
-            if (constA.HasValue & constB.HasValue) // Compute constant
+            if (constA.HasValue && constB.HasValue) // Compute constant
             {
                 var result = _[constA.Value - constB.Value];
                 LogComputeConstant(a, "-", b, result);
@@ -437,15 +458,15 @@ public partial class SynthWishes
         return _[_operatorFactory.Substract(a, b)];
     }
         
-    public FlowNode Subtract(FlowNode a, double b) => Subtract(a, _[b]);
-    public FlowNode Subtract(double a, FlowNode b) => Subtract(_[a], b);
-    public FlowNode Minus(FlowNode a, FlowNode b) => Subtract(a, b);
-    public FlowNode Minus(FlowNode a, double b) => Subtract(a, b);
-    public FlowNode Minus(double a, FlowNode b) => Subtract(a, b);
+    public FlowNode Subtract(FlowNode? a, double b) => Subtract(a, _[b]);
+    public FlowNode Subtract(double a, FlowNode? b) => Subtract(_[a], b);
+    public FlowNode Minus(FlowNode? a, FlowNode? b) => Subtract(a, b);
+    public FlowNode Minus(FlowNode? a, double b) => Subtract(a, b);
+    public FlowNode Minus(double a, FlowNode? b) => Subtract(a, b);
 
     // Divide
 
-    public FlowNode Divide(FlowNode a, FlowNode b)
+    public FlowNode Divide(FlowNode? a, FlowNode? b)
     {
         a ??= _[0];
         b ??= _[1];
@@ -481,12 +502,12 @@ public partial class SynthWishes
         return _[_operatorFactory.Divide(a, b)];
     }
 
-    public FlowNode Divide(FlowNode a, double b) => Divide(a, _[b]);
-    public FlowNode Divide(double a, FlowNode b) => Divide(_[a], b);
+    public FlowNode Divide(FlowNode? a, double b) => Divide(a, _[b]);
+    public FlowNode Divide(double a, FlowNode? b) => Divide(_[a], b);
 
     // Power
 
-    public FlowNode Power(FlowNode @base, FlowNode exponent)
+    public FlowNode Power(FlowNode? @base, FlowNode? exponent)
     {
         @base ??= _[1];
         exponent ??= _[1];
@@ -530,19 +551,19 @@ public partial class SynthWishes
         return _[_operatorFactory.Power(@base, exponent)];
     }
         
-    public FlowNode Power(FlowNode @base, double exponent) => Power(@base, _[exponent]);
-    public FlowNode Power(double @base, FlowNode exponent) => Power(_[@base], exponent);
+    public FlowNode Power(FlowNode? @base, double exponent) => Power(@base, _[exponent]);
+    public FlowNode Power(double @base, FlowNode? exponent) => Power(_[@base], exponent);
 
     // Sine
 
     /// <inheritdoc cref="_sine" />
-    public FlowNode Sine(FlowNode pitch = null) => _[_operatorFactory.Sine(_[1], pitch ?? _[1])];
+    public FlowNode Sine(FlowNode? pitch = null) => _[_operatorFactory.Sine(_[1], pitch ?? _[1])];
     /// <inheritdoc cref="_sine" />
     public FlowNode Sine(double pitch) => Sine(_[pitch]);
 
     // Delay
 
-    public FlowNode Delay(FlowNode signal, FlowNode delay)
+    public FlowNode Delay(FlowNode? signal, FlowNode? delay)
     {
         signal ??= _[0];
         delay ??= _[0];
@@ -568,7 +589,7 @@ public partial class SynthWishes
 
     // Skip
 
-    public FlowNode Skip(FlowNode signal, FlowNode skip)
+    public FlowNode Skip(FlowNode signal, FlowNode? skip)
     {
         signal ??= _[0];
         skip ??= _[0];
@@ -594,7 +615,7 @@ public partial class SynthWishes
 
     // Stretch
 
-    public FlowNode Stretch(FlowNode signal, FlowNode timeScale)
+    public FlowNode Stretch(FlowNode signal, FlowNode? timeScale)
     {
         signal ??= _[0];
         timeScale ??= _[1];
@@ -632,7 +653,7 @@ public partial class SynthWishes
 
     // SpeedUp
 
-    public FlowNode SpeedUp(FlowNode signal, FlowNode factor)
+    public FlowNode SpeedUp(FlowNode signal, FlowNode? factor)
     {
         signal ??= _[0];
         factor ??= _[1];
@@ -660,7 +681,7 @@ public partial class SynthWishes
 
     // TimePower
 
-    public FlowNode TimePower(FlowNode signal, FlowNode exponent)
+    public FlowNode TimePower(FlowNode signal, FlowNode? exponent)
     {
         signal ??= _[0];
         exponent ??= _[1];
@@ -699,7 +720,7 @@ public partial class SynthWishes
     // Tremolo
 
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(FlowNode sound, FlowNode speed = default, FlowNode depth = default)
+    public FlowNode Tremolo(FlowNode? sound, FlowNode? speed = default, FlowNode? depth = default)
     {
         speed ??= _[8];
         depth ??= _[0.33];
@@ -708,11 +729,11 @@ public partial class SynthWishes
     }
         
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(FlowNode sound, double speed, FlowNode depth = null) 
+    public FlowNode Tremolo(FlowNode sound, double speed, FlowNode? depth = null) 
         => Tremolo(sound, speed == default ? default : _[speed], depth);
 
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(FlowNode sound, FlowNode speed, double depth) 
+    public FlowNode Tremolo(FlowNode sound, FlowNode? speed, double depth) 
         => Tremolo(sound, speed, depth == default ? default : _[depth]);
         
     /// <inheritdoc cref="_tremolo" />
@@ -723,8 +744,9 @@ public partial class SynthWishes
     // Vibrato 
 
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(FlowNode freq, FlowNode speed = null, FlowNode depth = null)
+    public FlowNode VibratoFreq(FlowNode? freq, FlowNode? speed = null, FlowNode? depth = null)
     {
+        freq  ??= A4;
         speed ??= _[5.5];
         depth ??= _[0.0005];
         var modulated = freq * (1 + Sine(speed) * depth);
@@ -732,11 +754,11 @@ public partial class SynthWishes
     }
         
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(FlowNode freq, double speed, FlowNode depth = null) 
+    public FlowNode VibratoFreq(FlowNode freq, double speed, FlowNode? depth = null) 
         => VibratoFreq(freq, speed == default ? default : _[speed], depth);
 
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(FlowNode freq, FlowNode speed, double depth) 
+    public FlowNode VibratoFreq(FlowNode freq, FlowNode? speed, double depth) 
         => VibratoFreq(freq, speed, depth == default ? default : _[depth]);
         
     /// <inheritdoc cref="_vibrato" />
@@ -747,9 +769,9 @@ public partial class SynthWishes
     // Panning
 
     /// <inheritdoc cref="_panning" />
-    public FlowNode Panning(FlowNode sound, FlowNode panning = default)
+    public FlowNode Panning(FlowNode? sound, FlowNode? panning = default)
     {
-        if (sound == null) throw new ArgumentNullException(nameof(sound));
+        ThrowIfNull(sound);
             
         panning ??= _[0.5];
 
@@ -762,7 +784,7 @@ public partial class SynthWishes
             }
         }
 
-        FlowNode output = null;
+        FlowNode? output = null;
             
         if (IsMono)  output = sound / 2;
         if (IsLeft)  output = sound * (1 - panning);
@@ -777,12 +799,12 @@ public partial class SynthWishes
     /// <inheritdoc cref="_panning" />
     public FlowNode Panning(FlowNode sound, double panning)
     {
-        if (sound == null) throw new ArgumentNullException(nameof(sound));
+        ThrowIfNull(sound);
             
         if (panning < 0) panning = 0;
         if (panning > 1) panning = 1;
 
-        FlowNode output = null;
+        FlowNode? output = null;
             
         if (IsMono)  output = sound / 2;
         if (IsLeft)  output = sound * _[1 - panning];
@@ -797,7 +819,7 @@ public partial class SynthWishes
     // Panbrello
 
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(FlowNode sound, FlowNode speed = null, FlowNode depth = null)
+    public FlowNode Panbrello(FlowNode? sound, FlowNode? speed = null, FlowNode? depth = null)
     {
         speed ??= _[3];
         depth ??= _[1];
@@ -811,13 +833,13 @@ public partial class SynthWishes
     }
 
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(FlowNode sound, double speed, FlowNode depth = null)
+    public FlowNode Panbrello(FlowNode sound, double speed, FlowNode? depth = null)
     {
         return Panbrello(sound, speed == default ? default : _[speed], depth);
     }
 
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(FlowNode sound, FlowNode speed, double depth)
+    public FlowNode Panbrello(FlowNode sound, FlowNode? speed, double depth)
         => Panbrello(sound, speed, depth == default ? default : _[depth]);
         
     /// <inheritdoc cref="_panbrello" />
@@ -829,10 +851,10 @@ public partial class SynthWishes
 
     /// <inheritdoc cref="_pitchpan" />
     public FlowNode PitchPan(
-        FlowNode actualFrequency, FlowNode centerFrequency,
-        FlowNode referenceFrequency, FlowNode referencePanning)
+        FlowNode? actualFrequency, FlowNode? centerFrequency,
+        FlowNode? referenceFrequency, FlowNode? referencePanning)
     {
-        // Some optimization in case of constants, because things are currently so slow.
+        // Some optimization in case of constants.
         {
             double? constActualFrequency = actualFrequency?.AsConst;
             double? constCenterFrequency = centerFrequency?.AsConst;
@@ -910,28 +932,28 @@ public partial class SynthWishes
     public FlowNode Echo(FlowNode signal, int count, double magnitude, double delay, [CallerMemberName] string name = "")
         => Echo(signal, count, _[magnitude], _[delay], name);
 
-    public FlowNode Echo(FlowNode signal, int count, FlowNode magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode Echo(FlowNode signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => Echo(signal, count, magnitude, _[delay], name);
 
-    public FlowNode Echo(FlowNode signal, int count, double magnitude, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode Echo(FlowNode signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => Echo(signal, count, _[magnitude], delay, name);
 
     public FlowNode Echo(
-        FlowNode signal, int count, FlowNode magnitude = default, FlowNode delay = default,
+        FlowNode? signal, int count, FlowNode? magnitude = default, FlowNode? delay = default,
         [CallerMemberName] string name = "")
         => EchoTape(signal, count, magnitude, delay, name);
 
     public FlowNode EchoAdditive(FlowNode signal, int count, double magnitude, double delay, [CallerMemberName] string name = "")
         => EchoAdditive(signal, count, _[magnitude], _[delay], name);
 
-    public FlowNode EchoAdditive(FlowNode signal, int count, FlowNode magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode EchoAdditive(FlowNode signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => EchoAdditive(signal, count, magnitude, _[delay], name);
 
-    public FlowNode EchoAdditive(FlowNode signal, int count, double magnitude, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoAdditive(FlowNode signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => EchoAdditive(signal, count, _[magnitude], delay, name);
 
     public FlowNode EchoAdditive(
-        FlowNode signal, int count = 4, FlowNode magnitude = default, FlowNode delay = default,
+        FlowNode signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
         [CallerMemberName] string name = "")
     {
         magnitude ??= _[0.66];
@@ -940,7 +962,7 @@ public partial class SynthWishes
         var cumulativeMagnitude = _[1];
         var cumulativeDelay = _[0];
 
-        IList<FlowNode> repeats = new List<FlowNode>(count);
+        IList<FlowNode?> repeats = new List<FlowNode?>(count);
 
         for (int i = 0; i < count; i++)
         {
@@ -961,19 +983,20 @@ public partial class SynthWishes
         => EchoFeedBack(signal, count, _[magnitude], _[delay], name);
 
     /// <inheritdoc cref="_echofeedback"/>
-    public FlowNode EchoFeedBack(FlowNode signal, int count, FlowNode magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode EchoFeedBack(FlowNode signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => EchoFeedBack(signal, count, magnitude, _[delay], name);
 
     /// <inheritdoc cref="_echofeedback"/>
-    public FlowNode EchoFeedBack(FlowNode signal, int count, double magnitude, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoFeedBack(FlowNode signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => EchoFeedBack(signal, count, _[magnitude], delay, name);
 
     /// <inheritdoc cref="_echofeedback"/>
     public FlowNode EchoFeedBack(
-        FlowNode signal, int count = 4, FlowNode magnitude = default, FlowNode delay = default,
+        FlowNode signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
         [CallerMemberName] string name = "")
     {
-        if (signal == null) throw new ArgumentNullException(nameof(signal));
+        ThrowIfNull(signal);
+
         magnitude ??= _[0.66];
         delay ??= _[0.25];
 
@@ -998,7 +1021,7 @@ public partial class SynthWishes
     }
 
     public FlowNode EchoParallel(
-        FlowNode signal, int count = 4, FlowNode magnitude = default, FlowNode delay = default,
+        FlowNode signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
         [CallerMemberName] string name = "")
     {
         magnitude ??= _[0.66];
@@ -1025,9 +1048,10 @@ public partial class SynthWishes
     }
         
     public FlowNode EchoTape(
-        FlowNode signal, int count = 4, FlowNode magnitude = default, FlowNode delay = default,
+        FlowNode? signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
         [CallerMemberName] string name = "")
     {
+        signal ??= _[0];
         magnitude ??= _[0.66];
         delay ??= _[0.25];
             
@@ -1036,7 +1060,7 @@ public partial class SynthWishes
         var cumulativeMagnitude = _[1];
         var cumulativeDelay = _[0];
             
-        var repeats = new List<FlowNode>(count);
+        var repeats = new List<FlowNode?>(count);
             
         for (int i = 0; i < count; i++)
         {
@@ -1054,7 +1078,7 @@ public partial class SynthWishes
     
     public FlowNode EchoDuration(int count, double delay) => EchoDuration(count, _[delay]);
         
-    public FlowNode EchoDuration(int count = 4, FlowNode delay = default)
+    public FlowNode EchoDuration(int count = 4, FlowNode? delay = default)
     {
         delay ??= _[0.25];
         FlowNode echoDuration = (count - 1) * delay;
@@ -1096,7 +1120,7 @@ public partial class FlowNode
 
     // Tape
     
-    public FlowNode Tape(FlowNode duration = null, [CallerMemberName] string callerMemberName = "")
+    public FlowNode Tape(FlowNode? duration = null, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.Tape(this, duration, callerMemberName);
         
     public FlowNode Tape(double duration, [CallerMemberName] string callerMemberName = "")
@@ -1105,62 +1129,62 @@ public partial class FlowNode
     // Add
 
     /// <inheritdoc cref="_add"/>
-    public FlowNode Add(IList<FlowNode> operands) => _synthWishes.Add([ this, .. operands ]);
+    public FlowNode Add(IList<FlowNode?> operands) => _synthWishes.Add([ this, .. operands ]);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Add(params FlowNode[] operands) => _synthWishes.Add([ this, .. operands ]);
+    public FlowNode Add(params FlowNode?[] operands) => _synthWishes.Add([ this, .. operands ]);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Add(FlowNode b) => _synthWishes.Add(this, b);
+    public FlowNode Add(FlowNode? b) => _synthWishes.Add(this, b);
     /// <inheritdoc cref="_add"/>
     public FlowNode Add(double b) => _synthWishes.Add(this, b);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Plus(params FlowNode[] operands) => Add(operands);
+    public FlowNode Plus(params FlowNode?[] operands) => Add(operands);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Plus(IList<FlowNode> operands) => Add(operands);
+    public FlowNode Plus(IList<FlowNode?> operands) => Add(operands);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Plus(FlowNode b) => Add(b);
+    public FlowNode Plus(FlowNode? b) => Add(b);
     /// <inheritdoc cref="_add"/>
     public FlowNode Plus(double b) => Add(b);
 
     // Multiply
 
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Multiply(FlowNode b) => _synthWishes.Multiply(this, b);
+    public FlowNode Multiply(FlowNode? b) => _synthWishes.Multiply(this, b);
     /// <inheritdoc cref="_multiply"/>
     public FlowNode Multiply(double b) => _synthWishes.Multiply(this, b);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Multiply(IList<FlowNode> factors) => _synthWishes.Multiply([ this, .. factors ]);
+    public FlowNode Multiply(IList<FlowNode?> factors) => _synthWishes.Multiply([ this, .. factors ]);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Multiply(params FlowNode[] factors) => _synthWishes.Multiply([ this, .. factors ]);
+    public FlowNode Multiply(params FlowNode?[] factors) => _synthWishes.Multiply([ this, .. factors ]);
 
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Times(FlowNode b) => Multiply(b);
+    public FlowNode Times(FlowNode? b) => Multiply(b);
     /// <inheritdoc cref="_multiply"/>
     public FlowNode Times(double b) => Multiply(b);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Times(IList<FlowNode> factors) => Multiply(factors);
+    public FlowNode Times(IList<FlowNode?> factors) => Multiply(factors);
     /// <inheritdoc cref="_add"/>
-    public FlowNode Times(params FlowNode[] factors) => Multiply(factors);
+    public FlowNode Times(params FlowNode?[] factors) => Multiply(factors);
 
     /// <inheritdoc cref="_multiply"/>
-    public FlowNode Volume(FlowNode b) => Multiply(b);//.SetName();
+    public FlowNode Volume(FlowNode? b) => Multiply(b);//.SetName();
     /// <inheritdoc cref="_multiply"/>
     public FlowNode Volume(double b) => Multiply(b);//.SetName();
 
     // Subtract
     
-    public FlowNode Subtract(FlowNode b) => _synthWishes.Subtract(this, b);
+    public FlowNode Subtract(FlowNode? b) => _synthWishes.Subtract(this, b);
     public FlowNode Subtract(double b) => _synthWishes.Subtract(this, b);
-    public FlowNode Minus(FlowNode b) => Subtract(b);
+    public FlowNode Minus(FlowNode? b) => Subtract(b);
     public FlowNode Minus(double b) => Subtract(b);
     
     // Divide
 
-    public FlowNode Divide(FlowNode b) => _synthWishes.Divide(this, b);
+    public FlowNode Divide(FlowNode? b) => _synthWishes.Divide(this, b);
     public FlowNode Divide(double b) => _synthWishes.Divide(this, b);
 
     // Power
 
-    public FlowNode Power(FlowNode exponent) => _synthWishes.Power(this, exponent);
+    public FlowNode Power(FlowNode? exponent) => _synthWishes.Power(this, exponent);
     public FlowNode Power(double exponent) => _synthWishes.Power(this, exponent);
 
     // Sine
@@ -1170,70 +1194,70 @@ public partial class FlowNode
 
     // Delay
 
-    public FlowNode Delay(FlowNode delay) => _synthWishes.Delay(this, delay);
+    public FlowNode Delay(FlowNode? delay) => _synthWishes.Delay(this, delay);
     public FlowNode Delay(double delay) => _synthWishes.Delay(this, delay);
 
     // Skip
 
-    public FlowNode Skip(FlowNode skip) => _synthWishes.Skip(this, skip);
+    public FlowNode Skip(FlowNode? skip) => _synthWishes.Skip(this, skip);
     public FlowNode Skip(double skip) => _synthWishes.Skip(this, skip);
 
     // Stretch
 
-    public FlowNode Stretch(FlowNode timeScale) => _synthWishes.Stretch(this, timeScale);
+    public FlowNode Stretch(FlowNode? timeScale) => _synthWishes.Stretch(this, timeScale);
     public FlowNode Stretch(double timeScale) => _synthWishes.Stretch(this, timeScale);
 
     // SpeedUp
 
-    public FlowNode SpeedUp(FlowNode factor) => _synthWishes.SpeedUp(this, factor);
+    public FlowNode SpeedUp(FlowNode? factor) => _synthWishes.SpeedUp(this, factor);
     public FlowNode SpeedUp(double factor) => _synthWishes.SpeedUp(this, factor);
 
     // TimePower
 
-    public FlowNode TimePower(FlowNode exponent) => _synthWishes.TimePower(this, exponent);
+    public FlowNode TimePower(FlowNode? exponent) => _synthWishes.TimePower(this, exponent);
     public FlowNode TimePower(double exponent) => _synthWishes.TimePower(this, exponent);
 
     // Tremolo
 
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(FlowNode speed = default, FlowNode depth = default) => _synthWishes.Tremolo(this, speed, depth);
+    public FlowNode Tremolo(FlowNode? speed = default, FlowNode? depth = default) => _synthWishes.Tremolo(this, speed, depth);
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(double speed, FlowNode depth = default) => _synthWishes.Tremolo(this, speed, depth);
+    public FlowNode Tremolo(double speed, FlowNode? depth = default) => _synthWishes.Tremolo(this, speed, depth);
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(FlowNode speed, double depth) => _synthWishes.Tremolo(this, speed, depth);
+    public FlowNode Tremolo(FlowNode? speed, double depth) => _synthWishes.Tremolo(this, speed, depth);
     /// <inheritdoc cref="_tremolo" />
     public FlowNode Tremolo(double speed, double depth) => _synthWishes.Tremolo(this, speed, depth);
 
     // Vibrato
 
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(FlowNode speed = default, FlowNode depth = default) => _synthWishes.VibratoFreq(this, speed, depth);
+    public FlowNode VibratoFreq(FlowNode? speed = default, FlowNode? depth = default) => _synthWishes.VibratoFreq(this, speed, depth);
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(double speed, FlowNode depth = default) => _synthWishes.VibratoFreq(this, speed, depth);
+    public FlowNode VibratoFreq(double speed, FlowNode? depth = default) => _synthWishes.VibratoFreq(this, speed, depth);
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(FlowNode speed, double depth) => _synthWishes.VibratoFreq(this, speed, depth);
+    public FlowNode VibratoFreq(FlowNode? speed, double depth) => _synthWishes.VibratoFreq(this, speed, depth);
     /// <inheritdoc cref="_vibrato" />
     public FlowNode VibratoFreq(double speed, double depth) => _synthWishes.VibratoFreq(this, speed, depth);
 
     // Panning
 
     /// <inheritdoc cref="_panning" />
-    public FlowNode Panning(FlowNode panning = default) => _synthWishes.Panning(this, panning);
+    public FlowNode Panning(FlowNode? panning = default) => _synthWishes.Panning(this, panning);
     /// <inheritdoc cref="_panning" />
     public FlowNode Panning(double panning) => _synthWishes.Panning(this, panning);
 
     // Panbrello
 
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(FlowNode speed = default, FlowNode depth = default)
+    public FlowNode Panbrello(FlowNode? speed = default, FlowNode? depth = default)
         => _synthWishes.Panbrello(this, speed, depth);
 
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(FlowNode speed, double depth)
+    public FlowNode Panbrello(FlowNode? speed, double depth)
         => _synthWishes.Panbrello(this, speed, depth);
 
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(double speed, FlowNode depth = default)
+    public FlowNode Panbrello(double speed, FlowNode? depth = default)
         => _synthWishes.Panbrello(this, speed, depth);
 
     /// <inheritdoc cref="_panbrello" />
@@ -1243,7 +1267,7 @@ public partial class FlowNode
     // PitchPan
 
     /// <inheritdoc cref="_pitchpan" />
-    public FlowNode PitchPan(FlowNode centerFrequency, FlowNode referenceFrequency, FlowNode referencePanning)
+    public FlowNode PitchPan(FlowNode? centerFrequency, FlowNode? referenceFrequency, FlowNode? referencePanning)
         => _synthWishes.PitchPan(this, centerFrequency, referenceFrequency, referencePanning);
 
     /// <inheritdoc cref="_pitchpan" />
@@ -1255,25 +1279,25 @@ public partial class FlowNode
     public FlowNode Echo(int count, double magnitude, double delay, [CallerMemberName] string name = "")
         => _synthWishes.Echo(this, count, magnitude, delay, name);
 
-    public FlowNode Echo(int count, FlowNode magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode Echo(int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => _synthWishes.Echo(this, count, magnitude, delay, name);
 
-    public FlowNode Echo(int count, double magnitude, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode Echo(int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => _synthWishes.Echo(this, count, magnitude, delay, name);
 
-    public FlowNode Echo(int count, FlowNode magnitude = default, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode Echo(int count, FlowNode? magnitude = default, FlowNode? delay = default, [CallerMemberName] string name = "")
         => _synthWishes.Echo(this, count, magnitude, delay, name);
 
     public FlowNode EchoAdditive(int count, double magnitude, double delay, [CallerMemberName] string name = "")
         => _synthWishes.EchoAdditive(this, count, magnitude, delay, name);
 
-    public FlowNode EchoAdditive(int count, FlowNode magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode EchoAdditive(int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => _synthWishes.EchoAdditive(this, count, magnitude, delay, name);
 
-    public FlowNode EchoAdditive(int count, double magnitude, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoAdditive(int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => _synthWishes.EchoAdditive(this, count, magnitude, delay, name);
 
-    public FlowNode EchoAdditive(int count = 4, FlowNode magnitude = default, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoAdditive(int count = 4, FlowNode? magnitude = default, FlowNode? delay = default, [CallerMemberName] string name = "")
         => _synthWishes.EchoAdditive(this, count, magnitude, delay, name);
 
     /// <inheritdoc cref="_echofeedback"/>
@@ -1281,22 +1305,22 @@ public partial class FlowNode
         => _synthWishes.EchoFeedBack(this, count, magnitude, delay, name);
 
     /// <inheritdoc cref="_echofeedback"/>
-    public FlowNode EchoFeedBack(int count, FlowNode magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode EchoFeedBack(int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => _synthWishes.EchoFeedBack(this, count, magnitude, delay, name);
 
     /// <inheritdoc cref="_echofeedback"/>
-    public FlowNode EchoFeedBack(int count, double magnitude, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoFeedBack(int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => _synthWishes.EchoFeedBack(this, count, magnitude, delay, name);
 
     /// <inheritdoc cref="_echofeedback"/>
-    public FlowNode EchoFeedBack(int count = 4, FlowNode magnitude = default, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoFeedBack(int count = 4, FlowNode? magnitude = default, FlowNode? delay = default, [CallerMemberName] string name = "")
         => _synthWishes.EchoFeedBack(this, count, magnitude, delay, name);
 
-    public FlowNode EchoParallel(int count = 4, FlowNode magnitude = default, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoParallel(int count = 4, FlowNode? magnitude = default, FlowNode? delay = default, [CallerMemberName] string name = "")
         => _synthWishes.EchoParallel(this, count, magnitude, delay, name);
         
-    public FlowNode EchoTape(int count = 4, FlowNode magnitude = default, FlowNode delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoTape(int count = 4, FlowNode? magnitude = default, FlowNode? delay = default, [CallerMemberName] string name = "")
         => _synthWishes.EchoTape(this, count, magnitude, delay, name);
         
-    public FlowNode EchoDuration(int count = 4, FlowNode delay = default) => _synthWishes.EchoDuration(count, delay);
+    public FlowNode EchoDuration(int count = 4, FlowNode? delay = default) => _synthWishes.EchoDuration(count, delay);
 }

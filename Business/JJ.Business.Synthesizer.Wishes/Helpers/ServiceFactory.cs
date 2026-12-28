@@ -6,7 +6,7 @@ public static class ServiceFactory
         => ContextFactory.CreateContextFromConfiguration(ConfigResolver.PersistenceConfigurationOrDefault);
 
     /// <inheritdoc cref="_createrepository"/>
-    public static TRepositoryInterface CreateRepository<TRepositoryInterface>(IContext context = null) 
+    public static TRepositoryInterface CreateRepository<TRepositoryInterface>(IContext? context = null) 
         => RepositoryFactory.CreateRepositoryFromConfiguration<TRepositoryInterface>(
             context ?? CreateContext(), ConfigResolver.PersistenceConfigurationOrDefault);
 

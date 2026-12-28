@@ -97,6 +97,7 @@ public partial class ConfigWishes
     public static int CourtesyBytes(SynthWishes obj) => GetCourtesyBytes(obj);
     public static int GetCourtesyBytes(SynthWishes obj)
     {
+        ThrowIfNull(obj);
         return GetCourtesyBytes(obj.CourtesyFrames(), obj.FrameSize());
     }
         
@@ -104,6 +105,7 @@ public partial class ConfigWishes
     public static SynthWishes WithCourtesyBytes(SynthWishes obj, int? value) => SetCourtesyBytes(obj, value);
     public static SynthWishes SetCourtesyBytes(SynthWishes obj, int? value)
     {
+        ThrowIfNull(obj);
         return obj.SetCourtesyFrames(GetCourtesyFrames(value, obj.FrameSize()));
     }
         
@@ -117,6 +119,7 @@ public partial class ConfigWishes
     public static FlowNode WithCourtesyBytes(FlowNode obj, int? value) => SetCourtesyBytes(obj, value);
     public static FlowNode SetCourtesyBytes(FlowNode obj, int? value)
     {
+        ThrowIfNull(obj);
         return obj.WithCourtesyFrames(GetCourtesyFrames(value, obj.FrameSize()));
     }
         
@@ -212,7 +215,7 @@ public partial class ConfigWishes
     public static int GetCourtesyBytes(Buff obj, int courtesyFrames)
     {
         ThrowIfNull(obj);
-        return GetCourtesyBytes(obj.UnderlyingAudioFileOutput, courtesyFrames);
+        return GetCourtesyBytes(obj.UnderlyingAudioFileOutput.NotNull(), courtesyFrames);
     }
 
     // Conversion Formulas

@@ -15,8 +15,8 @@ public partial class SynthWishes
     // Internals (all on Buff) (End-of-Chain)
         
     internal static Buff InternalPlayBase(
-        SynthWishes synthWishes, 
-        string filePath, byte[] bytes, string fileExtension = null)
+        SynthWishes? synthWishes, 
+        string filePath, byte[] bytes, string fileExtension = "")
     {
         // Figure out if must play
         ConfigResolver configWishes = synthWishes?._config ?? ConfigResolver.Static;
@@ -25,7 +25,7 @@ public partial class SynthWishes
             
         if (!mustPlay)
         {
-            synthWishes.LogSpaced(Actions, "  ⚠ Audio disabled");
+            synthWishes?.LogSpaced(Actions, "  ⚠ Audio disabled");
         }
 
         if (mustPlay)
@@ -52,61 +52,54 @@ public partial class SynthWishes
         };
     }
         
-    internal static TapeAction InternalPlay(SynthWishes synthWishes, TapeAction action)
+    internal static TapeAction InternalPlay(SynthWishes? synthWishes, TapeAction action)
     {
-        ThrowIfNull(synthWishes);
         ThrowIfNull(action);
         action.Log();
         InternalPlayBase(synthWishes, action.Tape.FilePathResolved, action.Tape.Bytes, action.Tape.Config.AudioFormat.FileExtension());
         return action;
     }
 
-    internal static Tape InternalPlay(SynthWishes synthWishes, Tape tape)
+    internal static Tape InternalPlay(SynthWishes? synthWishes, Tape tape)
     {
-        ThrowIfNull(synthWishes);
         ThrowIfNull(tape);
         tape.LogAction(ActionEnum.Play);
         InternalPlayBase(synthWishes, tape.FilePathResolved, tape.Bytes, tape.Config.AudioFormat.FileExtension());
         return tape;
     }
         
-    internal static Buff InternalPlay(SynthWishes synthWishes, Buff buff)
+    internal static Buff InternalPlay(SynthWishes? synthWishes, Buff buff)
     {
-        ThrowIfNull(synthWishes);
         ThrowIfNull(buff);
         buff.LogAction(ActionEnum.Play);
         InternalPlayBase(synthWishes, buff.FilePath, buff.Bytes);
         return buff;
     }
         
-    internal static Buff InternalPlay(SynthWishes synthWishes, AudioFileOutput entity)
+    internal static Buff InternalPlay(SynthWishes? synthWishes, AudioFileOutput entity)
     {
-        ThrowIfNull(synthWishes);
         ThrowIfNull(entity);
-        synthWishes.LogAction(entity, ActionEnum.Play);
-        return InternalPlayBase(synthWishes, entity.FilePath, null, entity.FileExtension());
+        synthWishes?.LogAction(entity, ActionEnum.Play);
+        return InternalPlayBase(synthWishes, entity.FilePath, [ ], entity.FileExtension());
     }
         
-    internal static Buff InternalPlay(SynthWishes synthWishes, Sample entity)
+    internal static Buff InternalPlay(SynthWishes? synthWishes, Sample entity)
     {
-        ThrowIfNull(synthWishes);
         ThrowIfNull(entity);
-        synthWishes.LogAction(entity, ActionEnum.Play);
+        synthWishes?.LogAction(entity, ActionEnum.Play);
         return InternalPlayBase(synthWishes, entity.Location, entity.Bytes, entity.FileExtension());
     }
         
-    internal static Buff InternalPlay(SynthWishes synthWishes, byte[] bytes)
+    internal static Buff InternalPlay(SynthWishes? synthWishes, byte[] bytes)
     {
-        ThrowIfNull(synthWishes);
-        synthWishes.LogAction(bytes, ActionEnum.Play);
-        return InternalPlayBase(synthWishes, null, bytes);
+        synthWishes?.LogAction(bytes, ActionEnum.Play);
+        return InternalPlayBase(synthWishes, "", bytes);
     }
         
-    internal static Buff InternalPlay(SynthWishes synthWishes, string filePath)
+    internal static Buff InternalPlay(SynthWishes? synthWishes, string filePath)
     {
-        ThrowIfNull(synthWishes);
-        synthWishes.LogAction("File", ActionEnum.Play, filePath);
-        return InternalPlayBase(synthWishes, filePath, null, GetExtension(filePath));
+        synthWishes?.LogAction("File", ActionEnum.Play, filePath);
+        return InternalPlayBase(synthWishes, filePath, [ ], GetExtension(filePath));
     }
         
     // Play (Mid-Chain)
@@ -114,13 +107,13 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     public FlowNode Play(
         FlowNode signal, 
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => Play(signal, null, name, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode Play(
-        FlowNode signal, FlowNode duration, 
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration, 
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
         _tapes.Upsert(ActionEnum.Play, signal, duration, name, callerMemberName: callerMemberName);
         return signal;
@@ -131,13 +124,13 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     public FlowNode PlayChannels(
         FlowNode signal, 
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => PlayChannels(signal, null, name, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode PlayChannels(
-        FlowNode signal, FlowNode duration, 
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration, 
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
         _tapes.Upsert(ActionEnum.PlayChannels, signal, duration, name, callerMemberName: callerMemberName);
         return signal;
@@ -160,26 +153,26 @@ public partial class FlowNode
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode Play(
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.Play(this, null, filePath, callerMemberName);
                 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode Play(
         FlowNode duration, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.Play(this, duration, filePath, callerMemberName);
         
     // FlowNode PlayChannels (Mid-Chain)
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode PlayChannels(
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.PlayChannels(this, filePath, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode PlayChannels(
         FlowNode duration, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.PlayChannels(this, duration, filePath, callerMemberName);
         
     // FlowNode Play (End-of-Chain)
@@ -201,8 +194,8 @@ public static class PlayExtensionWishes
 {
     // Extensions (End-of-Chain)
         
-    public static TapeAction Play(this TapeAction action) => SynthWishes.InternalPlay(action?.SynthWishes, action);
-    public static Tape Play(this Tape tape) => SynthWishes.InternalPlay(tape?.SynthWishes, tape);
+    public static TapeAction Play(this TapeAction action) => SynthWishes.InternalPlay(action.NotNull().SynthWishes, action);
+    public static Tape Play(this Tape tape) => SynthWishes.InternalPlay(tape.NotNull().SynthWishes, tape);
     public static Buff Play(this Buff buff) => SynthWishes.InternalPlay(null, buff);
     public static Buff Play(this AudioFileOutput audioFileOutput) => SynthWishes.InternalPlay(null, audioFileOutput);
     public static Buff Play(this Sample sample) => SynthWishes.InternalPlay(null, sample);

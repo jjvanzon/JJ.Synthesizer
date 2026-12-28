@@ -5,7 +5,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
     {
         internal string IDDescriptor(Tape tape)
         {
-            if (tape == null) throw new ArgumentNullException(nameof(tape));
+            ThrowIfNull(tape);
             return IDDescriptor(tape.IDs);
         }
         
@@ -20,7 +20,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             return idDescriptor;
         }
         
-        public string Descriptor(Tape tape)
+        public string Descriptor(Tape? tape)
         {
             if (tape == null) return "<Tape=null>";
 
@@ -38,7 +38,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             
             if (tape.IsTape) flags.Add("tape");
             
-            string channel = tape.ChannelDescriptor()?.ToLower();
+            string channel = tape.ChannelDescriptor().ToLower();
             flags.Add(channel);
             
             if (Has(tape.Duration)) flags.Add($"{tape.Duration:0.###}s");
@@ -90,7 +90,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
 
             flags = flags.Where(FilledIn).ToList();
             
-            string flagDescriptor = default;
+            string flagDescriptor = "";
             if (flags.Count > 0)
             {
                 flagDescriptor = " {" + Join(",", flags) + "}";
@@ -103,14 +103,14 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         
         public string Descriptors(IList<Tape> tapes)
         {
-           if (!Has(tapes)) return default;
-           string[] tapeDescriptors = tapes.Where(x => x != null).Select(Descriptor).ToArray();
+           if (!Has(tapes)) return "";
+           string[] tapeDescriptors = tapes.Select(Descriptor).ToArray();
            return Join(NewLine, tapeDescriptors);
         }
         
         public string Descriptor(TapeActions actions)
         {
-            if (actions == null) throw new ArgumentNullException(nameof(actions));
+            ThrowIfNull(actions);
             
             var elements = new List<string>();
             
@@ -147,13 +147,13 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
 
         public string Descriptor(IList<FlowNode> signals)
         {
-            if (signals == null) throw new ArgumentNullException(nameof(signals));
+            ThrowIfNull(signals);
             return signals.Count == 0 ? "<Signal=null>" : Join(" | ", signals.Select(x => $"{x}"));
         }
 
         public string Descriptor(AudioFileOutput audioFileOutput)
         {
-            if (audioFileOutput == null) throw new ArgumentNullException(nameof(audioFileOutput));
+            ThrowIfNull(audioFileOutput);
             
             string name = Has(audioFileOutput.Name) ? audioFileOutput.Name : "";
             string configLog = ConfigLog(audioFileOutput);
@@ -163,22 +163,19 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             return joined;
         }
 
-        public string ChannelDescriptor(Tape tape)
-        {
-            if (tape == null) throw new ArgumentNullException(nameof(tape));
-            return ChannelDescriptor(tape.Config);
-        }
+        public string ChannelDescriptor(Tape tape) 
+            => ChannelDescriptor(tape.NotNull().Config);
 
         public string ChannelDescriptor(TapeConfig tapeConfig)
         {
-            if (tapeConfig == null) throw new ArgumentNullException(nameof(tapeConfig));
+            ThrowIfNull(tapeConfig);
             return ChannelDescriptor(tapeConfig.Channels, tapeConfig.Channel);
         }
         
         public string ChannelDescriptor(int? channelCount, int? channel = null)
         {
             if (!Has(channelCount) && channel == null)
-                return default;
+                return "";
             
             if (Has(channelCount) && channel == null)
                 return channelCount == 1 ? "Mono" : channelCount == 2 ? "Stereo" : $"{channelCount} Channels";
@@ -199,12 +196,12 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
                     : $"{channelCount} Channels | ⚠ Channel {channel}";
             }
             
-            return default;
+            return "";
         }
         
         internal string TapesLeftMessage(IList<Tape> tapesLeft, int todoCount)
         {
-            string prefix = default;
+            string prefix = "";
             if (todoCount != 0)
             {
                 prefix = $"{todoCount} {nameof(Tape)}(s) Left: ";
@@ -236,7 +233,7 @@ namespace JJ.Business.Synthesizer.Wishes
         public   string ChannelDescriptor(Tape tape                             ) => Logging.ChannelDescriptor(tape                 );
         public   string ChannelDescriptor(TapeConfig tapeConfig                 ) => Logging.ChannelDescriptor(tapeConfig           );
         public   string ChannelDescriptor(int? channelCount, int? channel = null) => Logging.ChannelDescriptor(channelCount, channel);
-        internal string TapesLeftMessage (IList<Tape> tapesLeft,  int todoCount ) => Logging.TapesLeftMessage (tapesLeft, todoCount );
+        internal string TapesLeftMessage (IList<Tape> tapesLeft, int todoCount  ) => Logging.TapesLeftMessage (tapesLeft, todoCount );
     }
 }
 

@@ -1,6 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0</TargetFrameworks>
+    <Nullable>Enable</Nullable>
+    <WarningsAsErrors>$(WarningsAsErrors);Nullable</WarningsAsErrors>
+    <!--<WarningsAsErrors>$(WarningsAsErrors);CA1062</WarningsAsErrors>--> <!-- API surface nulls -->
   </PropertyGroup>
   
   <PropertyGroup>
@@ -41,10 +44,10 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7984" />
-    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7984" />
-    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7984" />
-    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7990" />
+    <PackageReference Include="JJ.Framework.PlatformCompatibility.Core" Version="5.4.7990" />
+    <PackageReference Include="JJ.Framework.Testing.Core" Version="5.4.7990" />
+    <PackageReference Include="JJ.Framework.Testing.Legacy" Version="0.262.7990" />
     <PackageReference Include="MSTest" Version="3.7.3" />
     <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
   </ItemGroup>

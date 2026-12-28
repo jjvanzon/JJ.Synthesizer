@@ -4,7 +4,7 @@ internal static class DebuggerDisplayFormatter
 {
     public static string GetDebuggerDisplay(FlowNode obj)
     {
-        if (obj == null) throw new ArgumentNullException(nameof(obj));
+        ThrowIfNull(obj);
             
         var elements = new List<string>();
 
@@ -22,7 +22,7 @@ internal static class DebuggerDisplayFormatter
 
     public static string GetDebuggerDisplay(Tape obj)
     {
-        if (obj == null) throw new ArgumentNullException(nameof(obj));
+        ThrowIfNull(obj);
             
         string text = FormatTypeName(obj) + " ";
             
@@ -35,15 +35,15 @@ internal static class DebuggerDisplayFormatter
         
     public static string GetDebuggerDisplay(Buff buff)
     {
-        if (buff == null) throw new ArgumentNullException(nameof(buff));
+        ThrowIfNull(buff);
             
-        string bytesDescriptor = default;
+        string bytesDescriptor = "";
         if (Has(buff.Bytes))
         {
             bytesDescriptor = PrettyByteCount(buff.Bytes.Length);
         }
 
-        string filePathDescriptor = default;
+        string filePathDescriptor = "";
         if (Has(buff.FilePath) && Exists(buff.FilePath))
         {
             filePathDescriptor = buff.FilePath;
@@ -73,7 +73,7 @@ internal static class DebuggerDisplayFormatter
         
     public static string GetDebuggerDisplay(TapeAction action)
     {
-        if (action == null) throw new ArgumentNullException(nameof(action));
+        ThrowIfNull(action);
             
         var elements = new List<string>();
             
@@ -82,7 +82,7 @@ internal static class DebuggerDisplayFormatter
             
         // State
            
-        string activeGlyph = default;
+        string activeGlyph = "";
         if (action.Active) activeGlyph = ">";
             
         if      (!action.On && !action.Done) elements.Add(activeGlyph + "(Off)");
@@ -107,7 +107,7 @@ internal static class DebuggerDisplayFormatter
         
     internal static string GetDebuggerDisplay(TapeActions actions)
     {
-        if (actions == null) throw new ArgumentNullException(nameof(actions));
+        ThrowIfNull(actions);
         string descriptor = actions.Descriptor();
         if (Has(descriptor)) return "{Actions:" + actions.Descriptor() + "}";
         return "{Actions:none}";
@@ -115,13 +115,13 @@ internal static class DebuggerDisplayFormatter
 
     internal static string GetDebuggerDisplay(TapeConfig tapeConfig)
     {
-        if (tapeConfig == null) throw new ArgumentNullException(nameof(tapeConfig));
+        ThrowIfNull(tapeConfig);
         return FormatTypeName(tapeConfig) + " " + tapeConfig.ConfigLog();
     }
 
     private static string FormatTypeName(object obj)
     {
-        if (obj == null) throw new ArgumentNullException(nameof(obj));
+        ThrowIfNull(obj);
         return $"{{{obj.GetType().Name}}}";
     }
 }

@@ -4,12 +4,14 @@
 // ReSharper disable RedundantExplicitArrayCreation
 // ReSharper disable UseStringInterpolation
 // ReSharper disable HeuristicUnreachableCode
+// ReSharper disable RedundantAssignment
 #pragma warning disable IDE0005 // Redundant using
 #pragma warning disable CS0162 // Unreachable code detected
 #pragma warning disable IDE0090 // Target-typed nwe preferred
 #pragma warning disable IDE0300 // Collection expressions preferred
 #pragma warning disable IDE0063 // Using without nesting preferred
 #pragma warning disable CS0162 // Unreachable code
+#pragma warning disable CS8618 // Non-nullable non-initialized
 
 using System;
 using System.Linq;

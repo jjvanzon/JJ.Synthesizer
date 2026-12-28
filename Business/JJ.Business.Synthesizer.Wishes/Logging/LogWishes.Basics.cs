@@ -8,13 +8,11 @@ internal partial class LogWishes
     private static readonly LogWishes _static = new(ConfigResolver.Static);
     public ILogger Logger { get; private set; }
 
-    internal LogWishes(ConfigResolver configResolver) => UpdateLogger(configResolver);
-        
-    public void UpdateLogger(ConfigResolver configResolver)
-    {
-        ThrowIfNull(configResolver);
-        Logger = CreateLogger(configResolver.LoggerConfig);
-    }
+    internal LogWishes(ConfigResolver configResolver)
+        => Logger = CreateLogger(configResolver.NotNull().LoggerConfig);
+
+    public void UpdateLogger(ConfigResolver configResolver) 
+        => Logger = CreateLogger(configResolver.NotNull().LoggerConfig);
 
     public void Log   (                 string message = "") => Logger.Log   (DefaultCategory, message);
     public void LogRaw(                 string message = "") => Logger.LogRaw(DefaultCategory, message);
@@ -36,7 +34,7 @@ internal partial class LogWishes
     public void LogTitleStrong(                 string title) => LogTitleStrong(DefaultCategory, title);
     public void LogTitleStrong(string category, string title)
     {
-        string upperCase = (title ?? "").ToUpper();
+        string upperCase = title.NotNull().ToUpper();
         LogSpaced(category, PrettyTitle(upperCase, underlineChar: '='));
     }
 
@@ -63,8 +61,8 @@ internal partial class LogWishes
 
     // ReSharper disable UnusedParameter.Global
         
-    internal static LogWishes ResolveLogging(object entity                         ) =>                         _static;
-    internal static LogWishes ResolveLogging(object entity, SynthWishes synthWishes) => synthWishes?.Logging ?? _static;
+    internal static LogWishes ResolveLogging(object? entity                          ) =>                         _static;
+    internal static LogWishes ResolveLogging(object? entity, SynthWishes? synthWishes) => synthWishes?.Logging ?? _static;
 
     // ReSharper restore UnusedParameter.Global
 

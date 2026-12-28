@@ -450,89 +450,89 @@ public static class ChannelExtensionWishes
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] public static ChannelEnum ChannelToEnum(this int? thisChannel, int channelsForContext) => ConfigWishes.ChannelToEnum(thisChannel, channelsForContext);
 
-    [Obsolete(ObsoleteMessage)] public static bool IsNoChannel           (this Channel entity) => ConfigWishes.IsNoChannel           (entity);
-    [Obsolete(ObsoleteMessage)] public static bool IsAnyChannel          (this Channel entity) => ConfigWishes.IsAnyChannel          (entity);
-    [Obsolete(ObsoleteMessage)] public static bool IsEveryChannel        (this Channel entity) => ConfigWishes.IsEveryChannel        (entity);
-    [Obsolete(ObsoleteMessage)] public static bool IsCenter              (this Channel entity) => ConfigWishes.IsCenter              (entity);
-    [Obsolete(ObsoleteMessage)] public static bool IsLeft                (this Channel entity) => ConfigWishes.IsLeft                (entity);
-    [Obsolete(ObsoleteMessage)] public static bool IsRight               (this Channel entity) => ConfigWishes.IsRight               (entity);
-    [Obsolete(ObsoleteMessage)] public static int? Channel               (this Channel entity) => ConfigWishes.Channel               (entity);
-    [Obsolete(ObsoleteMessage)] public static int? GetChannel            (this Channel entity) => ConfigWishes.GetChannel            (entity);
-    [Obsolete(ObsoleteMessage)] public static int? EntityToChannel       (this Channel entity) => ConfigWishes.EntityToChannel       (entity);
-    [Obsolete(ObsoleteMessage)] public static int? ChannelEntityToChannel(this Channel entity) => ConfigWishes.ChannelEntityToChannel(entity);
+    [Obsolete(ObsoleteMessage)] public static bool IsNoChannel           (this Channel? entity) => ConfigWishes.IsNoChannel           (entity);
+    [Obsolete(ObsoleteMessage)] public static bool IsAnyChannel          (this Channel? entity) => ConfigWishes.IsAnyChannel          (entity);
+    [Obsolete(ObsoleteMessage)] public static bool IsEveryChannel        (this Channel? entity) => ConfigWishes.IsEveryChannel        (entity);
+    [Obsolete(ObsoleteMessage)] public static bool IsCenter              (this Channel? entity) => ConfigWishes.IsCenter              (entity);
+    [Obsolete(ObsoleteMessage)] public static bool IsLeft                (this Channel? entity) => ConfigWishes.IsLeft                (entity);
+    [Obsolete(ObsoleteMessage)] public static bool IsRight               (this Channel? entity) => ConfigWishes.IsRight               (entity);
+    [Obsolete(ObsoleteMessage)] public static int? Channel               (this Channel? entity) => ConfigWishes.Channel               (entity);
+    [Obsolete(ObsoleteMessage)] public static int? GetChannel            (this Channel? entity) => ConfigWishes.GetChannel            (entity);
+    [Obsolete(ObsoleteMessage)] public static int? EntityToChannel       (this Channel? entity) => ConfigWishes.EntityToChannel       (entity);
+    [Obsolete(ObsoleteMessage)] public static int? ChannelEntityToChannel(this Channel? entity) => ConfigWishes.ChannelEntityToChannel(entity);
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AnyChannel(this Channel oldChannelEntity) => ConfigWishes.AnyChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? AnyChannel(this Channel? oldChannelEntity) => ConfigWishes.AnyChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel EveryChannel(this Channel oldChannelEntity) => ConfigWishes.EveryChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? EveryChannel(this Channel? oldChannelEntity) => ConfigWishes.EveryChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel NoChannel(this Channel oldChannelEntity) => ConfigWishes.NoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? NoChannel(this Channel? oldChannelEntity) => ConfigWishes.NoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Center(this Channel oldChannelEntity, IContext context) => ConfigWishes.Center(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel Center(this Channel? oldChannelEntity, IContext context) => ConfigWishes.Center(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Left(this Channel oldChannelEntity, IContext context) => ConfigWishes.Left(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel Left(this Channel? oldChannelEntity, IContext context) => ConfigWishes.Left(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Right(this Channel oldChannelEntity, IContext context) => ConfigWishes.Right(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel Right(this Channel? oldChannelEntity, IContext context) => ConfigWishes.Right(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Channel(this Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.Channel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? Channel(this Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.Channel(oldChannelEntity, newChannelValue, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithNoChannel(this Channel oldChannelEntity) => ConfigWishes.WithNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithNoChannel(this Channel? oldChannelEntity) => ConfigWishes.WithNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithAnyChannel(this Channel oldChannelEntity) => ConfigWishes.WithAnyChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithAnyChannel(this Channel? oldChannelEntity) => ConfigWishes.WithAnyChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithEveryChannel(this Channel oldChannelEntity) => ConfigWishes.WithEveryChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithEveryChannel(this Channel? oldChannelEntity) => ConfigWishes.WithEveryChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithCenter(this Channel oldChannelEntity, IContext context) => ConfigWishes.WithCenter(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel WithCenter(this Channel? oldChannelEntity, IContext context) => ConfigWishes.WithCenter(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithLeft(this Channel oldChannelEntity, IContext context) => ConfigWishes.WithLeft(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel WithLeft(this Channel? oldChannelEntity, IContext context) => ConfigWishes.WithLeft(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithRight(this Channel oldChannelEntity, IContext context) => ConfigWishes.WithRight(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel WithRight(this Channel? oldChannelEntity, IContext context) => ConfigWishes.WithRight(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithChannel(this Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.WithChannel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithChannel(this Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.WithChannel(oldChannelEntity, newChannelValue, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsNoChannel(this Channel oldChannelEntity) => ConfigWishes.AsNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? AsNoChannel(this Channel? oldChannelEntity) => ConfigWishes.AsNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsAnyChannel(this Channel oldChannelEntity) => ConfigWishes.AsAnyChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? AsAnyChannel(this Channel? oldChannelEntity) => ConfigWishes.AsAnyChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsEveryChannel(this Channel oldChannelEntity) => ConfigWishes.AsEveryChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? AsEveryChannel(this Channel? oldChannelEntity) => ConfigWishes.AsEveryChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsCenter(this Channel oldChannelEntity, IContext context) => ConfigWishes.AsCenter(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel AsCenter(this Channel? oldChannelEntity, IContext context) => ConfigWishes.AsCenter(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsLeft(this Channel oldChannelEntity, IContext context) => ConfigWishes.AsLeft(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel AsLeft(this Channel? oldChannelEntity, IContext context) => ConfigWishes.AsLeft(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsRight(this Channel oldChannelEntity, IContext context) => ConfigWishes.AsRight(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel AsRight(this Channel? oldChannelEntity, IContext context) => ConfigWishes.AsRight(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsChannel(this Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.AsChannel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? AsChannel(this Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.AsChannel(oldChannelEntity, newChannelValue, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToNoChannel(this Channel oldChannelEntity) => ConfigWishes.ToNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToNoChannel(this Channel? oldChannelEntity) => ConfigWishes.ToNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToAnyChannel(this Channel oldChannelEntity) => ConfigWishes.ToAnyChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToAnyChannel(this Channel? oldChannelEntity) => ConfigWishes.ToAnyChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToEveryChannel(this Channel oldChannelEntity) => ConfigWishes.ToEveryChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToEveryChannel(this Channel? oldChannelEntity) => ConfigWishes.ToEveryChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToCenter(this Channel oldChannelEntity, IContext context) => ConfigWishes.ToCenter(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel ToCenter(this Channel? oldChannelEntity, IContext context) => ConfigWishes.ToCenter(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToLeft(this Channel oldChannelEntity, IContext context) => ConfigWishes.ToLeft(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel ToLeft(this Channel? oldChannelEntity, IContext context) => ConfigWishes.ToLeft(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToRight(this Channel oldChannelEntity, IContext context) => ConfigWishes.ToRight(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel ToRight(this Channel? oldChannelEntity, IContext context) => ConfigWishes.ToRight(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToChannel(this Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.ToChannel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToChannel(this Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.ToChannel(oldChannelEntity, newChannelValue, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetNoChannel(this Channel oldChannelEntity) => ConfigWishes.SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetNoChannel(this Channel? oldChannelEntity) => ConfigWishes.SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetAnyChannel(this Channel oldChannelEntity) => ConfigWishes.SetAnyChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetAnyChannel(this Channel? oldChannelEntity) => ConfigWishes.SetAnyChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetEveryChannel(this Channel oldChannelEntity) => ConfigWishes.SetEveryChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetEveryChannel(this Channel? oldChannelEntity) => ConfigWishes.SetEveryChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetCenter(this Channel oldChannelEntity, IContext context) => ConfigWishes.SetCenter(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel SetCenter(this Channel? oldChannelEntity, IContext context) => ConfigWishes.SetCenter(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetLeft(this Channel oldChannelEntity, IContext context) => ConfigWishes.SetLeft(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel SetLeft(this Channel? oldChannelEntity, IContext context) => ConfigWishes.SetLeft(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetRight(this Channel oldChannelEntity, IContext context) => ConfigWishes.SetRight(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel SetRight(this Channel? oldChannelEntity, IContext context) => ConfigWishes.SetRight(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetChannel(this Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.SetChannel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetChannel(this Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigWishes.SetChannel(oldChannelEntity, newChannelValue, context);
 
-    [Obsolete(ObsoleteMessage)] public static Channel ChannelToEntity(this int? thisChannel, int channelsForContext, IContext context) => ConfigWishes.ChannelToEntity(thisChannel, channelsForContext, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ChannelToEntity(this int? thisChannel, int channelsForContext, IContext context) => ConfigWishes.ChannelToEntity(thisChannel, channelsForContext, context);
 }
     
 public partial class ConfigWishes
@@ -865,78 +865,78 @@ public partial class ConfigWishes
     // Delegated to AudioFileOutput to ensure the same handling.
         
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static bool IsNoChannel   (Buff obj) => IsNoChannel   (obj?.UnderlyingAudioFileOutput);
+    public static bool IsNoChannel   (Buff obj) => IsNoChannel   (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static bool IsAnyChannel  (Buff obj) => IsAnyChannel  (obj?.UnderlyingAudioFileOutput);
+    public static bool IsAnyChannel  (Buff obj) => IsAnyChannel  (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static bool IsEveryChannel(Buff obj) => IsEveryChannel(obj?.UnderlyingAudioFileOutput);
+    public static bool IsEveryChannel(Buff obj) => IsEveryChannel(obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static bool IsCenter      (Buff obj) => IsCenter      (obj?.UnderlyingAudioFileOutput);
+    public static bool IsCenter      (Buff obj) => IsCenter      (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static bool IsLeft        (Buff obj) => IsLeft        (obj?.UnderlyingAudioFileOutput);
+    public static bool IsLeft        (Buff obj) => IsLeft        (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static bool IsRight       (Buff obj) => IsRight       (obj?.UnderlyingAudioFileOutput);
+    public static bool IsRight       (Buff obj) => IsRight       (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static int? Channel       (Buff obj) => Channel       (obj?.UnderlyingAudioFileOutput);
+    public static int? Channel       (Buff obj) => Channel       (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static int? GetChannel    (Buff obj) => GetChannel    (obj?.UnderlyingAudioFileOutput);
+    public static int? GetChannel    (Buff obj) => GetChannel    (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
 
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AnyChannel      (Buff obj,             IContext context) { NoChannel       (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AnyChannel      (Buff obj,             IContext context) { NoChannel       (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff EveryChannel    (Buff obj,             IContext context) { NoChannel       (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff EveryChannel    (Buff obj,             IContext context) { NoChannel       (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff NoChannel       (Buff obj,             IContext context) { NoChannel       (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff NoChannel       (Buff obj,             IContext context) { NoChannel       (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff Center          (Buff obj,             IContext context) { Center          (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff Center          (Buff obj,             IContext context) { Center          (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff Left            (Buff obj,             IContext context) { Left            (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff Left            (Buff obj,             IContext context) { Left            (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff Right           (Buff obj,             IContext context) { Right           (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff Right           (Buff obj,             IContext context) { Right           (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff Channel         (Buff obj, int? value, IContext context) { Channel         (obj?.UnderlyingAudioFileOutput, value, context); return obj; }
+    public static Buff Channel         (Buff obj, int? value, IContext context) { Channel         (obj.NotNull().UnderlyingAudioFileOutput.NotNull(), value, context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithNoChannel   (Buff obj,             IContext context) { WithNoChannel   (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff WithNoChannel   (Buff obj,             IContext context) { WithNoChannel   (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithAnyChannel  (Buff obj,             IContext context) { WithAnyChannel  (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff WithAnyChannel  (Buff obj,             IContext context) { WithAnyChannel  (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithEveryChannel(Buff obj,             IContext context) { WithEveryChannel(obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff WithEveryChannel(Buff obj,             IContext context) { WithEveryChannel(obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithCenter      (Buff obj,             IContext context) { WithCenter      (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff WithCenter      (Buff obj,             IContext context) { WithCenter      (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithLeft        (Buff obj,             IContext context) { WithLeft        (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff WithLeft        (Buff obj,             IContext context) { WithLeft        (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithRight       (Buff obj,             IContext context) { WithRight       (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff WithRight       (Buff obj,             IContext context) { WithRight       (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithChannel     (Buff obj, int? value, IContext context) { WithChannel     (obj?.UnderlyingAudioFileOutput, value, context); return obj; }
+    public static Buff WithChannel     (Buff obj, int? value, IContext context) { WithChannel     (obj.NotNull().UnderlyingAudioFileOutput.NotNull(), value, context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsNoChannel     (Buff obj,             IContext context) { AsNoChannel     (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AsNoChannel     (Buff obj,             IContext context) { AsNoChannel     (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsAnyChannel    (Buff obj,             IContext context) { AsAnyChannel    (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AsAnyChannel    (Buff obj,             IContext context) { AsAnyChannel    (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsEveryChannel  (Buff obj,             IContext context) { AsEveryChannel  (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AsEveryChannel  (Buff obj,             IContext context) { AsEveryChannel  (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsCenter        (Buff obj,             IContext context) { AsCenter        (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AsCenter        (Buff obj,             IContext context) { AsCenter        (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsLeft          (Buff obj,             IContext context) { AsLeft          (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AsLeft          (Buff obj,             IContext context) { AsLeft          (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsRight         (Buff obj,             IContext context) { AsRight         (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AsRight         (Buff obj,             IContext context) { AsRight         (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsChannel       (Buff obj, int? value, IContext context) { AsChannel       (obj?.UnderlyingAudioFileOutput, value, context); return obj; }
+    public static Buff AsChannel       (Buff obj, int? value, IContext context) { AsChannel       (obj.NotNull().UnderlyingAudioFileOutput.NotNull(), value, context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetAnyChannel   (Buff obj,             IContext context) { SetAnyChannel   (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff SetAnyChannel   (Buff obj,             IContext context) { SetAnyChannel   (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetEveryChannel (Buff obj,             IContext context) { SetEveryChannel (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff SetEveryChannel (Buff obj,             IContext context) { SetEveryChannel (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetNoChannel    (Buff obj,             IContext context) { SetNoChannel (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff SetNoChannel    (Buff obj,             IContext context) { SetNoChannel    (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetCenter       (Buff obj,             IContext context) { SetCenter       (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff SetCenter       (Buff obj,             IContext context) { SetCenter       (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetLeft         (Buff obj,             IContext context) { SetLeft         (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff SetLeft         (Buff obj,             IContext context) { SetLeft         (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetRight        (Buff obj,             IContext context) { SetRight        (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff SetRight        (Buff obj,             IContext context) { SetRight        (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetChannel      (Buff obj, int? value, IContext context) { SetChannel      (obj?.UnderlyingAudioFileOutput, value, context); return obj; }
+    public static Buff SetChannel      (Buff obj, int? value, IContext context) { SetChannel      (obj.NotNull().UnderlyingAudioFileOutput.NotNull(), value, context); return obj; }
         
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static bool IsNoChannel   (AudioFileOutput obj) => ConfigNightmares.IsNoChannel(obj);
@@ -1124,87 +1124,87 @@ public partial class ConfigWishes
     [Obsolete(ObsoleteMessage)] public static ChannelEnum ChannelToEnum(int? thisChannel, int channelsForContext) => ConfigNightmares.ChannelToEnum(thisChannel, channelsForContext);
 
 
-    [Obsolete(ObsoleteMessage)] public static bool IsAnyChannel          (Channel entity) => entity == null;
-    [Obsolete(ObsoleteMessage)] public static bool IsEveryChannel        (Channel entity) => entity == null;
-    [Obsolete(ObsoleteMessage)] public static bool IsNoChannel           (Channel entity) => entity == null;
-    [Obsolete(ObsoleteMessage)] public static bool IsCenter              (Channel entity) => entity.ToEnum() == ChannelEnum.Single;
-    [Obsolete(ObsoleteMessage)] public static bool IsLeft                (Channel entity) => entity.ToEnum() == ChannelEnum.Left;
-    [Obsolete(ObsoleteMessage)] public static bool IsRight               (Channel entity) => entity.ToEnum() == ChannelEnum.Right; 
-    [Obsolete(ObsoleteMessage)] public static int? Channel               (Channel entity) => ChannelEntityToChannel(entity);
-    [Obsolete(ObsoleteMessage)] public static int? GetChannel            (Channel entity) => ChannelEntityToChannel(entity);
-    [Obsolete(ObsoleteMessage)] public static int? EntityToChannel       (Channel entity) => ChannelEntityToChannel(entity);
-    [Obsolete(ObsoleteMessage)] public static int? ChannelEntityToChannel(Channel entity) => entity.ToEnum().EnumToChannel();
+    [Obsolete(ObsoleteMessage)] public static bool IsAnyChannel          (Channel? entity) => entity == null;
+    [Obsolete(ObsoleteMessage)] public static bool IsEveryChannel        (Channel? entity) => entity == null;
+    [Obsolete(ObsoleteMessage)] public static bool IsNoChannel           (Channel? entity) => entity == null;
+    [Obsolete(ObsoleteMessage)] public static bool IsCenter              (Channel? entity) => entity.ToEnum() == ChannelEnum.Single;
+    [Obsolete(ObsoleteMessage)] public static bool IsLeft                (Channel? entity) => entity.ToEnum() == ChannelEnum.Left;
+    [Obsolete(ObsoleteMessage)] public static bool IsRight               (Channel? entity) => entity.ToEnum() == ChannelEnum.Right; 
+    [Obsolete(ObsoleteMessage)] public static int? Channel               (Channel? entity) => ChannelEntityToChannel(entity);
+    [Obsolete(ObsoleteMessage)] public static int? GetChannel            (Channel? entity) => ChannelEntityToChannel(entity);
+    [Obsolete(ObsoleteMessage)] public static int? EntityToChannel       (Channel? entity) => ChannelEntityToChannel(entity);
+    [Obsolete(ObsoleteMessage)] public static int? ChannelEntityToChannel(Channel? entity) => entity.ToEnum().EnumToChannel();
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AnyChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? AnyChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel EveryChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? EveryChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel NoChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? NoChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Center(Channel oldChannelEntity, IContext context) => SetCenter(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  Center(Channel? oldChannelEntity, IContext context) => SetCenter(oldChannelEntity, context);
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  Left(Channel? oldChannelEntity, IContext context) => SetLeft(oldChannelEntity, context);
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  Right(Channel? oldChannelEntity, IContext context) => SetRight(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Left(Channel oldChannelEntity, IContext context) => SetLeft(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? Channel(Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Right(Channel oldChannelEntity, IContext context) => SetRight(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithNoChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Channel(Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithAnyChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithNoChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithEveryChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithAnyChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel  WithCenter(Channel? oldChannelEntity, IContext context) => SetCenter(oldChannelEntity, context);
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  WithLeft(Channel? oldChannelEntity, IContext context) => SetLeft(oldChannelEntity, context);
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  WithRight(Channel? oldChannelEntity, IContext context) => SetRight(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithEveryChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithChannel(Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithCenter(Channel oldChannelEntity, IContext context) => SetCenter(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? AsNoChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithLeft(Channel oldChannelEntity, IContext context) => SetLeft(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? AsAnyChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithRight(Channel oldChannelEntity, IContext context) => SetRight(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? AsEveryChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithChannel(Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  AsCenter(Channel? oldChannelEntity, IContext context) => SetCenter(oldChannelEntity, context);
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  AsLeft(Channel? oldChannelEntity, IContext context) => SetLeft(oldChannelEntity, context);
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  AsRight(Channel? oldChannelEntity, IContext context) => SetRight(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsNoChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? AsChannel(Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsAnyChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToNoChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsEveryChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToAnyChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsCenter(Channel oldChannelEntity, IContext context) => SetCenter(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToEveryChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsLeft(Channel oldChannelEntity, IContext context) => SetLeft(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  ToCenter(Channel? oldChannelEntity, IContext context) => SetCenter(oldChannelEntity, context);
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  ToLeft(Channel? oldChannelEntity, IContext context) => SetLeft(oldChannelEntity, context);
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  ToRight(Channel? oldChannelEntity, IContext context) => SetRight(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsRight(Channel oldChannelEntity, IContext context) => SetRight(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToChannel(Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsChannel(Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetAnyChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToNoChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetEveryChannel(Channel? oldChannelEntity) => SetNoChannel(oldChannelEntity);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToAnyChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetNoChannel(Channel? oldChannelEntity) => null;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToEveryChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
+    [Obsolete(ObsoleteMessage)] public static Channel  SetCenter(Channel? oldChannelEntity, IContext context) => ChannelEnum.Single.ToEntity(context).NotNull();
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  SetLeft(Channel? oldChannelEntity, IContext context) => ChannelEnum.Left.ToEntity(context).NotNull();
+    /// <inheritdoc cref="_quasisetter" />             
+    [Obsolete(ObsoleteMessage)] public static Channel  SetRight(Channel? oldChannelEntity, IContext context) => ChannelEnum.Right.ToEntity(context).NotNull();
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToCenter(Channel oldChannelEntity, IContext context) => SetCenter(oldChannelEntity, context);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToLeft(Channel oldChannelEntity, IContext context) => SetLeft(oldChannelEntity, context);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToRight(Channel oldChannelEntity, IContext context) => SetRight(oldChannelEntity, context);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToChannel(Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetAnyChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetEveryChannel(Channel oldChannelEntity) => SetNoChannel(oldChannelEntity);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetNoChannel(Channel oldChannelEntity) => null;
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetCenter(Channel oldChannelEntity, IContext context) => ChannelEnum.Single.ToEntity(context);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetLeft(Channel oldChannelEntity, IContext context) => ChannelEnum.Left.ToEntity(context);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetRight(Channel oldChannelEntity, IContext context) => ChannelEnum.Right.ToEntity(context);
-    /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetChannel(Channel oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetChannel(Channel? oldChannelEntity, int? newChannelValue, IContext context) => ConfigNightmares.SetChannel(oldChannelEntity, newChannelValue, context);
 
-    [Obsolete(ObsoleteMessage)] public static Channel ChannelToEntity(int? thisChannel, int channelsForContext, IContext context) => thisChannel.ChannelToEnum(channelsForContext).ToEntity(context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ChannelToEntity(int? thisChannel, int channelsForContext, IContext context) => thisChannel.ChannelToEnum(channelsForContext).ToEntity(context);
 }

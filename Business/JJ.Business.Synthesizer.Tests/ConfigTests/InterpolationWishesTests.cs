@@ -473,14 +473,14 @@ public class InterpolationWishesTests
         
         var interpolationEntities = new List<InterpolationType>();
         {
-            InterpolationType entity = x.Immutable.InterpolationEntity;
+            InterpolationType? entity = x.Immutable.InterpolationEntity;
             IContext context = x.SynthBound.Context;
             
-            void AssertProp(Func<InterpolationType> setter)
+            void AssertProp(Func<InterpolationType?> setter)
             {
                 Assert_Independent_Getters(entity, init);
 
-                InterpolationType entity2 = setter();
+                InterpolationType? entity2 = setter();
                 
                 Assert_Independent_Getters(entity, init);
                 Assert_Independent_Getters(entity2, value);
@@ -728,7 +728,7 @@ public class InterpolationWishesTests
         AreEqual(interpolation == Line,  ConfigWishes.IsLinear        (interpolationTypeEnum));
     }
     
-    void Assert_Independent_Getters(InterpolationType interpolationType, InterpolationTypeEnum interpolation)
+    void Assert_Independent_Getters([NotNull]InterpolationType? interpolationType, InterpolationTypeEnum interpolation)
     {
         IsNotNull(interpolationType);
         AreEqual(interpolation,          interpolationType.Interpolation            ());
@@ -772,11 +772,11 @@ public class InterpolationWishesTests
 
     // Test Data Helpers
     
-    private TestEntities CreateTestEntities(InterpolationTypeEnum? interpolation, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities(InterpolationTypeEnum? interpolation, [CallerMemberName] string name = "") 
         => new (x => x.NoLog().WithInterpolation(interpolation).SamplingRate(HighPerfHz), name);
     
-    static object TestParametersWithEmpty => new object[][] // ncrunch: no coverage
-    {
+    static object?[][] TestParametersWithEmpty => // ncrunch: no coverage
+    [
         [  null         , (int)Block     ],
         [ (int)Block    ,  null          ],
         [ (int)0        , (int)Block     ],
@@ -785,11 +785,11 @@ public class InterpolationWishesTests
         [ (int)Block    , (int)Undefined ],
         [ (int)Block    , (int)Line      ],
         [ (int)Line     , (int)Block     ]
-    };
+    ];
 
-    static object TestParameters => new object[][] // ncrunch: no coverage
-    {
+    static object[][] TestParameters => // ncrunch: no coverage
+    [
         [ (int)Block, (int)Line  ],
         [ (int)Line,  (int)Block ]
-    };
+    ];
 } 

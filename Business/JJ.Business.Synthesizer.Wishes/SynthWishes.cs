@@ -25,19 +25,19 @@ public partial class SynthWishes
     /// sort of, for FlowNodes.
     /// </summary>
     // ReSharper disable once UnusedParameter.Global
-    public static implicit operator FlowNode(SynthWishes synthWishes) => null;
+    public static implicit operator FlowNode?(SynthWishes synthWishes) => null;
 
     public SynthWishes()
         : this(default)
     { }
         
-    public SynthWishes(IContext context)
+    public SynthWishes(IContext? context)
     {
         Context = context ?? ServiceFactory.CreateContext();
 
-        _operatorFactory = ServiceFactory.CreateOperatorFactory(context);
-        _curveFactory = ServiceFactory.CreateCurveFactory(context);
-        _sampleManager = ServiceFactory.CreateSampleManager(context);
+        _operatorFactory = ServiceFactory.CreateOperatorFactory(Context);
+        _curveFactory = ServiceFactory.CreateCurveFactory(Context);
+        _sampleManager = ServiceFactory.CreateSampleManager(Context);
             
         _config = new ConfigResolver();
         Logging = new LogWishes(_config);
@@ -63,11 +63,11 @@ public partial class SynthWishes
         
     internal SynthWishes RunOnNew(Action action)
     {
-        if (action == null) throw new ArgumentNullException(nameof(action));
+        ThrowIfNull(action);
             
         // Create a new instance of the derived class
         Type concreteType = this.GetType();
-        var newInstance = (SynthWishes)Activator.CreateInstance(concreteType);
+        var newInstance = (SynthWishes)Activator.CreateInstance(concreteType).NotNull();
             
         // Yield over settings
         newInstance._config = _config.Clone();
@@ -116,7 +116,7 @@ public partial class SynthWishes
         
     internal IList<FlowNode> GetChannelSignals(Func<FlowNode> func)
     {
-        if (func == null) throw new ArgumentNullException(nameof(func));
+        ThrowIfNull(func);
             
         AssertNotRunning();
             
@@ -151,7 +151,7 @@ public partial class SynthWishes
         
     private void RunChannelSignals(Action action)
     {
-        if (action == null) throw new ArgumentNullException(nameof(action));
+        ThrowIfNull(action);
             
         AssertNotRunning();
 

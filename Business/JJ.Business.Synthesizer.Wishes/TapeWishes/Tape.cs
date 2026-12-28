@@ -46,24 +46,24 @@ public class Tape
         set => Buff.FilePath = value;
     }
         
-    public AudioFileOutput UnderlyingAudioFileOutput
+    public AudioFileOutput? UnderlyingAudioFileOutput
     { 
         get => Buff.UnderlyingAudioFileOutput;
         internal set => Buff.UnderlyingAudioFileOutput = value; 
     }
         
-    public FlowNode Sample { get; set; }
+    public FlowNode? Sample { get; set; }
         
-    public Sample UnderlyingSample
+    public Sample? UnderlyingSample
     {
-        get { return Sample?.UnderlyingSample(); }
-        set => Sample.UnderlyingSample(value);
+        get => Sample?.UnderlyingSample();
+        set => Sample.NotNull().UnderlyingSample(value.NotNull());
     }
         
     public void ClearBuff()
     {
-        Bytes = default;
-        FilePathResolved = default;
+        Bytes = [ ];
+        FilePathResolved = "";
         UnderlyingAudioFileOutput = default;
         Sample = default;
     }
@@ -72,15 +72,13 @@ public class Tape
 
     #region Identity
         
-    public IList<int> IDs => Outlets.Select(x => x?.Operator?.ID)
-        .Where(FilledIn)
-        .Select(x => x.Value).ToArray();
+    public IList<int> IDs => [ .. Outlets.Select(x => x.NotNull().Operator.NotNull().ID) ];
 
     /// <inheritdoc cref="_tapename" />
-    public string GetName(string name = null, [CallerMemberName] string callerMemberName = null)
+    public string GetName(string name = "", [CallerMemberName] string callerMemberName = "")
         => ResolveName(name, Outlets, FallbackName, FilePathSuggested, callerMemberName);
         
-    public string GetFilePath(string filePath = null, [CallerMemberName] string callerMemberName = null)
+    public string GetFilePath(string filePath = "", [CallerMemberName] string callerMemberName = "")
         => ResolveFilePath(
             Config.FileExtension(), Config.AudioFormat(), 
             filePath, FilePathResolved, 
@@ -88,8 +86,8 @@ public class Tape
             FilePathSuggested, Actions.DiskCache.FilePathSuggested,
             ResolveName(IDs, Outlets, FallbackName, callerMemberName));
 
-    public string FallbackName { get; set; }
-    public string FilePathSuggested { get; set; }
+    public string FallbackName { get; set; } = "";
+    public string FilePathSuggested { get; set; } = "";
         
     public string Descriptor => this.Descriptor();
         
@@ -97,7 +95,7 @@ public class Tape
 
     #region Signals
         
-    internal Outlet Outlet 
+    internal Outlet? Outlet 
     {
         get
         {
@@ -106,18 +104,16 @@ public class Tape
         }
         set
         {
-            if (value == null) Outlets = default;
-            Outlets = [ value ];
+            if (value == null) Outlets = [ ];
+            else Outlets = [ value ];
         }
     }
-        
-    /// <summary> Not null. Auto(re)created. </summary>
-    private IList<Outlet> _outlets = new List<Outlet>();
-    /// <summary> Not null. Auto(re)created. </summary>
+
+    private IList<Outlet> _outlets = [ ];
     internal IList<Outlet> Outlets
     { 
         get => _outlets;
-        set => _outlets = value ?? new List<Outlet>();
+        set => _outlets = value;
     }
         
     internal IList<FlowNode> GetSignals()
@@ -133,9 +129,9 @@ public class Tape
     }
         
     internal void SetSignals(IList<FlowNode> signals) 
-        => Outlets = signals?.Select(x => x.UnderlyingOutlet).ToList();
+        => Outlets = signals.NotNull().Select(x => x.UnderlyingOutlet).ToList();
         
-    internal void ClearSignals() => Outlets = default;
+    internal void ClearSignals() => Outlets = [];
         
     #endregion
 
@@ -155,7 +151,7 @@ public class Tape
 
     public bool IsChannel => Config.IsChannel();
     /// <summary> Shorthand for Config.Channel.Value </summary>
-    public int i => Config.Channel.Value;
+    public int i => Config.Channel!.Value;
 
     #endregion
 
@@ -203,10 +199,7 @@ public class TapeConfig
     /// <summary> Always filled in. </summary>
     public Tape Tape { get; }
 
-    internal TapeConfig(Tape tape)
-    {
-        Tape = tape ?? throw new ArgumentNullException(nameof(tape));
-    }
+    internal TapeConfig(Tape tape) => Tape = tape.NotNull();
 
     public int SamplingRate
     {
@@ -289,7 +282,7 @@ public class TapeAction
         
     internal TapeAction(Tape tape, ActionEnum actionType)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
         if (!Has(actionType)) throw new Exception($"{nameof(actionType)} not provided.");
         Tape = tape;
         Type = actionType;
@@ -332,12 +325,12 @@ public class TapeAction
     }
         
     /// <summary> Not always there </summary>
-    internal Action<Tape> Callback { get; set; }
+    internal Action<Tape>? Callback { get; set; }
 
     /// <inheritdoc cref="_tapeactionfilepathsuggested"/>
-    public string FilePathSuggested { get => Active ? field : ""; set; }
+    public string FilePathSuggested { get => Active ? field : ""; set; } = "";
 
-    public string GetFilePath(string filePath, [CallerMemberName] string callerMemberName = null)
+    public string GetFilePath(string filePath, [CallerMemberName] string callerMemberName = "")
         => Tape.GetFilePath(Has(filePath) ? filePath : FilePathSuggested, callerMemberName);
 
     public void Clear()
@@ -345,7 +338,7 @@ public class TapeAction
         On = default;
         Done = default;
         Callback = default;
-        FilePathSuggested = default;
+        FilePathSuggested = "";
     }
         
     public bool IsChannel => Tape.Config.IsChannel();
@@ -370,7 +363,7 @@ public class TapeActions
 
     internal TapeActions(Tape tape)
     {
-        Tape = tape ?? throw new ArgumentNullException(nameof(tape));
+        Tape = tape.NotNull();
         Play = new TapeAction(tape, ActionEnum.Play);
         Save = new TapeAction(tape, ActionEnum.Save);
         BeforeRecord = new TapeAction(tape, ActionEnum.BeforeRecord);
@@ -418,7 +411,7 @@ public class TapeActions
 
     public TapeAction Get(ActionEnum type)
     {
-        TapeAction action = TryGet(type);
+        TapeAction? action = TryGet(type);
         if (action == null)
         {
             throw new Exception($"{nameof(ActionEnum)} {type} does not have an associated {nameof(TapeAction)} object.");
@@ -426,7 +419,7 @@ public class TapeActions
         return action;
     }
 
-    public TapeAction TryGet(ActionEnum type)
+    public TapeAction? TryGet(ActionEnum type)
     {
         return type switch
         {

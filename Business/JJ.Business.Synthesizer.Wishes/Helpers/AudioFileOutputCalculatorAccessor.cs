@@ -13,7 +13,7 @@ internal class AudioFileOutputCalculatorAccessor
         _accessor = new AccessorCore(obj, type);
     }
 
-    public Stream _stream
+    public Stream? _stream
     {
         get => _accessor.Get<Stream>();
         set => _accessor.Set(value);

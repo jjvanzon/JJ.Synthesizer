@@ -19,7 +19,7 @@ public class HardCodedFMTests : SynthWishes
         float carrierFrequency, 
         float modulationFrequency, 
         float modulationDepth,
-        [CallerMemberName] string callerMemberName = null)
+        [CallerMemberName] string callerMemberName = "")
     {
         // Audio parameters
         int    sampleRate     = 44100;
@@ -62,7 +62,7 @@ public class HardCodedFMTests : SynthWishes
         double carrierFrequency,
         double modulationFrequency,
         double modulationDepth,
-        [CallerMemberName] string callerMemberName = null)
+        [CallerMemberName] string callerMemberName = "")
     {
         // Audio parameters
         int    sampleRate     = 44100;
@@ -105,7 +105,7 @@ public class HardCodedFMTests : SynthWishes
         float carrierFrequency,
         float modulationFrequency,
         float modulationDepth,
-        [CallerMemberName] string callerMemberName = null)
+        [CallerMemberName] string callerMemberName = "")
     {
         // Audio parameters
         int    sampleRate     = 44100;
@@ -157,7 +157,7 @@ public class HardCodedFMTests : SynthWishes
         double carrierFrequency,
         double modulationFrequency,
         double modulationDepth,
-        [CallerMemberName] string callerMemberName = null)
+        [CallerMemberName] string callerMemberName = "")
     {
         // Audio parameters
         int    sampleRate     = 44100;

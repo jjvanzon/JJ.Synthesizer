@@ -155,10 +155,10 @@ public partial class ConfigWishes
         throw NotSupportedException(name, value, validValues);
     }
         
-    public static Exception NotSupportedException<T>(string name, object value, IEnumerable<T> validValues)
+    public static Exception NotSupportedException<T>(string name, object? value, IEnumerable<T> validValues)
         => new(NotSupportedMessage(name, value, validValues));
         
-    public static string NotSupportedMessage<T>(string name, object value, IEnumerable<T> validValues) 
+    public static string NotSupportedMessage<T>(string name, object? value, IEnumerable<T> validValues) 
         => $"{name} = {value} not valid. Supported values: " + Join(", ", validValues);
         
     private static T? AssertNullyMin<T>(string name, T? value, T min, bool strict = true)

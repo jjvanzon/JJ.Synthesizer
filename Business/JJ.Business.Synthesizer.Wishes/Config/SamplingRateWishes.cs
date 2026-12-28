@@ -228,14 +228,14 @@ public partial class ConfigWishes
     public static int SamplingRate(Buff obj) => GetSamplingRate(obj);
     public static int GetSamplingRate(Buff obj)
     {
-        return obj.NotNull().UnderlyingAudioFileOutput.SamplingRate();
+        return obj.NotNull().UnderlyingAudioFileOutput.NotNull().SamplingRate();
     }
         
     public static Buff SamplingRate(Buff obj, int value) => SetSamplingRate(obj, value);
     public static Buff WithSamplingRate(Buff obj, int value) => SetSamplingRate(obj, value);
     public static Buff SetSamplingRate(Buff obj, int value)
     {
-        obj.NotNull().UnderlyingAudioFileOutput.SamplingRate(value);
+        obj.NotNull().UnderlyingAudioFileOutput.NotNull().SamplingRate(value);
         return obj;
     }
         

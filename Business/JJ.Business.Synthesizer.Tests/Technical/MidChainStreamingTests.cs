@@ -80,7 +80,7 @@ public class MidChainStreamingTests : MySynthWishes
         WithMono();
         WithAudioLength(0.7);
             
-        Tape tape = default;
+        Tape? tape = default;
             
         Run(() => Sine(RandomNote).Volume(StereoDynamics * DelayedPulse).AfterRecord(x => tape = x));
             
@@ -95,8 +95,8 @@ public class MidChainStreamingTests : MySynthWishes
         WithMono();
         WithAudioLength(0.7);
 
-        Tape tape1 = default;
-        Tape tape2 = default;
+        Tape? tape1 = default;
+        Tape? tape2 = default;
             
         Run(() => Sine(RandomNote).Volume(StereoDynamics * DelayedPulse).
                                    AfterRecord(x => tape1 = x).SpeedUp(1.5).AfterRecord(x => tape2 = x));
@@ -169,7 +169,7 @@ public class MidChainStreamingTests : MySynthWishes
         WithMono();
         WithAudioLength(0.7);
             
-        Tape tape = default;
+        Tape? tape = default;
             
         Run(() => Sine(RandomNote).Volume(StereoDynamics * DelayedPulse).AfterRecordChannel(x => tape = x));
             
@@ -184,11 +184,11 @@ public class MidChainStreamingTests : MySynthWishes
         WithMono();
         WithAudioLength(0.7);
             
-        Tape tape1 = default;
-        Tape tape2 = default;
+        Tape? tape1 = default;
+        Tape? tape2 = default;
             
         Run(() => Sine(RandomNote).Volume(StereoDynamics * DelayedPulse).
-                                   AfterRecordChannel(x => tape1              = x).
+                                   AfterRecordChannel(x => tape1 = x).
                                    SpeedUp(1.5).AfterRecordChannel(x => tape2 = x));
                 
         IsNotNull(tape1);
@@ -204,10 +204,10 @@ public class MidChainStreamingTests : MySynthWishes
         WithMono();
         WithAudioLength(0.7);
             
-        Tape tape1 = default;
-        Tape tape2 = default;
-        Tape tape3 = default;
-
+        Tape? tape1 = default;
+        Tape? tape2 = default;
+        Tape? tape3 = default;
+            
         Run(() => Add
             (
                 Sine(RandomNotes[5] * 1).Volume(StereoDynamics * DelayedPulse).Volume(1.0).AfterRecordChannel(x => tape1 = x),
@@ -256,7 +256,7 @@ public class MidChainStreamingTests : MySynthWishes
         WithStereo();
         WithAudioLength(0.7);
                 
-        Tape tape = default;
+        Tape? tape = default;
             
         Run(() => Sine(RandomNotes[10]).Volume(StereoDynamics * DelayedPulse).AfterRecord(x => tape = x));
             
@@ -271,8 +271,8 @@ public class MidChainStreamingTests : MySynthWishes
         WithStereo();
         WithAudioLength(0.7);
                 
-        Tape tape1 = default;
-        Tape tape2 = default;
+        Tape? tape1 = default;
+        Tape? tape2 = default;
             
         Run(() => Sine(RandomNotes[11]).Volume(StereoDynamics * DelayedPulse).
                                         AfterRecord(x => tape1              = x).

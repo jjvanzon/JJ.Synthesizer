@@ -374,7 +374,7 @@ public class FileExtensionWishesTests
     {
         ThrowsException(() => ".abc".FileExtensionToAudioFormat());
         ThrowsException(() => AudioFormatToFileExtension((AudioFileFormatEnum)(-1)));
-        IsNull(AudioFormatToFileExtension(Undefined));
+        IsNullOrEmpty(AudioFormatToFileExtension(Undefined));
     }
 
     // Getter Helpers
@@ -564,44 +564,44 @@ public class FileExtensionWishesTests
 
     // Test Data Helpers
         
-    private TestEntities CreateTestEntities((string fileExtension, AudioFileFormatEnum? audioFormat) init, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities((string fileExtension, AudioFileFormatEnum? audioFormat) init, [CallerMemberName] string name = "") 
         => new (x => x.NoLog().AudioFormat(init.audioFormat).SamplingRate(HighPerfHz), name);
         
     // ncrunch: no coverage start
         
-    static object TestParametersInit => new[] 
-    {
-        new object[] { ".raw", (int)Raw       },
-        new object[] { ".wav", (int)Wav       },
-        new object[] { ".RAW", (int)Raw       },
-        new object[] { ".WAV", (int)Wav       },
-        new object[] { ".RAw", (int)Raw       },
-        new object[] { ".wAV", (int)Wav       },
-        new object[] { ""    , (int)Undefined },
-        new object[] { ""    ,  null          },
-        new object[] { null  , (int)Undefined },
-        new object[] { null  ,  null          },
-    };
+    static object?[][] TestParametersInit => 
+    [
+        [ ".raw", (int)Raw       ],
+        [ ".wav", (int)Wav       ],
+        [ ".RAW", (int)Raw       ],
+        [ ".WAV", (int)Wav       ],
+        [ ".RAw", (int)Raw       ],
+        [ ".wAV", (int)Wav       ],
+        [ ""    , (int)Undefined ],
+        [ ""    ,  null          ],
+        [ null  , (int)Undefined ],
+        [ null  ,  null          ],
+    ];
         
-    static object TestParameters => new[]
-    {
-        new object[] { ".raw", (int)Raw, ".wav", (int)Wav },
-        new object[] { ".wav", (int)Wav, ".raw", (int)Raw },
-        new object[] { ".RAW", (int)Raw, ".WAV", (int)Wav },
-        new object[] { ".WAV", (int)Wav, ".RAW", (int)Raw }
-    };
+    static object?[][] TestParameters =>
+    [
+        [ ".raw", (int)Raw, ".wav", (int)Wav ],
+        [ ".wav", (int)Wav, ".raw", (int)Raw ],
+        [ ".RAW", (int)Raw, ".WAV", (int)Wav ],
+        [ ".WAV", (int)Wav, ".RAW", (int)Raw ]
+    ];
         
-    static object TestParametersWithEmpty => new[]
-    {
-        new object[] { ".raw", (int)Raw      , ".wav", (int)Wav       },
-        new object[] { ".wav", (int)Wav      , ".raw", (int)Raw       },
-        new object[] { ".RAW", (int)Raw      , ".WAV", (int)Wav       },
-        new object[] { ".WAV", (int)Wav      , ".RAW", (int)Raw       },
-        new object[] { ".raw", (int)Raw      ,  ""   , (int)Undefined },
-        new object[] { ".raw", (int)Raw      ,  null ,  null          },
-        new object[] { ""    , (int)Undefined, ".raw", (int)Raw       },
-        new object[] {  null ,  null         , ".raw", (int)Raw       },
-    };
+    static object?[][] TestParametersWithEmpty =>
+    [
+        [ ".raw", (int)Raw      , ".wav", (int)Wav       ],
+        [ ".wav", (int)Wav      , ".raw", (int)Raw       ],
+        [ ".RAW", (int)Raw      , ".WAV", (int)Wav       ],
+        [ ".WAV", (int)Wav      , ".RAW", (int)Raw       ],
+        [ ".raw", (int)Raw      ,  ""   , (int)Undefined ],
+        [ ".raw", (int)Raw      ,  null ,  null          ],
+        [ ""    , (int)Undefined, ".raw", (int)Raw       ],
+        [  null ,  null         , ".raw", (int)Raw       ]
+    ];
         
     // ncrunch: no coverage end
 }

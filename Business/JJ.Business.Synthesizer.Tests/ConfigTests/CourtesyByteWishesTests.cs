@@ -373,12 +373,12 @@ public class CourtesyByteWishesTests
 
     // Test Data Helpers
 
-    private static TestEntities CreateTestEntities((int courtesyBytes, int? courtesyFrames, int? bits, int? channels) init = default, [CallerMemberName] string name = null) 
+    private static TestEntities CreateTestEntities((int courtesyBytes, int? courtesyFrames, int? bits, int? channels) init = default, [CallerMemberName] string name = "") 
         => new (x => x.NoLog().CourtesyFrames(init.courtesyFrames).Bits(init.bits).Channels(init.channels).SamplingRate(HighPerfHz), name);
 
     // ncrunch: no coverage start
         
-    static IEnumerable<object[]> ParameterSetInitWithEmpties
+    static IEnumerable<object?[]> ParameterSetInitWithEmpties
     {
         get
         {
@@ -391,7 +391,7 @@ public class CourtesyByteWishesTests
         }
     }
 
-    static IEnumerable<object[]> ParameterSetLarge
+    static IEnumerable<object?[]> ParameterSetLarge
     {
         get
         {
@@ -409,7 +409,7 @@ public class CourtesyByteWishesTests
     {
         GetParameters(_3Frames, 32, StereoChannels, _2Frames, 32, StereoChannels), // Change frames
         GetParameters(_3Frames, 32, StereoChannels, _3Frames, 16, StereoChannels), // Change bits
-        GetParameters(_3Frames, 32, StereoChannels, _3Frames, 32, MonoChannels), // Change channels
+        GetParameters(_3Frames, 32, StereoChannels, _3Frames, 32, MonoChannels  ), // Change channels
         GetParameters(_2Frames, 16, MonoChannels,   _3Frames, 32, StereoChannels), // Change all
         GetParameters(_3Frames, 32, StereoChannels, _3Frames, 8,  StereoChannels), // 8-bit
     };
@@ -430,7 +430,7 @@ public class CourtesyByteWishesTests
         GetParameters(_2Frames , 16 , MonoChannels ,   null ,     0 ,    0 ), // 0 bits and channels
     };
            
-    static object[] GetParameters(
+    static object?[] GetParameters(
         int? frames1, int? bits1, int? channels1, 
         int? frames2, int? bits2, int? channels2)
         =>
@@ -442,7 +442,7 @@ public class CourtesyByteWishesTests
             frames2, bits2, channels2
         ];
         
-    static object[] GetParameters(int? frames, int? bits, int? channels) =>
+    static object?[] GetParameters(int? frames, int? bits, int? channels) =>
     [
         Descriptor(frames, bits, channels),
         GetExpectedCourtesyBytes(frames, bits, channels),
@@ -466,7 +466,7 @@ public class CourtesyByteWishesTests
         
     static string Descriptor(int? frames, int? bits, int? channels)
     {
-        string formattedFrames   = frames   == null ? "(null)" : frames.ToString();
+        string formattedFrames   = frames   == null ? "(null)" : $"{frames}";
         string formattedBits     = bits     == null ? "(null)" : bits + "bit";
         string formattedChannels = channels == null ? "(null)" : channels == 0 ? "0" : channels.ChannelDescriptor().ToLower();
         return $"{formattedFrames}x{formattedBits}x{formattedChannels} ";
@@ -480,7 +480,7 @@ public class CourtesyByteWishesTests
     const int _2Frames = 2;
     const int _3Frames = 3;
         
-#pragma warning disable IDE0051 // Field not used
+    #pragma warning disable IDE0051 // Field not used
     static readonly int?[]         _channelsValues          = [ 1, 2 ];
     static readonly int?[]         _channelsValuesWithEmpty = [ 1, 2, 0, null ];
     static readonly int?[]         _bitsValues              = [ 8, 16, 32 ];

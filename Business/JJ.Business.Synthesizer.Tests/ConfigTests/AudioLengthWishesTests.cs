@@ -477,7 +477,7 @@ public class AudioLengthWishesTests
         
     private double ToleranceByPercent(double value, double percent) => percent / 100 * value;
 
-    private void LogTolerance(TestEntities x, double audioLength, string title = null)
+    private void LogTolerance(TestEntities x, double audioLength, string title = "")
     {
         var synthWishes = x.SynthBound.SynthWishes;
             
@@ -517,14 +517,14 @@ public class AudioLengthWishesTests
         
     private const int _samplingRate = 2000;
         
-    private TestEntities CreateTestEntities(double? audioLength = default, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities(double? audioLength = default, [CallerMemberName] string name = "") 
         => new(x => x.NoLog().WithAudioLength(audioLength).WithSamplingRate(_samplingRate), name);
         
     double Coalesce(double? audioLength) => CoalesceAudioLength(audioLength);
 
     // ncrunch: no coverage start
         
-    static IEnumerable<object[]> TestParametersInit => new object[][]
+    static IEnumerable<object?[]> TestParametersInit => new object?[][]
     {
         [ null ],
         //[  0.0 }, // Yields "Duration is not above 0." exception.
@@ -536,7 +536,7 @@ public class AudioLengthWishesTests
         [ 17.0 ]
     };
         
-    static IEnumerable<object[]> TestParametersWithEmpty => new object[][]
+    static IEnumerable<object?[]> TestParametersWithEmpty => new object?[][]
     {
         [ null, null ],
         //[  0.0, null ], // Yields "Duration is not above 0." exception.

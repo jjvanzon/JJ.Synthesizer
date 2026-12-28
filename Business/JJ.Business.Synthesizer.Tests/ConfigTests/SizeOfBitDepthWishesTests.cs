@@ -138,7 +138,7 @@ public class SizeOfBitDepthWishesTests
     [DynamicData(nameof(TestParameters))]
     public void BuffBound_SizeOfBitDepth(int init, int value)
     {
-        IContext context = null;
+        IContext? context = null;
         void AssertProp(Action<BuffBoundEntities> setter)
         {
             var x = CreateTestEntities(init);
@@ -158,27 +158,27 @@ public class SizeOfBitDepthWishesTests
             Assert_All_Getters(x, init);
         }
         
-        AssertProp(x => AreEqual(x.Buff,            x.Buff           .SizeOfBitDepth    (value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.SizeOfBitDepth    (value, context)));
-        AssertProp(x => AreEqual(x.Buff,            x.Buff           .WithSizeOfBitDepth(value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.WithSizeOfBitDepth(value, context)));
-        AssertProp(x => AreEqual(x.Buff,            x.Buff           .SetSizeOfBitDepth (value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.SetSizeOfBitDepth (value, context)));
-        AssertProp(x => AreEqual(x.Buff,            SizeOfBitDepth    (x.Buff           , value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, SizeOfBitDepth    (x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            WithSizeOfBitDepth(x.Buff           , value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, WithSizeOfBitDepth(x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            SetSizeOfBitDepth (x.Buff           , value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, SetSizeOfBitDepth (x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.SizeOfBitDepth    (x.Buff           , value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.SizeOfBitDepth    (x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.WithSizeOfBitDepth(x.Buff           , value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.WithSizeOfBitDepth(x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.SetSizeOfBitDepth (x.Buff           , value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.SetSizeOfBitDepth (x.AudioFileOutput, value, context)));
+        AssertProp(x => AreEqual(x.Buff,            x.Buff           .SizeOfBitDepth    (value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.SizeOfBitDepth    (value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            x.Buff           .WithSizeOfBitDepth(value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.WithSizeOfBitDepth(value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            x.Buff           .SetSizeOfBitDepth (value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.SetSizeOfBitDepth (value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            SizeOfBitDepth    (x.Buff           , value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, SizeOfBitDepth    (x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            WithSizeOfBitDepth(x.Buff           , value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, WithSizeOfBitDepth(x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            SetSizeOfBitDepth (x.Buff           , value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, SetSizeOfBitDepth (x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.SizeOfBitDepth    (x.Buff           , value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.SizeOfBitDepth    (x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.WithSizeOfBitDepth(x.Buff           , value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.WithSizeOfBitDepth(x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.SetSizeOfBitDepth (x.Buff           , value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.SetSizeOfBitDepth (x.AudioFileOutput, value, context!)));
 
-        AssertProp(x => AreEqual(x.Buff,            x.Buff           .SetBits(value * 8, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.SetBits(value * 8, context)));
+        AssertProp(x => AreEqual(x.Buff,            x.Buff           .SetBits(value * 8, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.SetBits(value * 8, context!)));
     }
     
     [TestMethod]
@@ -355,11 +355,11 @@ public class SizeOfBitDepthWishesTests
 
         var sampleDataTypes = new List<SampleDataType>();
         {
-            void AssertProp(Func<SampleDataType> setter)
+            void AssertProp(Func<SampleDataType?> setter)
             {
                 Assert_Immutable_Getters(x.Immutable.SampleDataType, init);
 
-                SampleDataType sampleDataType2 = setter();
+                SampleDataType? sampleDataType2 = setter();
                 
                 Assert_Immutable_Getters(x.Immutable.SampleDataType, init);
                 Assert_Immutable_Getters(sampleDataType2, value);
@@ -848,7 +848,7 @@ public class SizeOfBitDepthWishesTests
         AreEqual(sizeOfBitDepth, ConfigWishes.GetSizeOfBitDepth(sampleDataTypeEnum));
     }
     
-    private void Assert_Immutable_Getters(SampleDataType sampleDataType, int sizeOfBitDepth)
+    private void Assert_Immutable_Getters([NotNull]SampleDataType? sampleDataType, int sizeOfBitDepth)
     {
         IsNotNull(               sampleDataType);
         AreEqual(sizeOfBitDepth, sampleDataType.SizeOfBitDepth   ());
@@ -865,7 +865,7 @@ public class SizeOfBitDepthWishesTests
         AreEqual(sizeOfBitDepth, ConfigWishes.GetSizeOfBitDepth(sampleDataType));
     }
     
-    private void Assert_Immutable_Getters(Type type, int sizeOfBitDepth)
+    private void Assert_Immutable_Getters([NotNull] Type? type, int sizeOfBitDepth)
     {
         IsNotNull(               type);
         AreEqual(sizeOfBitDepth, type.SizeOfBitDepth      ());
@@ -1002,41 +1002,40 @@ public class SizeOfBitDepthWishesTests
 
     // ncrunch: no coverage start
     
-    static object TestParametersInit => new[] 
-    {
-        new object[] { null },
-        new object[] { 0 },
-        new object[] { 1 },
-        new object[] { 2 },
-        new object[] { 4 }
-    };
+    static object?[][] TestParametersInit => 
+    [
+        [ null ],
+        [ 0    ],
+        [ 1    ],
+        [ 2    ],
+        [ 4    ]
+    ];
 
-    static object TestParameters => new[] 
-    {
-        new object[] { 1, 2 },
-        new object[] { 1, 4 },
-        new object[] { 2, 1 },
-        new object[] { 2, 4 },
-        new object[] { 4, 1 },
-        new object[] { 4, 2 },
-        new object[] { 4, 4 },
-    };
+    static object[][] TestParameters =>
+    [
+        [ 1, 2 ],
+        [ 1, 4 ],
+        [ 2, 1 ],
+        [ 2, 4 ],
+        [ 4, 1 ],
+        [ 4, 2 ],
+        [ 4, 4 ]
+    ];
 
-    static object TestParametersWithEmpty => new[] 
-    {
-        new object[] {    0 ,    1 },
-        new object[] {    2 ,    0 },
-        new object[] { null ,    2 },
-        new object[] {    1 , null },
-        
-        new object[] {    1 ,    2 },
-        new object[] {    1 ,    4 },
-        new object[] {    2 ,    1 },
-        new object[] {    2 ,    4 },
-        new object[] {    4 ,    1 },
-        new object[] {    4 ,    2 },
-        new object[] {    4 ,    4 },
-    };
+    static object?[][] TestParametersWithEmpty => 
+    [
+        [    0 ,    1 ],
+        [    2 ,    0 ],
+        [ null ,    2 ],
+        [    1 , null ],
+        [    1 ,    2 ],
+        [    1 ,    4 ],
+        [    2 ,    1 ],
+        [    2 ,    4 ],
+        [    4 ,    1 ],
+        [    4 ,    2 ],
+        [    4 ,    4 ]
+    ];
 
     // ncrunch: no coverage end
 } 

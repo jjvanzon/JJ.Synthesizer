@@ -6,7 +6,7 @@ public partial class SynthWishes
 {
     public void Record(Tape tape)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
         if (tape.IsBuff) return;
         MakeBuff(tape);
         tape.LogAction("Update");
@@ -16,17 +16,17 @@ public partial class SynthWishes
     [Obsolete(ObsoleteMessage)]
     public Buff Record(
         FlowNode signal, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacy(
             signal, duration,
-            inMemory: true, mustPad: default, name, null, callerMemberName);
+            inMemory: true, mustPad: default, name, "", callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     [Obsolete(ObsoleteMessage)]
     public Buff Record(
-        IList<FlowNode> channelSignals, FlowNode duration = null,
-        string name = null, [CallerMemberName] string callerMemberName = null) 
+        IList<FlowNode> channelSignals, FlowNode? duration = null,
+        string name = "", [CallerMemberName] string callerMemberName = "") 
         => MakeBuffLegacy(
             channelSignals, duration, 
-            inMemory: true, mustPad: default, name, null, callerMemberName);
+            inMemory: true, mustPad: default, name, "", callerMemberName);
 }

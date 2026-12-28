@@ -10,7 +10,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="JJ.Framework.Persistence.Legacy.Memory" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.Reflection.Legacy" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.Persistence.Legacy.Memory" Version="0.262.7990" />
+    <PackageReference Include="JJ.Framework.Reflection.Legacy" Version="0.262.7990" />
   </ItemGroup>
 </Project>

@@ -210,6 +210,7 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_headerlength"/>
     public static int GetHeaderLength(SynthWishes obj)
     {
+        ThrowIfNull(obj);
         return obj.AudioFormat().HeaderLength();
     }
         
@@ -220,6 +221,7 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_headerlength"/>
     public static SynthWishes SetHeaderLength(SynthWishes obj, int? headerLength)
     {
+        ThrowIfNull(obj);
         return obj.SetAudioFormat(HeaderLengthToAudioFormat(headerLength));
     }
         

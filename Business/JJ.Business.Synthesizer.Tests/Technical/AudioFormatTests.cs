@@ -75,7 +75,7 @@ public class AudioFormatTests : SynthWishes
         int bits,
         InterpolationTypeEnum interpolation,
         bool aligned,
-        [CallerMemberName] string testName = null)
+        [CallerMemberName] string testName = "")
     {
         int      samplingRate   = aligned ? ALIGNED_SAMPLING_RATE : NON_ALIGNED_SAMPLING_RATE;
         var      freq           = aligned ? _[ALIGNED_FREQUENCY] : _[NON_ALIGNED_FREQUENCY];
@@ -83,7 +83,7 @@ public class AudioFormatTests : SynthWishes
         double   reloadDuration = signalDuration * 1.01;
         int      fileNum        = 1;
         string   fileName, fileName0, fileName1;
-        Tape     tape           = default;
+        Tape?    tape           = default;
         Buff     buff;
         FlowNode node, node0, node1;
 
@@ -117,7 +117,7 @@ public class AudioFormatTests : SynthWishes
             Run(() => Signal(freq, testName).AfterRecord(x => tape = x, testName)
                                             .Save(fileName)
                                             .SaveChannels(fileName + "_Channel" + GetChannel));
-            signalTapeNew = tape;
+            signalTapeNew = tape.NotNull();
         }
         
         //return;
@@ -153,6 +153,7 @@ public class AudioFormatTests : SynthWishes
         
         LogTitleStrong("Record Reloaded Sample New"); Tape reloadedSampleTapeNew;
         {
+            // ReSharper disable once RedundantAssignment
             fileName = testName + "_" + fileNum++ + "_" + nameof(reloadedSampleTapeNew);
             node0 = reloadedSampleNodeChan0New;
             node1 = reloadedSampleNodeChan1New;
@@ -500,7 +501,7 @@ public class AudioFormatTests : SynthWishes
     }
 
     static void AssertAudioFileOutProperties(
-        AudioFileOutput audioFileOutput, 
+        AudioFileOutput? audioFileOutput, 
         AudioFileFormatEnum audioFileFormatEnum,
         int channels, 
         int bits, 
@@ -528,7 +529,7 @@ public class AudioFormatTests : SynthWishes
             
             string expectedContains = callerMemberName;
             
-            (string expectedStart, int number, string expectedEnd) =
+            (var _, var _, string expectedEnd) =
                 GetNumberedFilePathParts(filePathExpectation, "", "");
             
             var values = new 

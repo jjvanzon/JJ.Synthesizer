@@ -17,14 +17,14 @@ public partial class SynthWishes
         
     // Defined here to ditch `this` qualifier in case of inheritance.
         
-    public void Log           (                 string message = null) => Logging.Log(message);
-    public void Log           (string category, string message       ) => Logging.Log(category, message);
-    public void LogSpaced     (                 string message       ) => Logging.LogSpaced(message);
-    public void LogSpaced     (string category, string message       ) => Logging.LogSpaced(category, message);
-    public void LogTitle      (                 string title         ) => Logging.LogTitle(title);
-    public void LogTitle      (string category, string title         ) => Logging.LogTitle(category, title);
-    public void LogTitleStrong(                 string title         ) => Logging.LogTitleStrong(title);
-    public void LogTitleStrong(string category, string title         ) => Logging.LogTitleStrong(category, title);
+    public void Log           (                 string message = "") => Logging.Log(message);
+    public void Log           (string category, string message     ) => Logging.Log(category, message);
+    public void LogSpaced     (                 string message     ) => Logging.LogSpaced(message);
+    public void LogSpaced     (string category, string message     ) => Logging.LogSpaced(category, message);
+    public void LogTitle      (                 string title       ) => Logging.LogTitle(title);
+    public void LogTitle      (string category, string title       ) => Logging.LogTitle(category, title);
+    public void LogTitleStrong(                 string title       ) => Logging.LogTitleStrong(title);
+    public void LogTitleStrong(string category, string title       ) => Logging.LogTitleStrong(category, title);
         
     public SynthWishes SetLogActive(bool value)
     {
@@ -67,6 +67,8 @@ public partial class SynthWishes
     public SynthWishes AlsoLogCats(params string[] categories) => AlsoLogCats((IList<string>)categories);
     public SynthWishes AlsoLogCats(IList<string> categories)
     {
+        ThrowIfNull(categories); // NotNullWhen (of Has) and ! aren't working, this this extra check.
+
         if (!Has(categories)) throw new Exception($"{nameof(categories)} not supplied.");
             
         foreach (string category in categories)
@@ -87,7 +89,7 @@ public partial class SynthWishes
     public SynthWishes DontLogCats(params string[] categories) => DontLogCats((IList<string>)categories);
     public SynthWishes DontLogCats(IList<string> categories)
     {
-        _config.DontLogCats(categories);
+        _config.DontLogCats(categories.NotNull());
         Logging.UpdateLogger(_config);
         return this;
     }

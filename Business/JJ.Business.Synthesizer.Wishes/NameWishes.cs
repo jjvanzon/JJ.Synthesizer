@@ -10,17 +10,17 @@ public static class NameWishes
 
     /// <inheritdoc cref="_resolvename"/>
     public static string ResolveName(
-        object nameSource1 = null, object nameSource2 = null, object nameSource3 = null, object nameSource4 = null,
-        object nameSource5 = null, object nameSource6 = null, object nameSource7 = null, object nameSource8 = null,
-        [CallerMemberName] string callerMemberName = null)
-        => ResolveName(null, nameSource1, nameSource2, nameSource3, nameSource4, nameSource5, nameSource6, nameSource7, nameSource8, callerMemberName);
+        object? nameSource1 = null, object? nameSource2 = null, object? nameSource3 = null, object? nameSource4 = null,
+        object? nameSource5 = null, object? nameSource6 = null, object? nameSource7 = null, object? nameSource8 = null,
+        [CallerMemberName] string callerMemberName = "")
+        => ResolveName([], nameSource1, nameSource2, nameSource3, nameSource4, nameSource5, nameSource6, nameSource7, nameSource8, callerMemberName);
 
     /// <inheritdoc cref="_resolvename"/>
     public static string ResolveName(
         IList<int> ids,
-        object nameSource1 = null, object nameSource2 = null, object nameSource3 = null, object nameSource4 = null,
-        object nameSource5 = null, object nameSource6 = null, object nameSource7 = null, object nameSource8 = null,
-        [CallerMemberName] string callerMemberName = null)
+        object? nameSource1 = null, object? nameSource2 = null, object? nameSource3 = null, object? nameSource4 = null,
+        object? nameSource5 = null, object? nameSource6 = null, object? nameSource7 = null, object? nameSource8 = null,
+        [CallerMemberName] string callerMemberName = "")
     {
         string name = TryGetName(
             nameSource1, nameSource2, nameSource3, nameSource4, 
@@ -41,19 +41,18 @@ public static class NameWishes
         return name;
     }
         
-    private static string TryGetName(params object[] nameSources) => TryGetName((IList<object>)nameSources);
+    private static string TryGetName(params object?[] nameSources) => TryGetName((IList<object?>)nameSources);
 
-    private static string TryGetName(IList<object> nameSources)
+    private static string TryGetName(IList<object?> nameSources)
     {
-        if (nameSources == null) throw new ArgumentNullException(nameof(nameSources));
-        return nameSources.Select(TryGetName).FirstOrDefault(FilledIn);
+        return nameSources.NotNull().Select(TryGetName).FirstOrDefault(FilledIn) ?? "";
     }
                 
-    private static string TryGetName(object nameSource)
+    private static string TryGetName(object? nameSource)
     {
         switch (nameSource)
         {
-            case null: return null;
+            case null: return "";
             case string str: return str;
             case Outlet outlet: return outlet.GetName();
             case IEnumerable<object> coll: return TryGetName(coll.ToArray());
@@ -72,7 +71,7 @@ public static class NameWishes
     public static string ResolveFileExtension(
         AudioFileFormatEnum audioFormat = default, 
         params string[] filePaths)
-        => ResolveFileExtension(default, audioFormat, filePaths);
+        => ResolveFileExtension("", audioFormat, filePaths);
         
     public static string ResolveFileExtension(
         string fileExtension, AudioFileFormatEnum audioFileFormat = default, 
@@ -81,7 +80,7 @@ public static class NameWishes
         if (Has(fileExtension)) return fileExtension;
         if (Has(audioFileFormat)) return audioFileFormat.FileExtension();
             
-        foreach (string filePath in filePaths)
+        foreach (string filePath in filePaths.NotNull())
         {
             string value = TryGetName(filePath);
             value = SanitizeFilePath(value);
@@ -109,25 +108,25 @@ public static class NameWishes
 
     public static string ResolveFilePath(
         AudioFileFormatEnum audioFormat, 
-        string filePath1 = null,
-        string filePath2 = null,
-        string filePath3 = null,
-        string filePath4 = null,
-        string filePath5 = null,
-        string filePath6 = null,
-        [CallerMemberName] string callerMemberName = null)
-        => ResolveFilePath(default, audioFormat, default, filePath1, filePath2, filePath3, filePath4, filePath5, filePath6, callerMemberName);
+        string filePath1 = "",
+        string filePath2 = "",
+        string filePath3 = "",
+        string filePath4 = "",
+        string filePath5 = "",
+        string filePath6 = "",
+        [CallerMemberName] string callerMemberName = "")
+        => ResolveFilePath("", audioFormat, filePath1, filePath2, filePath3, filePath4, filePath5, filePath6, callerMemberName);
         
     public static string ResolveFilePath(
         string fileExtension, 
-        string filePath1 = null, 
-        string filePath2 = null, 
-        string filePath3 = null, 
-        string filePath4 = null, 
-        string filePath5 = null,
-        string filePath6 = null,
-        [CallerMemberName] string callerMemberName = null)
-        => ResolveFilePath(fileExtension, default, default, filePath1, filePath2, filePath3, filePath4, filePath5, filePath6, callerMemberName);
+        string filePath1 = "", 
+        string filePath2 = "", 
+        string filePath3 = "", 
+        string filePath4 = "", 
+        string filePath5 = "",
+        string filePath6 = "",
+        [CallerMemberName] string callerMemberName = "")
+        => ResolveFilePath(fileExtension, default, filePath1, filePath2, filePath3, filePath4, filePath5, filePath6, callerMemberName);
         
     public static string ResolveFilePath(
         string fileExtension,
@@ -153,7 +152,7 @@ public static class NameWishes
         string sanitizedFileExtension = SanitizeFilePath(newFileExtension, badCharReplacement: " ");
             
         // Find the full folder path
-        string folderPath = GetDirectoryName(sanitizedFilePath);
+        string folderPath = GetDirectoryName(sanitizedFilePath).NotNull();
         string absoluteFolder = IsNullOrWhiteSpace(folderPath) 
             ? Directory.GetCurrentDirectory() 
             : GetFullPath(folderPath);
@@ -172,22 +171,22 @@ public static class NameWishes
     /// <inheritdoc cref="_operatorgetname" />
     public static string GetName(Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return GetName(entity.Operator);
     }
 
     /// <inheritdoc cref="_operatorgetname" />
     public static string GetName(Operator op)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
-        if (op.NameIsOperatorTypeName()) return default;
+        ThrowIfNull(op);
+        if (op.NameIsOperatorTypeName()) return "";
         return op.Name;
     }
 
     /// <inheritdoc cref="_names"/>
     public static Curve SetName(Curve entity, string name)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         entity.Name = name;
         return entity;
     }
@@ -195,7 +194,7 @@ public static class NameWishes
     /// <inheritdoc cref="_names"/>
     public static Sample SetName(Sample entity, string name)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         entity.Name = name;
         return entity;
     }
@@ -203,7 +202,7 @@ public static class NameWishes
     /// <inheritdoc cref="_names"/>
     public static AudioFileOutput SetName(AudioFileOutput entity, string name)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         entity.Name = name;
         return entity;
     }
@@ -211,7 +210,7 @@ public static class NameWishes
     /// <inheritdoc cref="_names"/>
     public static Outlet SetName(Outlet entity, string name)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         entity.Operator.SetName(name);
         return entity;
     }
@@ -219,7 +218,7 @@ public static class NameWishes
     /// <inheritdoc cref="_names"/>
     public static Operator SetName(Operator op, string name)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
+        ThrowIfNull(op);
             
         if (name.IsNully()) return op;
         op.Name = name;
@@ -231,41 +230,41 @@ public static class NameWishes
         
     public static string OperatorTypeName(Operator op)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
+        ThrowIfNull(op);
         return op.OperatorTypeName;
     }
 
     public static string OperatorTypeName(Outlet outlet)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         return OperatorTypeName(outlet.Operator);
     }
         
     public static string OperatorTypeName(FlowNode flowNode)
     {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
+        ThrowIfNull(flowNode);
         return flowNode.OperatorTypeName;
     }
 
     public static string ToDisplayName(string operatorTypeName) =>  OperatorTypeDisplayName(operatorTypeName);
 
-    public static string OperatorTypeDisplayName(string operatorTypeName) => PropertyDisplayNames.ResourceManager.GetString(operatorTypeName);
+    public static string OperatorTypeDisplayName(string operatorTypeName) => PropertyDisplayNames.ResourceManager.GetString(operatorTypeName) ?? "";
 
     public static string OperatorTypeDisplayName(Operator op)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
+        ThrowIfNull(op);
         return OperatorTypeDisplayName(op.OperatorTypeName);
     }
         
     public static string OperatorTypeDisplayName(Outlet outlet)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         return OperatorTypeName(outlet.Operator);
     }
         
     public static string OperatorTypeDisplayName(FlowNode flowNode)
     {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
+        ThrowIfNull(flowNode);
         return OperatorTypeName(flowNode.UnderlyingOperator);
     }
 
@@ -273,7 +272,6 @@ public static class NameWishes
         
     internal static bool NameIsOperatorTypeName(Operator op)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
         return NameIsOperatorTypeName(op.Name, op.OperatorTypeName);
     }
         
@@ -285,21 +283,21 @@ public static class NameWishes
         return false;
     }
         
-    public static string PrettifyName(string uglyName)
+    public static string PrettifyName(string? uglyName)
     {
-        string prettyName = uglyName;
+        string prettyName = uglyName ?? "";
             
         if (IsFile(prettyName, ConfigResolver.Static.GetFileExtensionMaxLength))
         {
-            prettyName = GetFileNameWithoutExtension(GetFileName(uglyName));
+            prettyName = GetFileNameWithoutExtension(GetFileName(uglyName)) ?? "";
         }
             
-        prettyName = (prettyName ?? "").CutLeft("get_")
-            .CutLeft("set_")
-            .Replace("RunTest", "")
-            .Replace("Test", "")
-            .Replace("_", " ")
-            .RemoveExcessiveWhiteSpace();
+        prettyName = prettyName.CutLeft("get_")
+                               .CutLeft("set_")
+                               .Replace("RunTest", "")
+                               .Replace("Test", "")
+                               .Replace("_", " ")
+                               .RemoveExcessiveWhiteSpace();
         return prettyName;
     }
         
@@ -321,7 +319,7 @@ public static class NameWishes
     
     // TODO: Use the one from JJ.Framework.Common.Core.
     /// <inheritdoc cref="_membername"/>
-    public static string Name([CallerMemberName] string name = null)
+    public static string Name([CallerMemberName] string name = "")
         => name.CutLeft("get_").CutLeft("set_");
 }
 
@@ -365,7 +363,7 @@ public static class NameExtensionWishes
 public partial class FlowNode
 {
     /// <inheritdoc cref="_names"/>
-    public FlowNode SetName(object nameSource = null, object fallBackNameSource = null, [CallerMemberName] string callerMemberName = null)
+    public FlowNode SetName(object? nameSource = null, object? fallBackNameSource = null, [CallerMemberName] string callerMemberName = "")
     {
         Name = ResolveName(nameSource, fallBackNameSource, callerMemberName);
         return this;

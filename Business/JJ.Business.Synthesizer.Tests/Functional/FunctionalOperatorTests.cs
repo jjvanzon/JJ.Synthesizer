@@ -39,7 +39,7 @@ public class FunctionalOperatorTests : MySynthWishes
         {
             if (IsLeft) return _[0.8];
             if (IsRight) return _[0.6];
-            return default;
+            throw new Exception("Shouldn't happen. Both SynthWishes.IsLeft and IsRight are false.");
         }
 
         double panning = 0.5;
@@ -75,7 +75,7 @@ public class FunctionalOperatorTests : MySynthWishes
         {
             if (IsLeft ) return _[0.8];
             if (IsRight) return _[0.6];
-            return default;
+            throw new Exception("Shouldn't happen. Both SynthWishes.IsLeft and IsRight are false.");
         }
 
         double panningValue = 0.5;

@@ -273,28 +273,28 @@ public static class ChannelsExtensionWishes
     [Obsolete(ObsoleteMessage)] public static int EntityToChannels(this SpeakerSetup entity) => ConfigWishes.EntityToChannels(entity);
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Mono(this SpeakerSetup oldSpeakerSetup, IContext context) => ConfigWishes.Mono(oldSpeakerSetup, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Mono(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.Mono(oldSpeakerSetup, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Stereo(this SpeakerSetup oldSpeakerSetup, IContext context) => ConfigWishes.Stereo(oldSpeakerSetup, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Stereo(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.Stereo(oldSpeakerSetup, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Channels(this SpeakerSetup oldSpeakerSetup, int newChannels, IContext context) => ConfigWishes.Channels(oldSpeakerSetup, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? Channels(this SpeakerSetup? oldSpeakerSetup, int newChannels, IContext context) => ConfigWishes.Channels(oldSpeakerSetup, newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithMono(this SpeakerSetup oldSpeakerSetup, IContext context) => ConfigWishes.WithMono(oldSpeakerSetup, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithMono(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.WithMono(oldSpeakerSetup, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithStereo(this SpeakerSetup oldSpeakerSetup, IContext context) => ConfigWishes.WithStereo(oldSpeakerSetup, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithStereo(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.WithStereo(oldSpeakerSetup, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithChannels(this SpeakerSetup oldSpeakerSetup, int newChannels, IContext context) => ConfigWishes.WithChannels(oldSpeakerSetup, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? WithChannels(this SpeakerSetup? oldSpeakerSetup, int newChannels, IContext context) => ConfigWishes.WithChannels(oldSpeakerSetup, newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup AsMono(this SpeakerSetup oldSpeakerSetup, IContext context) => ConfigWishes.AsMono(oldSpeakerSetup, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup AsMono(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.AsMono(oldSpeakerSetup, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup AsStereo(this SpeakerSetup oldSpeakerSetup, IContext context) => ConfigWishes.AsStereo(oldSpeakerSetup, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup AsStereo(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.AsStereo(oldSpeakerSetup, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetMono(this SpeakerSetup oldSpeakerSetup, IContext context) => ConfigWishes.SetMono(oldSpeakerSetup, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetMono(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.SetMono(oldSpeakerSetup, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetStereo(this SpeakerSetup oldSpeakerSetup, IContext context) => ConfigWishes.SetStereo(oldSpeakerSetup, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetStereo(this SpeakerSetup? oldSpeakerSetup, IContext context) => ConfigWishes.SetStereo(oldSpeakerSetup, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetChannels(this SpeakerSetup oldSpeakerSetup, int newChannels, IContext context) => ConfigWishes.SetChannels(oldSpeakerSetup, newChannels, context);
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup ChannelsToEntity(this int channels, IContext context) => ConfigWishes.ChannelsToEntity(channels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? SetChannels(this SpeakerSetup? oldSpeakerSetup, int newChannels, IContext context) => ConfigWishes.SetChannels(oldSpeakerSetup, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? ChannelsToEntity(this int channels, IContext context) => ConfigWishes.ChannelsToEntity(channels, context);
 
 
     [Obsolete(ObsoleteMessage)] public static bool IsMono               (this ChannelEnum channelEnum)   => channelEnum == ChannelEnum.Single;
@@ -337,42 +337,42 @@ public static class ChannelsExtensionWishes
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] public static ChannelEnum SetStereo(this ChannelEnum oldChannelEnum) => ConfigWishes.SetStereo(oldChannelEnum);
 
-    [Obsolete(ObsoleteMessage)] public static bool IsMono                 (this Channel channelEntity) => ConfigWishes.IsMono(channelEntity);
-    [Obsolete(ObsoleteMessage)] public static bool IsStereo               (this Channel channelEntity) => ConfigWishes.IsStereo(channelEntity);
-    [Obsolete(ObsoleteMessage)] public static int  Channels               (this Channel channelEntity) => ConfigWishes.Channels(channelEntity);
-    [Obsolete(ObsoleteMessage)] public static int  GetChannels            (this Channel channelEntity) => ConfigWishes.GetChannels(channelEntity);
-    [Obsolete(ObsoleteMessage)] public static int  ToChannels             (this Channel channelEntity) => ConfigWishes.ToChannels(channelEntity);
-    [Obsolete(ObsoleteMessage)] public static int  ChannelEntityToChannels(this Channel channelEntity) => ConfigWishes.ChannelEntityToChannels(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static bool     IsMono                 (this Channel? channelEntity) => ConfigWishes.IsMono(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static bool     IsStereo               (this Channel? channelEntity) => ConfigWishes.IsStereo(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static int      Channels               (this Channel? channelEntity) => ConfigWishes.Channels(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static int      GetChannels            (this Channel? channelEntity) => ConfigWishes.GetChannels(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static int      ToChannels             (this Channel? channelEntity) => ConfigWishes.ToChannels(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static int      ChannelEntityToChannels(this Channel? channelEntity) => ConfigWishes.ChannelEntityToChannels(channelEntity);
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Mono(this Channel oldChannelEntity, IContext context) => ConfigWishes.Mono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  Mono                   (this Channel? oldChannelEntity, IContext context) => ConfigWishes.Mono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Stereo(this Channel oldChannelEntity, IContext context) => ConfigWishes.Stereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  Stereo                 (this Channel? oldChannelEntity, IContext context) => ConfigWishes.Stereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Channels(this Channel oldChannelEntity, int newChannels, IContext context) => ConfigWishes.Channels(oldChannelEntity, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? Channels               (this Channel? oldChannelEntity, int newChannels, IContext context) => ConfigWishes.Channels(oldChannelEntity, newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsMono(this Channel oldChannelEntity, IContext context) => ConfigWishes.AsMono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  AsMono                 (this Channel? oldChannelEntity, IContext context) => ConfigWishes.AsMono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsStereo(this Channel oldChannelEntity, IContext context) => ConfigWishes.AsStereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  AsStereo               (this Channel? oldChannelEntity, IContext context) => ConfigWishes.AsStereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithMono(this Channel oldChannelEntity, IContext context) => ConfigWishes.WithMono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  WithMono               (this Channel? oldChannelEntity, IContext context) => ConfigWishes.WithMono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithStereo(this Channel oldChannelEntity, IContext context) => ConfigWishes.WithStereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  WithStereo             (this Channel? oldChannelEntity, IContext context) => ConfigWishes.WithStereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithChannels(this Channel oldChannelEntity, int newChannels, IContext context) => ConfigWishes.WithChannels(oldChannelEntity, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithChannels           (this Channel? oldChannelEntity, int newChannels, IContext context) => ConfigWishes.WithChannels(oldChannelEntity, newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToMono(this Channel oldChannelEntity, IContext context) => ConfigWishes.ToMono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  ToMono                 (this Channel? oldChannelEntity, IContext context) => ConfigWishes.ToMono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToStereo(this Channel oldChannelEntity, IContext context) => ConfigWishes.ToStereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  ToStereo               (this Channel? oldChannelEntity, IContext context) => ConfigWishes.ToStereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToChannels(this Channel oldChannelEntity, int newChannels, IContext context) => ConfigWishes.ToChannels(oldChannelEntity, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToChannels             (this Channel? oldChannelEntity, int newChannels, IContext context) => ConfigWishes.ToChannels(oldChannelEntity, newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetMono(this Channel oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  SetMono                (this Channel? oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetStereo(this Channel oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  SetStereo              (this Channel? oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetChannels(this Channel oldChannelEntity, int newChannels, IContext context) => ConfigWishes.SetChannels(oldChannelEntity, newChannels, context);
-    [Obsolete(ObsoleteMessage)] public static Channel ChannelsToChannelEntity(this int theseChannels, int? channelForContext, IContext context) => ConfigWishes.ChannelsToChannelEntity(theseChannels, channelForContext, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetChannels            (this Channel? oldChannelEntity, int newChannels, IContext context) => ConfigWishes.SetChannels(oldChannelEntity, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ChannelsToChannelEntity(this int theseChannels, int? channelForContext, IContext context) => ConfigWishes.ChannelsToChannelEntity(theseChannels, channelForContext, context);
 }
 
 public partial class ConfigWishes
@@ -571,36 +571,36 @@ public partial class ConfigWishes
     // Delegated to AudioFileOutput to ensure the same handling.
         
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static bool IsMono     (Buff obj) => IsMono     (obj?.UnderlyingAudioFileOutput);
+    public static bool IsMono     (Buff obj) => IsMono     (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static bool IsStereo   (Buff obj) => IsStereo   (obj?.UnderlyingAudioFileOutput);
+    public static bool IsStereo   (Buff obj) => IsStereo   (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static int  Channels   (Buff obj) => Channels   (obj?.UnderlyingAudioFileOutput);
+    public static int  Channels   (Buff obj) => Channels   (obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static int  GetChannels(Buff obj) => GetChannels(obj?.UnderlyingAudioFileOutput);
+    public static int  GetChannels(Buff obj) => GetChannels(obj.NotNull().UnderlyingAudioFileOutput.NotNull());
         
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff Mono        (Buff obj,            IContext context) { Mono        (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff Mono        (Buff obj,            IContext context) { Mono        (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff Stereo      (Buff obj,            IContext context) { Stereo      (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff Stereo      (Buff obj,            IContext context) { Stereo      (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff Channels    (Buff obj, int value, IContext context) { Channels    (obj?.UnderlyingAudioFileOutput, value, context); return obj; }
+    public static Buff Channels    (Buff obj, int value, IContext context) { Channels    (obj.NotNull().UnderlyingAudioFileOutput.NotNull(), value, context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithMono    (Buff obj,            IContext context) { WithMono    (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff WithMono    (Buff obj,            IContext context) { WithMono    (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithStereo  (Buff obj,            IContext context) { WithStereo  (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff WithStereo  (Buff obj,            IContext context) { WithStereo  (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff WithChannels(Buff obj, int value, IContext context) { WithChannels(obj?.UnderlyingAudioFileOutput, value, context); return obj; }
+    public static Buff WithChannels(Buff obj, int value, IContext context) { WithChannels(obj.NotNull().UnderlyingAudioFileOutput.NotNull(), value, context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsMono      (Buff obj,            IContext context) { AsMono      (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AsMono      (Buff obj,            IContext context) { AsMono      (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff AsStereo    (Buff obj,            IContext context) { AsStereo    (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff AsStereo    (Buff obj,            IContext context) { AsStereo    (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetMono     (Buff obj,            IContext context) { SetMono     (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff SetMono     (Buff obj,            IContext context) { SetMono     (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetStereo   (Buff obj,            IContext context) { SetStereo   (obj?.UnderlyingAudioFileOutput,        context); return obj; }
+    public static Buff SetStereo   (Buff obj,            IContext context) { SetStereo   (obj.NotNull().UnderlyingAudioFileOutput.NotNull(),        context); return obj; }
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
-    public static Buff SetChannels (Buff obj, int value, IContext context) { SetChannels (obj?.UnderlyingAudioFileOutput, value, context); return obj; }
+    public static Buff SetChannels (Buff obj, int value, IContext context) { SetChannels (obj.NotNull().UnderlyingAudioFileOutput.NotNull(), value, context); return obj; }
         
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static bool IsMono     (AudioFileOutput obj) => ConfigNightmares.IsMono(obj);
@@ -788,28 +788,30 @@ public partial class ConfigWishes
     [Obsolete(ObsoleteMessage)] public static int EntityToChannels(SpeakerSetup entity) => entity.ToEnum().EnumToChannels();
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Mono(SpeakerSetup oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Mono(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context)!;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Stereo(SpeakerSetup oldSpeakerSetup, IContext context) => ChannelsToEntity(StereoChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Stereo(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(StereoChannels, context)!;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup Channels(SpeakerSetup oldSpeakerSetup, int newChannels, IContext context) => ChannelsToEntity(newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? Channels(SpeakerSetup? oldSpeakerSetup, int newChannels, IContext context) => ChannelsToEntity(newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithMono(SpeakerSetup oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithMono(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context)!;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithStereo(SpeakerSetup oldSpeakerSetup, IContext context) => ChannelsToEntity(StereoChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithStereo(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(StereoChannels, context)!;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup WithChannels(SpeakerSetup oldSpeakerSetup, int newChannels, IContext context) => ChannelsToEntity(newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? WithChannels(SpeakerSetup? oldSpeakerSetup, int newChannels, IContext context) => ChannelsToEntity(newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup AsMono(SpeakerSetup oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup AsMono(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context)!;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup AsStereo(SpeakerSetup oldSpeakerSetup, IContext context) => ChannelsToEntity(StereoChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup AsStereo(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(StereoChannels, context)!;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetMono(SpeakerSetup oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetMono(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(MonoChannels, context)!;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetStereo(SpeakerSetup oldSpeakerSetup, IContext context) => ChannelsToEntity(StereoChannels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetStereo(SpeakerSetup? oldSpeakerSetup, IContext context) => ChannelsToEntity(StereoChannels, context)!;
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup SetChannels(SpeakerSetup oldSpeakerSetup, int newChannels, IContext context) => ChannelsToEntity(newChannels, context);
-    [Obsolete(ObsoleteMessage)] public static SpeakerSetup ChannelsToEntity(int channels, IContext context)
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? SetChannels(SpeakerSetup? oldSpeakerSetup, int newChannels, IContext context) => ChannelsToEntity(newChannels, context);
+    
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? ChannelsToEntity(int channels, IContext context) => ChannelsToEntityOrNull(channels, context);
+    [Obsolete(ObsoleteMessage)] public static SpeakerSetup? ChannelsToEntityOrNull(int channels, IContext context)
     {
         return channels.ChannelsToEnum().ToEntity(context);
     }
@@ -854,43 +856,43 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] public static ChannelEnum SetStereo(ChannelEnum oldChannelEnum) => ConfigNightmares.SetStereo(oldChannelEnum);
 
-    [Obsolete(ObsoleteMessage)] public static bool IsMono     (Channel channelEntity) => channelEntity.ToEnum().IsMono();
-    [Obsolete(ObsoleteMessage)] public static bool IsStereo   (Channel channelEntity) => channelEntity.ToEnum().IsStereo();
-    [Obsolete(ObsoleteMessage)] public static int  Channels   (Channel channelEntity) => ConfigWishes.ChannelEntityToChannels(channelEntity);
-    [Obsolete(ObsoleteMessage)] public static int  GetChannels(Channel channelEntity) => ConfigWishes.ChannelEntityToChannels(channelEntity);
-    [Obsolete(ObsoleteMessage)] public static int  ToChannels (Channel channelEntity) => ConfigWishes.ChannelEntityToChannels(channelEntity);
-    [Obsolete(ObsoleteMessage)] public static int  ChannelEntityToChannels(Channel channelEntity)
+    [Obsolete(ObsoleteMessage)] public static bool     IsMono                 (Channel? channelEntity) => channelEntity.ToEnum().IsMono();
+    [Obsolete(ObsoleteMessage)] public static bool     IsStereo               (Channel? channelEntity) => channelEntity.ToEnum().IsStereo();
+    [Obsolete(ObsoleteMessage)] public static int      Channels               (Channel? channelEntity) => ConfigWishes.ChannelEntityToChannels(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static int      GetChannels            (Channel? channelEntity) => ConfigWishes.ChannelEntityToChannels(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static int      ToChannels             (Channel? channelEntity) => ConfigWishes.ChannelEntityToChannels(channelEntity);
+    [Obsolete(ObsoleteMessage)] public static int      ChannelEntityToChannels(Channel? channelEntity)
     {
         return ConfigNightmares.ChannelEnumToChannels(channelEntity.ToEnum());
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Mono(Channel oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  Mono                   (Channel? oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Stereo(Channel oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  Stereo                 (Channel? oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel Channels(Channel oldChannelEntity, int newChannels, IContext context) => ConfigNightmares.SetChannels(oldChannelEntity, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? Channels               (Channel? oldChannelEntity, int newChannels, IContext context) => ConfigNightmares.SetChannels(oldChannelEntity, newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithMono(Channel oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  WithMono               (Channel? oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithStereo(Channel oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  WithStereo             (Channel? oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel WithChannels(Channel oldChannelEntity, int newChannels, IContext context) => ConfigNightmares.SetChannels(oldChannelEntity, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? WithChannels           (Channel? oldChannelEntity, int newChannels, IContext context) => ConfigNightmares.SetChannels(oldChannelEntity, newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsMono(Channel oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  AsMono                 (Channel? oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel AsStereo(Channel oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  AsStereo               (Channel? oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToMono(Channel oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  ToMono                 (Channel? oldChannelEntity, IContext context) => ConfigWishes.SetMono(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToStereo(Channel oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
+    [Obsolete(ObsoleteMessage)] public static Channel  ToStereo               (Channel? oldChannelEntity, IContext context) => ConfigWishes.SetStereo(oldChannelEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel ToChannels(Channel oldChannelEntity, int newChannels, IContext context) => ConfigNightmares.SetChannels(oldChannelEntity, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ToChannels             (Channel? oldChannelEntity, int newChannels, IContext context) => ConfigNightmares.SetChannels(oldChannelEntity, newChannels, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetMono(Channel oldChannelEntity, IContext context) => ChannelEnum.Single.ToEntity(context);
+    [Obsolete(ObsoleteMessage)] public static Channel  SetMono                (Channel? oldChannelEntity, IContext context) => ChannelEnum.Single.ToEntity(context).NotNull();
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetStereo(Channel oldChannelEntity, IContext context) => ConfigNightmares.SetStereo(oldChannelEntity.ToEnum()).ToEntity(context);
+    [Obsolete(ObsoleteMessage)] public static Channel  SetStereo              (Channel? oldChannelEntity, IContext context) => ConfigNightmares.SetStereo(oldChannelEntity.ToEnum()).ToEntity(context).NotNull();
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetChannels(Channel oldChannelEntity, int newChannels, IContext context) => ConfigNightmares.SetChannels(oldChannelEntity, newChannels, context);
-    [Obsolete(ObsoleteMessage)] public static Channel ChannelsToChannelEntity(int theseChannels, int? channelForContext, IContext context) => ConfigNightmares.ChannelsToChannelEnum(theseChannels, channelForContext).ToEntity(context);
+    [Obsolete(ObsoleteMessage)] public static Channel? SetChannels            (Channel? oldChannelEntity, int newChannels, IContext context) => ConfigNightmares.SetChannels(oldChannelEntity, newChannels, context);
+    [Obsolete(ObsoleteMessage)] public static Channel? ChannelsToChannelEntity(int theseChannels, int? channelForContext, IContext context) => ConfigNightmares.ChannelsToChannelEnum(theseChannels, channelForContext).ToEntity(context);
 }

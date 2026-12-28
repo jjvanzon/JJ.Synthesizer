@@ -25,7 +25,7 @@ public class EnumWishesTests : SynthWishes
     {
         var enumValue = ChannelEnum.Left;
 
-        Channel enumEntity = enumValue.ToEntity(Context);
+        Channel? enumEntity = enumValue.ToEntity(Context);
 
         IsNotNull(enumEntity);
         AreEqual((int)enumValue, enumEntity.ID);
@@ -37,7 +37,7 @@ public class EnumWishesTests : SynthWishes
     {
         var enumValue = InterpolationTypeEnum.Line;
 
-        InterpolationType enumEntity = enumValue.ToEntity(Context);
+        InterpolationType? enumEntity = enumValue.ToEntity(Context);
 
         IsNotNull(enumEntity);
         AreEqual((int)enumValue, enumEntity.ID);
@@ -49,7 +49,7 @@ public class EnumWishesTests : SynthWishes
     {
         var enumValue = NodeTypeEnum.Line;
 
-        NodeType enumEntity = enumValue.ToEntity(Context);
+        NodeType? enumEntity = enumValue.ToEntity(Context);
 
         IsNotNull(enumEntity);
         AreEqual((int)enumValue, enumEntity.ID);
@@ -61,7 +61,7 @@ public class EnumWishesTests : SynthWishes
     {
         var enumValue = SampleDataTypeEnum.Int16;
 
-        SampleDataType enumEntity = enumValue.ToEntity(Context);
+        SampleDataType? enumEntity = enumValue.ToEntity(Context);
 
         IsNotNull(enumEntity);
         AreEqual((int)enumValue, enumEntity.ID);
@@ -73,7 +73,7 @@ public class EnumWishesTests : SynthWishes
     {
         var enumValue = SpeakerSetupEnum.Stereo;
 
-        SpeakerSetup enumEntity = enumValue.ToEntity(Context);
+        SpeakerSetup? enumEntity = enumValue.ToEntity(Context);
 
         IsNotNull(enumEntity);
         AreEqual((int)enumValue, enumEntity.ID);

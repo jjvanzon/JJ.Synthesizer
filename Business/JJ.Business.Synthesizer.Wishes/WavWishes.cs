@@ -6,7 +6,7 @@ public class WavWishes
 {
     public static AudioInfoWish ToInfo(SynthWishes entity) => new()
     {
-        Bits         = entity.Bits(),
+        Bits         = entity.NotNull().Bits(),
         Channels     = entity.Channels(),
         SamplingRate = entity.SamplingRate(),
         FrameCount   = entity.FrameCount()
@@ -160,6 +160,7 @@ public class WavWishes
     public static AudioInfoWish ApplyInfo(AudioInfoWish infoWish, SynthWishes entity) { entity.ApplyInfo(infoWish); return infoWish; }
     public static SynthWishes ApplyInfo(SynthWishes entity, AudioInfoWish infoWish)
     {
+        ThrowIfNull(entity);
         ThrowIfNull(infoWish);
         entity.SetBits        (infoWish.Bits        );
         entity.SetChannels    (infoWish.Channels    );

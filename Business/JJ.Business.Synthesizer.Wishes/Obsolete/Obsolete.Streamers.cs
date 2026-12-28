@@ -22,7 +22,7 @@ public static class RunLegacyStatics
     [Obsolete(ObsoleteMessage)]
     public static void RunLegacy(SynthWishes synthWishes, Action action, bool newInstance)
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         if (newInstance)
         {
             synthWishes.RunOnNew(action);
@@ -36,8 +36,8 @@ public static class RunLegacyStatics
     [Obsolete(ObsoleteMessage)]
     public static void RunWithRecordLegacy(SynthWishes synthWishes, Action action)
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
-        if (action == null) throw new ArgumentNullException(nameof(action));
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(action);
 
         var dummy = synthWishes[0.5];
         synthWishes.RecordLegacy(() => { action(); return dummy; });
@@ -46,9 +46,8 @@ public static class RunLegacyStatics
     [Obsolete(ObsoleteMessage)]
     public static void RunWithSaveLegacy(SynthWishes synthWishes, Action action)
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
-        if (action == null)
-            throw new ArgumentNullException(nameof(action));
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(action);
 
         var dummy = synthWishes[0.5];
         synthWishes.SaveLegacy(() => { action(); return dummy; });
@@ -82,13 +81,13 @@ public static class MakeBuffOldStatics
     public static Buff MakeBuffOld(
         SynthWishes synthWishes,
         IList<FlowNode> channelSignals, FlowNode duration, bool inMemory, bool mustPad,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
     {
         // Check Parameters
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
-        if (channelSignals == null) throw new ArgumentNullException(nameof(channelSignals));
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(channelSignals);
         if (channelSignals.Count == 0) throw new ArgumentException("channelSignals.Count == 0", nameof(channelSignals));
-        if (channelSignals.Contains(null)) throw new ArgumentException("channelSignals.Contains(null)", nameof(channelSignals));
+        if (channelSignals.Contains(null!)) throw new ArgumentException("channelSignals.Contains(null)", nameof(channelSignals));
             
         // Resolve Name
         name = ResolveName(name, filePath, channelSignals, callerMemberName);
@@ -128,9 +127,9 @@ public static class MakeBuffOldStatics
     public static Buff MakeBuffOld(
         AudioFileOutput audioFileOutput,
         bool inMemory, int courtesyFrames,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
     {
-        if (audioFileOutput == null) throw new ArgumentNullException(nameof(audioFileOutput));
+        ThrowIfNull(audioFileOutput);
 
         string resolvedName = ResolveName(name, filePath, audioFileOutput, callerMemberName);
         string resolvedFilePath = ResolveFilePath(audioFileOutput.GetAudioFileFormatEnum(), filePath, ResolveName(resolvedName, callerMemberName));
@@ -145,7 +144,7 @@ public static class MakeBuffOldStatics
         warnings.AddRange(audioFileOutput.GetWarnings());
 
         // Inject stream where back-end originally created a FileStream internally.
-        byte[] bytes = null;
+        byte[] bytes = [ ];
         var calculator = CreateAudioFileOutputCalculator(audioFileOutput);
         var calculatorAccessor = new AudioFileOutputCalculatorAccessor(calculator);
         if (inMemory)
@@ -192,10 +191,11 @@ public static class MakeBuffOldStatics
     [Obsolete(ObsoleteMessage)]
     public static AudioFileOutput ConfigureAudioFileOutputOld(
         SynthWishes synthWishes, 
-        IList<FlowNode> channelSignals, FlowNode duration,
+        IList<FlowNode> channelSignals, FlowNode? duration,
         string name, string filePath)
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
+        ThrowIfNull(channelSignals);
             
         // Configure AudioFileOutput (avoid backend because buggy)
         var audioFileOutputRepository = CreateRepository<IAudioFileOutputRepository>(synthWishes.Context);
@@ -294,14 +294,14 @@ public static class MakeBuffOldExtensions
     public static Buff MakeBuffOld(
         this SynthWishes synthWishes,
         IList<FlowNode> channelSignals, FlowNode duration, bool inMemory, bool mustPad,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
         => MakeBuffOldStatics.MakeBuffOld(synthWishes, channelSignals, duration, inMemory, mustPad, name, filePath, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff MakeBuffOld(
         this AudioFileOutput audioFileOutput,
         bool inMemory, int courtesyFrames,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
         => MakeBuffOldStatics.MakeBuffOld(audioFileOutput, inMemory, courtesyFrames, name, filePath, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
@@ -330,10 +330,10 @@ public static class MakeBuffLegacyStatics
     [Obsolete(ObsoleteMessage)]
     public static Buff MakeBuffLegacy(
         SynthWishes synthWishes,
-        Func<FlowNode> func, FlowNode duration, bool inMemory, bool mustPad,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        Func<FlowNode> func, FlowNode? duration, bool inMemory, bool mustPad,
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
             
         var channelSignals = synthWishes.GetChannelSignals(func);
 
@@ -348,10 +348,10 @@ public static class MakeBuffLegacyStatics
     public static Buff MakeBuffLegacy(
         SynthWishes synthWishes,
         FlowNode channel, FlowNode duration, bool inMemory, bool mustPad,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
-            
+        ThrowIfNull(synthWishes);
+
         return synthWishes.MakeBuffLegacy(
             [ channel ], duration, inMemory, mustPad,
             name, filePath, callerMemberName);
@@ -361,7 +361,7 @@ public static class MakeBuffLegacyStatics
     [Obsolete(ObsoleteMessage)]
     public static AudioFileOutput ConfigureAudioFileOutputLegacy(
         SynthWishes synthWishes,
-        IList<FlowNode> channelSignals, FlowNode duration, 
+        IList<FlowNode> channelSignals, FlowNode? duration, 
         string name, string filePath)
     {
         ThrowIfNull(synthWishes);
@@ -384,9 +384,10 @@ public static class MakeBuffLegacyStatics
     public static Buff MakeBuffLegacy(
         Buff buff, 
         bool inMemory, int courtesyFrames, 
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
     {
-        if (buff == null) throw new ArgumentNullException(nameof(buff));
+        ThrowIfNull(buff);
+        ThrowIfNull(buff.UnderlyingAudioFileOutput);
 
         name = ResolveName(name, buff, callerMemberName);
             
@@ -404,15 +405,15 @@ public static class MakeBuffLegacyExtensions
     [Obsolete(ObsoleteMessage)]
     public static Buff MakeBuffLegacy(
         this SynthWishes synthWishes,
-        Func<FlowNode> func, FlowNode duration, bool inMemory, bool mustPad,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        Func<FlowNode> func, FlowNode? duration, bool inMemory, bool mustPad,
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacyStatics.MakeBuffLegacy(synthWishes, func, duration, inMemory, mustPad, name, filePath, callerMemberName);
                                               
     [Obsolete(ObsoleteMessage)]
     public static Buff MakeBuffLegacy(
         this SynthWishes synthWishes,
         FlowNode channel, FlowNode duration, bool inMemory, bool mustPad,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacyStatics.MakeBuffLegacy(synthWishes, channel, duration, inMemory, mustPad, name, filePath, callerMemberName);
 
     /// <param name="duration">Nullable. Falls back to AudioLength or else to a 1-second time span.</param>
@@ -429,7 +430,7 @@ public static class MakeBuffLegacyExtensions
     public static Buff MakeBuffLegacy(
         this Buff buff, 
         bool inMemory, int courtesyFrames, 
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacyStatics.MakeBuffLegacy(buff, inMemory, courtesyFrames, name, filePath, callerMemberName);
 }
     
@@ -444,48 +445,48 @@ public static class RecordLegacyStatics
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         Func<FlowNode> func,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             func, null,
-            inMemory: true, default, name, null, callerMemberName);
+            inMemory: true, default, name, "", callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         Func<FlowNode> func, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             func, duration,
-            inMemory: true, default, name, null, callerMemberName);
+            inMemory: true, default, name, "", callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         Func<FlowNode> func, bool mustPad,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             func, null,
-            inMemory: true, mustPad, name, null, callerMemberName);
+            inMemory: true, mustPad, name, "", callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         Func<FlowNode> func, FlowNode duration, bool mustPad,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             func, duration,
-            inMemory: true, mustPad, name, null, callerMemberName);
+            inMemory: true, mustPad, name, "", callerMemberName);
     }
         
     // With FlowNode (Start-of-Chain)
@@ -494,24 +495,24 @@ public static class RecordLegacyStatics
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         FlowNode signal,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             [ signal ], null,
-            inMemory: true, default, name, null, callerMemberName);
+            inMemory: true, default, name, "", callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         FlowNode signal, FlowNode duration, bool mustPad,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             [ signal ], duration,
-            inMemory: true, mustPad, name, null, callerMemberName);
+            inMemory: true, mustPad, name, "", callerMemberName);
     }
         
     // With List of FlowNodes (Start-of-Chain)
@@ -520,24 +521,24 @@ public static class RecordLegacyStatics
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         IList<FlowNode> channelSignals,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             channelSignals, null,
-            inMemory: true, default, name, null, callerMemberName);
+            inMemory: true, default, name, "", callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         IList<FlowNode> channelSignals, FlowNode duration, bool mustPad,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             channelSignals, duration,
-            inMemory: true, mustPad, name, null, callerMemberName);
+            inMemory: true, mustPad, name, "", callerMemberName);
     }
     
     // On FlowNode (End-of-Chain)
@@ -546,12 +547,12 @@ public static class RecordLegacyStatics
     public static FlowNode RecordLegacy(
         FlowNode flowNode,
         Buff buff,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
+        ThrowIfNull(flowNode);
         MakeBuffLegacy(
             buff,
-            inMemory: true, flowNode.GetCourtesyFrames, name, null, callerMemberName);
+            inMemory: true, flowNode.GetCourtesyFrames, name, "", callerMemberName);
         return flowNode;
     }
 
@@ -559,12 +560,12 @@ public static class RecordLegacyStatics
     public static FlowNode RecordLegacy(
         FlowNode flowNode,
         AudioFileOutput entity,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
+        ThrowIfNull(flowNode);
         MakeBuffLegacy(
             entity,
-            inMemory: true, flowNode.GetCourtesyFrames, name, null, callerMemberName);
+            inMemory: true, flowNode.GetCourtesyFrames, name, "", callerMemberName);
         return flowNode;
     }
     
@@ -573,24 +574,24 @@ public static class RecordLegacyStatics
     [Obsolete(ObsoleteMessage)]
     public static SynthWishes RecordLegacy(
         SynthWishes synthWishes, Buff buff,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         MakeBuffLegacy(
             buff,
-            inMemory: true, synthWishes.GetCourtesyFrames, name, null, callerMemberName);
+            inMemory: true, synthWishes.GetCourtesyFrames, name, "", callerMemberName);
         return synthWishes;
     }
 
     [Obsolete(ObsoleteMessage)]
     public static SynthWishes RecordLegacy(
         SynthWishes synthWishes, AudioFileOutput entity,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         MakeBuffLegacy(
             entity,
-            inMemory: true, synthWishes.GetCourtesyFrames, name, null, callerMemberName);
+            inMemory: true, synthWishes.GetCourtesyFrames, name, "", callerMemberName);
         return synthWishes;
     }
         
@@ -599,19 +600,19 @@ public static class RecordLegacyStatics
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         Buff buff,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacy(
             buff, 
-            inMemory: true, buff?.SynthWishes.GetCourtesyFrames ?? DefaultCourtesyFrames, 
-            name, null, callerMemberName);
+            inMemory: true, buff?.SynthWishes?.GetCourtesyFrames ?? DefaultCourtesyFrames, 
+            name, "", callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         AudioFileOutput entity,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacy(
             entity,
-            inMemory: true, ConfigResolver.Static.GetCourtesyFrames, name, null, callerMemberName);
+            inMemory: true, ConfigResolver.Static.GetCourtesyFrames, name, "", callerMemberName);
 }
     
 [Obsolete(ObsoleteMessage)]
@@ -623,28 +624,28 @@ public static class RecordLegacyExtensions
     public static Buff RecordLegacy(
         this SynthWishes synthWishes,
         Func<FlowNode> func,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, func, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         this SynthWishes synthWishes,
         Func<FlowNode> func, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, func, duration, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         this SynthWishes synthWishes,
         Func<FlowNode> func, bool mustPad,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, func, mustPad, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         SynthWishes synthWishes,
         Func<FlowNode> func, FlowNode duration, bool mustPad,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, func, duration, mustPad, name, callerMemberName);
 
     // With FlowNode (Start-of-Chain)
@@ -653,14 +654,14 @@ public static class RecordLegacyExtensions
     public static Buff RecordLegacy(
         this SynthWishes synthWishes,
         FlowNode signal,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, signal, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         this SynthWishes synthWishes,
         FlowNode signal, FlowNode duration, bool mustPad,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, signal, duration, mustPad, name, callerMemberName);
 
     // With List of FlowNodes (Start-of-Chain)
@@ -669,14 +670,14 @@ public static class RecordLegacyExtensions
     public static Buff RecordLegacy(
         this SynthWishes synthWishes,
         IList<FlowNode> channelSignals,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, channelSignals, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         this SynthWishes synthWishes,
         IList<FlowNode> channelSignals, FlowNode duration, bool mustPad,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, channelSignals, duration, mustPad, name, callerMemberName);
 
     // On FlowNode (End-of-Chain)
@@ -685,14 +686,14 @@ public static class RecordLegacyExtensions
     public static FlowNode RecordLegacy(
         this FlowNode flowNode,
         Buff buff,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(flowNode, buff, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static FlowNode RecordLegacy(
         this FlowNode flowNode,
         AudioFileOutput entity,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(flowNode, entity, name, callerMemberName);
 
     // With Buff (End-of-Chain)
@@ -700,13 +701,13 @@ public static class RecordLegacyExtensions
     [Obsolete(ObsoleteMessage)]
     public static SynthWishes RecordLegacy(
         this SynthWishes synthWishes, Buff buff,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, buff, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static SynthWishes RecordLegacy(
         this SynthWishes synthWishes, AudioFileOutput entity,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(synthWishes, entity, name, callerMemberName);
 
     // Ond Buff (End-of-Chain)
@@ -714,13 +715,13 @@ public static class RecordLegacyExtensions
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         this Buff buff,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(buff, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff RecordLegacy(
         this AudioFileOutput entity,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => RecordLegacyStatics.RecordLegacy(entity, name, callerMemberName);
 }
 
@@ -733,72 +734,72 @@ public static class SaveLegacyStatics
     public static Buff SaveLegacy(
         SynthWishes synthWishes,
         Func<FlowNode> func,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             func, null,
-            inMemory: false, mustPad: true, null, filePath, callerMemberName);
+            inMemory: false, mustPad: true, "", filePath, callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         SynthWishes synthWishes,
         Func<FlowNode> func, FlowNode duration,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             func, duration,
-            inMemory: false, mustPad: true, null, filePath, callerMemberName);
+            inMemory: false, mustPad: true, "", filePath, callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         SynthWishes synthWishes,
         FlowNode channel,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             channel, null,
-            inMemory: false, mustPad: true, null, filePath, callerMemberName);
+            inMemory: false, mustPad: true, "", filePath, callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         SynthWishes synthWishes,
         FlowNode channel, FlowNode duration,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             channel, duration,
-            inMemory: false, mustPad: true, null, filePath, callerMemberName);
+            inMemory: false, mustPad: true, "", filePath, callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         SynthWishes synthWishes,
         IList<FlowNode> channelSignals,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             channelSignals, null,
-            inMemory: false, mustPad: true, null, filePath, callerMemberName);
+            inMemory: false, mustPad: true, "", filePath, callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         SynthWishes synthWishes,
         IList<FlowNode> channelSignals, FlowNode duration,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return synthWishes.MakeBuffLegacy(
             channelSignals, duration,
-            inMemory: false, mustPad: true, null, filePath, callerMemberName);
+            inMemory: false, mustPad: true, "", filePath, callerMemberName);
     }
 }
 
@@ -809,42 +810,42 @@ public static class SaveLegacyExtensions
     public static Buff SaveLegacy(
         this SynthWishes synthWishes,
         Func<FlowNode> func,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => SaveLegacyStatics.SaveLegacy(synthWishes, func, filePath, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         this SynthWishes synthWishes,
         Func<FlowNode> func, FlowNode duration,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => SaveLegacyStatics.SaveLegacy(synthWishes, func, duration, filePath, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         this SynthWishes synthWishes,
         FlowNode channel,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => SaveLegacyStatics.SaveLegacy(synthWishes, channel, filePath, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         this SynthWishes synthWishes,
         FlowNode channel, FlowNode duration,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => SaveLegacyStatics.SaveLegacy(synthWishes, channel, duration, filePath, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         SynthWishes synthWishes,
         IList<FlowNode> channelSignals,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => SaveLegacyStatics.SaveLegacy(synthWishes, channelSignals, filePath, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff SaveLegacy(
         this SynthWishes synthWishes,
         IList<FlowNode> channelSignals, FlowNode duration,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => SaveLegacyStatics.SaveLegacy(synthWishes, channelSignals, duration, filePath, callerMemberName);
 }
     
@@ -859,22 +860,22 @@ public static class PlayLegacyStatics
     public static Buff PlayLegacy(
         SynthWishes synthWishes,
         Func<FlowNode> func,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return PlayLegacy(synthWishes, func, null, name, callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff PlayLegacy(
         SynthWishes synthWishes,
-        Func<FlowNode> func, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        Func<FlowNode> func, FlowNode? duration,
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         Buff buff = synthWishes.MakeBuffLegacy(
             func, duration,
-            inMemory: true, mustPad: true, name, null, callerMemberName);
+            inMemory: true, mustPad: true, name, "", callerMemberName);
 
         Buff buff2 = InternalPlay(synthWishes, buff);
 
@@ -885,23 +886,23 @@ public static class PlayLegacyStatics
     public static Buff PlayLegacy(
         SynthWishes synthWishes,
         FlowNode channel,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return PlayLegacy(synthWishes, channel, null, name, callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff PlayLegacy(
         SynthWishes synthWishes,
-        FlowNode channel, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        FlowNode channel, FlowNode? duration,
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
             
         Buff buff = synthWishes.MakeBuffLegacy(
             channel, duration,
-            inMemory: true, mustPad: true, name, null, callerMemberName);
+            inMemory: true, mustPad: true, name, "", callerMemberName);
 
         Buff buff2 = InternalPlay(synthWishes, buff);
 
@@ -912,23 +913,23 @@ public static class PlayLegacyStatics
     public static Buff PlayLegacy(
         SynthWishes synthWishes,
         IList<FlowNode> channelSignals,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         return PlayLegacy(synthWishes, channelSignals, null, name, callerMemberName);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static Buff PlayLegacy(
         SynthWishes synthWishes,
-        IList<FlowNode> channelSignals, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        IList<FlowNode> channelSignals, FlowNode? duration,
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (synthWishes == null) throw new ArgumentNullException(nameof(synthWishes));
+        ThrowIfNull(synthWishes);
         Buff buff =
             synthWishes.MakeBuffLegacy(
                 channelSignals, duration,
-                inMemory: true, mustPad: true, name, null, callerMemberName);
+                inMemory: true, mustPad: true, name, "", callerMemberName);
 
         Buff buff2 = InternalPlay(synthWishes, buff);
 
@@ -945,41 +946,41 @@ public static class PlayLegacyExtensions
     public static Buff PlayLegacy(
         this SynthWishes synthWishes,
         Func<FlowNode> func,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => PlayLegacyStatics.PlayLegacy(synthWishes, func, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff PlayLegacy(
         this SynthWishes synthWishes,
         Func<FlowNode> func, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => PlayLegacyStatics.PlayLegacy(synthWishes, func, duration, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff PlayLegacy(
         this SynthWishes synthWishes,
         FlowNode channel,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => PlayLegacyStatics.PlayLegacy(synthWishes, channel, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff PlayLegacy(
         this SynthWishes synthWishes,
         FlowNode channel, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => PlayLegacyStatics.PlayLegacy(synthWishes, channel, duration, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff PlayLegacy(
         this SynthWishes synthWishes,
         IList<FlowNode> channelSignals,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => PlayLegacyStatics.PlayLegacy(synthWishes, channelSignals, name, callerMemberName);
 
     [Obsolete(ObsoleteMessage)]
     public static Buff PlayLegacy(
         SynthWishes synthWishes,
         IList<FlowNode> channelSignals, FlowNode duration,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
         => PlayLegacyStatics.PlayLegacy(synthWishes, channelSignals, duration, name, callerMemberName);
 }

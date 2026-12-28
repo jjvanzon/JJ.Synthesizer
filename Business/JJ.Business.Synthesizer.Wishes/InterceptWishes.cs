@@ -8,7 +8,7 @@ internal static class InterceptWishes
 {
     internal static void Intercept(TapeAction action)
     {
-        action.Callback(action.Tape);
+        NotNull(action.Callback)(action.Tape);
         action.Log();
     }
 }
@@ -27,27 +27,27 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecord(
         FlowNode signal, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => BeforeRecord(signal, null, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => BeforeRecord(signal, null, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecord(
-        FlowNode signal, FlowNode duration,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => BeforeRecord(signal, duration, null, callback, callerMemberName);
+        FlowNode signal, FlowNode? duration,
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => BeforeRecord(signal, duration, "", callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecord(
         FlowNode signal, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => BeforeRecord(signal, null, name, callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecord(
-        FlowNode signal, FlowNode duration, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration, string name,
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
     {
-        _tapes.Upsert(ActionEnum.BeforeRecord, signal, duration, name, null, callback, callerMemberName);
+        _tapes.Upsert(ActionEnum.BeforeRecord, signal, duration, name, "", callback, callerMemberName);
         return signal;
     }
 
@@ -56,27 +56,27 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecord(
         FlowNode signal, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => AfterRecord(signal, null, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => AfterRecord(signal, null, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecord(
-        FlowNode signal, FlowNode duration,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => AfterRecord(signal, duration, null, callback, callerMemberName);
+        FlowNode signal, FlowNode? duration,
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => AfterRecord(signal, duration, "", callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecord(
         FlowNode signal, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => AfterRecord(signal, null, name, callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecord(
-        FlowNode signal, FlowNode duration, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration, string name,
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
     {
-        _tapes.Upsert(ActionEnum.AfterRecord, signal, duration, name, null, callback, callerMemberName);
+        _tapes.Upsert(ActionEnum.AfterRecord, signal, duration, name, "", callback, callerMemberName);
         return signal;
     }
 
@@ -85,27 +85,27 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecordChannel(
         FlowNode signal,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => BeforeRecordChannel(signal, null, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => BeforeRecordChannel(signal, null, "", callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecordChannel(
-        FlowNode signal, FlowNode duration, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => BeforeRecordChannel(signal, duration, null, callback, callerMemberName);
+        FlowNode signal, FlowNode? duration, 
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => BeforeRecordChannel(signal, duration, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecordChannel(
         FlowNode signal, string name, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => BeforeRecordChannel(signal, null, name, callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecordChannel(
-        FlowNode signal, FlowNode duration, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration, string name,
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
     {
-        _tapes.Upsert(ActionEnum.BeforeRecordChannel, signal, duration, null, name, callback, callerMemberName);
+        _tapes.Upsert(ActionEnum.BeforeRecordChannel, signal, duration, name, "", callback, callerMemberName);
         return signal;
     }
         
@@ -114,27 +114,27 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecordChannel(
         FlowNode signal,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => AfterRecordChannel(signal, null, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => AfterRecordChannel(signal, null, "", callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecordChannel(
-        FlowNode signal, FlowNode duration, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => AfterRecordChannel(signal, duration, null, callback, callerMemberName);
+        FlowNode signal, FlowNode? duration, 
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => AfterRecordChannel(signal, duration, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecordChannel(
         FlowNode signal, string name, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => AfterRecordChannel(signal, null, name, callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecordChannel(
-        FlowNode signal, FlowNode duration, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration, string name,
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
     {
-        _tapes.Upsert(ActionEnum.AfterRecordChannel, signal, duration, name, null, callback, callerMemberName);
+        _tapes.Upsert(ActionEnum.AfterRecordChannel, signal, duration, name, "", callback, callerMemberName);
         return signal;
     }
 }
@@ -147,99 +147,99 @@ public partial class FlowNode
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecord(
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => _synthWishes.BeforeRecord(this, null, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => _synthWishes.BeforeRecord(this, null, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecord(
         FlowNode duration,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => _synthWishes.BeforeRecord(this, duration, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => _synthWishes.BeforeRecord(this, duration, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecord(
         string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.BeforeRecord(this, null, name, callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecord(
         FlowNode duration, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.BeforeRecord(this, duration, name, callback, callerMemberName);
         
     // FlowNode AfterRecord (Mid-Chain)
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecord(
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => _synthWishes.AfterRecord(this, null, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => _synthWishes.AfterRecord(this, null, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecord(
         FlowNode duration,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => _synthWishes.AfterRecord(this, duration, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => _synthWishes.AfterRecord(this, duration, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecord(
         string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.AfterRecord(this, null, name, callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecord(
         FlowNode duration, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.AfterRecord(this, duration, name, callback, callerMemberName);
 
     // FlowNode BeforeRecordChannel (Mid-Chain)
        
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecordChannel(
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => _synthWishes.BeforeRecordChannel(this, null, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => _synthWishes.BeforeRecordChannel(this, null, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecordChannel(
         FlowNode duration, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => _synthWishes.BeforeRecordChannel(this, duration, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => _synthWishes.BeforeRecordChannel(this, duration, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecordChannel(
         string name, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.BeforeRecordChannel(this, null, name, callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode BeforeRecordChannel(
         FlowNode duration, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.BeforeRecordChannel(this, duration, name, callback, callerMemberName);
     
     // FlowNode AfterRecordChannel (Mid-Chain)
        
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecordChannel(
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => _synthWishes.AfterRecordChannel(this, null, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => _synthWishes.AfterRecordChannel(this, null, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecordChannel(
         FlowNode duration, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
-        => _synthWishes.AfterRecordChannel(this, duration, null, callback, callerMemberName);
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
+        => _synthWishes.AfterRecordChannel(this, duration, "", callback, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecordChannel(
         string name, 
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.AfterRecordChannel(this, null, name, callback, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     public FlowNode AfterRecordChannel(
         FlowNode duration, string name,
-        Action<Tape> callback, [CallerMemberName] string callerMemberName = null)
+        Action<Tape> callback, [CallerMemberName] string callerMemberName = "")
         => _synthWishes.AfterRecordChannel(this, duration, name, callback, callerMemberName);
 }

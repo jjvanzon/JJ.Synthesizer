@@ -17,8 +17,8 @@ internal class TapeRunner
 
     public TapeRunner(SynthWishes synthWishes, TapeCollection tapes)
     {
-        _synthWishes = synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
-        _tapes = tapes ?? throw new ArgumentNullException(nameof(tapes));
+        _synthWishes = synthWishes.NotNull();
+        _tapes = tapes.NotNull();
         _tapePadder = new TapePadder(synthWishes, tapes);
         _tapeTreeBuilder = new TapeTreeBuilder(synthWishes, tapes);
         _stereoTapeMatcher = new StereoTapeMatcher();
@@ -59,9 +59,9 @@ internal class TapeRunner
         TimeOutActionEnum timeOutAction = _synthWishes.GetTimeOutAction;
             
         // Prep collections
-        Tape[] originalTapeCollection = _tapes.ToArray();
+        Tape[] originalTapeCollection = [ .. _tapes ];
         _tapes.Clear();
-        Tape[] tapesTODO = originalTapeCollection.ToArray();
+        Tape?[] tapesTODO = [ .. originalTapeCollection ];
         int count = tapesTODO.Length;
         Task[] tasks = new Task[count];
             
@@ -72,7 +72,7 @@ internal class TapeRunner
         {
             for (int i = 0; i < count; i++)
             {
-                Tape tape = tapesTODO[i];
+                Tape? tape = tapesTODO[i];
                     
                 if (tape == null) continue;
                 if (tape.ChildTapes.Count != 0) continue;
@@ -119,10 +119,10 @@ internal class TapeRunner
             // Replace All References
             //lock (_hierarchyLock)
             {
-                IList<Inlet> connectedInlets = tape.Outlet.ConnectedInlets.ToArray();
+                IList<Inlet> connectedInlets = tape.Outlet.NotNull().ConnectedInlets.ToArray();
                 foreach (Inlet inlet in connectedInlets)
                 {
-                    inlet.LinkTo(tape.Sample);
+                    inlet.LinkTo(tape.Sample.NotNull());
                 }
             }
                 
@@ -143,7 +143,7 @@ internal class TapeRunner
         }
     }
         
-    private void HandleTimeOut(TimeOutActionEnum timeOutAction, int timeOutInMs, int todoCount, Tape[] tapesTODO)
+    private void HandleTimeOut(TimeOutActionEnum timeOutAction, int timeOutInMs, int todoCount, Tape?[] tapesTODO)
     {
         double timeOutInSec = timeOutInMs / 1000.0;
         string formattedTimeOut = PrettyDuration(timeOutInSec);
@@ -151,7 +151,7 @@ internal class TapeRunner
         string actionMessage = _synthWishes.ActionMessage<Tape>(
             "Check for Leaves", $"Time-out after {formattedTimeOut} waiting for a leaf to finish.");
             
-        string tapesLeftMessage = _synthWishes.TapesLeftMessage(tapesTODO, todoCount);
+        string tapesLeftMessage = _synthWishes.TapesLeftMessage([ .. tapesTODO.Where(FilledIn).Select(x => x!) ], todoCount);
             
         switch (timeOutAction)
         {

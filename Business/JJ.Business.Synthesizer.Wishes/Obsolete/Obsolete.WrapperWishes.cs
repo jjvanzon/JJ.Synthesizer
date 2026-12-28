@@ -24,55 +24,34 @@ internal static class WrappersObsoleteMessages
 public static class AudioFileWrapperExtension
 {
     [Obsolete(ObsoleteMessage)]
-    public static int SizeOfBitDepth(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Sample.SizeOfBitDepth();
-    }
+    public static int SizeOfBitDepth(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.SizeOfBitDepth();
 
     [Obsolete(ObsoleteMessage)]
-    public static int GetBits(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Sample.Bits();
-    }
+    public static int GetBits(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.Bits();
 
     [Obsolete(ObsoleteMessage)]
-    public static int GetFrameSize(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Sample.FrameSize();
-    }
+    public static int GetFrameSize(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.FrameSize();
 
     [Obsolete(ObsoleteMessage)]
-    public static int GetFrameCount(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Sample.FrameCount();
-    }
+    public static int GetFrameCount(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.FrameCount();
 
     /// <inheritdoc cref="_fileextension"/>
     [Obsolete(ObsoleteMessage)]
-    public static string GetFileExtension(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Sample.FileExtension();
-    }
+    public static string GetFileExtension(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.FileExtension();
 
     [Obsolete(ObsoleteMessage)]
-    public static double GetNominalMax(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Sample.MaxAmplitude();
-    }
+    public static double GetNominalMax(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.MaxAmplitude();
 
     /// <inheritdoc cref="_headerlength"/>
     [Obsolete(ObsoleteMessage)]
-    public static int GetHeaderLength(this SampleOperatorWrapper wrapper)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Sample.HeaderLength();
-    }
+    public static int GetHeaderLength(this SampleOperatorWrapper wrapper) 
+        => wrapper.NotNull().Sample.HeaderLength();
 }
 
 // WrapperWishes From CalculationWishes
@@ -84,43 +63,34 @@ public static class CalculationWrapperExtension
     public static double Calculate(this OperatorWrapperBase wrapper, double time, ChannelEnum channelEnum)
     {
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
-        return Calculate(wrapper, time, channelEnum.Channel().Value);
+        return Calculate(wrapper, time, channelEnum.Channel()!.Value);
     }
         
     [Obsolete(ObsoleteMessage)]
-    public static double Calculate(this OperatorWrapperBase wrapper, double time = 0, int channel = 0)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Operator.Calculate(time, channel);
-    }
+    public static double Calculate(this OperatorWrapperBase wrapper, double time = 0, int channel = 0) 
+        => wrapper.NotNull().Operator.Calculate(time, channel);
 
     [Obsolete(ObsoleteMessage)]
     public static double Calculate(this SampleOperatorWrapper wrapper, double time, ChannelEnum channelEnum)
     {
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
-        return Calculate(wrapper, time, channelEnum.Channel().Value);
+        return Calculate(wrapper, time, channelEnum.Channel()!.Value);
     }
         
     [Obsolete(ObsoleteMessage)]
-    public static double Calculate(this SampleOperatorWrapper wrapper, double time = 0, int channel = 0)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Result.Calculate(time, channel);
-    }
+    public static double Calculate(this SampleOperatorWrapper wrapper, double time = 0, int channel = 0) 
+        => wrapper.NotNull().Result.Calculate(time, channel);
 
     [Obsolete(ObsoleteMessage)]
     public static double Calculate(this CurveInWrapper wrapper, double time, ChannelEnum channelEnum)
     {
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
-        return Calculate(wrapper, time, channelEnum.Channel().Value);
+        return Calculate(wrapper, time, channelEnum.Channel()!.Value);
     }
         
     [Obsolete(ObsoleteMessage)]
-    public static double Calculate(this CurveInWrapper wrapper, double time = 0, int channel = 0)
-    {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        return wrapper.Result.Calculate(time, channel);
-    }
+    public static double Calculate(this CurveInWrapper wrapper, double time = 0, int channel = 0) 
+        => wrapper.NotNull().Result.Calculate(time, channel);
 }
 
 // WrapperWishes From EnumWishes
@@ -149,7 +119,7 @@ public static class EnumWrapperExtensions
 
     [Obsolete(ObsoleteMessage)]
     public static void SetAudioFormat(
-        this SampleOperatorWrapper wrapper, AudioFileFormatEnum enumValue, IContext context = null)
+        this SampleOperatorWrapper wrapper, AudioFileFormatEnum enumValue, IContext? context = null)
         => wrapper.NotNull().Sample.NotNull().AudioFormat(enumValue, context);
 
     // SampleOperatorWrapper.InterpolationType
@@ -173,7 +143,7 @@ public static class EnumWrapperExtensions
 
     [Obsolete(ObsoleteMessage)]
     public static void SetInterpolation(
-        this SampleOperatorWrapper wrapper, InterpolationTypeEnum enumValue, IContext context = null)
+        this SampleOperatorWrapper wrapper, InterpolationTypeEnum enumValue, IContext? context = null)
         => wrapper.NotNull().Sample.NotNull().SetInterpolationTypeEnum(enumValue, context);
 
     // SampleOperatorWrapper.SampleDataType
@@ -197,7 +167,7 @@ public static class EnumWrapperExtensions
 
     [Obsolete(ObsoleteMessage)]
     public static void SetSampleDataTypeEnum(
-        this SampleOperatorWrapper wrapper, SampleDataTypeEnum enumValue, IContext context = null)
+        this SampleOperatorWrapper wrapper, SampleDataTypeEnum enumValue, IContext? context = null)
         => wrapper.NotNull().Sample.NotNull().SetSampleDataTypeEnum(enumValue, context);
 
     // SampleOperatorWrapper.SpeakerSetup
@@ -221,21 +191,18 @@ public static class EnumWrapperExtensions
 
     [Obsolete(ObsoleteMessage)]
     public static void SetSpeakerSetup(
-        this SampleOperatorWrapper wrapper, SpeakerSetupEnum enumValue, IContext context = null)
+        this SampleOperatorWrapper wrapper, SpeakerSetupEnum enumValue, IContext? context = null)
         => wrapper.NotNull().Sample.NotNull().SetSpeakerSetupEnum(enumValue, context);
 
     // CurveInWrapper.NodeType
 
     [Obsolete(ObsoleteMessage)]
-    public static NodeType TryGetNodeTypeEnumEntity(this CurveInWrapper wrapper) 
+    public static NodeType? TryGetNodeTypeEnumEntity(this CurveInWrapper wrapper) 
         => wrapper.NotNull().Curve.NotNull().TryGetNodeTypeEnumEntity();
 
     [Obsolete(ObsoleteMessage)]
-    public static NodeTypeEnum TryGetNodeType(this CurveInWrapper wrapper)
-    {
-        ThrowIfNull(wrapper);
-        return EnumExtensionWishes.TryGetNodeType(wrapper.Curve);
-    }
+    public static NodeTypeEnum TryGetNodeType(this CurveInWrapper wrapper) 
+        => EnumExtensionWishes.TryGetNodeType(wrapper.NotNull().Curve);
 
     [Obsolete(ObsoleteMessage)]
     public static void SetNodeTypeEnumEntity(this CurveInWrapper wrapper, NodeType nodeType) 
@@ -243,10 +210,9 @@ public static class EnumWrapperExtensions
 
     [Obsolete(ObsoleteMessage)]
     public static void SetNodeType(
-        this CurveInWrapper wrapper, NodeTypeEnum nodeTypeEnum, IContext context = null)
+        this CurveInWrapper wrapper, NodeTypeEnum nodeTypeEnum, IContext? context = null)
     {
-        ThrowIfNull(wrapper);
-        EnumExtensionWishes.SetNodeType(wrapper.Curve, nodeTypeEnum, context);
+        EnumExtensionWishes.SetNodeType(wrapper.NotNull().Curve, nodeTypeEnum, context);
     }
 }
 
@@ -259,8 +225,8 @@ public static class NameWrapperExtension
     [Obsolete(ObsoleteMessage)]
     public static CurveInWrapper SetName(this CurveInWrapper wrapper, string name)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Operator() == null) throw new ArgumentNullException("wrapper.Operator()");
+        ThrowIfNull(wrapper);
+        ThrowIfNull(wrapper.Operator());
 
         wrapper.Operator().SetName(name);
         wrapper.Curve.SetName(name);
@@ -272,8 +238,8 @@ public static class NameWrapperExtension
     [Obsolete(ObsoleteMessage)]
     public static SampleOperatorWrapper SetName(this SampleOperatorWrapper wrapper, string name)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
-        if (wrapper.Operator() == null) throw new ArgumentNullException("wrapper.Operator()");
+        ThrowIfNull(wrapper);
+        ThrowIfNull(wrapper.Operator());
 
         wrapper.Operator().SetName(name);
         wrapper.Sample.SetName(name);
@@ -285,7 +251,7 @@ public static class NameWrapperExtension
     [Obsolete(ObsoleteMessage)]
     public static OperatorWrapperBase SetName(this OperatorWrapperBase wrapper, string name)
     {
-        if (wrapper == null) throw new ArgumentNullException(nameof(wrapper));
+        ThrowIfNull(wrapper);
         wrapper.Operator.SetName(name);
         return wrapper;
     }

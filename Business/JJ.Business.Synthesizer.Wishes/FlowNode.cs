@@ -10,11 +10,10 @@ public partial class FlowNode
 
     internal FlowNode(SynthWishes synthWishes, Outlet firstOperand)
     {
-        _synthWishes = synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
-        _underlyingOutlet = firstOperand ?? throw new ArgumentNullException(nameof(firstOperand));
+        _synthWishes = synthWishes.NotNull();
+        _underlyingOutlet = firstOperand.NotNull();
         Operands = new FluentOperandList(this);
     }
- 
 
     /// <summary> Always filled in. </summary>
     private readonly SynthWishes _synthWishes;
@@ -34,7 +33,7 @@ public partial class FlowNode
 
     // Conversion Operators
         
-    public static implicit operator Outlet(FlowNode flowNode) => flowNode?._underlyingOutlet;
+    public static implicit operator Outlet(FlowNode flowNode) => flowNode.NotNull()._underlyingOutlet;
     
-    public static explicit operator double(FlowNode flowNode) => flowNode.Value;
+    public static explicit operator double(FlowNode flowNode) => flowNode.NotNull().Value;
 }

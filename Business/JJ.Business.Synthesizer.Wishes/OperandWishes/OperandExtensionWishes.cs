@@ -8,85 +8,67 @@ public static class OperandExtensionWishes
     // A
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet A(this Operator entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return entity.Inlets.ElementAtOrDefault(0)?.Input;
-    }
-        
+    public static Outlet? A(this Operator entity)
+        => entity.NotNull().Inlets.ElementAtOrDefault(0)?.Input;
+
     /// <inheritdoc cref="_operand"/>
     public static void SetA(this Operator entity, Outlet a)
     {
-        if (entity              == null) throw new ArgumentNullException(nameof(entity));
-        if (entity.Inlets.Count == 0) throw new ArgumentException("entity.Inlets.Count == 0");
+        ThrowIfNull(entity);
+        ThrowIf(entity.Inlets.Count == 0);
         entity.Inlets[0].LinkTo(a);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet A(this Outlet entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return A(entity.Operator);
-    }
-        
+    public static Outlet? A(this Outlet entity) 
+        => entity.NotNull().Operator.A();
+
     /// <inheritdoc cref="_operand"/>
     public static void SetA(this Outlet entity, Outlet a)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        SetA(entity.Operator, a);
-    }
-        
+        => entity.NotNull().Operator.SetA(a);
+
     // B
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet B(this Operator entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return entity.Inlets.ElementAtOrDefault(1)?.Input;
-    }
-        
+    public static Outlet? B(this Operator entity) 
+        => entity.NotNull().Inlets.ElementAtOrDefault(1)?.Input;
+
     /// <inheritdoc cref="_operand"/>
     public static void SetB(this Operator entity, Outlet b)
     {
-        if (entity              == null) throw new ArgumentNullException(nameof(entity));
-        if (entity.Inlets.Count < 2) throw new ArgumentException("entity.Inlets.Count < 2");
+        ThrowIfNull(entity);
+        ThrowIf(entity.Inlets.Count < 2);
         entity.Inlets[1].LinkTo(b);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet B(this Outlet entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return B(entity.Operator);
-    }
-        
+    public static Outlet? B(this Outlet entity) 
+        => entity.NotNull().Operator.B();
+
     /// <inheritdoc cref="_operand"/>
-    public static void SetB(this Outlet entity, Outlet b)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        SetB(entity.Operator, b);
-    }
-        
+    public static void SetB(this Outlet entity, Outlet b) 
+        => entity.NotNull().Operator.SetB(b);
+
     // Pitch
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Pitch(this Outlet entity) => PitchIsSupported(entity) ? B(entity) : null;
+    public static Outlet? Pitch(this Outlet entity) => PitchIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetPitch(this Outlet entity, Outlet b)
     {
         AssertPitchIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Pitch(this Operator entity) => PitchIsSupported(entity) ? B(entity) : null;
+    public static Outlet? Pitch(this Operator entity) => PitchIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetPitch(this Operator entity, Outlet b)
     {
         AssertPitchIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     private static void AssertPitchIsSupported(Outlet entity)
@@ -101,13 +83,13 @@ public static class OperandExtensionWishes
         
     public static bool PitchIsSupported(this Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return PitchIsSupported(entity.Operator);
+        ThrowIfNull(entity);
+        return entity.Operator.PitchIsSupported();
     }
         
     public static bool PitchIsSupported(this Operator entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         if (entity.IsSine()) return true;
         return false;
     }
@@ -115,11 +97,11 @@ public static class OperandExtensionWishes
     // Frequency
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Frequency(this Outlet entity) => Pitch(entity);
+    public static Outlet? Frequency(this Outlet entity) => Pitch(entity);
     /// <inheritdoc cref="_operand"/>
     public static void SetFrequency(this Outlet entity, Outlet b) => SetPitch(entity, b);
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Frequency(this Operator entity) => Pitch(entity);
+    public static Outlet? Frequency(this Operator entity) => Pitch(entity);
     /// <inheritdoc cref="_operand"/>
     public static void SetFrequency(this Operator entity, Outlet b) => SetPitch(entity, b);
     /// <inheritdoc cref="_operand"/>
@@ -130,23 +112,23 @@ public static class OperandExtensionWishes
     // Signal
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Signal(this Outlet entity) => SignalIsSupported(entity) ? A(entity) : null;
+    public static Outlet? Signal(this Outlet entity) => SignalIsSupported(entity) ? A(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetSignal(this Outlet entity, Outlet a)
     {
         AssertSignalIsSupported(entity);
-        SetA(entity, a);
+        entity.SetA(a);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Signal(this Operator entity) => SignalIsSupported(entity) ? A(entity) : null;
+    public static Outlet? Signal(this Operator entity) => SignalIsSupported(entity) ? A(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetSignal(this Operator entity, Outlet a)
     {
         AssertSignalIsSupported(entity);
-        SetA(entity, a);
+        entity.SetA(a);
     }
         
     private static void AssertSignalIsSupported(Outlet entity)
@@ -161,13 +143,13 @@ public static class OperandExtensionWishes
         
     public static bool SignalIsSupported(this Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return SignalIsSupported(entity.Operator);
     }
         
     public static bool SignalIsSupported(this Operator entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         if (entity.IsDelay()) return true;
         if (entity.IsSkip()) return true;
         if (entity.IsStretch()) return true;
@@ -179,23 +161,23 @@ public static class OperandExtensionWishes
     // Base
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Base(this Outlet entity) => BaseIsSupported(entity) ? A(entity) : null;
+    public static Outlet? Base(this Outlet entity) => BaseIsSupported(entity) ? A(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetBase(this Outlet entity, Outlet a)
     {
         AssertBaseIsSupported(entity);
-        SetA(entity, a);
+        entity.SetA(a);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Base(this Operator entity) => BaseIsSupported(entity) ? A(entity) : null;
+    public static Outlet? Base(this Operator entity) => BaseIsSupported(entity) ? A(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetBase(this Operator entity, Outlet a)
     {
         AssertBaseIsSupported(entity);
-        SetA(entity, a);
+        entity.SetA(a);
     }
         
     private static void AssertBaseIsSupported(Outlet entity)
@@ -210,13 +192,13 @@ public static class OperandExtensionWishes
         
     public static bool BaseIsSupported(this Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return BaseIsSupported(entity.Operator);
     }
         
     public static bool BaseIsSupported(this Operator entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         if (entity.IsPower()) return true;
         return false;
     }
@@ -224,23 +206,23 @@ public static class OperandExtensionWishes
     // Exponent
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Exponent(this Outlet entity) => ExponentIsSupported(entity) ? B(entity) : null;
+    public static Outlet? Exponent(this Outlet entity) => ExponentIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetExponent(this Outlet entity, Outlet b)
     {
         AssertExponentIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Exponent(this Operator entity) => ExponentIsSupported(entity) ? B(entity) : null;
+    public static Outlet? Exponent(this Operator entity) => ExponentIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetExponent(this Operator entity, Outlet b)
     {
         AssertExponentIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     private static void AssertExponentIsSupported(Outlet entity)
@@ -255,13 +237,13 @@ public static class OperandExtensionWishes
         
     public static bool ExponentIsSupported(this Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return ExponentIsSupported(entity.Operator);
     }
         
     public static bool ExponentIsSupported(this Operator entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         if (entity.IsPower()) return true;
         if (entity.IsTimePower()) return true;
         return false;
@@ -270,23 +252,23 @@ public static class OperandExtensionWishes
     // TimeDifference
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet TimeDifference(this Outlet entity) => TimeDifferenceIsSupported(entity) ? B(entity) : null;
+    public static Outlet? TimeDifference(this Outlet entity) => TimeDifferenceIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetTimeDifference(this Outlet entity, Outlet b)
     {
         AssertTimeDifferenceIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet TimeDifference(this Operator entity) => TimeDifferenceIsSupported(entity) ? B(entity) : null;
+    public static Outlet? TimeDifference(this Operator entity) => TimeDifferenceIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetTimeDifference(this Operator entity, Outlet b)
     {
         AssertTimeDifferenceIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     private static void AssertTimeDifferenceIsSupported(Outlet entity)
@@ -301,13 +283,13 @@ public static class OperandExtensionWishes
         
     public static bool TimeDifferenceIsSupported(this Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return TimeDifferenceIsSupported(entity.Operator);
     }
         
     public static bool TimeDifferenceIsSupported(this Operator entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         if (entity.IsDelay()) return true;
         if (entity.IsSkip()) return true;
         return false;
@@ -316,24 +298,25 @@ public static class OperandExtensionWishes
     // TimeScale
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet TimeScale(this Outlet entity)
+    public static Outlet? TimeScale(this Outlet entity)
         => TimeScaleIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetTimeScale(this Outlet entity, Outlet b)
     {
         AssertTimeScaleIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet TimeScale(this Operator entity) => TimeScaleIsSupported(entity) ? B(entity) : null;
+    public static Outlet? TimeScale(this Operator entity) 
+        => TimeScaleIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetTimeScale(this Operator entity, Outlet b)
     {
         AssertTimeScaleIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     private static void AssertTimeScaleIsSupported(Outlet entity)
@@ -348,13 +331,13 @@ public static class OperandExtensionWishes
         
     public static bool TimeScaleIsSupported(this Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return TimeScaleIsSupported(entity.Operator);
     }
         
     public static bool TimeScaleIsSupported(this Operator entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         if (entity.IsStretch()) return true;
         return false;
     }
@@ -362,23 +345,25 @@ public static class OperandExtensionWishes
     // SpeedFactor
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet SpeedFactor(this Outlet entity) => SpeedFactorIsSupported(entity) ? B(entity) : null;
+    public static Outlet? SpeedFactor(this Outlet entity)
+        => SpeedFactorIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetSpeedFactor(this Outlet entity, Outlet b)
     {
         AssertSpeedFactorIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet SpeedFactor(this Operator entity) => SpeedFactorIsSupported(entity) ? B(entity) : null;
+    public static Outlet? SpeedFactor(this Operator entity) 
+        => SpeedFactorIsSupported(entity) ? B(entity) : null;
         
     /// <inheritdoc cref="_operand"/>
     public static void SetSpeedFactor(this Operator entity, Outlet b)
     {
         AssertSpeedFactorIsSupported(entity);
-        SetB(entity, b);
+        entity.SetB(b);
     }
         
     private static void AssertSpeedFactorIsSupported(Outlet entity)
@@ -393,13 +378,13 @@ public static class OperandExtensionWishes
         
     public static bool SpeedFactorIsSupported(this Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return SpeedFactorIsSupported(entity.Operator);
     }
         
     public static bool SpeedFactorIsSupported(this Operator entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         if (entity.IsSpeedUp()) return true;
         return false;
     }
@@ -407,14 +392,15 @@ public static class OperandExtensionWishes
     // Result
         
     /// <inheritdoc cref="_operand"/>
-    public static Outlet Result(this Operator entity) => entity.Outlets[0];
+    public static Outlet? Result(this Operator entity) 
+        => entity.NotNull().Outlets[0];
         
     // OperandsList
         
     /// <inheritdoc cref="_operand"/>
     public static OperandList Operands(this Outlet entity)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return Operands(entity.Operator);
     }
         
@@ -424,14 +410,14 @@ public static class OperandExtensionWishes
     /// <inheritdoc cref="_operand"/>
     public static Outlet Operand(this Outlet entity, int index)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return Operand(entity.Operator, index);
     }
         
     /// <inheritdoc cref="_operand"/>
     public static Outlet Operand(this Operator entity, int index)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return entity.Inlets[index].Input;
     }
         
@@ -439,5 +425,5 @@ public static class OperandExtensionWishes
         
     [Obsolete("Rarely used because default origin 0 usually works. " +
               "Otherwise consider use separate operators like Shift and Stretch instead.")]
-    public static Outlet Origin(this Operator entity) => entity.Inlets.ElementAtOrDefault(2)?.Input;
+    public static Outlet? Origin(this Operator entity) => entity.NotNull().Inlets.ElementAtOrDefault(2)?.Input;
 }

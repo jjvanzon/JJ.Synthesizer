@@ -10,6 +10,7 @@ public static class CurveExtensionWishes
         
     public static Curve CreateCurve(this CurveFactory curveFactory, IList<NodeInfo> nodeInfos)
     {
+        ThrowIfNull(curveFactory);
         nodeInfos = nodeInfos.OneBecomesTwo();
         return curveFactory.CreateCurve(nodeInfos.ToArray());
     }
@@ -24,8 +25,8 @@ public static class CurveExtensionWishes
     /// <inheritdoc cref="_createcurvewithtuples" />
     public static Curve CreateCurve(this CurveFactory curveFactory, IList<(double time, double value)> nodeTuples)
     {
-        if (curveFactory == null) throw new ArgumentNullException(nameof(curveFactory));
-        if (nodeTuples == null) throw new ArgumentNullException(nameof(nodeTuples));
+        ThrowIfNull(curveFactory);
+        ThrowIfNull(nodeTuples);
         //nodeTuples = OneBecomesTwo(nodeTuples);
         var nodeInfos = nodeTuples.Select(x => new NodeInfo(x.Item1, x.Item2)).ToArray();
         Curve curve = curveFactory.CreateCurve(nodeInfos);
@@ -41,10 +42,10 @@ public static class CurveExtensionWishes
     /// <inheritdoc cref="_createcurvefromstring" />
     public static Curve CreateCurve(
         this CurveFactory curveFactory,
-        double start = 0, double end = 1, double min = 0, double max = 1, string text = null)
+        double start = 0, double end = 1, double min = 0, double max = 1, string text = "")
     {
-        if (curveFactory == null) throw new ArgumentNullException(nameof(curveFactory));
-        if (string.IsNullOrWhiteSpace(text)) throw new ArgumentNullException(nameof(text));
+        ThrowIfNull(curveFactory);
+        ThrowIfNullOrWhiteSpace(text);
 
         var lines = TrimAsciiCurve(text);
 
@@ -137,13 +138,13 @@ public partial class SynthWishes
     // From NodeInfo
 
     /// <inheritdoc cref="_createcurve" />
-    public FlowNode Curve(IEnumerable<NodeInfo> nodeInfos, [CallerMemberName] string callerMemberName = null)
+    public FlowNode Curve(IEnumerable<NodeInfo> nodeInfos, [CallerMemberName] string callerMemberName = "")
     {
         return Curve(nodeInfos.ToArray(), callerMemberName);
     }
 
     /// <inheritdoc cref="_createcurve" />
-    public FlowNode Curve(IList<NodeInfo> nodeInfos, [CallerMemberName] string callerMemberName = null)
+    public FlowNode Curve(IList<NodeInfo> nodeInfos, [CallerMemberName] string callerMemberName = "")
     {
         nodeInfos = nodeInfos.OneBecomesTwo();
         var curve = _[_operatorFactory.CurveIn(_curveFactory.CreateCurve(nodeInfos))];
@@ -174,7 +175,7 @@ public partial class SynthWishes
     /// <inheritdoc cref="_createcurvewithtuples" />
     public FlowNode Curve(
         IList<(double time, double value)> nodeTuples, 
-        [CallerMemberName] string callerMemberName = null)
+        [CallerMemberName] string callerMemberName = "")
     {
         var curve = _[_operatorFactory.CurveIn(_curveFactory.CreateCurve(nodeTuples))];
         AssignNames(curve, callerMemberName);
@@ -191,7 +192,7 @@ public partial class SynthWishes
     // From ASCII
         
     /// <inheritdoc cref="_createcurvefromstring" />
-    public FlowNode Curve(string text, [CallerMemberName] string callerMemberName = null)
+    public FlowNode Curve(string text, [CallerMemberName] string callerMemberName = "")
     {
         var curve = _[_operatorFactory.CurveIn(_curveFactory.CreateCurve(text))];
         AssignNames(curve, callerMemberName);
@@ -202,7 +203,7 @@ public partial class SynthWishes
     public FlowNode Curve(
         (double start, double end) x,
         (double min, double max) y,
-        string text, [CallerMemberName] string callerMemberName = null)
+        string text, [CallerMemberName] string callerMemberName = "")
     {
         var curve = _[_operatorFactory.CurveIn(_curveFactory.CreateCurve(x.start, x.end, y.min, y.max, text))];
         AssignNames(curve, callerMemberName);
@@ -227,7 +228,7 @@ public partial class FlowNode
     public FlowNode Curve(FlowNode curve)
         => _underlyingOutlet * curve;
 
-    public FlowNode Curve(IList<NodeInfo> nodeInfos, [CallerMemberName] string callerMemberName = null)
+    public FlowNode Curve(IList<NodeInfo> nodeInfos, [CallerMemberName] string callerMemberName = "")
         => _underlyingOutlet * _synthWishes.Curve(nodeInfos, callerMemberName);
 
     public FlowNode Curve(params NodeInfo[] nodeInfos)
@@ -239,7 +240,7 @@ public partial class FlowNode
 
     /// <inheritdoc cref="_createcurvewithtuples" />
     public FlowNode Curve(
-        IList<(double time, double value)> nodeTuples, [CallerMemberName] string callerMemberName = null)
+        IList<(double time, double value)> nodeTuples, [CallerMemberName] string callerMemberName = "")
         => _underlyingOutlet * _synthWishes.Curve(nodeTuples, callerMemberName);
 
     /// <inheritdoc cref="_createcurvewithtuples" />
@@ -247,13 +248,13 @@ public partial class FlowNode
         => _underlyingOutlet * _synthWishes.Curve(nodeTuples);
 
     /// <inheritdoc cref="_createcurvefromstring" />
-    public FlowNode Curve(string text, [CallerMemberName] string callerMemberName = null)
+    public FlowNode Curve(string text, [CallerMemberName] string callerMemberName = "")
         => _underlyingOutlet * _synthWishes.Curve(text, callerMemberName);
 
     /// <inheritdoc cref="_createcurvefromstring" />
     public FlowNode Curve(
         (double start, double end) x,
         (double min, double max) y,
-        string text, [CallerMemberName] string callerMemberName = null)
+        string text, [CallerMemberName] string callerMemberName = "")
         => _underlyingOutlet * this._synthWishes.Curve(x, y, text, callerMemberName);
 }

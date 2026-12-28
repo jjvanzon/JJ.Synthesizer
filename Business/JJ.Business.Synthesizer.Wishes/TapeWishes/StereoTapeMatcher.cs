@@ -2,8 +2,8 @@
 
 internal class StereoTapeMatcher
 {
-    private HashSet<Tape> _unprocessedTapes;
-    private IList<(Tape, Tape)> _matchedPairs;
+    private HashSet<Tape> _unprocessedTapes = [ ];
+    private IList<(Tape, Tape)> _matchedPairs = [ ];
         
     /// <summary>
     /// Heuristically matches the left channel and right channel tapes together,
@@ -14,7 +14,7 @@ internal class StereoTapeMatcher
     /// </summary>
     public IList<(Tape Left, Tape Right)> PairTapes(IList<Tape> tapes)
     {
-        if (tapes == null) throw new ArgumentNullException(nameof(tapes));
+        ThrowIfNull(tapes);
             
         _unprocessedTapes = tapes.ToHashSet();
         _matchedPairs = new List<(Tape, Tape)>();
@@ -123,7 +123,7 @@ internal class StereoTapeMatcher
         
     private static (Tape left, Tape right) TryGetTapePair(IEnumerable<Tape> potentialPair)
     {
-        if (potentialPair == null) throw new ArgumentNullException(nameof(potentialPair));
+        ThrowIfNull(potentialPair);
             
         var array = potentialPair as Tape[] ?? potentialPair.ToArray();
         if (array.Length != 2) return default;

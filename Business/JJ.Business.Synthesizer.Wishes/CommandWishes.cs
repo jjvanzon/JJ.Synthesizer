@@ -9,158 +9,158 @@ public partial class SynthWishes
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
         Func<FlowNode> command]
-        => command();
+        => NotNull(command)();
 
     // 1 Parameter
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode> command,
-        FlowNode param1 = null]
-        => command(param1);
+        Func<FlowNode?, FlowNode> command,
+        FlowNode? param1 = null]
+        => NotNull(command)(param1);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode> command,
+        Func<FlowNode?, FlowNode> command,
         double param1]
-        => command(_[param1]);
+        => NotNull(command)(_[param1]);
 
     // 2 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null]
-        => command(param1, param2);
+        Func<FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null]
+        => NotNull(command)(param1, param2);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode> command,
-        double param1, FlowNode param2 = null]
-        => command(_[param1], param2);
+        Func<FlowNode?, FlowNode?, FlowNode> command,
+        double param1, FlowNode? param2 = null]
+        => NotNull(command)(_[param1], param2);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1, double param2]
-        => command(param1, _[param2]);
+        Func<FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1, double param2]
+        => NotNull(command)(param1, _[param2]);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode> command,
+        Func<FlowNode?, FlowNode?, FlowNode> command,
         double param1, double param2]
-        => command(_[param1], _[param2]);
+        => NotNull(command)(_[param1], _[param2]);
 
     // 3 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null, FlowNode param3 = null]
-        => command(param1, param2, param3);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null, FlowNode? param3 = null]
+        => NotNull(command)(param1, param2, param3);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        double param1, FlowNode param2 = null, FlowNode param3 = null]
-        => command(_[param1], param2, param3);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        double param1, FlowNode? param2 = null, FlowNode? param3 = null]
+        => NotNull(command)(_[param1], param2, param3);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1, double param2, FlowNode param3 = null]
-        => command(param1, _[param2], param3);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1, double param2, FlowNode? param3 = null]
+        => NotNull(command)(param1, _[param2], param3);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1, FlowNode param2, double param3]
-        => command(param1, param2, _[param3]);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1, FlowNode? param2, double param3]
+        => NotNull(command)(param1, param2, _[param3]);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        double param1, double param2, FlowNode param3]
-        => command(_[param1], _[param2], param3);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        double param1, double param2, FlowNode? param3]
+        => NotNull(command)(_[param1], _[param2], param3);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        double param1, FlowNode param2, double param3]
-        => command(_[param1], param2, _[param3]);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        double param1, FlowNode? param2, double param3]
+        => NotNull(command)(_[param1], param2, _[param3]);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1, double param2, double param3]
-        => command(param1, _[param2], _[param3]);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1, double param2, double param3]
+        => NotNull(command)(param1, _[param2], _[param3]);
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
         double param1, double param2, double param3]
-        => command(_[param1], _[param2], _[param3]);
+        => NotNull(command)(_[param1], _[param2], _[param3]);
 
     // 4 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null]
-        => command(param1, param2, param3, param4);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null]
+        => NotNull(command)(param1, param2, param3, param4);
 
     // 5 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null]
-        => command(param1, param2, param3, param4, param5);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null]
+        => NotNull(command)(param1, param2, param3, param4, param5);
 
     // 6 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null, 
-        FlowNode param6 = null]
-        => command(param1, param2, param3, param4, param5, param6);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null, 
+        FlowNode? param6 = null]
+        => NotNull(command)(param1, param2, param3, param4, param5, param6);
 
     // 7 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null, 
-        FlowNode param6 = null, FlowNode param7 = null]
-        => command(param1, param2, param3, param4, param5, param6, param7);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null, 
+        FlowNode? param6 = null, FlowNode? param7 = null]
+        => NotNull(command)(param1, param2, param3, param4, param5, param6, param7);
 
     // 8 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null, 
-        FlowNode param6 = null, FlowNode param7 = null, FlowNode param8 = null]
-        => command(param1, param2, param3, param4, param5, param6, param7, param8);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null, 
+        FlowNode? param6 = null, FlowNode? param7 = null, FlowNode? param8 = null]
+        => NotNull(command)(param1, param2, param3, param4, param5, param6, param7, param8);
 
     // 9 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null, 
-        FlowNode param6 = null, FlowNode param7 = null, FlowNode param8 = null, FlowNode param9 = null]
-        => command(param1, param2, param3, param4, param5, param6, param7, param8, param9);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null, 
+        FlowNode? param6 = null, FlowNode? param7 = null, FlowNode? param8 = null, FlowNode? param9 = null]
+        => NotNull(command)(param1, param2, param3, param4, param5, param6, param7, param8, param9);
 
     // 10 Parameters
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param1 = null, FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null, 
-        FlowNode param6 = null, FlowNode param7 = null, FlowNode param8 = null, FlowNode param9 = null, FlowNode param10 = null]
-        => command(param1, param2, param3, param4, param5, param6, param7, param8, param9, param10);
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param1 = null, FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null, 
+        FlowNode? param6 = null, FlowNode? param7 = null, FlowNode? param8 = null, FlowNode? param9 = null, FlowNode? param10 = null]
+        => NotNull(command)(param1, param2, param3, param4, param5, param6, param7, param8, param9, param10);
 }
 
 // Command Notation with FlowNodes
@@ -177,19 +177,19 @@ public partial class FlowNode
         
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode> command] 
+        Func<FlowNode?, FlowNode> command] 
         => _[command, this];
         
     // 2 Parameters
         
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null] 
         => _[command, this, param2];
 
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode> command,
+        Func<FlowNode?, FlowNode?, FlowNode> command,
         double param2]
         => _[command, this, param2];
 
@@ -197,25 +197,25 @@ public partial class FlowNode
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null, FlowNode param3 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null, FlowNode? param3 = null] 
         => _[command, this, param2, param3];
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        double param2, FlowNode param3 = null]
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        double param2, FlowNode? param3 = null]
         => _[command, this, param2, param3];
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
-        FlowNode param2, double param3]
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
+        FlowNode? param2, double param3]
         => _[command, this, param2, param3];
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode> command,
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
         double param2, double param3]
         => _[command, this, param2, param3];
 
@@ -223,60 +223,60 @@ public partial class FlowNode
 
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null] 
         => _[command, this, param2, param3, param4];
 
     // 5 Parameters
         
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null] 
         => _[command, this, param2, param3, param4, param5];
 
     // 6 Parameters
         
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null,
-        FlowNode param6 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null,
+        FlowNode? param6 = null] 
         => _[command, this, param2, param3, param4, param5, param6];
 
     // 7 Parameters
         
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null,
-        FlowNode param6 = null, FlowNode param7 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null,
+        FlowNode? param6 = null, FlowNode? param7 = null] 
         => _[command, this, param2, param3, param4, param5, param6, param7];
 
     // 8 Parameters
         
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null,
-        FlowNode param6 = null, FlowNode param7 = null, FlowNode param8 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null,
+        FlowNode? param6 = null, FlowNode? param7 = null, FlowNode? param8 = null] 
         => _[command, this, param2, param3, param4, param5, param6, param7, param8];
 
     // 9 Parameters
         
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null,
-        FlowNode param6 = null, FlowNode param7 = null, FlowNode param8 = null, FlowNode param9 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null,
+        FlowNode? param6 = null, FlowNode? param7 = null, FlowNode? param8 = null, FlowNode? param9 = null] 
         => _[command, this, param2, param3, param4, param5, param6, param7, param8, param9];
 
     // 10 Parameters
         
     /// <inheritdoc cref="_commandindexer"/>
     public FlowNode this[
-        Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> command, 
-        FlowNode param2 = null, FlowNode param3 = null, FlowNode param4 = null, FlowNode param5 = null,
-        FlowNode param6 = null, FlowNode param7 = null, FlowNode param8 = null, FlowNode param9 = null, FlowNode param10 = null] 
+        Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> command, 
+        FlowNode? param2 = null, FlowNode? param3 = null, FlowNode? param4 = null, FlowNode? param5 = null,
+        FlowNode? param6 = null, FlowNode? param7 = null, FlowNode? param8 = null, FlowNode? param9 = null, FlowNode? param10 = null] 
         => _[command, this, param2, param3, param4, param5, param6, param7, param8, param9, param10];
 }

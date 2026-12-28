@@ -7,5 +7,5 @@ internal static class WavHeaderStructToAudioFileInfoConverterAccessor
     private static readonly AccessorCore _accessor = new("WavHeaderStructToAudioFileInfoConverter");
 
     public static AudioFileInfo Convert(WavHeaderStruct wavHeader)
-        => (AudioFileInfo)_accessor.Call(wavHeader);
+        => (AudioFileInfo)_accessor.Call(wavHeader)!;
 }

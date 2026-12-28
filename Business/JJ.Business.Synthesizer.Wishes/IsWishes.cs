@@ -59,13 +59,13 @@ public static class IsExtensionWishes
 
     public static bool IsVar(this Outlet outlet)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
-        return outlet.AsConst() == null;
+        ThrowIfNull(outlet);
+        return outlet.NotNull().AsConst() == null;
     }
 
     public static bool IsVar(this Operator op)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
+        ThrowIfNull(op);
         return op.AsConst() == null;
     }
 
@@ -96,13 +96,13 @@ public static class IsExtensionWishes
 
     internal static bool HasOperatorTypeName(this Outlet outlet, string operatorTypeName)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         return HasOperatorTypeName(outlet.Operator, operatorTypeName);
     }
 
     internal static bool HasOperatorTypeName(this Operator op, string operatorTypeName)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
+        ThrowIfNull(op);
         return string.Equals(op.OperatorTypeName, operatorTypeName, StringComparison.Ordinal);
     }
 }

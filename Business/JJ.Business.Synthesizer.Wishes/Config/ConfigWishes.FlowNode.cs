@@ -106,7 +106,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_audiolength" />
     public FlowNode AddAudioLength(double additionalLength) { _synthWishes.AddAudioLength(additionalLength); return this; }
     /// <inheritdoc cref="_audiolength" />
-    public FlowNode AddEchoDuration(int count = 4, FlowNode delay = default) { _synthWishes.AddEchoDuration(count, delay); return this; }
+    public FlowNode AddEchoDuration(int count = 4, FlowNode? delay = default) { _synthWishes.AddEchoDuration(count, delay); return this; }
     /// <inheritdoc cref="_audiolength" />
     public FlowNode AddEchoDuration(int count, double delay) { _synthWishes.AddEchoDuration(count, delay); return this; }
     /// <inheritdoc cref="_audiolength" />
@@ -135,7 +135,7 @@ public partial class FlowNode
     public FlowNode ResetTrailingSilence() { _synthWishes.ResetTrailingSilence(); return this; }
         
     /// <inheritdoc cref="_padding"/>
-    public FlowNode GetPaddingOrNull => _synthWishes.GetPaddingOrNull;
+    public FlowNode? GetPaddingOrNull => _synthWishes.GetPaddingOrNull;
     /// <inheritdoc cref="_padding"/>
     public FlowNode WithPadding(double seconds) { _synthWishes.WithPadding(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
@@ -146,7 +146,7 @@ public partial class FlowNode
     // Feature Toggles
         
     /// <inheritdoc cref="_audioplayback" />
-    public bool GetAudioPlayback(string fileExtension = null) => _synthWishes.GetAudioPlayback(fileExtension);
+    public bool GetAudioPlayback(string fileExtension = "") => _synthWishes.GetAudioPlayback(fileExtension);
     /// <inheritdoc cref="_audioplayback" />
     public FlowNode WithAudioPlayback(bool? enabled = true) { _synthWishes.WithAudioPlayback(enabled); return this; }
 

@@ -21,7 +21,7 @@ internal class ConfigResolver
                 
     private RootLoggerConfig NewLoggerConfig()
     { 
-        RootLoggerConfig config = null;
+        RootLoggerConfig? config = null;
             
         if (IsUnderNCrunch) 
         {
@@ -263,13 +263,13 @@ internal class ConfigResolver
     // NoteLength
         
     /// <inheritdoc cref="_notelength" />
-    private FlowNode _noteLength;
+    private FlowNode? _noteLength;
         
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLength(SynthWishes synthWishes) => GetNoteLength(synthWishes, null);
         
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLength(SynthWishes synthWishes, FlowNode noteLength)
+    public FlowNode GetNoteLength(SynthWishes synthWishes, FlowNode? noteLength)
     {
         ThrowIfNull(synthWishes);
         return noteLength ?? _noteLength ?? _beatLength ?? synthWishes[Coalesce(_section.NoteLength, DefaultNoteLength)];
@@ -289,7 +289,7 @@ internal class ConfigResolver
     public ConfigResolver ResetNoteLength() { _noteLength = null; return this; }
         
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength, double time, int channel)
+    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode? noteLength, double time, int channel)
     {
         noteLength = GetNoteLength(synthWishes, noteLength);
         double noteLengthValue = noteLength.Calculate(time, channel);
@@ -305,15 +305,15 @@ internal class ConfigResolver
     public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, double time, int channel)
         => GetNoteLengthSnapShot(synthWishes, null, time, channel);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength)
+    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode? noteLength)
         => GetNoteLengthSnapShot(synthWishes, noteLength, 0, 0);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength, double time)
+    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode? noteLength, double time)
         => GetNoteLengthSnapShot(synthWishes, noteLength, time, 0);
         
     // BarLength
         
-    private FlowNode _barLength;
+    private FlowNode? _barLength;
         
     public FlowNode GetBarLength(SynthWishes synthWishes)
     {
@@ -348,7 +348,7 @@ internal class ConfigResolver
         
     // BeatLength
         
-    private FlowNode _beatLength;
+    private FlowNode? _beatLength;
         
     public FlowNode GetBeatLength(SynthWishes synthWishes)
     {
@@ -384,7 +384,7 @@ internal class ConfigResolver
     // Audio Length
         
     /// <inheritdoc cref="_audiolength" />
-    private FlowNode _audioLength;
+    private FlowNode? _audioLength;
         
     /// <inheritdoc cref="_audiolength" />
     public FlowNode GetAudioLength(SynthWishes synthWishes)
@@ -400,20 +400,21 @@ internal class ConfigResolver
     }
         
     /// <inheritdoc cref="_audiolength" />
-    public ConfigResolver WithAudioLength(FlowNode newAudioLength) { _audioLength = newAudioLength; return this; }
+    public ConfigResolver WithAudioLength(FlowNode? newAudioLength) { _audioLength = newAudioLength; return this; }
         
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolver WithAudioLength(double? newAudioLength, SynthWishes synthWishes)
     {
         ThrowIfNull(synthWishes);
-        if (newAudioLength == default) return WithAudioLength(default);
+        if (newAudioLength == null) return WithAudioLength(default);
         return WithAudioLength(synthWishes[newAudioLength.Value]);
     }
         
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolver AddAudioLength(FlowNode additionalLength, SynthWishes synthWishes)
     {
-        double value = additionalLength?.Value ?? 0;
+        ThrowIfNull(additionalLength);
+        double value = additionalLength.Value;
         return WithAudioLength(GetAudioLength(synthWishes) + value);
     }
         
@@ -424,7 +425,7 @@ internal class ConfigResolver
         return AddAudioLength(synthWishes[additionalLength], synthWishes);
     }
         
-    public ConfigResolver AddEchoDuration(int count, FlowNode delay, SynthWishes synthWishes)
+    public ConfigResolver AddEchoDuration(int count, FlowNode? delay, SynthWishes synthWishes)
     {
         ThrowIfNull(synthWishes);
         return AddAudioLength(synthWishes.EchoDuration(count, delay), synthWishes);
@@ -439,7 +440,8 @@ internal class ConfigResolver
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolver EnsureAudioLength(FlowNode audioLengthNeeded, SynthWishes synthWishes)
     {
-        double value = audioLengthNeeded?.Value ?? 0;
+        ThrowIfNull(audioLengthNeeded);
+        double value = audioLengthNeeded.Value;
         return EnsureAudioLength(value, synthWishes);
     }
         
@@ -460,7 +462,7 @@ internal class ConfigResolver
     // LeadingSilence
         
     /// <inheritdoc cref="_padding"/>
-    private FlowNode _leadingSilence;
+    private FlowNode? _leadingSilence;
         
     /// <inheritdoc cref="_padding"/>
     public FlowNode GetLeadingSilence(SynthWishes synthWishes)
@@ -499,7 +501,7 @@ internal class ConfigResolver
     // TrailingSilence
         
     /// <inheritdoc cref="_padding"/>
-    private FlowNode _trailingSilence;
+    private FlowNode? _trailingSilence;
         
     /// <inheritdoc cref="_padding"/>
     public FlowNode GetTrailingSilence(SynthWishes synthWishes)
@@ -534,7 +536,7 @@ internal class ConfigResolver
     // Padding
         
     /// <inheritdoc cref="_padding"/>
-    public FlowNode GetPaddingOrNull(SynthWishes synthWishes)
+    public FlowNode? GetPaddingOrNull(SynthWishes synthWishes)
     {
         ThrowIfNull(synthWishes);
             
@@ -582,7 +584,7 @@ internal class ConfigResolver
     /// <inheritdoc cref="_audioplayback" />
     public ConfigResolver WithAudioPlayback(bool? enabled = true) { _audioPlayback = enabled; return this; }
     /// <inheritdoc cref="_audioplayback" />
-    public bool GetAudioPlayback(string fileExtension = null)
+    public bool GetAudioPlayback(string fileExtension = "")
     {
         bool audioPlayback = _audioPlayback ?? _section.AudioPlayback ?? DefaultAudioPlayback;
         if (!audioPlayback)
@@ -715,7 +717,7 @@ internal class ConfigResolver
         
     // Warnings
         
-    public IList<string> GetWarnings(string fileExtension = null)
+    public IList<string> GetWarnings(string fileExtension = "")
     {
         var list = new List<string>();
             

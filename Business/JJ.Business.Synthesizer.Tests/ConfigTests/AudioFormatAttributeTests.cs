@@ -1085,9 +1085,9 @@ public class AudioFormatAttributeTests
         AreEqual(audioFormat,        ConfigWishes.GetAudioFormat(audioFileFormatEnum));
     }
     
-    private void Assert_Immutable_Getters(AudioFileFormat audioFormatEntity, AudioFileFormatEnum audioFormat)
+    private void Assert_Immutable_Getters(AudioFileFormat? audioFormatEntity, AudioFileFormatEnum audioFormat)
     {
-        if (audioFormatEntity == null) throw new NullException(() => audioFormatEntity);
+        NotNull(audioFormatEntity);
         AreEqual(audioFormat == Wav, audioFormatEntity.IsWav());
         AreEqual(audioFormat == Raw, audioFormatEntity.IsRaw());
         AreEqual(audioFormat,        audioFormatEntity.AudioFormat());
@@ -1140,21 +1140,21 @@ public class AudioFormatAttributeTests
 
     // Test Data Helpers
     
-    private TestEntities CreateTestEntities(AudioFileFormatEnum? audioFormat, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities(AudioFileFormatEnum? audioFormat, [CallerMemberName] string name = "") 
         => new(x => x.NoLog().WithAudioFormat(audioFormat).WithSamplingRate(HighPerfHz), name);
 
-    static object TestParameters => new[] // ncrunch: no coverage
-    {
-        new object[] { (int)Raw, (int)Wav },
-        new object[] { (int)Wav, (int)Raw }
-    };
+    static object TestParameters => (object[][])
+    [
+        [ (int)Raw, (int)Wav ],
+        [ (int)Wav, (int)Raw ]
+    ];
 
-    static object TestParametersWithEmpty => new[] // ncrunch: no coverage
-    {
-        new object[] { (int)Raw, (int)Wav       },
-        new object[] { (int)Wav, (int)Raw       },
-        new object[] { (int)Raw, (int)Undefined },
-        new object[] { null    , (int)Raw       },
-        new object[] { (int)Raw, null           }
-    };
+    static object TestParametersWithEmpty => (object?[][])
+    [
+        [ (int)Raw, (int)Wav ],
+        [ (int)Wav, (int)Raw ],
+        [ (int)Raw, (int)Undefined ],
+        [ null    , (int)Raw       ],
+        [ (int)Raw, null           ]
+    ];
 } 

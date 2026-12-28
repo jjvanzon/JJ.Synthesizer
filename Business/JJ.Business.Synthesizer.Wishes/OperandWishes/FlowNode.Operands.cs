@@ -8,21 +8,21 @@ public partial class FlowNode
     /// <inheritdoc cref="_operand"/>
     public FlowNode A 
     { 
-        get => _[_underlyingOutlet.A()]; 
+        get => _[_underlyingOutlet.A().NotNull()]; 
         set => _underlyingOutlet.SetA(value); 
     }
         
     /// <inheritdoc cref="_operand"/>
     public FlowNode B
     {
-        get => _[_underlyingOutlet.B()];
+        get => _[_underlyingOutlet.B().NotNull()];
         set => _underlyingOutlet.SetB(value);
     }
 
     /// <inheritdoc cref="_operand"/>
     public FlowNode Frequency
     {
-        get => _[_underlyingOutlet.Frequency()];
+        get => _[_underlyingOutlet.Frequency().NotNull()];
         set => _underlyingOutlet.SetFrequency(value);
     }
 
@@ -32,7 +32,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_operand"/>
     public FlowNode Pitch
     {
-        get => _[_underlyingOutlet.Pitch()];
+        get => _[_underlyingOutlet.Pitch().NotNull()];
         set => _underlyingOutlet.SetPitch(value);
     }
 
@@ -42,7 +42,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_operand"/>
     public FlowNode Signal
     {
-        get => _[_underlyingOutlet.Signal()];
+        get => _[_underlyingOutlet.Signal().NotNull()];
         set => _underlyingOutlet.SetSignal(value);
     }
 
@@ -52,7 +52,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_operand"/>
     public FlowNode Base
     {
-        get => _[_underlyingOutlet.Base()];
+        get => _[_underlyingOutlet.Base().NotNull()];
         set => _underlyingOutlet.SetBase(value);
     }
 
@@ -62,7 +62,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_operand"/>
     public FlowNode Exponent
     {
-        get => _[_underlyingOutlet.Exponent()];
+        get => _[_underlyingOutlet.Exponent().NotNull()];
         set => _underlyingOutlet.SetExponent(value);
     }
 
@@ -72,7 +72,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_operand"/>
     public FlowNode TimeDifference
     {
-        get => _[_underlyingOutlet.TimeDifference()];
+        get => _[_underlyingOutlet.TimeDifference().NotNull()];
         set => _underlyingOutlet.SetTimeDifference(value);
     }
 
@@ -82,7 +82,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_operand"/>
     public FlowNode TimeScale
     {
-        get => _[_underlyingOutlet.TimeScale()];
+        get => _[_underlyingOutlet.TimeScale().NotNull()];
         set => _underlyingOutlet.SetTimeScale(value);
     }
 
@@ -92,7 +92,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_operand"/>
     public FlowNode SpeedFactor
     {
-        get => _[_underlyingOutlet.SpeedFactor()];
+        get => _[_underlyingOutlet.SpeedFactor().NotNull()];
         set => _underlyingOutlet.SetSpeedFactor(value);
     }
 
@@ -103,6 +103,5 @@ public partial class FlowNode
         
     [Obsolete("Rarely used because default origin 0 usually works. " +
               "Otherwise consider use separate operators like Shift and Stretch instead.")]
-    public FlowNode Origin => _[_underlyingOutlet.Operator?.Inlets.ElementAtOrDefault(2)?.Input];
-
+    public FlowNode Origin => _[(_underlyingOutlet.Operator.NotNull().Inlets.ElementAtOrDefault(2)?.Input).NotNull()];
 }

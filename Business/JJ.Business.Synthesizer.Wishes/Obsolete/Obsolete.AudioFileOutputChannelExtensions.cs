@@ -54,7 +54,7 @@ public static class Obsolete_AlternativeEntryPointEnumExtensionWishes
 
     [Obsolete(ObsoleteMessage)]
     public static void SetAudioFormat(
-        this AudioFileOutputChannel entity, AudioFileFormatEnum enumValue, IContext context = null)
+        this AudioFileOutputChannel entity, AudioFileFormatEnum enumValue, IContext context)
         => entity.NotNull().AudioFileOutput.NotNull().AudioFormat(enumValue, context);
 
     [Obsolete(ObsoleteMessage)]
@@ -78,7 +78,7 @@ public static class Obsolete_AlternativeEntryPointEnumExtensionWishes
 
     [Obsolete(ObsoleteMessage)]
     public static void SetSampleDataTypeEnum(
-        this AudioFileOutputChannel entity, SampleDataTypeEnum enumValue, IContext context = null)
+        this AudioFileOutputChannel entity, SampleDataTypeEnum enumValue, IContext? context = null)
         => entity.NotNull().AudioFileOutput.NotNull().SetSampleDataTypeEnum(enumValue, context);
 
     [Obsolete(ObsoleteMessage)]

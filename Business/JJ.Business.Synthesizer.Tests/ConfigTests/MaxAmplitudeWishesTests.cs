@@ -233,11 +233,11 @@ public class MaxAmplitudeWishesTests
 
         var sampleDataTypes = new List<SampleDataType>();
         {
-            void AssertProp(Func<SampleDataType> setter)
+            void AssertProp(Func<SampleDataType?> setter)
             {
                 Assert_Immutable_Getters(x.Immutable.SampleDataType, init.maxAmplitude);
 
-                SampleDataType sampleDataType2 = setter();
+                SampleDataType? sampleDataType2 = setter();
                 
                 Assert_Immutable_Getters(x.Immutable.SampleDataType, init.maxAmplitude);
                 Assert_Immutable_Getters(sampleDataType2, val.maxAmplitude);
@@ -510,7 +510,7 @@ public class MaxAmplitudeWishesTests
         AreEqual(maxAmplitude, ConfigWishes.GetMaxAmplitude(sampleDataTypeEnum));
     }
     
-    private void Assert_Immutable_Getters(SampleDataType sampleDataType, int maxAmplitude)
+    private void Assert_Immutable_Getters([NotNull]SampleDataType? sampleDataType, int maxAmplitude)
     {
         IsNotNull(             sampleDataType);
         AreEqual(maxAmplitude, sampleDataType.MaxAmplitude());
@@ -586,39 +586,39 @@ public class MaxAmplitudeWishesTests
     
      // Test Data Helpers
 
-    private TestEntities CreateTestEntities((double maxAmplitude, int? bits) init, [CallerMemberName] string name = null)
+    private TestEntities CreateTestEntities((double maxAmplitude, int? bits) init, [CallerMemberName] string name = "")
         => new (x => x.NoLog().Bits(init.bits).SamplingRate(HighPerfHz), name);
     
     // ncrunch: no coverage start
     
-    static object TestParametersInit => new[]
-    {
-        new object[] { byte .MaxValue / 2 ,    8 },
-        new object[] { short.MaxValue     ,   16 },
-        new object[] { 1                  ,   32 },
-        new object[] { 1                  , null },
-        new object[] { 1                  ,    0 }
-    };
+    static object?[][] TestParametersInit =>
+    [
+        [ byte .MaxValue / 2 ,    8 ],
+        [ short.MaxValue     ,   16 ],
+        [ 1                  ,   32 ],
+        [ 1                  , null ],
+        [ 1                  ,    0 ]
+    ];
     
-    static object TestParameters => new[] 
-    {
-        new object[] { 1                  , 32 , short.MaxValue    ,   16 },
-        new object[] { short.MaxValue     , 16 , 1                 ,   32 },
-        new object[] { byte .MaxValue / 2 ,  8 , short.MaxValue    ,   16 },
-        new object[] { byte .MaxValue / 2 ,  8 , 1                 ,   32 },
-        new object[] { 1                  , 32 , byte.MaxValue / 2 ,    8 },
-    };
+    static object[][] TestParameters =>
+    [
+        [ 1                  , 32 , short.MaxValue    ,   16 ],
+        [ short.MaxValue     , 16 , 1                 ,   32 ],
+        [ byte .MaxValue / 2 ,  8 , short.MaxValue    ,   16 ],
+        [ byte .MaxValue / 2 ,  8 , 1                 ,   32 ],
+        [ 1                  , 32 , byte.MaxValue / 2 ,    8 ]
+    ];
     
-    static object TestParametersWithEmpty => new[] 
-    {
-        new object[] { 1                  , 32 , short.MaxValue    ,   16 },
-        new object[] { short.MaxValue     , 16 , 1                 ,   32 },
-        new object[] { byte .MaxValue / 2 ,  8 , short.MaxValue    ,   16 },
-        new object[] { byte .MaxValue / 2 ,  8 , 1                 ,   32 },
-        new object[] { 1                  ,  0 , short.MaxValue    ,   16 },
-        new object[] { byte .MaxValue / 2 ,  8 , 1                 , null },
-        new object[] { 1                  , 32 , byte.MaxValue / 2 ,    8 },
-    };
+    static object?[][] TestParametersWithEmpty =>
+    [
+        [ 1                  , 32 , short.MaxValue    ,   16 ],
+        [ short.MaxValue     , 16 , 1                 ,   32 ],
+        [ byte .MaxValue / 2 ,  8 , short.MaxValue    ,   16 ],
+        [ byte .MaxValue / 2 ,  8 , 1                 ,   32 ],
+        [ 1                  ,  0 , short.MaxValue    ,   16 ],
+        [ byte .MaxValue / 2 ,  8 , 1                 , null ],
+        [ 1                  , 32 , byte.MaxValue / 2 ,    8 ]
+    ];
     
      // ncrunch: no coverage end
 } 

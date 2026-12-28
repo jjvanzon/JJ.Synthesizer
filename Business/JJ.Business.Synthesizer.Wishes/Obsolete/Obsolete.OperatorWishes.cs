@@ -9,7 +9,7 @@ public static class OperatorObsoleteExtensionsWishes
     public static Adder Adder(this SynthWishes synthWishes, IList<Outlet> operands) => throw new NotSupportedException();
         
     [Obsolete("Typo. Use Subtract instead.", true), UsedImplicitly]
-    public static Substract Substract(this SynthWishes synthWishes, Outlet operandA = null, Outlet operandB = null) => throw new NotSupportedException();
+    public static Substract Substract(this SynthWishes synthWishes, Outlet? operandA = null, Outlet? operandB = null) => throw new NotSupportedException();
 
     [Obsolete("Origin parameter obsolete.", true), UsedImplicitly]
     public static Outlet Multiply(this SynthWishes synthWishes, Outlet operandA, Outlet operandB, Outlet origin) => throw new NotSupportedException();
@@ -27,25 +27,25 @@ public static class OperatorObsoleteExtensionsWishes
     public static Sine Sine(this SynthWishes synthWishes, Outlet volume, Outlet pitch, Outlet level, Outlet phaseStart) => throw new NotSupportedException();
 
     [Obsolete("Use Delay instead.", true), UsedImplicitly]
-    public static TimeAdd TimeAdd(this SynthWishes synthWishes, Outlet signal = null, Outlet timeDifference = null) => throw new NotSupportedException();
+    public static TimeAdd TimeAdd(this SynthWishes synthWishes, Outlet? signal = null, Outlet? timeDifference = null) => throw new NotSupportedException();
 
     [Obsolete("Origin parameter obsolete.", true), UsedImplicitly]
     public static Outlet Stretch(this SynthWishes synthWishes, Outlet signal, Outlet timeFactor, Outlet origin) => throw new NotSupportedException();
         
     [Obsolete("Use " + nameof(Stretch) + " instead.", true), UsedImplicitly]
-    public static TimeMultiply TimeMultiply(this SynthWishes synthWishes, Outlet signal = null, Outlet timeMultiplier = null, Outlet origin = null) => throw new NotSupportedException();
+    public static TimeMultiply TimeMultiply(this SynthWishes synthWishes, Outlet? signal = null, Outlet? timeMultiplier = null, Outlet? origin = null) => throw new NotSupportedException();
 
     [Obsolete("Origin parameter obsolete.", true), UsedImplicitly]
     public static TimeDivide SpeedUp(this SynthWishes synthWishes, Outlet signal, Outlet timeDivider, Outlet origin) => throw new NotSupportedException();
 
     [Obsolete("Use " + nameof(SpeedUp) + " instead.", true), UsedImplicitly]
-    public static TimeDivide TimeDivide(this SynthWishes synthWishes, Outlet signal = null, Outlet timeDivider = null, Outlet origin = null) => throw new NotSupportedException();
+    public static TimeDivide TimeDivide(this SynthWishes synthWishes, Outlet? signal = null, Outlet? timeDivider = null, Outlet? origin = null) => throw new NotSupportedException();
 
     [Obsolete("Typo. Use Skip instead.", true), UsedImplicitly]
-    public static TimeSubstract TimeSubstract(this SynthWishes synthWishes, Outlet signal = null, Outlet timeDifference = null) => throw new NotSupportedException();
+    public static TimeSubstract TimeSubstract(this SynthWishes synthWishes, Outlet? signal = null, Outlet? timeDifference = null) => throw new NotSupportedException();
         
     [Obsolete("Use Skip instead.", true), UsedImplicitly]
-    public static TimeSubstract TimeSubtract(this SynthWishes synthWishes, Outlet signal = null, Outlet timeDifference = null)            => throw new NotSupportedException();
+    public static TimeSubstract TimeSubtract(this SynthWishes synthWishes, Outlet? signal = null, Outlet? timeDifference = null)            => throw new NotSupportedException();
 
     [Obsolete("Origin parameter obsolete.", true), UsedImplicitly]
     public static TimePower TimePower(this SynthWishes synthWishes, Outlet signal, Outlet exponent, Outlet origin) => throw new NotSupportedException();
@@ -58,17 +58,11 @@ public static class FlowNodeObsoleteExtensions
 {
     /// <inheritdoc cref="_getcurvewrapper"/>
     [Obsolete(WrappersObsoleteMessages.ObsoleteMessage)]
-    public static CurveInWrapper GetCurveWrapper(this FlowNode flowNode )
-    {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
-        return flowNode.UnderlyingOutlet.GetCurveWrapper();
-    }
+    public static CurveInWrapper GetCurveWrapper(this FlowNode flowNode ) 
+        => flowNode.NotNull().UnderlyingOutlet.GetCurveWrapper();
 
     /// <inheritdoc cref="_getsamplewrapper" />
     [Obsolete(WrappersObsoleteMessages.ObsoleteMessage)]
-    public static SampleOperatorWrapper GetSampleWrapper(this FlowNode flowNode )
-    {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
-        return flowNode.UnderlyingOutlet.GetSampleWrapper();
-    }
+    public static SampleOperatorWrapper GetSampleWrapper(this FlowNode flowNode ) 
+        => flowNode.NotNull().UnderlyingOutlet.GetSampleWrapper();
 }

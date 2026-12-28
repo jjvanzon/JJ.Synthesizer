@@ -476,7 +476,7 @@ public class SamplingRateWishesTests
  
     // Test Data Helpers
         
-    private TestEntities CreateTestEntities(int? samplingRate, [CallerMemberName] string name = null)
+    private TestEntities CreateTestEntities(int? samplingRate, [CallerMemberName] string name = "")
     {
         double audioLength = DefaultAudioLength;
         if (samplingRate > 100) audioLength = 0.001; // Tame audio length in case of larger sampling rates for performance.
@@ -494,7 +494,7 @@ public class SamplingRateWishesTests
 
     // ncrunch: no coverage start
         
-    static IEnumerable<object[]> TestParametersInit =>
+    static IEnumerable<object?[]> TestParametersInit =>
     [
         [ 0       ],
         [ null    ],
@@ -515,7 +515,7 @@ public class SamplingRateWishesTests
         [ 1234567 ]
     ];
         
-    static IEnumerable<object[]> TestParametersWithEmpty =>
+    static IEnumerable<object?[]> TestParametersWithEmpty =>
     [
         [ 22050,   0     ],
         [ 0,       11025 ],

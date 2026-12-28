@@ -141,7 +141,7 @@ public partial class SynthWishes
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLength() => _config.GetNoteLength(this);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLength(FlowNode noteLength) => _config.GetNoteLength(this, noteLength);
+    public FlowNode GetNoteLength(FlowNode? noteLength) => _config.GetNoteLength(this, noteLength);
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot() => _config.GetNoteLengthSnapShot(this);
     /// <inheritdoc cref="_notelength" />
@@ -149,11 +149,11 @@ public partial class SynthWishes
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot(double time, int channel) => _config.GetNoteLengthSnapShot(this, time, channel);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(FlowNode noteLength) => _config.GetNoteLengthSnapShot(this, noteLength);
+    public FlowNode GetNoteLengthSnapShot(FlowNode? noteLength) => _config.GetNoteLengthSnapShot(this, noteLength);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(FlowNode noteLength, double time) => _config.GetNoteLengthSnapShot(this, noteLength, time);
+    public FlowNode GetNoteLengthSnapShot(FlowNode? noteLength, double time) => _config.GetNoteLengthSnapShot(this, noteLength, time);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(FlowNode noteLength, double time, int channel) => _config.GetNoteLengthSnapShot(this, noteLength, time, channel);
+    public FlowNode GetNoteLengthSnapShot(FlowNode? noteLength, double time, int channel) => _config.GetNoteLengthSnapShot(this, noteLength, time, channel);
     /// <inheritdoc cref="_notelength" />
     public SynthWishes WithNoteLength(FlowNode seconds) { _config.WithNoteLength(seconds); return this; }
     /// <inheritdoc cref="_notelength" />
@@ -210,7 +210,7 @@ public partial class SynthWishes
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes AddAudioLength(FlowNode additionalLength) { _config.AddAudioLength(additionalLength, this); return this; }
     /// <inheritdoc cref="_audiolength" />
-    public SynthWishes AddEchoDuration(int count = 4, FlowNode delay = default) { _config.AddEchoDuration(count, delay, this); return this; }
+    public SynthWishes AddEchoDuration(int count = 4, FlowNode? delay = default) { _config.AddEchoDuration(count, delay, this); return this; }
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes AddEchoDuration(int count, double delay) { _config.AddEchoDuration(count, delay, this); return this; }
     /// <inheritdoc cref="_audiolength" />
@@ -259,9 +259,9 @@ public partial class SynthWishes
     public SynthWishes ResetTrailingSilence() { _config.ResetTrailingSilence(); return this; }
 
     /// <inheritdoc cref="_padding"/>
-    public FlowNode PaddingOrNull() => GetPaddingOrNull;
+    public FlowNode? PaddingOrNull() => GetPaddingOrNull;
     /// <inheritdoc cref="_padding"/>
-    public FlowNode GetPaddingOrNull => _config.GetPaddingOrNull(this);
+    public FlowNode? GetPaddingOrNull => _config.GetPaddingOrNull(this);
     /// <inheritdoc cref="_padding"/>
     public SynthWishes WithPadding(double seconds) { _config.WithPadding(seconds, this); return this; }
     /// <inheritdoc cref="_padding"/>
@@ -280,9 +280,9 @@ public partial class SynthWishes
     // Feature Toggles
         
     /// <inheritdoc cref="_audioplayback" />
-    public bool AudioPlayback(string fileExtension = null) => _config.GetAudioPlayback(fileExtension);
+    public bool AudioPlayback(string fileExtension = "") => _config.GetAudioPlayback(fileExtension);
     /// <inheritdoc cref="_audioplayback" />
-    public bool GetAudioPlayback(string fileExtension = null) => _config.GetAudioPlayback(fileExtension);
+    public bool GetAudioPlayback(string fileExtension = "") => _config.GetAudioPlayback(fileExtension);
     /// <inheritdoc cref="_audioplayback" />
     public SynthWishes WithAudioPlayback(bool? enabled = true) { _config.WithAudioPlayback(enabled); return this; }
     /// <inheritdoc cref="_audioplayback" />

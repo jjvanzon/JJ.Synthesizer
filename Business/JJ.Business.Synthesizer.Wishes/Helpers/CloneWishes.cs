@@ -11,8 +11,8 @@ internal static class CloneWishes
         
     internal static void DeepClone(Tape source, Tape dest)
     {
-        if (source == null) throw new ArgumentNullException(nameof(source));
-        if (dest == null) throw new ArgumentNullException(nameof(dest));
+        ThrowIfNull(source);
+        ThrowIfNull(dest);
 
         dest.SynthWishes = source.SynthWishes;
 
@@ -58,8 +58,8 @@ internal static class CloneWishes
         
     internal static void CloneBuff(Buff source, Buff dest)
     {
-        if (source == null) throw new ArgumentNullException(nameof(source));
-        if (dest == null) throw new ArgumentNullException(nameof(dest));
+        ThrowIfNull(source);
+        ThrowIfNull(dest);
         dest.Bytes = source.Bytes;
         dest.FilePath = source.FilePath;
         dest.UnderlyingAudioFileOutput = source.UnderlyingAudioFileOutput;
@@ -69,8 +69,8 @@ internal static class CloneWishes
 
     internal static void CloneConfig(TapeConfig source, TapeConfig dest)
     {
-        if (source == null) throw new ArgumentNullException(nameof(source));
-        if (dest == null) throw new ArgumentNullException(nameof(dest));
+        ThrowIfNull(source);
+        ThrowIfNull(dest);
         dest.SamplingRate   = source.SamplingRate  ;
         dest.Bits           = source.Bits          ;
         dest.Channels       = source.Channels      ;
@@ -89,8 +89,8 @@ internal static class CloneWishes
 
     internal static void CloneTape(SynthWishes source, Tape dest)
     {
-        if (dest == null) throw new ArgumentNullException(nameof(dest));
-        if (source == null) throw new ArgumentNullException(nameof(source));
+        ThrowIfNull(dest);
+        ThrowIfNull(source);
             
         CloneConfig(source, dest.Config);
 
@@ -103,8 +103,8 @@ internal static class CloneWishes
 
     internal static void CloneConfig(SynthWishes source, TapeConfig dest)
     {
-        if (source == null) throw new ArgumentNullException(nameof(source));
-        if (dest == null) throw new ArgumentNullException(nameof(dest));
+        ThrowIfNull(source);
+        ThrowIfNull(dest);
         dest.SamplingRate   = source.GetSamplingRate  ;
         dest.Bits           = source.GetBits          ;
         dest.Channels       = source.GetChannels      ;
@@ -138,8 +138,8 @@ internal static class CloneWishes
 
     internal static void CloneActions(TapeActions source, TapeActions dest)
     {
-        if (source == null) throw new ArgumentNullException(nameof(source));
-        if (dest == null) throw new ArgumentNullException(nameof(dest));
+        ThrowIfNull(source);
+        ThrowIfNull(dest);
             
         CloneAction(source.Play,                dest.Play);
         CloneAction(source.Save,                dest.Save);
@@ -155,8 +155,8 @@ internal static class CloneWishes
         
     internal static void CloneAction(TapeAction source, TapeAction dest)
     {
-        if (source == null) throw new ArgumentNullException(nameof(source));
-        if (dest == null) throw new ArgumentNullException(nameof(dest));
+        ThrowIfNull(source);
+        ThrowIfNull(dest);
         dest.On = source.On;
         dest.Done = source.Done;
         dest.Callback = source.Callback;

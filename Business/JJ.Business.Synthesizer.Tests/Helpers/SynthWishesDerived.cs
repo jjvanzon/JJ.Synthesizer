@@ -219,7 +219,7 @@ internal class SynthWishesDerived : SynthWishes
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes AddAudioLength_Call   (FlowNode additionalLength) { _other.AddAudioLength(additionalLength); return AddAudioLength(additionalLength); }
     /// <inheritdoc cref="_audiolength" />
-    public SynthWishes AddEchoDuration_Call  (int count = 4, FlowNode delay = default) { _other.AddEchoDuration(count, delay); return AddEchoDuration(count, delay); }
+    public SynthWishes AddEchoDuration_Call  (int count = 4, FlowNode? delay = default) { _other.AddEchoDuration(count, delay); return AddEchoDuration(count, delay); }
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes AddEchoDuration_Call  (int count    , double   delay          ) { _other.AddEchoDuration(count, delay); return AddEchoDuration(count, delay); }
     /// <inheritdoc cref="_audiolength" />
@@ -268,9 +268,9 @@ internal class SynthWishesDerived : SynthWishes
     public SynthWishes ResetTrailingSilence_Call()                 { _other.ResetTrailingSilence();        return ResetTrailingSilence();       }
     
     /// <inheritdoc cref="_padding"/>
-    public FlowNode PaddingOrNull_Call()  => PaddingOrNull();
+    public FlowNode? PaddingOrNull_Call()  => PaddingOrNull();
     /// <inheritdoc cref="_padding"/>
-    public FlowNode GetPaddingOrNull_Call => GetPaddingOrNull;
+    public FlowNode? GetPaddingOrNull_Call => GetPaddingOrNull;
     /// <inheritdoc cref="_padding"/>
     public SynthWishes WithPadding_Call(double   seconds) { _other.WithPadding (seconds); return WithPadding (seconds); }
     /// <inheritdoc cref="_padding"/>
@@ -289,9 +289,9 @@ internal class SynthWishesDerived : SynthWishes
     // Feature Toggles
     
     /// <inheritdoc cref="_audioplayback" />
-    public bool AudioPlayback_Call    (string fileExtension = null) { _other.AudioPlayback    (fileExtension); return AudioPlayback    (fileExtension); }
+    public bool AudioPlayback_Call    (string fileExtension = "")   { _other.AudioPlayback    (fileExtension); return AudioPlayback    (fileExtension); }
     /// <inheritdoc cref="_audioplayback" />
-    public bool GetAudioPlayback_Call (string fileExtension = null) { _other.GetAudioPlayback (fileExtension); return GetAudioPlayback (fileExtension); }
+    public bool GetAudioPlayback_Call (string fileExtension = "")   { _other.GetAudioPlayback (fileExtension); return GetAudioPlayback (fileExtension); }
     /// <inheritdoc cref="_audioplayback" />
     public SynthWishes WithAudioPlayback_Call(bool? enabled = true) { _other.WithAudioPlayback(enabled);       return WithAudioPlayback(enabled);       }
     /// <inheritdoc cref="_audioplayback" />

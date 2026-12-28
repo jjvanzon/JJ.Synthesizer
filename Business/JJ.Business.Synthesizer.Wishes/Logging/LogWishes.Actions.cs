@@ -278,7 +278,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             return ActionMessage("File", action, filePathDescriptor, message);
         }
         
-        public string FormatFilePathIfExists(string filePath, string sourceFilePath = null)
+        public string FormatFilePathIfExists(string filePath, string sourceFilePath = "")
         {
             if (!Has(filePath)) return "";
             if (!Exists(filePath)) return "";

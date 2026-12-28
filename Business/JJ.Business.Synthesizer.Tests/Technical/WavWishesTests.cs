@@ -16,11 +16,11 @@ public class WavWishesTests : SynthWishes
     // TODO: CaseBase without MainProp to omit the <int> type argument?
     internal class Case : CaseBase<int>
     {
-        public CaseProp<int> SamplingRate   { get; set; }
-        public CaseProp<int> Bits           { get; set; }
-        public CaseProp<int> Channels       { get; set; }
-        public CaseProp<int> CourtesyFrames { get; set; }
-        public CaseProp<int> FrameCount     { get; set; }
+        public CaseProp<int> SamplingRate   { get; set; } = new();
+        public CaseProp<int> Bits           { get; set; } = new();
+        public CaseProp<int> Channels       { get; set; } = new();
+        public CaseProp<int> CourtesyFrames { get; set; } = new();
+        public CaseProp<int> FrameCount     { get; set; } = new();
     }
     
     static CaseCollection<Case> Cases { get; } = new()
@@ -91,7 +91,7 @@ public class WavWishesTests : SynthWishes
     };
         
 
-    private TestEntities CreateEntities(Case test, bool wipeBuff = true, bool withDisk = false, [CallerMemberName] string name = null)
+    private TestEntities CreateEntities(Case test, bool wipeBuff = true, bool withDisk = false, [CallerMemberName] string name = "")
     {
         var testEntities = new TestEntities(withDisk, x => x.DontLogCats(LogCats.SynthLog, LogCats.TapeTree, LogCats.Math)
                                                             .WithBits(test.Bits.Init)
@@ -104,7 +104,7 @@ public class WavWishesTests : SynthWishes
         return testEntities;
     }
     
-    private TestEntities CreateModifiedEntities(Case test, bool wipeBuff = true, bool withDisk = false, [CallerMemberName] string name = null)
+    private TestEntities CreateModifiedEntities(Case test, bool wipeBuff = true, bool withDisk = false, [CallerMemberName] string name = "")
     {
         var testEntities = new TestEntities(withDisk, x => x.DontLogCats("SynthLog", "TapeTree", "Math")
                                                             .WithBits(test.Bits.To)
@@ -121,7 +121,7 @@ public class WavWishesTests : SynthWishes
     {
         if (wipeBuff)
         {
-            testEntities.BuffBound.Buff.Bytes = null; // Unbuff it so FrameCounts can be set and not calculated from Buff.
+            testEntities.BuffBound.Buff.Bytes = [ ]; // Unbuff it so FrameCounts can be set and not calculated from Buff.
         }
     }
     
@@ -489,10 +489,10 @@ public class WavWishesTests : SynthWishes
     [DynamicData(nameof(TransitionCases))]
     public void ReadWavHeader_Test(string caseKey)
     {
-        Case              test        = Cases[caseKey];
-        SynthWishes       synthWishes = null;
-        IContext          context     = null;
-        BuffBoundEntities binaries    = null;
+        Case               test       = Cases[caseKey];
+        SynthWishes?       synthWishes;
+        IContext?          context;
+        BuffBoundEntities? binaries;
         
         using (TestEntities modifiedEntities = CreateModifiedEntities(test, withDisk: true))
         {
@@ -513,294 +513,294 @@ public class WavWishesTests : SynthWishes
                 binaries.BinaryReader.BaseStream.Position = 0;
             }
             
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes     , x.SynthBound.SynthWishes     .ReadWavHeader(binaries.SourceFilePath    )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes     , x.SynthBound.SynthWishes     .ReadWavHeader(binaries.SourceBytes       )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes     , x.SynthBound.SynthWishes     .ReadWavHeader(binaries.SourceStream      )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes     , x.SynthBound.SynthWishes     .ReadWavHeader(binaries.BinaryReader      )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode        , x.SynthBound.FlowNode        .ReadWavHeader(binaries.SourceFilePath    )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode        , x.SynthBound.FlowNode        .ReadWavHeader(binaries.SourceBytes       )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode        , x.SynthBound.FlowNode        .ReadWavHeader(binaries.SourceStream      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode        , x.SynthBound.FlowNode        .ReadWavHeader(binaries.BinaryReader      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver  , x.SynthBound.ConfigResolver  .ReadWavHeader(binaries.SourceFilePath    , synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver  , x.SynthBound.ConfigResolver  .ReadWavHeader(binaries.SourceBytes       , synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver  , x.SynthBound.ConfigResolver  .ReadWavHeader(binaries.SourceStream      , synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver  , x.SynthBound.ConfigResolver  .ReadWavHeader(binaries.BinaryReader      , synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape             , x.TapeBound.Tape             .ReadWavHeader(binaries.SourceFilePath    )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape             , x.TapeBound.Tape             .ReadWavHeader(binaries.SourceBytes       )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape             , x.TapeBound.Tape             .ReadWavHeader(binaries.SourceStream      )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape             , x.TapeBound.Tape             .ReadWavHeader(binaries.BinaryReader      )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig       , x.TapeBound.TapeConfig       .ReadWavHeader(binaries.SourceFilePath    )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig       , x.TapeBound.TapeConfig       .ReadWavHeader(binaries.SourceBytes       )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig       , x.TapeBound.TapeConfig       .ReadWavHeader(binaries.SourceStream      )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig       , x.TapeBound.TapeConfig       .ReadWavHeader(binaries.BinaryReader      )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions      , x.TapeBound.TapeActions      .ReadWavHeader(binaries.SourceFilePath    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions      , x.TapeBound.TapeActions      .ReadWavHeader(binaries.SourceBytes       )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions      , x.TapeBound.TapeActions      .ReadWavHeader(binaries.SourceStream      )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions      , x.TapeBound.TapeActions      .ReadWavHeader(binaries.BinaryReader      )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction       , x.TapeBound.TapeAction       .ReadWavHeader(binaries.SourceFilePath    )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction       , x.TapeBound.TapeAction       .ReadWavHeader(binaries.SourceBytes       )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction       , x.TapeBound.TapeAction       .ReadWavHeader(binaries.SourceStream      )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction       , x.TapeBound.TapeAction       .ReadWavHeader(binaries.BinaryReader      )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff             , x.BuffBound.Buff             .ReadWavHeader(binaries.SourceFilePath    ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff             , x.BuffBound.Buff             .ReadWavHeader(binaries.SourceBytes       ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff             , x.BuffBound.Buff             .ReadWavHeader(binaries.SourceStream      ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff             , x.BuffBound.Buff             .ReadWavHeader(binaries.BinaryReader      ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput  , x.BuffBound.AudioFileOutput  .ReadWavHeader(binaries.SourceFilePath    ,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput  , x.BuffBound.AudioFileOutput  .ReadWavHeader(binaries.SourceBytes       ,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput  , x.BuffBound.AudioFileOutput  .ReadWavHeader(binaries.SourceStream      ,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput  , x.BuffBound.AudioFileOutput  .ReadWavHeader(binaries.BinaryReader      ,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.Independent.Sample         , x.Independent.Sample         .ReadWavHeader(binaries.SourceFilePath    ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample         , x.Independent.Sample         .ReadWavHeader(binaries.SourceBytes       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample         , x.Independent.Sample         .ReadWavHeader(binaries.SourceStream      ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample         , x.Independent.Sample         .ReadWavHeader(binaries.BinaryReader      ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo  , x.Independent.AudioFileInfo  .ReadWavHeader(binaries.SourceFilePath    )             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo  , x.Independent.AudioFileInfo  .ReadWavHeader(binaries.SourceBytes       )             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo  , x.Independent.AudioFileInfo  .ReadWavHeader(binaries.SourceStream      )             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo  , x.Independent.AudioFileInfo  .ReadWavHeader(binaries.BinaryReader      )             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish  , x.Independent.AudioInfoWish  .ReadWavHeader(binaries.SourceFilePath    )             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish  , x.Independent.AudioInfoWish  .ReadWavHeader(binaries.SourceBytes       )             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish  , x.Independent.AudioInfoWish  .ReadWavHeader(binaries.SourceStream      )             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish  , x.Independent.AudioInfoWish  .ReadWavHeader(binaries.BinaryReader      )             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.SynthBound.SynthWishes   )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.SynthBound.SynthWishes   )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.SynthBound.SynthWishes   )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.SynthBound.SynthWishes   )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.SynthBound.FlowNode      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.SynthBound.FlowNode      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.SynthBound.FlowNode      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.SynthBound.FlowNode      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.TapeBound.Tape           )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.TapeBound.Tape           )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.TapeBound.Tape           )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.TapeBound.Tape           )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.TapeBound.TapeConfig     )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.TapeBound.TapeConfig     )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.TapeBound.TapeConfig     )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.TapeBound.TapeConfig     )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.TapeBound.TapeActions    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.TapeBound.TapeActions    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.TapeBound.TapeActions    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.TapeBound.TapeActions    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.TapeBound.TapeAction     )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.TapeBound.TapeAction     )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.TapeBound.TapeAction     )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.TapeBound.TapeAction     )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.BuffBound.Buff           ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.BuffBound.Buff           ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.BuffBound.Buff           ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.BuffBound.Buff           ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.BuffBound.AudioFileOutput,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.BuffBound.AudioFileOutput,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.BuffBound.AudioFileOutput,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.BuffBound.AudioFileOutput,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.Independent.Sample       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.Independent.Sample       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.Independent.Sample       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.Independent.Sample       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.Independent.AudioFileInfo)             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.Independent.AudioFileInfo)             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.Independent.AudioFileInfo)             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.Independent.AudioFileInfo)             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.Independent.AudioInfoWish)             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.Independent.AudioInfoWish)             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.Independent.AudioInfoWish)             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.Independent.AudioInfoWish)             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      ReadWavHeader(x.SynthBound.SynthWishes,     binaries.SourceFilePath    )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      ReadWavHeader(x.SynthBound.SynthWishes,     binaries.SourceBytes       )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      ReadWavHeader(x.SynthBound.SynthWishes,     binaries.SourceStream      )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      ReadWavHeader(x.SynthBound.SynthWishes,     binaries.BinaryReader      )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         ReadWavHeader(x.SynthBound.FlowNode,        binaries.SourceFilePath    )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         ReadWavHeader(x.SynthBound.FlowNode,        binaries.SourceBytes       )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         ReadWavHeader(x.SynthBound.FlowNode,        binaries.SourceStream      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         ReadWavHeader(x.SynthBound.FlowNode,        binaries.BinaryReader      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   ReadWavHeader(x.SynthBound.ConfigResolver,  binaries.SourceFilePath    , synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   ReadWavHeader(x.SynthBound.ConfigResolver,  binaries.SourceBytes       , synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   ReadWavHeader(x.SynthBound.ConfigResolver,  binaries.SourceStream      , synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   ReadWavHeader(x.SynthBound.ConfigResolver,  binaries.BinaryReader      , synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape,              ReadWavHeader(x.TapeBound.Tape,             binaries.SourceFilePath    )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape,              ReadWavHeader(x.TapeBound.Tape,             binaries.SourceBytes       )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape,              ReadWavHeader(x.TapeBound.Tape,             binaries.SourceStream      )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape,              ReadWavHeader(x.TapeBound.Tape,             binaries.BinaryReader      )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        ReadWavHeader(x.TapeBound.TapeConfig,       binaries.SourceFilePath    )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        ReadWavHeader(x.TapeBound.TapeConfig,       binaries.SourceBytes       )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        ReadWavHeader(x.TapeBound.TapeConfig,       binaries.SourceStream      )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        ReadWavHeader(x.TapeBound.TapeConfig,       binaries.BinaryReader      )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       ReadWavHeader(x.TapeBound.TapeActions,      binaries.SourceFilePath    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       ReadWavHeader(x.TapeBound.TapeActions,      binaries.SourceBytes       )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       ReadWavHeader(x.TapeBound.TapeActions,      binaries.SourceStream      )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       ReadWavHeader(x.TapeBound.TapeActions,      binaries.BinaryReader      )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        ReadWavHeader(x.TapeBound.TapeAction,       binaries.SourceFilePath    )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        ReadWavHeader(x.TapeBound.TapeAction,       binaries.SourceBytes       )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        ReadWavHeader(x.TapeBound.TapeAction,       binaries.SourceStream      )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        ReadWavHeader(x.TapeBound.TapeAction,       binaries.BinaryReader      )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff,              ReadWavHeader(x.BuffBound.Buff,             binaries.SourceFilePath    ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff,              ReadWavHeader(x.BuffBound.Buff,             binaries.SourceBytes       ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff,              ReadWavHeader(x.BuffBound.Buff,             binaries.SourceStream      ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff,              ReadWavHeader(x.BuffBound.Buff,             binaries.BinaryReader      ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   ReadWavHeader(x.BuffBound.AudioFileOutput,  binaries.SourceFilePath    ,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   ReadWavHeader(x.BuffBound.AudioFileOutput,  binaries.SourceBytes       ,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   ReadWavHeader(x.BuffBound.AudioFileOutput,  binaries.SourceStream      ,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   ReadWavHeader(x.BuffBound.AudioFileOutput,  binaries.BinaryReader      ,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.Independent.Sample,          ReadWavHeader(x.Independent.Sample,         binaries.SourceFilePath    ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample,          ReadWavHeader(x.Independent.Sample,         binaries.SourceBytes       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample,          ReadWavHeader(x.Independent.Sample,         binaries.SourceStream      ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample,          ReadWavHeader(x.Independent.Sample,         binaries.BinaryReader      ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   ReadWavHeader(x.Independent.AudioFileInfo,  binaries.SourceFilePath    )             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   ReadWavHeader(x.Independent.AudioFileInfo,  binaries.SourceBytes       )             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   ReadWavHeader(x.Independent.AudioFileInfo,  binaries.SourceStream      )             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   ReadWavHeader(x.Independent.AudioFileInfo,  binaries.BinaryReader      )             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   ReadWavHeader(x.Independent.AudioInfoWish,  binaries.SourceFilePath    )             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   ReadWavHeader(x.Independent.AudioInfoWish,  binaries.SourceBytes       )             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   ReadWavHeader(x.Independent.AudioInfoWish,  binaries.SourceStream      )             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   ReadWavHeader(x.Independent.AudioInfoWish,  binaries.BinaryReader      )             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.SynthBound.SynthWishes   )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.SynthBound.SynthWishes   )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.SynthBound.SynthWishes   )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.SynthBound.SynthWishes   )             ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.SynthBound.FlowNode      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.SynthBound.FlowNode      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.SynthBound.FlowNode      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.SynthBound.FlowNode      )             ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.TapeBound.Tape           )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.TapeBound.Tape           )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.TapeBound.Tape           )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.TapeBound.Tape           )             ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.TapeBound.TapeConfig     )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.TapeBound.TapeConfig     )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.TapeBound.TapeConfig     )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.TapeBound.TapeConfig     )             ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.TapeBound.TapeActions    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.TapeBound.TapeActions    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.TapeBound.TapeActions    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.TapeBound.TapeActions    )             ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.TapeBound.TapeAction     )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.TapeBound.TapeAction     )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.TapeBound.TapeAction     )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.TapeBound.TapeAction     )             ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.BuffBound.Buff           ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.BuffBound.Buff           ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.BuffBound.Buff           ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.BuffBound.Buff           ,     context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.BuffBound.AudioFileOutput,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.BuffBound.AudioFileOutput,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.BuffBound.AudioFileOutput,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.BuffBound.AudioFileOutput,     context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.Independent.Sample       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.Independent.Sample       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.Independent.Sample       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.Independent.Sample       ,     context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.Independent.AudioFileInfo)             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.Independent.AudioFileInfo)             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.Independent.AudioFileInfo)             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.Independent.AudioFileInfo)             ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.Independent.AudioInfoWish)             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.Independent.AudioInfoWish)             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.Independent.AudioInfoWish)             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.Independent.AudioInfoWish)             ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      WavWishes.ReadWavHeader(x.SynthBound.SynthWishes,      binaries.SourceFilePath    )               ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      WavWishes.ReadWavHeader(x.SynthBound.SynthWishes,      binaries.SourceBytes       )               ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      WavWishes.ReadWavHeader(x.SynthBound.SynthWishes,      binaries.SourceStream      )               ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      WavWishes.ReadWavHeader(x.SynthBound.SynthWishes,      binaries.BinaryReader      )               ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         WavWishes.ReadWavHeader(x.SynthBound.FlowNode,         binaries.SourceFilePath    )               ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         WavWishes.ReadWavHeader(x.SynthBound.FlowNode,         binaries.SourceBytes       )               ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         WavWishes.ReadWavHeader(x.SynthBound.FlowNode,         binaries.SourceStream      )               ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         WavWishes.ReadWavHeader(x.SynthBound.FlowNode,         binaries.BinaryReader      )               ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   WavWishesAccessor.ReadWavHeader(x.SynthBound.ConfigResolver, binaries.SourceFilePath, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   WavWishesAccessor.ReadWavHeader(x.SynthBound.ConfigResolver, binaries.SourceBytes,    synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   WavWishesAccessor.ReadWavHeader(x.SynthBound.ConfigResolver, binaries.SourceStream,   synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   WavWishesAccessor.ReadWavHeader(x.SynthBound.ConfigResolver, binaries.BinaryReader,   synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape,              WavWishes.ReadWavHeader(x.TapeBound.Tape,              binaries.SourceFilePath    )               ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape,              WavWishes.ReadWavHeader(x.TapeBound.Tape,              binaries.SourceBytes       )               ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape,              WavWishes.ReadWavHeader(x.TapeBound.Tape,              binaries.SourceStream      )               ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.Tape,              WavWishes.ReadWavHeader(x.TapeBound.Tape,              binaries.BinaryReader      )               ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        WavWishes.ReadWavHeader(x.TapeBound.TapeConfig,        binaries.SourceFilePath    )               ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        WavWishes.ReadWavHeader(x.TapeBound.TapeConfig,        binaries.SourceBytes       )               ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        WavWishes.ReadWavHeader(x.TapeBound.TapeConfig,        binaries.SourceStream      )               ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        WavWishes.ReadWavHeader(x.TapeBound.TapeConfig,        binaries.BinaryReader      )               ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       WavWishes.ReadWavHeader(x.TapeBound.TapeActions,       binaries.SourceFilePath    )               ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       WavWishes.ReadWavHeader(x.TapeBound.TapeActions,       binaries.SourceBytes       )               ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       WavWishes.ReadWavHeader(x.TapeBound.TapeActions,       binaries.SourceStream      )               ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       WavWishes.ReadWavHeader(x.TapeBound.TapeActions,       binaries.BinaryReader      )               ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        WavWishes.ReadWavHeader(x.TapeBound.TapeAction,        binaries.SourceFilePath    )               ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        WavWishes.ReadWavHeader(x.TapeBound.TapeAction,        binaries.SourceBytes       )               ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        WavWishes.ReadWavHeader(x.TapeBound.TapeAction,        binaries.SourceStream      )               ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        WavWishes.ReadWavHeader(x.TapeBound.TapeAction,        binaries.BinaryReader      )               ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff,              WavWishes.ReadWavHeader(x.BuffBound.Buff,              binaries.SourceFilePath    ,       context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff,              WavWishes.ReadWavHeader(x.BuffBound.Buff,              binaries.SourceBytes       ,       context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff,              WavWishes.ReadWavHeader(x.BuffBound.Buff,              binaries.SourceStream      ,       context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.Buff,              WavWishes.ReadWavHeader(x.BuffBound.Buff,              binaries.BinaryReader      ,       context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   WavWishes.ReadWavHeader(x.BuffBound.AudioFileOutput,   binaries.SourceFilePath    ,       context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   WavWishes.ReadWavHeader(x.BuffBound.AudioFileOutput,   binaries.SourceBytes       ,       context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   WavWishes.ReadWavHeader(x.BuffBound.AudioFileOutput,   binaries.SourceStream      ,       context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   WavWishes.ReadWavHeader(x.BuffBound.AudioFileOutput,   binaries.BinaryReader      ,       context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(x.Independent.Sample,          WavWishes.ReadWavHeader(x.Independent.Sample,          binaries.SourceFilePath    ,       context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample,          WavWishes.ReadWavHeader(x.Independent.Sample,          binaries.SourceBytes       ,       context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample,          WavWishes.ReadWavHeader(x.Independent.Sample,          binaries.SourceStream      ,       context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.Sample,          WavWishes.ReadWavHeader(x.Independent.Sample,          binaries.BinaryReader      ,       context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   WavWishes.ReadWavHeader(x.Independent.AudioFileInfo,   binaries.SourceFilePath    )               ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   WavWishes.ReadWavHeader(x.Independent.AudioFileInfo,   binaries.SourceBytes       )               ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   WavWishes.ReadWavHeader(x.Independent.AudioFileInfo,   binaries.SourceStream      )               ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   WavWishes.ReadWavHeader(x.Independent.AudioFileInfo,   binaries.BinaryReader      )               ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   WavWishes.ReadWavHeader(x.Independent.AudioInfoWish,   binaries.SourceFilePath    )               ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   WavWishes.ReadWavHeader(x.Independent.AudioInfoWish,   binaries.SourceBytes       )               ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   WavWishes.ReadWavHeader(x.Independent.AudioInfoWish,   binaries.SourceStream      )               ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   WavWishes.ReadWavHeader(x.Independent.AudioInfoWish,   binaries.BinaryReader      )               ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.SynthBound.SynthWishes   )               ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.SynthBound.SynthWishes   )               ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.SynthBound.SynthWishes   )               ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.SynthBound.SynthWishes   )               ); AssertEntity(x.SynthBound.SynthWishes,    test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.SynthBound.FlowNode      )               ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.SynthBound.FlowNode      )               ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.SynthBound.FlowNode      )               ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.SynthBound.FlowNode      )               ); AssertEntity(x.SynthBound.FlowNode,       test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishesAccessor.ReadWavHeader(binaries.SourceFilePath, x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishesAccessor.ReadWavHeader(binaries.SourceBytes,    x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishesAccessor.ReadWavHeader(binaries.SourceStream,   x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishesAccessor.ReadWavHeader(binaries.BinaryReader,   x.SynthBound.ConfigResolver, synthWishes)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.TapeBound.Tape           )               ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.TapeBound.Tape           )               ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.TapeBound.Tape           )               ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.TapeBound.Tape           )               ); AssertEntity(x.TapeBound.Tape,            test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.TapeBound.TapeConfig     )               ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.TapeBound.TapeConfig     )               ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.TapeBound.TapeConfig     )               ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.TapeBound.TapeConfig     )               ); AssertEntity(x.TapeBound.TapeConfig,      test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.TapeBound.TapeActions    )               ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.TapeBound.TapeActions    )               ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.TapeBound.TapeActions    )               ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.TapeBound.TapeActions    )               ); AssertEntity(x.TapeBound.TapeActions,     test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.TapeBound.TapeAction     )               ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.TapeBound.TapeAction     )               ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.TapeBound.TapeAction     )               ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.TapeBound.TapeAction     )               ); AssertEntity(x.TapeBound.TapeAction,      test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.BuffBound.Buff           ,       context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.BuffBound.Buff           ,       context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.BuffBound.Buff           ,       context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.BuffBound.Buff           ,       context)); AssertEntity(x.BuffBound.Buff,            test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.BuffBound.AudioFileOutput,       context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.BuffBound.AudioFileOutput,       context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.BuffBound.AudioFileOutput,       context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.BuffBound.AudioFileOutput,       context)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.Independent.Sample       ,       context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.Independent.Sample       ,       context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.Independent.Sample       ,       context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.Independent.Sample       ,       context)); AssertEntity(x.Independent.Sample,        test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.Independent.AudioFileInfo)               ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.Independent.AudioFileInfo)               ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.Independent.AudioFileInfo)               ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.Independent.AudioFileInfo)               ); AssertEntity(x.Independent.AudioFileInfo, test); });
-            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.Independent.AudioInfoWish)               ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.Independent.AudioInfoWish)               ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.Independent.AudioInfoWish)               ); AssertEntity(x.Independent.AudioInfoWish, test); });
-            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.Independent.AudioInfoWish)               ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes     , x.SynthBound.SynthWishes     .ReadWavHeader(binaries.SourceFilePath    )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes     , x.SynthBound.SynthWishes     .ReadWavHeader(binaries.SourceBytes       )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes     , x.SynthBound.SynthWishes     .ReadWavHeader(binaries.SourceStream      )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes     , x.SynthBound.SynthWishes     .ReadWavHeader(binaries.BinaryReader      )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode        , x.SynthBound.FlowNode        .ReadWavHeader(binaries.SourceFilePath    )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode        , x.SynthBound.FlowNode        .ReadWavHeader(binaries.SourceBytes       )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode        , x.SynthBound.FlowNode        .ReadWavHeader(binaries.SourceStream      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode        , x.SynthBound.FlowNode        .ReadWavHeader(binaries.BinaryReader      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver  , x.SynthBound.ConfigResolver  .ReadWavHeader(binaries.SourceFilePath    , synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver  , x.SynthBound.ConfigResolver  .ReadWavHeader(binaries.SourceBytes       , synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver  , x.SynthBound.ConfigResolver  .ReadWavHeader(binaries.SourceStream      , synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver  , x.SynthBound.ConfigResolver  .ReadWavHeader(binaries.BinaryReader      , synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape             , x.TapeBound.Tape             .ReadWavHeader(binaries.SourceFilePath    )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape             , x.TapeBound.Tape             .ReadWavHeader(binaries.SourceBytes       )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape             , x.TapeBound.Tape             .ReadWavHeader(binaries.SourceStream      )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape             , x.TapeBound.Tape             .ReadWavHeader(binaries.BinaryReader      )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig       , x.TapeBound.TapeConfig       .ReadWavHeader(binaries.SourceFilePath    )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig       , x.TapeBound.TapeConfig       .ReadWavHeader(binaries.SourceBytes       )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig       , x.TapeBound.TapeConfig       .ReadWavHeader(binaries.SourceStream      )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig       , x.TapeBound.TapeConfig       .ReadWavHeader(binaries.BinaryReader      )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions      , x.TapeBound.TapeActions      .ReadWavHeader(binaries.SourceFilePath    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions      , x.TapeBound.TapeActions      .ReadWavHeader(binaries.SourceBytes       )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions      , x.TapeBound.TapeActions      .ReadWavHeader(binaries.SourceStream      )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions      , x.TapeBound.TapeActions      .ReadWavHeader(binaries.BinaryReader      )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction       , x.TapeBound.TapeAction       .ReadWavHeader(binaries.SourceFilePath    )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction       , x.TapeBound.TapeAction       .ReadWavHeader(binaries.SourceBytes       )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction       , x.TapeBound.TapeAction       .ReadWavHeader(binaries.SourceStream      )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction       , x.TapeBound.TapeAction       .ReadWavHeader(binaries.BinaryReader      )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff             , x.BuffBound.Buff             .ReadWavHeader(binaries.SourceFilePath    ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff             , x.BuffBound.Buff             .ReadWavHeader(binaries.SourceBytes       ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff             , x.BuffBound.Buff             .ReadWavHeader(binaries.SourceStream      ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff             , x.BuffBound.Buff             .ReadWavHeader(binaries.BinaryReader      ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput  , x.BuffBound.AudioFileOutput  .ReadWavHeader(binaries.SourceFilePath    ,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput  , x.BuffBound.AudioFileOutput  .ReadWavHeader(binaries.SourceBytes       ,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput  , x.BuffBound.AudioFileOutput  .ReadWavHeader(binaries.SourceStream      ,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput  , x.BuffBound.AudioFileOutput  .ReadWavHeader(binaries.BinaryReader      ,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.Independent.Sample         , x.Independent.Sample         .ReadWavHeader(binaries.SourceFilePath    ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample         , x.Independent.Sample         .ReadWavHeader(binaries.SourceBytes       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample         , x.Independent.Sample         .ReadWavHeader(binaries.SourceStream      ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample         , x.Independent.Sample         .ReadWavHeader(binaries.BinaryReader      ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo  , x.Independent.AudioFileInfo  .ReadWavHeader(binaries.SourceFilePath    )              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo  , x.Independent.AudioFileInfo  .ReadWavHeader(binaries.SourceBytes       )              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo  , x.Independent.AudioFileInfo  .ReadWavHeader(binaries.SourceStream      )              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo  , x.Independent.AudioFileInfo  .ReadWavHeader(binaries.BinaryReader      )              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish  , x.Independent.AudioInfoWish  .ReadWavHeader(binaries.SourceFilePath    )              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish  , x.Independent.AudioInfoWish  .ReadWavHeader(binaries.SourceBytes       )              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish  , x.Independent.AudioInfoWish  .ReadWavHeader(binaries.SourceStream      )              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish  , x.Independent.AudioInfoWish  .ReadWavHeader(binaries.BinaryReader      )              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.SynthBound.SynthWishes   )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.SynthBound.SynthWishes   )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.SynthBound.SynthWishes   )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.SynthBound.SynthWishes   )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.SynthBound.FlowNode      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.SynthBound.FlowNode      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.SynthBound.FlowNode      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.SynthBound.FlowNode      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.TapeBound.Tape           )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.TapeBound.Tape           )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.TapeBound.Tape           )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.TapeBound.Tape           )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.TapeBound.TapeConfig     )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.TapeBound.TapeConfig     )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.TapeBound.TapeConfig     )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.TapeBound.TapeConfig     )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.TapeBound.TapeActions    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.TapeBound.TapeActions    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.TapeBound.TapeActions    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.TapeBound.TapeActions    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.TapeBound.TapeAction     )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.TapeBound.TapeAction     )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.TapeBound.TapeAction     )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.TapeBound.TapeAction     )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.BuffBound.Buff           ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.BuffBound.Buff           ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.BuffBound.Buff           ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.BuffBound.Buff           ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.BuffBound.AudioFileOutput,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.BuffBound.AudioFileOutput,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.BuffBound.AudioFileOutput,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.BuffBound.AudioFileOutput,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.Independent.Sample       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.Independent.Sample       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.Independent.Sample       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.Independent.Sample       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.Independent.AudioFileInfo)              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.Independent.AudioFileInfo)              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.Independent.AudioFileInfo)              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.Independent.AudioFileInfo)              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath      , binaries.SourceFilePath      .ReadWavHeader(x.Independent.AudioInfoWish)              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes         , binaries.SourceBytes         .ReadWavHeader(x.Independent.AudioInfoWish)              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream        , binaries.SourceStream        .ReadWavHeader(x.Independent.AudioInfoWish)              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader        , binaries.BinaryReader        .ReadWavHeader(x.Independent.AudioInfoWish)              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      ReadWavHeader(x.SynthBound.SynthWishes,     binaries.SourceFilePath    )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      ReadWavHeader(x.SynthBound.SynthWishes,     binaries.SourceBytes       )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      ReadWavHeader(x.SynthBound.SynthWishes,     binaries.SourceStream      )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      ReadWavHeader(x.SynthBound.SynthWishes,     binaries.BinaryReader      )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         ReadWavHeader(x.SynthBound.FlowNode,        binaries.SourceFilePath    )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         ReadWavHeader(x.SynthBound.FlowNode,        binaries.SourceBytes       )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         ReadWavHeader(x.SynthBound.FlowNode,        binaries.SourceStream      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         ReadWavHeader(x.SynthBound.FlowNode,        binaries.BinaryReader      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   ReadWavHeader(x.SynthBound.ConfigResolver,  binaries.SourceFilePath    , synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   ReadWavHeader(x.SynthBound.ConfigResolver,  binaries.SourceBytes       , synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   ReadWavHeader(x.SynthBound.ConfigResolver,  binaries.SourceStream      , synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   ReadWavHeader(x.SynthBound.ConfigResolver,  binaries.BinaryReader      , synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape,              ReadWavHeader(x.TapeBound.Tape,             binaries.SourceFilePath    )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape,              ReadWavHeader(x.TapeBound.Tape,             binaries.SourceBytes       )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape,              ReadWavHeader(x.TapeBound.Tape,             binaries.SourceStream      )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape,              ReadWavHeader(x.TapeBound.Tape,             binaries.BinaryReader      )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        ReadWavHeader(x.TapeBound.TapeConfig,       binaries.SourceFilePath    )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        ReadWavHeader(x.TapeBound.TapeConfig,       binaries.SourceBytes       )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        ReadWavHeader(x.TapeBound.TapeConfig,       binaries.SourceStream      )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        ReadWavHeader(x.TapeBound.TapeConfig,       binaries.BinaryReader      )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       ReadWavHeader(x.TapeBound.TapeActions,      binaries.SourceFilePath    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       ReadWavHeader(x.TapeBound.TapeActions,      binaries.SourceBytes       )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       ReadWavHeader(x.TapeBound.TapeActions,      binaries.SourceStream      )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       ReadWavHeader(x.TapeBound.TapeActions,      binaries.BinaryReader      )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        ReadWavHeader(x.TapeBound.TapeAction,       binaries.SourceFilePath    )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        ReadWavHeader(x.TapeBound.TapeAction,       binaries.SourceBytes       )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        ReadWavHeader(x.TapeBound.TapeAction,       binaries.SourceStream      )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        ReadWavHeader(x.TapeBound.TapeAction,       binaries.BinaryReader      )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff,              ReadWavHeader(x.BuffBound.Buff,             binaries.SourceFilePath    ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff,              ReadWavHeader(x.BuffBound.Buff,             binaries.SourceBytes       ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff,              ReadWavHeader(x.BuffBound.Buff,             binaries.SourceStream      ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff,              ReadWavHeader(x.BuffBound.Buff,             binaries.BinaryReader      ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   ReadWavHeader(x.BuffBound.AudioFileOutput,  binaries.SourceFilePath    ,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   ReadWavHeader(x.BuffBound.AudioFileOutput,  binaries.SourceBytes       ,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   ReadWavHeader(x.BuffBound.AudioFileOutput,  binaries.SourceStream      ,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   ReadWavHeader(x.BuffBound.AudioFileOutput,  binaries.BinaryReader      ,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.Independent.Sample,          ReadWavHeader(x.Independent.Sample,         binaries.SourceFilePath    ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample,          ReadWavHeader(x.Independent.Sample,         binaries.SourceBytes       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample,          ReadWavHeader(x.Independent.Sample,         binaries.SourceStream      ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample,          ReadWavHeader(x.Independent.Sample,         binaries.BinaryReader      ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   ReadWavHeader(x.Independent.AudioFileInfo,  binaries.SourceFilePath    )              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   ReadWavHeader(x.Independent.AudioFileInfo,  binaries.SourceBytes       )              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   ReadWavHeader(x.Independent.AudioFileInfo,  binaries.SourceStream      )              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   ReadWavHeader(x.Independent.AudioFileInfo,  binaries.BinaryReader      )              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   ReadWavHeader(x.Independent.AudioInfoWish,  binaries.SourceFilePath    )              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   ReadWavHeader(x.Independent.AudioInfoWish,  binaries.SourceBytes       )              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   ReadWavHeader(x.Independent.AudioInfoWish,  binaries.SourceStream      )              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   ReadWavHeader(x.Independent.AudioInfoWish,  binaries.BinaryReader      )              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.SynthBound.SynthWishes   )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.SynthBound.SynthWishes   )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.SynthBound.SynthWishes   )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.SynthBound.SynthWishes   )              ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.SynthBound.FlowNode      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.SynthBound.FlowNode      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.SynthBound.FlowNode      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.SynthBound.FlowNode      )              ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.TapeBound.Tape           )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.TapeBound.Tape           )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.TapeBound.Tape           )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.TapeBound.Tape           )              ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.TapeBound.TapeConfig     )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.TapeBound.TapeConfig     )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.TapeBound.TapeConfig     )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.TapeBound.TapeConfig     )              ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.TapeBound.TapeActions    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.TapeBound.TapeActions    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.TapeBound.TapeActions    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.TapeBound.TapeActions    )              ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.TapeBound.TapeAction     )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.TapeBound.TapeAction     )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.TapeBound.TapeAction     )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.TapeBound.TapeAction     )              ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.BuffBound.Buff           ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.BuffBound.Buff           ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.BuffBound.Buff           ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.BuffBound.Buff           ,     context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.BuffBound.AudioFileOutput,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.BuffBound.AudioFileOutput,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.BuffBound.AudioFileOutput,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.BuffBound.AudioFileOutput,     context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.Independent.Sample       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.Independent.Sample       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.Independent.Sample       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.Independent.Sample       ,     context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.Independent.AudioFileInfo)              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.Independent.AudioFileInfo)              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.Independent.AudioFileInfo)              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.Independent.AudioFileInfo)              ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       ReadWavHeader(binaries.SourceFilePath,      x.Independent.AudioInfoWish)              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          ReadWavHeader(binaries.SourceBytes,         x.Independent.AudioInfoWish)              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         ReadWavHeader(binaries.SourceStream,        x.Independent.AudioInfoWish)              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         ReadWavHeader(binaries.BinaryReader,        x.Independent.AudioInfoWish)              ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      WavWishes.ReadWavHeader(x.SynthBound.SynthWishes,      binaries.SourceFilePath    )                ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      WavWishes.ReadWavHeader(x.SynthBound.SynthWishes,      binaries.SourceBytes       )                ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      WavWishes.ReadWavHeader(x.SynthBound.SynthWishes,      binaries.SourceStream      )                ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.SynthWishes,      WavWishes.ReadWavHeader(x.SynthBound.SynthWishes,      binaries.BinaryReader      )                ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         WavWishes.ReadWavHeader(x.SynthBound.FlowNode,         binaries.SourceFilePath    )                ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         WavWishes.ReadWavHeader(x.SynthBound.FlowNode,         binaries.SourceBytes       )                ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         WavWishes.ReadWavHeader(x.SynthBound.FlowNode,         binaries.SourceStream      )                ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.FlowNode,         WavWishes.ReadWavHeader(x.SynthBound.FlowNode,         binaries.BinaryReader      )                ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   WavWishesAccessor.ReadWavHeader(x.SynthBound.ConfigResolver, binaries.SourceFilePath, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   WavWishesAccessor.ReadWavHeader(x.SynthBound.ConfigResolver, binaries.SourceBytes,    synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   WavWishesAccessor.ReadWavHeader(x.SynthBound.ConfigResolver, binaries.SourceStream,   synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.SynthBound.ConfigResolver,   WavWishesAccessor.ReadWavHeader(x.SynthBound.ConfigResolver, binaries.BinaryReader,   synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape,              WavWishes.ReadWavHeader(x.TapeBound.Tape,              binaries.SourceFilePath    )                ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape,              WavWishes.ReadWavHeader(x.TapeBound.Tape,              binaries.SourceBytes       )                ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape,              WavWishes.ReadWavHeader(x.TapeBound.Tape,              binaries.SourceStream      )                ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.Tape,              WavWishes.ReadWavHeader(x.TapeBound.Tape,              binaries.BinaryReader      )                ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        WavWishes.ReadWavHeader(x.TapeBound.TapeConfig,        binaries.SourceFilePath    )                ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        WavWishes.ReadWavHeader(x.TapeBound.TapeConfig,        binaries.SourceBytes       )                ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        WavWishes.ReadWavHeader(x.TapeBound.TapeConfig,        binaries.SourceStream      )                ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeConfig,        WavWishes.ReadWavHeader(x.TapeBound.TapeConfig,        binaries.BinaryReader      )                ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       WavWishes.ReadWavHeader(x.TapeBound.TapeActions,       binaries.SourceFilePath    )                ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       WavWishes.ReadWavHeader(x.TapeBound.TapeActions,       binaries.SourceBytes       )                ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       WavWishes.ReadWavHeader(x.TapeBound.TapeActions,       binaries.SourceStream      )                ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeActions,       WavWishes.ReadWavHeader(x.TapeBound.TapeActions,       binaries.BinaryReader      )                ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        WavWishes.ReadWavHeader(x.TapeBound.TapeAction,        binaries.SourceFilePath    )                ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        WavWishes.ReadWavHeader(x.TapeBound.TapeAction,        binaries.SourceBytes       )                ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        WavWishes.ReadWavHeader(x.TapeBound.TapeAction,        binaries.SourceStream      )                ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.TapeBound.TapeAction,        WavWishes.ReadWavHeader(x.TapeBound.TapeAction,        binaries.BinaryReader      )                ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff,              WavWishes.ReadWavHeader(x.BuffBound.Buff,              binaries.SourceFilePath    ,       context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff,              WavWishes.ReadWavHeader(x.BuffBound.Buff,              binaries.SourceBytes       ,       context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff,              WavWishes.ReadWavHeader(x.BuffBound.Buff,              binaries.SourceStream      ,       context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.Buff,              WavWishes.ReadWavHeader(x.BuffBound.Buff,              binaries.BinaryReader      ,       context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   WavWishes.ReadWavHeader(x.BuffBound.AudioFileOutput,   binaries.SourceFilePath    ,       context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   WavWishes.ReadWavHeader(x.BuffBound.AudioFileOutput,   binaries.SourceBytes       ,       context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   WavWishes.ReadWavHeader(x.BuffBound.AudioFileOutput,   binaries.SourceStream      ,       context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.BuffBound.AudioFileOutput,   WavWishes.ReadWavHeader(x.BuffBound.AudioFileOutput,   binaries.BinaryReader      ,       context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(x.Independent.Sample,          WavWishes.ReadWavHeader(x.Independent.Sample,          binaries.SourceFilePath    ,       context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample,          WavWishes.ReadWavHeader(x.Independent.Sample,          binaries.SourceBytes       ,       context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample,          WavWishes.ReadWavHeader(x.Independent.Sample,          binaries.SourceStream      ,       context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.Sample,          WavWishes.ReadWavHeader(x.Independent.Sample,          binaries.BinaryReader      ,       context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   WavWishes.ReadWavHeader(x.Independent.AudioFileInfo,   binaries.SourceFilePath    )                ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   WavWishes.ReadWavHeader(x.Independent.AudioFileInfo,   binaries.SourceBytes       )                ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   WavWishes.ReadWavHeader(x.Independent.AudioFileInfo,   binaries.SourceStream      )                ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioFileInfo,   WavWishes.ReadWavHeader(x.Independent.AudioFileInfo,   binaries.BinaryReader      )                ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   WavWishes.ReadWavHeader(x.Independent.AudioInfoWish,   binaries.SourceFilePath    )                ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   WavWishes.ReadWavHeader(x.Independent.AudioInfoWish,   binaries.SourceBytes       )                ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   WavWishes.ReadWavHeader(x.Independent.AudioInfoWish,   binaries.SourceStream      )                ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(x.Independent.AudioInfoWish,   WavWishes.ReadWavHeader(x.Independent.AudioInfoWish,   binaries.BinaryReader      )                ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.SynthBound.SynthWishes   )                ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.SynthBound.SynthWishes   )                ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.SynthBound.SynthWishes   )                ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.SynthBound.SynthWishes   )                ); AssertEntity(x.SynthBound.SynthWishes,    test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.SynthBound.FlowNode      )                ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.SynthBound.FlowNode      )                ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.SynthBound.FlowNode      )                ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.SynthBound.FlowNode      )                ); AssertEntity(x.SynthBound.FlowNode,       test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishesAccessor.ReadWavHeader(binaries.SourceFilePath, x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishesAccessor.ReadWavHeader(binaries.SourceBytes,    x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishesAccessor.ReadWavHeader(binaries.SourceStream,   x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishesAccessor.ReadWavHeader(binaries.BinaryReader,   x.SynthBound.ConfigResolver, synthWishes!)); AssertEntity(x.SynthBound.ConfigResolver, test, synthWishes!); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.TapeBound.Tape           )                ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.TapeBound.Tape           )                ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.TapeBound.Tape           )                ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.TapeBound.Tape           )                ); AssertEntity(x.TapeBound.Tape,            test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.TapeBound.TapeConfig     )                ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.TapeBound.TapeConfig     )                ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.TapeBound.TapeConfig     )                ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.TapeBound.TapeConfig     )                ); AssertEntity(x.TapeBound.TapeConfig,      test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.TapeBound.TapeActions    )                ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.TapeBound.TapeActions    )                ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.TapeBound.TapeActions    )                ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.TapeBound.TapeActions    )                ); AssertEntity(x.TapeBound.TapeActions,     test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.TapeBound.TapeAction     )                ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.TapeBound.TapeAction     )                ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.TapeBound.TapeAction     )                ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.TapeBound.TapeAction     )                ); AssertEntity(x.TapeBound.TapeAction,      test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.BuffBound.Buff           ,       context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.BuffBound.Buff           ,       context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.BuffBound.Buff           ,       context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.BuffBound.Buff           ,       context!)); AssertEntity(x.BuffBound.Buff,            test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.BuffBound.AudioFileOutput,       context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.BuffBound.AudioFileOutput,       context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.BuffBound.AudioFileOutput,       context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.BuffBound.AudioFileOutput,       context!)); AssertEntity(x.BuffBound.AudioFileOutput, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.Independent.Sample       ,       context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.Independent.Sample       ,       context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.Independent.Sample       ,       context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.Independent.Sample       ,       context!)); AssertEntity(x.Independent.Sample,        test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.Independent.AudioFileInfo)                ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.Independent.AudioFileInfo)                ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.Independent.AudioFileInfo)                ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.Independent.AudioFileInfo)                ); AssertEntity(x.Independent.AudioFileInfo, test); });
+            TestProp(x => { AreEqual(binaries.SourceFilePath,       WavWishes.ReadWavHeader(binaries.SourceFilePath,       x.Independent.AudioInfoWish)                ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceBytes,          WavWishes.ReadWavHeader(binaries.SourceBytes,          x.Independent.AudioInfoWish)                ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.SourceStream,         WavWishes.ReadWavHeader(binaries.SourceStream,         x.Independent.AudioInfoWish)                ); AssertEntity(x.Independent.AudioInfoWish, test); });
+            TestProp(x => { AreEqual(binaries.BinaryReader,         WavWishes.ReadWavHeader(binaries.BinaryReader,         x.Independent.AudioInfoWish)                ); AssertEntity(x.Independent.AudioInfoWish, test); });
         
             CleanUpFile(binaries.SourceFilePath);
             CleanUpFile(binaries.DestFilePath);
@@ -1255,22 +1255,22 @@ public class WavWishesTests : SynthWishes
         var x = entities.Immutable;
         AssertInvariant(entities, test);
         
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , x.InfoTupleWithInts    .WriteWavHeader(bin.DestFilePath )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , x.InfoTupleWithInts    .WriteWavHeader(bin.DestBytes    )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , x.InfoTupleWithInts    .WriteWavHeader(bin.DestStream   )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , x.InfoTupleWithInts    .WriteWavHeader(bin.BinaryWriter )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , x.InfoTupleWithType    .WriteWavHeader(bin.DestFilePath )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , x.InfoTupleWithType    .WriteWavHeader(bin.DestBytes    )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , x.InfoTupleWithType    .WriteWavHeader(bin.DestStream   )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , x.InfoTupleWithType    .WriteWavHeader(bin.BinaryWriter )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , x.InfoTupleWithEnums   .WriteWavHeader(bin.DestFilePath )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , x.InfoTupleWithEnums   .WriteWavHeader(bin.DestBytes    )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , x.InfoTupleWithEnums   .WriteWavHeader(bin.DestStream   )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , x.InfoTupleWithEnums   .WriteWavHeader(bin.BinaryWriter )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, x.InfoTupleWithEntities.WriteWavHeader(bin.DestFilePath )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, x.InfoTupleWithEntities.WriteWavHeader(bin.DestBytes    )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, x.InfoTupleWithEntities.WriteWavHeader(bin.DestStream   )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, x.InfoTupleWithEntities.WriteWavHeader(bin.BinaryWriter )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , x.InfoTupleWithInts     .WriteWavHeader(bin.DestFilePath )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , x.InfoTupleWithInts     .WriteWavHeader(bin.DestBytes    )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , x.InfoTupleWithInts     .WriteWavHeader(bin.DestStream   )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , x.InfoTupleWithInts     .WriteWavHeader(bin.BinaryWriter )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , x.InfoTupleWithType     .WriteWavHeader(bin.DestFilePath )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , x.InfoTupleWithType     .WriteWavHeader(bin.DestBytes    )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , x.InfoTupleWithType     .WriteWavHeader(bin.DestStream   )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , x.InfoTupleWithType     .WriteWavHeader(bin.BinaryWriter )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , x.InfoTupleWithEnums    .WriteWavHeader(bin.DestFilePath )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , x.InfoTupleWithEnums    .WriteWavHeader(bin.DestBytes    )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , x.InfoTupleWithEnums    .WriteWavHeader(bin.DestStream   )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , x.InfoTupleWithEnums    .WriteWavHeader(bin.BinaryWriter )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, x.InfoTupleWithEntities!.WriteWavHeader(bin.DestFilePath )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, x.InfoTupleWithEntities!.WriteWavHeader(bin.DestBytes    )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, x.InfoTupleWithEntities!.WriteWavHeader(bin.DestStream   )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, x.InfoTupleWithEntities!.WriteWavHeader(bin.BinaryWriter )), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1295,10 +1295,10 @@ public class WavWishesTests : SynthWishes
         AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader(x.InfoTupleWithEnums    )), ForDestBytes,    test);
         AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader(x.InfoTupleWithEnums    )), ForDestStream,   test);
         AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader(x.InfoTupleWithEnums    )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader(x.InfoTupleWithEntities )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader(x.InfoTupleWithEntities )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader(x.InfoTupleWithEntities )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader(x.InfoTupleWithEntities )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader(x.InfoTupleWithEntities!)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader(x.InfoTupleWithEntities!)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader(x.InfoTupleWithEntities!)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader(x.InfoTupleWithEntities!)), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1311,22 +1311,22 @@ public class WavWishesTests : SynthWishes
         var x = entities.Immutable;
         AssertInvariant(entities, test);
         
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader( x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader( x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader( x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader( x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader( x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader( x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader( x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader( x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader( x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader( x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader( x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader( x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader( x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader( x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader( x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader( x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader( x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader( x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader( x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader( x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader( x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader( x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader( x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader( x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader( x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader( x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader( x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader( x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , bin.DestFilePath.WriteWavHeader( x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , bin.DestBytes   .WriteWavHeader( x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , bin.DestStream  .WriteWavHeader( x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , bin.BinaryWriter.WriteWavHeader( x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1338,22 +1338,22 @@ public class WavWishesTests : SynthWishes
         var x = entities.Immutable;
         
         AssertInvariant(entities, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WriteWavHeader(x.InfoTupleWithInts    , bin.DestFilePath)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WriteWavHeader(x.InfoTupleWithInts    , bin.DestBytes   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WriteWavHeader(x.InfoTupleWithInts    , bin.DestStream  )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WriteWavHeader(x.InfoTupleWithInts    , bin.BinaryWriter)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WriteWavHeader(x.InfoTupleWithType    , bin.DestFilePath)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WriteWavHeader(x.InfoTupleWithType    , bin.DestBytes   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WriteWavHeader(x.InfoTupleWithType    , bin.DestStream  )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WriteWavHeader(x.InfoTupleWithType    , bin.BinaryWriter)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WriteWavHeader(x.InfoTupleWithEnums   , bin.DestFilePath)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WriteWavHeader(x.InfoTupleWithEnums   , bin.DestBytes   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WriteWavHeader(x.InfoTupleWithEnums   , bin.DestStream  )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WriteWavHeader(x.InfoTupleWithEnums   , bin.BinaryWriter)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WriteWavHeader(x.InfoTupleWithEntities, bin.DestFilePath)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WriteWavHeader(x.InfoTupleWithEntities, bin.DestBytes   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WriteWavHeader(x.InfoTupleWithEntities, bin.DestStream  )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WriteWavHeader(x.InfoTupleWithEntities, bin.BinaryWriter)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WriteWavHeader(x.InfoTupleWithInts     , bin.DestFilePath)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WriteWavHeader(x.InfoTupleWithInts     , bin.DestBytes   )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WriteWavHeader(x.InfoTupleWithInts     , bin.DestStream  )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WriteWavHeader(x.InfoTupleWithInts     , bin.BinaryWriter)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WriteWavHeader(x.InfoTupleWithType     , bin.DestFilePath)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WriteWavHeader(x.InfoTupleWithType     , bin.DestBytes   )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WriteWavHeader(x.InfoTupleWithType     , bin.DestStream  )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WriteWavHeader(x.InfoTupleWithType     , bin.BinaryWriter)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WriteWavHeader(x.InfoTupleWithEnums    , bin.DestFilePath)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WriteWavHeader(x.InfoTupleWithEnums    , bin.DestBytes   )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WriteWavHeader(x.InfoTupleWithEnums    , bin.DestStream  )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WriteWavHeader(x.InfoTupleWithEnums    , bin.BinaryWriter)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WriteWavHeader(x.InfoTupleWithEntities!, bin.DestFilePath)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WriteWavHeader(x.InfoTupleWithEntities!, bin.DestBytes   )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WriteWavHeader(x.InfoTupleWithEntities!, bin.DestStream  )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WriteWavHeader(x.InfoTupleWithEntities!, bin.BinaryWriter)), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1365,22 +1365,22 @@ public class WavWishesTests : SynthWishes
         TestEntities entities = CreateEntities(test);
         var x = entities.Immutable;
         
-        AssertWrite(bin => AreEqual(bin.DestFilePath,        WriteWavHeader(bin.DestFilePath, x.InfoTupleWithInts    )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes,           WriteWavHeader(bin.DestBytes   , x.InfoTupleWithInts    )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream,          WriteWavHeader(bin.DestStream  , x.InfoTupleWithInts    )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter,        WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithInts    )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath,        WriteWavHeader(bin.DestFilePath, x.InfoTupleWithType    )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes,           WriteWavHeader(bin.DestBytes   , x.InfoTupleWithType    )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream,          WriteWavHeader(bin.DestStream  , x.InfoTupleWithType    )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter,        WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithType    )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath,        WriteWavHeader(bin.DestFilePath, x.InfoTupleWithEnums   )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes,           WriteWavHeader(bin.DestBytes   , x.InfoTupleWithEnums   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream,          WriteWavHeader(bin.DestStream  , x.InfoTupleWithEnums   )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter,        WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithEnums   )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath,        WriteWavHeader(bin.DestFilePath, x.InfoTupleWithEntities)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes,           WriteWavHeader(bin.DestBytes   , x.InfoTupleWithEntities)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream,          WriteWavHeader(bin.DestStream  , x.InfoTupleWithEntities)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter,        WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithEntities)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath,        WriteWavHeader(bin.DestFilePath, x.InfoTupleWithInts     )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes,           WriteWavHeader(bin.DestBytes   , x.InfoTupleWithInts     )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream,          WriteWavHeader(bin.DestStream  , x.InfoTupleWithInts     )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter,        WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithInts     )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath,        WriteWavHeader(bin.DestFilePath, x.InfoTupleWithType     )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes,           WriteWavHeader(bin.DestBytes   , x.InfoTupleWithType     )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream,          WriteWavHeader(bin.DestStream  , x.InfoTupleWithType     )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter,        WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithType     )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath,        WriteWavHeader(bin.DestFilePath, x.InfoTupleWithEnums    )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes,           WriteWavHeader(bin.DestBytes   , x.InfoTupleWithEnums    )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream,          WriteWavHeader(bin.DestStream  , x.InfoTupleWithEnums    )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter,        WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithEnums    )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath,        WriteWavHeader(bin.DestFilePath, x.InfoTupleWithEntities!)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes,           WriteWavHeader(bin.DestBytes   , x.InfoTupleWithEntities!)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream,          WriteWavHeader(bin.DestStream  , x.InfoTupleWithEntities!)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter,        WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithEntities!)), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1392,22 +1392,22 @@ public class WavWishesTests : SynthWishes
         TestEntities entities = CreateEntities(test);
         var x = entities.Immutable;
         
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WriteWavHeader(bin.DestFilePath, x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WriteWavHeader(bin.DestBytes   , x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WriteWavHeader(bin.DestStream  , x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WriteWavHeader(bin.BinaryWriter, x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WriteWavHeader(bin.DestFilePath, x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WriteWavHeader(bin.DestBytes   , x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WriteWavHeader(bin.DestStream  , x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WriteWavHeader(bin.BinaryWriter, x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WriteWavHeader(bin.DestFilePath, x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WriteWavHeader(bin.DestBytes   , x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WriteWavHeader(bin.DestStream  , x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WriteWavHeader(bin.BinaryWriter, x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WriteWavHeader(bin.DestFilePath, x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WriteWavHeader(bin.DestBytes   , x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WriteWavHeader(bin.DestStream  , x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WriteWavHeader(bin.BinaryWriter, x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WriteWavHeader(bin.DestFilePath, x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WriteWavHeader(bin.DestBytes   , x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WriteWavHeader(bin.DestStream  , x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WriteWavHeader(bin.BinaryWriter, x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WriteWavHeader(bin.DestFilePath, x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WriteWavHeader(bin.DestBytes   , x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WriteWavHeader(bin.DestStream  , x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WriteWavHeader(bin.BinaryWriter, x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WriteWavHeader(bin.DestFilePath, x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WriteWavHeader(bin.DestBytes   , x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WriteWavHeader(bin.DestStream  , x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WriteWavHeader(bin.BinaryWriter, x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WriteWavHeader(bin.DestFilePath, x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WriteWavHeader(bin.DestBytes   , x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WriteWavHeader(bin.DestStream  , x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WriteWavHeader(bin.BinaryWriter, x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1419,22 +1419,22 @@ public class WavWishesTests : SynthWishes
         TestEntities entities = CreateEntities(test);
         var x = entities.Immutable;
         
-        AssertWrite(bin => WriteWavHeader(x.Bits,               x.Channels,         x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
-        AssertWrite(bin => WriteWavHeader(x.Bits,               x.Channels,         x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
-        AssertWrite(bin => WriteWavHeader(x.Bits,               x.Channels,         x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
-        AssertWrite(bin => WriteWavHeader(x.Bits,               x.Channels,         x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
-        AssertWrite(bin => WriteWavHeader(x.Type,               x.Channels,         x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
-        AssertWrite(bin => WriteWavHeader(x.Type,               x.Channels,         x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
-        AssertWrite(bin => WriteWavHeader(x.Type,               x.Channels,         x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
-        AssertWrite(bin => WriteWavHeader(x.Type,               x.Channels,         x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
-        AssertWrite(bin => WriteWavHeader(x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
-        AssertWrite(bin => WriteWavHeader(x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
-        AssertWrite(bin => WriteWavHeader(x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
-        AssertWrite(bin => WriteWavHeader(x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
-        AssertWrite(bin => WriteWavHeader(x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
-        AssertWrite(bin => WriteWavHeader(x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
-        AssertWrite(bin => WriteWavHeader(x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
-        AssertWrite(bin => WriteWavHeader(x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
+        AssertWrite(bin => WriteWavHeader(x.Bits,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
+        AssertWrite(bin => WriteWavHeader(x.Bits,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
+        AssertWrite(bin => WriteWavHeader(x.Bits,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
+        AssertWrite(bin => WriteWavHeader(x.Bits,                     x.Channels,               x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
+        AssertWrite(bin => WriteWavHeader(x.Type,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
+        AssertWrite(bin => WriteWavHeader(x.Type,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
+        AssertWrite(bin => WriteWavHeader(x.Type,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
+        AssertWrite(bin => WriteWavHeader(x.Type,                     x.Channels,               x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
+        AssertWrite(bin => WriteWavHeader(x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
+        AssertWrite(bin => WriteWavHeader(x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
+        AssertWrite(bin => WriteWavHeader(x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
+        AssertWrite(bin => WriteWavHeader(x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
+        AssertWrite(bin => WriteWavHeader(x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
+        AssertWrite(bin => WriteWavHeader(x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
+        AssertWrite(bin => WriteWavHeader(x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
+        AssertWrite(bin => WriteWavHeader(x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1446,22 +1446,22 @@ public class WavWishesTests : SynthWishes
         var x = entities.Immutable;
         AssertInvariant(entities, test);
         
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WavWishes.WriteWavHeader(x.InfoTupleWithInts    , bin.DestFilePath)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WavWishes.WriteWavHeader(x.InfoTupleWithInts    , bin.DestBytes   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WavWishes.WriteWavHeader(x.InfoTupleWithInts    , bin.DestStream  )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WavWishes.WriteWavHeader(x.InfoTupleWithInts    , bin.BinaryWriter)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WavWishes.WriteWavHeader(x.InfoTupleWithType    , bin.DestFilePath)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WavWishes.WriteWavHeader(x.InfoTupleWithType    , bin.DestBytes   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WavWishes.WriteWavHeader(x.InfoTupleWithType    , bin.DestStream  )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WavWishes.WriteWavHeader(x.InfoTupleWithType    , bin.BinaryWriter)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WavWishes.WriteWavHeader(x.InfoTupleWithEnums   , bin.DestFilePath)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WavWishes.WriteWavHeader(x.InfoTupleWithEnums   , bin.DestBytes   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WavWishes.WriteWavHeader(x.InfoTupleWithEnums   , bin.DestStream  )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WavWishes.WriteWavHeader(x.InfoTupleWithEnums   , bin.BinaryWriter)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WavWishes.WriteWavHeader(x.InfoTupleWithEntities, bin.DestFilePath)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WavWishes.WriteWavHeader(x.InfoTupleWithEntities, bin.DestBytes   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WavWishes.WriteWavHeader(x.InfoTupleWithEntities, bin.DestStream  )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WavWishes.WriteWavHeader(x.InfoTupleWithEntities, bin.BinaryWriter)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WavWishes.WriteWavHeader(x.InfoTupleWithInts     , bin.DestFilePath)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WavWishes.WriteWavHeader(x.InfoTupleWithInts     , bin.DestBytes   )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WavWishes.WriteWavHeader(x.InfoTupleWithInts     , bin.DestStream  )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithInts    , WavWishes.WriteWavHeader(x.InfoTupleWithInts     , bin.BinaryWriter)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WavWishes.WriteWavHeader(x.InfoTupleWithType     , bin.DestFilePath)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WavWishes.WriteWavHeader(x.InfoTupleWithType     , bin.DestBytes   )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WavWishes.WriteWavHeader(x.InfoTupleWithType     , bin.DestStream  )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithType    , WavWishes.WriteWavHeader(x.InfoTupleWithType     , bin.BinaryWriter)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WavWishes.WriteWavHeader(x.InfoTupleWithEnums    , bin.DestFilePath)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WavWishes.WriteWavHeader(x.InfoTupleWithEnums    , bin.DestBytes   )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WavWishes.WriteWavHeader(x.InfoTupleWithEnums    , bin.DestStream  )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEnums   , WavWishes.WriteWavHeader(x.InfoTupleWithEnums    , bin.BinaryWriter)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WavWishes.WriteWavHeader(x.InfoTupleWithEntities!, bin.DestFilePath)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WavWishes.WriteWavHeader(x.InfoTupleWithEntities!, bin.DestBytes   )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WavWishes.WriteWavHeader(x.InfoTupleWithEntities!, bin.DestStream  )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(x.InfoTupleWithEntities, WavWishes.WriteWavHeader(x.InfoTupleWithEntities!, bin.BinaryWriter)), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1474,22 +1474,22 @@ public class WavWishesTests : SynthWishes
         var x = entities.Immutable;
         AssertInvariant(entities, test);
         
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath, x.InfoTupleWithInts    )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,    x.InfoTupleWithInts    )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,   x.InfoTupleWithInts    )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithInts    )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath, x.InfoTupleWithType    )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,    x.InfoTupleWithType    )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,   x.InfoTupleWithType    )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithType    )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath, x.InfoTupleWithEnums   )), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,    x.InfoTupleWithEnums   )), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,   x.InfoTupleWithEnums   )), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithEnums   )), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath, x.InfoTupleWithEntities)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,    x.InfoTupleWithEntities)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,   x.InfoTupleWithEntities)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithEntities)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath, x.InfoTupleWithInts     )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,    x.InfoTupleWithInts     )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,   x.InfoTupleWithInts     )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithInts     )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath, x.InfoTupleWithType     )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,    x.InfoTupleWithType     )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,   x.InfoTupleWithType     )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithType     )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath, x.InfoTupleWithEnums    )), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,    x.InfoTupleWithEnums    )), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,   x.InfoTupleWithEnums    )), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithEnums    )), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath, x.InfoTupleWithEntities!)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,    x.InfoTupleWithEntities!)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,   x.InfoTupleWithEntities!)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter, x.InfoTupleWithEntities!)), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1502,22 +1502,22 @@ public class WavWishesTests : SynthWishes
         var x = entities.Immutable;
         AssertInvariant(entities, test);
         
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath,  x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,     x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,    x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter,  x.Bits,               x.Channels,         x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath,  x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,     x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,    x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter,  x.Type,               x.Channels,         x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath,  x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,     x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,    x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter,  x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount)), ForBinaryWriter, test);
-        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath,  x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestFilePath, test);
-        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,     x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestBytes,    test);
-        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,    x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForDestStream,   test);
-        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter,  x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath,  x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,     x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,    x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter,  x.Bits,                     x.Channels,               x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath,  x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,     x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,    x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter,  x.Type,                     x.Channels,               x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath,  x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,     x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,    x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter,  x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount)), ForBinaryWriter, test);
+        AssertWrite(bin => AreEqual(bin.DestFilePath       , WavWishes.WriteWavHeader(bin.DestFilePath,  x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestFilePath, test);
+        AssertWrite(bin => AreEqual(bin.DestBytes          , WavWishes.WriteWavHeader(bin.DestBytes,     x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestBytes,    test);
+        AssertWrite(bin => AreEqual(bin.DestStream         , WavWishes.WriteWavHeader(bin.DestStream,    x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForDestStream,   test);
+        AssertWrite(bin => AreEqual(bin.BinaryWriter       , WavWishes.WriteWavHeader(bin.BinaryWriter,  x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount)), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1530,22 +1530,22 @@ public class WavWishesTests : SynthWishes
         var x = entities.Immutable;
         AssertInvariant(entities, test);
         
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.Bits,               x.Channels,         x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.Bits,               x.Channels,         x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.Bits,               x.Channels,         x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.Bits,               x.Channels,         x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.Type,               x.Channels,         x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.Type,               x.Channels,         x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.Type,               x.Channels,         x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.Type,               x.Channels,         x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.SampleDataTypeEnum, x.SpeakerSetupEnum, x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
-        AssertWrite(bin => WavWishes.WriteWavHeader( x.SampleDataType,     x.SpeakerSetup,     x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.Bits,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.Bits,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.Bits,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.Bits,                     x.Channels,               x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.Type,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.Type,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.Type,                     x.Channels,               x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.Type,                     x.Channels,               x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.SampleDataTypeEnum,       x.SpeakerSetupEnum,       x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount,  bin.DestFilePath), ForDestFilePath, test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount,  bin.DestBytes   ), ForDestBytes,    test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount,  bin.DestStream  ), ForDestStream,   test);
+        AssertWrite(bin => WavWishes.WriteWavHeader(x.SampleDataType.NotNull(), x.SpeakerSetup.NotNull(), x.SamplingRate, frameCount,  bin.BinaryWriter), ForBinaryWriter, test);
     }
     
     [TestMethod]
@@ -1706,8 +1706,8 @@ public class WavWishesTests : SynthWishes
     [TestMethod]
     public void WriteWavHeader_Test_WithConfigSection()
     {
-        ConfigSectionAccessor configSection = null;
-        BuffBoundEntities bin = null;
+        ConfigSectionAccessor? configSection = null;
+        BuffBoundEntities? bin = null;
 
         void TestSetter(Action action)
         {
@@ -1727,30 +1727,30 @@ public class WavWishesTests : SynthWishes
             
         // By Design: Mocked ConfigSection has default settings.
         // ReSharper disable once PossibleNullReferenceException
-        TestSetter(() => { AreEqual(configSection,    configSection.WriteWavHeader(bin.DestFilePath )); AssertEntity(bin.DestFilePath, DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    configSection.WriteWavHeader(bin.DestBytes    )); AssertEntity(bin.DestBytes,    DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    configSection.WriteWavHeader(bin.DestStream   )); AssertEntity(bin.DestStream,   DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    configSection.WriteWavHeader(bin.BinaryWriter )); AssertEntity(bin.BinaryWriter, DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestFilePath, bin.DestFilePath.WriteWavHeader(configSection )); AssertEntity(bin.DestFilePath, DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestBytes,    bin.DestBytes   .WriteWavHeader(configSection )); AssertEntity(bin.DestBytes,    DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestStream,   bin.DestStream  .WriteWavHeader(configSection )); AssertEntity(bin.DestStream,   DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.BinaryWriter, bin.BinaryWriter.WriteWavHeader(configSection )); AssertEntity(bin.BinaryWriter, DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    WriteWavHeader(configSection, bin.DestFilePath)); AssertEntity(bin.DestFilePath, DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    WriteWavHeader(configSection, bin.DestBytes   )); AssertEntity(bin.DestBytes,    DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    WriteWavHeader(configSection, bin.DestStream  )); AssertEntity(bin.DestStream,   DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    WriteWavHeader(configSection, bin.BinaryWriter)); AssertEntity(bin.BinaryWriter, DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestFilePath, WriteWavHeader(bin.DestFilePath, configSection)); AssertEntity(bin.DestFilePath, DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestBytes,    WriteWavHeader(bin.DestBytes,    configSection)); AssertEntity(bin.DestBytes,    DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestStream,   WriteWavHeader(bin.DestStream,   configSection)); AssertEntity(bin.DestStream,   DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.BinaryWriter, WriteWavHeader(bin.BinaryWriter, configSection)); AssertEntity(bin.BinaryWriter, DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    WavWishesAccessor.WriteWavHeader(configSection, bin.DestFilePath)); AssertEntity(bin.DestFilePath, DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    WavWishesAccessor.WriteWavHeader(configSection, bin.DestBytes   )); AssertEntity(bin.DestBytes,    DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    WavWishesAccessor.WriteWavHeader(configSection, bin.DestStream  )); AssertEntity(bin.DestStream,   DefaultsCase); });
-        TestSetter(() => { AreEqual(configSection,    WavWishesAccessor.WriteWavHeader(configSection, bin.BinaryWriter)); AssertEntity(bin.BinaryWriter, DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestFilePath, WavWishesAccessor.WriteWavHeader(bin.DestFilePath, configSection)); AssertEntity(bin.DestFilePath, DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestBytes,    WavWishesAccessor.WriteWavHeader(bin.DestBytes,    configSection)); AssertEntity(bin.DestBytes,    DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.DestStream,   WavWishesAccessor.WriteWavHeader(bin.DestStream,   configSection)); AssertEntity(bin.DestStream,   DefaultsCase); });
-        TestSetter(() => { AreEqual(bin.BinaryWriter, WavWishesAccessor.WriteWavHeader(bin.BinaryWriter, configSection)); AssertEntity(bin.BinaryWriter, DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     configSection!  .WriteWavHeader(bin!.DestFilePath)); AssertEntity(bin.DestFilePath, DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     configSection!  .WriteWavHeader(bin!.DestBytes   )); AssertEntity(bin.DestBytes,    DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     configSection!  .WriteWavHeader(bin!.DestStream  )); AssertEntity(bin.DestStream,   DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     configSection!  .WriteWavHeader(bin!.BinaryWriter)); AssertEntity(bin.BinaryWriter, DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestFilePath, bin.DestFilePath.WriteWavHeader(configSection!   )); AssertEntity(bin.DestFilePath, DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestBytes,    bin.DestBytes   .WriteWavHeader(configSection!   )); AssertEntity(bin.DestBytes,    DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestStream,   bin.DestStream  .WriteWavHeader(configSection!   )); AssertEntity(bin.DestStream,   DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.BinaryWriter, bin.BinaryWriter.WriteWavHeader(configSection!   )); AssertEntity(bin.BinaryWriter, DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     WriteWavHeader(configSection!,  bin!.DestFilePath)); AssertEntity(bin.DestFilePath, DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     WriteWavHeader(configSection!,  bin!.DestBytes   )); AssertEntity(bin.DestBytes,    DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     WriteWavHeader(configSection!,  bin!.DestStream  )); AssertEntity(bin.DestStream,   DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     WriteWavHeader(configSection!,  bin!.BinaryWriter)); AssertEntity(bin.BinaryWriter, DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestFilePath, WriteWavHeader(bin.DestFilePath, configSection!  )); AssertEntity(bin.DestFilePath, DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestBytes,    WriteWavHeader(bin.DestBytes,    configSection!  )); AssertEntity(bin.DestBytes,    DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestStream,   WriteWavHeader(bin.DestStream,   configSection!  )); AssertEntity(bin.DestStream,   DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.BinaryWriter, WriteWavHeader(bin.BinaryWriter, configSection!  )); AssertEntity(bin.BinaryWriter, DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     WavWishesAccessor.WriteWavHeader(configSection!, bin!.DestFilePath)); AssertEntity(bin.DestFilePath, DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     WavWishesAccessor.WriteWavHeader(configSection!, bin!.DestBytes   )); AssertEntity(bin.DestBytes,    DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     WavWishesAccessor.WriteWavHeader(configSection!, bin!.DestStream  )); AssertEntity(bin.DestStream,   DefaultsCase); });
+        TestSetter(() => { AreEqual(configSection,     WavWishesAccessor.WriteWavHeader(configSection!, bin!.BinaryWriter)); AssertEntity(bin.BinaryWriter, DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestFilePath, WavWishesAccessor.WriteWavHeader(bin.DestFilePath, configSection! )); AssertEntity(bin.DestFilePath, DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestBytes,    WavWishesAccessor.WriteWavHeader(bin.DestBytes,    configSection! )); AssertEntity(bin.DestBytes,    DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.DestStream,   WavWishesAccessor.WriteWavHeader(bin.DestStream,   configSection! )); AssertEntity(bin.DestStream,   DefaultsCase); });
+        TestSetter(() => { AreEqual(bin!.BinaryWriter, WavWishesAccessor.WriteWavHeader(bin.BinaryWriter, configSection! )); AssertEntity(bin.BinaryWriter, DefaultsCase); });
     }
     
     [TestMethod]
@@ -1767,13 +1767,13 @@ public class WavWishesTests : SynthWishes
         AreEqual(103, x.BuffBound.Buff.ToInfo().FrameCount, -Tolerance);
         
         // Unbuff the Buff; loosens him up and he'll budge.
-        x.BuffBound.Buff.Bytes = null;
+        x.BuffBound.Buff.Bytes = [ ];
         AreEqual(100, x.BuffBound.Buff.ToInfo().FrameCount);
     }
      
     // Assertions Helpers
    
-    private void AssertWrite(Action<BuffBoundEntities> setter, TestEntityEnum entity, Case test, [CallerMemberName] string name = null)
+    private void AssertWrite(Action<BuffBoundEntities> setter, TestEntityEnum entity, Case test, [CallerMemberName] string name = "")
     {
         using (var changedEntities = CreateModifiedEntities(test, withDisk: entity == ForDestFilePath, name: name))
         {

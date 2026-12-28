@@ -11,7 +11,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
 {
     private static readonly AccessorCore _staticAccessor = new ("ConfigResolver");
     
-    public override bool Equals(object obj)
+    public override bool Equals(object? obj)
     {
         if (obj == null) return Obj == null;
         if (obj is ConfigResolverAccessor other) return Obj == other.Obj;
@@ -20,11 +20,11 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     
     public string DebuggerDisplay => Get<string>();
     
-    public static ConfigResolverAccessor Static => new (_staticAccessor.Get());
+    public static ConfigResolverAccessor Static => new (_staticAccessor.Get()!);
 
     public ConfigSectionAccessor _section
     {
-        get => new (Get());
+        get => new (Get()!);
         set => Set(value.Obj);
     }
     
@@ -36,7 +36,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public int  GetBits => Get<int>();
     public int? _bits { get => Get<int?>(); set => Set(value); }
 
-    public ConfigResolverAccessor WithBits(int? value) => new (Call(value));
+    public ConfigResolverAccessor WithBits(int? value) => new (Call(value)!);
     
     // Channels
     
@@ -48,7 +48,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public int  GetChannels     => Get<int>();
     public int? _channels { get => (int?)Get(); set => Set(value); }
     
-    public ConfigResolverAccessor WithChannels(int? channels) => new(Call(channels));
+    public ConfigResolverAccessor WithChannels(int? channels) => new(Call(channels)!);
             
     // Channel
     
@@ -65,19 +65,19 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public int? GetChannel     => Get<int?>();
     public int _channel  { get => Get<int>(); set => Set(value); }
 
-    public ConfigResolverAccessor WithCenter   () => new(Call());
-    public ConfigResolverAccessor WithLeft     () => new(Call());
-    public ConfigResolverAccessor WithRight    () => new(Call());
-    public ConfigResolverAccessor WithNoChannel() => new(Call());
-    public ConfigResolverAccessor WithChannel(int? channels) => new (Call(channels));
+    public ConfigResolverAccessor WithCenter   () => new(Call()!);
+    public ConfigResolverAccessor WithLeft     () => new(Call()!);
+    public ConfigResolverAccessor WithRight    () => new(Call()!);
+    public ConfigResolverAccessor WithNoChannel() => new(Call()!);
+    public ConfigResolverAccessor WithChannel(int? channels) => new (Call(channels)!);
     
     // SamplingRate
     
     /// <inheritdoc cref="_getsamplingrate" />
-    public int? _samplingRate { get => (int?)Get(); set => Set(value); }
+    public int? _samplingRate { get => Get<int?>(); set => Set(value); }
     
     /// <inheritdoc cref="_getsamplingrate" />
-    public ConfigResolverAccessor WithSamplingRate(int? value) => new (Call(value));
+    public ConfigResolverAccessor WithSamplingRate(int? value) => new (Call(value)!);
     
     /// <inheritdoc cref="_getsamplingrate" />
     public int GetSamplingRate => Get<int>();
@@ -93,7 +93,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
 
     public AudioFileFormatEnum GetAudioFormat => Get(() => GetAudioFormat);
     
-    public ConfigResolverAccessor WithAudioFormat(AudioFileFormatEnum? value) => new (Call(value));
+    public ConfigResolverAccessor WithAudioFormat(AudioFileFormatEnum? value) => new (Call(value)!);
 
     // Interpolation
     
@@ -101,205 +101,205 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public bool IsBlocky => Get<bool>();
     public InterpolationTypeEnum? _interpolation { get => Get(() => _interpolation); set => Set(value); }
     public InterpolationTypeEnum GetInterpolation => Get(() => GetInterpolation);
-    public ConfigResolverAccessor WithLinear() => new(Call());
-    public ConfigResolverAccessor WithBlocky() => new(Call());
-    public ConfigResolverAccessor WithInterpolation(InterpolationTypeEnum? interpolation) => new (Call(interpolation));
+    public ConfigResolverAccessor WithLinear() => new(Call()!);
+    public ConfigResolverAccessor WithBlocky() => new(Call()!);
+    public ConfigResolverAccessor WithInterpolation(InterpolationTypeEnum? interpolation) => new (Call(interpolation)!);
     
     // NoteLength
     
     /// <inheritdoc cref="_notelength" />
-    public FlowNode _noteLength { get => (FlowNode)Get(); set => Set(value); }
+    public FlowNode _noteLength { get => Get<FlowNode>(); set => Set(value); }
 
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLength(SynthWishes synthWishes)
-        => (FlowNode)Call(synthWishes);
+        => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLength(SynthWishes synthWishes, FlowNode noteLength) 
-        => (FlowNode)Call(synthWishes, noteLength);
+        => (FlowNode)Call(synthWishes, noteLength)!;
 
     /// <inheritdoc cref="_notelength" />
     public ConfigResolverAccessor WithNoteLength(FlowNode noteLength) 
-        => new (Call(noteLength));
+        => new (Call(noteLength)!);
 
     /// <inheritdoc cref="_notelength" />
     public ConfigResolverAccessor WithNoteLength(double noteLength, SynthWishes synthWishes) 
-        => new (Call(noteLength, synthWishes));
+        => new (Call(noteLength, synthWishes)!);
     
     /// <inheritdoc cref="_notelength" />
     public ConfigResolverAccessor ResetNoteLength()             
-        => new (Call());
+        => new (Call()!);
 
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength, double time, int channel)
-        => (FlowNode)Call(synthWishes, noteLength, time, channel);
+        => (FlowNode)Call(synthWishes, noteLength, time, channel)!;
     
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes) 
-        => (FlowNode)Call(synthWishes);
+        => (FlowNode)Call(synthWishes)!;
     
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, double time) 
-        => (FlowNode)Call(synthWishes, time);
+        => (FlowNode)Call(synthWishes, time)!;
     
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, double time, int channel)
-        => (FlowNode)Call(synthWishes, time, channel);
+        => (FlowNode)Call(synthWishes, time, channel)!;
     
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength) 
-        => (FlowNode)Call(synthWishes, noteLength);
+        => (FlowNode)Call(synthWishes, noteLength)!;
     
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength, double time) 
-        => (FlowNode)Call(synthWishes, noteLength, time);
+        => (FlowNode)Call(synthWishes, noteLength, time)!;
 
     // BarLength
 
-    public FlowNode _barLength { get => (FlowNode)Get(); set => Set(value); }
+    public FlowNode _barLength { get => Get<FlowNode>(); set => Set(value); }
 
     public FlowNode GetBarLength(SynthWishes synthWishes) 
-        => (FlowNode)Call(synthWishes);
+        => (FlowNode)Call(synthWishes)!;
     
     public ConfigResolverAccessor WithBarLength(FlowNode barLength)
-        => new (Call(barLength));
+        => new (Call(barLength)!);
     
     public ConfigResolverAccessor WithBarLength(double barLength, SynthWishes synthWishes)
-        => new (Call(barLength, synthWishes));
+        => new (Call(barLength, synthWishes)!);
 
     public ConfigResolverAccessor ResetBarLength()
-        => new (Call());
+        => new (Call()!);
 
     // BeatLength
 
-    public FlowNode _beatLength { get => (FlowNode)Get(); set => Set(value); }
+    public FlowNode _beatLength { get => Get<FlowNode>(); set => Set(value); }
     
     public FlowNode GetBeatLength(SynthWishes synthWishes) 
-        => (FlowNode)Call(synthWishes);
+        => (FlowNode)Call(synthWishes)!;
     
     public ConfigResolverAccessor WithBeatLength(FlowNode beatLength)
-        => new (Call(beatLength));
+        => new (Call(beatLength)!);
     
     public ConfigResolverAccessor WithBeatLength(double beatLength, SynthWishes synthWishes)
-        => new (Call(beatLength, synthWishes));
+        => new (Call(beatLength, synthWishes)!);
     
     public ConfigResolverAccessor ResetBeatLength() 
-        => new (Call());
+        => new (Call()!);
     
     // Audio Length
     
     /// <inheritdoc cref="_audiolength" />
-    public FlowNode _audioLength { get => (FlowNode)Get(); set => Set(value); }
+    public FlowNode _audioLength { get => Get<FlowNode>(); set => Set(value); }
     
     /// <inheritdoc cref="_audiolength" />
     public FlowNode GetAudioLength(SynthWishes synthWishes) 
-        => (FlowNode)Call(synthWishes);
+        => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolverAccessor WithAudioLength(FlowNode newAudioLength)
-        => new (Call(newAudioLength));
+        => new (Call(newAudioLength)!);
 
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolverAccessor WithAudioLength(double? newAudioLength, SynthWishes synthWishes)
-        => new (Call(newAudioLength, synthWishes));
+        => new (Call(newAudioLength, synthWishes)!);
     
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolverAccessor AddAudioLength(FlowNode additionalLength, SynthWishes synthWishes)
-        => new (Call(additionalLength, synthWishes));
+        => new (Call(additionalLength, synthWishes)!);
 
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolverAccessor AddAudioLength(double additionalLength, SynthWishes synthWishes)
-        => new (Call(additionalLength, synthWishes));
+        => new (Call(additionalLength, synthWishes)!);
 
     public ConfigResolverAccessor AddEchoDuration(int count, FlowNode delay, SynthWishes synthWishes)
-        => new (Call(count, delay, synthWishes));
+        => new (Call(count, delay, synthWishes)!);
 
     public ConfigResolverAccessor AddEchoDuration(int count, double delay, SynthWishes synthWishes)
-        => new (Call(count, delay, synthWishes));
+        => new (Call(count, delay, synthWishes)!);
 
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolverAccessor EnsureAudioLength(FlowNode audioLengthNeeded, SynthWishes synthWishes)
-        => new (Call(audioLengthNeeded, synthWishes));
+        => new (Call(audioLengthNeeded, synthWishes)!);
 
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolverAccessor EnsureAudioLength(double audioLengthNeeded, SynthWishes synthWishes)
-        => new (Call(audioLengthNeeded, synthWishes));
+        => new (Call(audioLengthNeeded, synthWishes)!);
     
     /// <inheritdoc cref="_audiolength" />
     public ConfigResolverAccessor ResetAudioLength()
-        => new (Call());
+        => new (Call()!);
     
     // LeadingSilence
     
     /// <inheritdoc cref="_padding"/>
-    public FlowNode _leadingSilence { get => (FlowNode)Get(); set => Set(value); }
+    public FlowNode _leadingSilence { get => Get<FlowNode>(); set => Set(value); }
 
     /// <inheritdoc cref="_padding"/>
     public FlowNode GetLeadingSilence(SynthWishes synthWishes) 
-        => (FlowNode)Call(synthWishes);
+        => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor WithLeadingSilence(FlowNode seconds)
-        => new (Call(seconds));
+        => new (Call(seconds)!);
 
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor WithLeadingSilence(double seconds, SynthWishes synthWishes)
-        => new (Call(seconds, synthWishes));
+        => new (Call(seconds, synthWishes)!);
 
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor ResetLeadingSilence() 
-        => new (Call());
+        => new (Call()!);
     
     // TrailingSilence
     
     /// <inheritdoc cref="_padding"/>
-    public FlowNode _trailingSilence { get => (FlowNode)Get(); set => Set(value);
+    public FlowNode _trailingSilence { get => Get<FlowNode>(); set => Set(value);
     }
 
     /// <inheritdoc cref="_padding"/>
     public FlowNode GetTrailingSilence(SynthWishes synthWishes) 
-        => (FlowNode)Call(synthWishes);
+        => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor WithTrailingSilence(FlowNode seconds) 
-        => new (Call(seconds));
+        => new (Call(seconds)!);
     
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor WithTrailingSilence(double seconds, SynthWishes synthWishes) 
-        => new (Call(seconds, synthWishes));
+        => new (Call(seconds, synthWishes)!);
 
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor ResetTrailingSilence() 
-        => new (Call());
+        => new (Call()!);
 
     // Padding
 
     /// <inheritdoc cref="_padding"/>
     public FlowNode GetPaddingOrNull(SynthWishes synthWishes) 
-        => (FlowNode)Call(synthWishes);
+        => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor WithPadding(FlowNode seconds) 
-        => new (Call(seconds));
+        => new (Call(seconds)!);
 
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor WithPadding(double seconds, SynthWishes synthWishes) 
-        => new (Call(seconds, synthWishes));
+        => new (Call(seconds, synthWishes)!);
 
     /// <inheritdoc cref="_padding"/>
     public ConfigResolverAccessor ResetPadding() 
-        => new (Call());
+        => new (Call()!);
     
     // AudioPlayback
     
     /// <inheritdoc cref="_audioplayback" />
-    public bool? _audioPlayback { get => (bool?)Get(); set => Set(value); }
+    public bool? _audioPlayback { get => Get<bool?>(); set => Set(value); }
 
     /// <inheritdoc cref="_audioplayback" />
-    public ConfigResolverAccessor WithAudioPlayback(bool? enabled = true) => new (Call(enabled));
+    public ConfigResolverAccessor WithAudioPlayback(bool? enabled = true) => new (Call(enabled)!);
     
     /// <inheritdoc cref="_audioplayback" />
-    public bool GetAudioPlayback(string fileExtension = null) => (bool)Call(Name(), fileExtension)!;
+    public bool GetAudioPlayback(string fileExtension = "") => (bool)Call(Name(), fileExtension)!;
 
     // DiskCache
 
@@ -310,15 +310,15 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public bool GetDiskCache => Get<bool>();
     
     /// <inheritdoc cref="_diskcache" />
-    public ConfigResolverAccessor WithDiskCache(bool? enabled = true) => new (Call(enabled));
+    public ConfigResolverAccessor WithDiskCache(bool? enabled = true) => new (Call(enabled)!);
     
     // MathBoost
     
-    public bool? _mathBoost { get => (bool?)Get(); set => Set(value); }
+    public bool? _mathBoost { get => Get<bool?>(); set => Set(value); }
     
     public bool GetMathBoost => Get<bool>(); 
     
-    public ConfigResolverAccessor WithMathBoost(bool? enabled = true) => new (Call(enabled));
+    public ConfigResolverAccessor WithMathBoost(bool? enabled = true) => new (Call(enabled)!);
 
     // ParallelProcessing
 
@@ -329,7 +329,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public bool GetParallelProcessing => Get<bool>();
     
     /// <inheritdoc cref="_parallelprocessing" />
-    public ConfigResolverAccessor WithParallelProcessing(bool? enabled = true) => new (Call(enabled));
+    public ConfigResolverAccessor WithParallelProcessing(bool? enabled = true) => new (Call(enabled)!);
 
     // PlayAllTapes
 
@@ -340,7 +340,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public bool GetPlayAllTapes => Get<bool>();
     
     /// <inheritdoc cref="_playalltapes" />
-    public ConfigResolverAccessor WithPlayAllTapes(bool? enabled = true) => new (Call(enabled));
+    public ConfigResolverAccessor WithPlayAllTapes(bool? enabled = true) => new (Call(enabled)!);
 
     // Misc Settings
 
@@ -349,18 +349,18 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     /// <inheritdoc cref="_leafchecktimeout" />
     public double GetLeafCheckTimeOut => Get<double>();
     /// <inheritdoc cref="_leafchecktimeout" />
-    public ConfigResolverAccessor WithLeafCheckTimeOut(double? seconds) => new (Call(seconds));
+    public ConfigResolverAccessor WithLeafCheckTimeOut(double? seconds) => new (Call(seconds)!);
 
     /// <inheritdoc cref="_leafchecktimeout" />
     public TimeOutActionEnum? _timeOutAction { get => Get(() => _timeOutAction); set => Set(value); }
     /// <inheritdoc cref="_leafchecktimeout" />
     public TimeOutActionEnum GetTimeOutAction => Get<TimeOutActionEnum>();
     /// <inheritdoc cref="_leafchecktimeout" />
-    public ConfigResolverAccessor WithTimeOutAction(TimeOutActionEnum? action) => new (Call(action));
+    public ConfigResolverAccessor WithTimeOutAction(TimeOutActionEnum? action) => new (Call(action)!);
 
-    public int? _courtesyFrames { get => (int?)Get(); set => Set(value); }
+    public int? _courtesyFrames { get => Get<int?>(); set => Set(value); }
     public int GetCourtesyFrames => Get<int>();
-    public ConfigResolverAccessor WithCourtesyFrames(int? value) => new (Call(value));
+    public ConfigResolverAccessor WithCourtesyFrames(int? value) => new (Call(value)!);
 
     public int GetFileExtensionMaxLength => Get<int>();
 
@@ -372,10 +372,10 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
 
     // Tooling
     
-    public static string NCrunchEnvironmentVariableName         => (string)_staticAccessor.Get();
-    public static string NCrunchEnvironmentVariableValue        => (string)_staticAccessor.Get();
-    public static string AzurePipelinesEnvironmentVariableValue => (string)_staticAccessor.Get();
-    public static string AzurePipelinesEnvironmentVariableName  => (string)_staticAccessor.Get();
+    public static string NCrunchEnvironmentVariableName         => _staticAccessor.Get<string>();
+    public static string NCrunchEnvironmentVariableValue        => _staticAccessor.Get<string>();
+    public static string AzurePipelinesEnvironmentVariableValue => _staticAccessor.Get<string>();
+    public static string AzurePipelinesEnvironmentVariableName  => _staticAccessor.Get<string>();
 
     public bool IsUnderNCrunch                   => Get<bool>();
     public bool? GetNCrunchImpersonationMode     => Get<bool?>();
@@ -387,10 +387,10 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
 
     // Persistence
 
-    public static PersistenceConfiguration PersistenceConfigurationOrDefault => (PersistenceConfiguration)_staticAccessor.Get();
-    public static PersistenceConfiguration GetDefaultInMemoryConfiguration() => (PersistenceConfiguration)_staticAccessor.Call();
+    public static PersistenceConfiguration PersistenceConfigurationOrDefault => (PersistenceConfiguration)_staticAccessor.Get()!;
+    public static PersistenceConfiguration GetDefaultInMemoryConfiguration() => (PersistenceConfiguration)_staticAccessor.Call()!;
 
     // Warnings
 
-    public IList<string> GetWarnings(string fileExtension = null) => Call(() => GetWarnings(fileExtension));
+    public IList<string> GetWarnings(string fileExtension = "") => Call(() => GetWarnings(fileExtension))!; // TODO: Omission of ! possible if lambda-basd Call's return type is changed in Framework.
 }

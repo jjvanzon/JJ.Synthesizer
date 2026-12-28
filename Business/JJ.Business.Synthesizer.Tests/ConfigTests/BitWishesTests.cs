@@ -369,7 +369,7 @@ public class BitWishesTests
     [DynamicData(nameof(TestParameters))]
     public void BuffBound_Bits(int init, int value)
     {
-        IContext context = null;
+        IContext? context = null;
 
         void AssertProp(Action<BuffBoundEntities> setter)
         {
@@ -390,84 +390,84 @@ public class BitWishesTests
             Assert_All_Getters(x, init);
         }
 
-        AssertProp(x => AreEqual(x.Buff,            x.Buff           .Bits     (value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.Bits     (value, context)));
-        AssertProp(x => AreEqual(x.Buff,            x.Buff           .WithBits (value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.WithBits (value, context)));
-        AssertProp(x => AreEqual(x.Buff,            x.Buff           .AsBits   (value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.AsBits   (value, context)));
-        AssertProp(x => AreEqual(x.Buff,            x.Buff           .SetBits  (value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.SetBits  (value, context)));
-        AssertProp(x => AreEqual(x.Buff,            Bits    (x.Buff,            value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, Bits    (x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            WithBits(x.Buff,            value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, WithBits(x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            AsBits  (x.Buff,            value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, AsBits  (x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            SetBits (x.Buff,            value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, SetBits (x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.Bits    (x.Buff,            value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.Bits    (x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.WithBits(x.Buff,            value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.WithBits(x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.AsBits  (x.Buff,            value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.AsBits  (x.AudioFileOutput, value, context)));
-        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.SetBits (x.Buff,            value, context)));
-        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.SetBits (x.AudioFileOutput, value, context)));
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            x.Buff           .With8Bit (context));
-                          if (value == 16) AreEqual(x.Buff,            x.Buff           .With16Bit(context));
-                          if (value == 32) AreEqual(x.Buff,            x.Buff           .With32Bit(context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, x.AudioFileOutput.With8Bit (context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, x.AudioFileOutput.With16Bit(context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, x.AudioFileOutput.With32Bit(context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            x.Buff           .As8Bit   (context));
-                          if (value == 16) AreEqual(x.Buff,            x.Buff           .As16Bit  (context));
-                          if (value == 32) AreEqual(x.Buff,            x.Buff           .As32Bit  (context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, x.AudioFileOutput.As8Bit   (context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, x.AudioFileOutput.As16Bit  (context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, x.AudioFileOutput.As32Bit  (context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            x.Buff           .Set8Bit  (context));
-                          if (value == 16) AreEqual(x.Buff,            x.Buff           .Set16Bit (context));
-                          if (value == 32) AreEqual(x.Buff,            x.Buff           .Set32Bit (context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, x.AudioFileOutput.Set8Bit  (context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, x.AudioFileOutput.Set16Bit (context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, x.AudioFileOutput.Set32Bit (context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            With8Bit (x.Buff           , context));
-                          if (value == 16) AreEqual(x.Buff,            With16Bit(x.Buff           , context));
-                          if (value == 32) AreEqual(x.Buff,            With32Bit(x.Buff           , context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, With8Bit (x.AudioFileOutput, context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, With16Bit(x.AudioFileOutput, context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, With32Bit(x.AudioFileOutput, context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            As8Bit   (x.Buff           , context));
-                          if (value == 16) AreEqual(x.Buff,            As16Bit  (x.Buff           , context));
-                          if (value == 32) AreEqual(x.Buff,            As32Bit  (x.Buff           , context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, As8Bit   (x.AudioFileOutput, context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, As16Bit  (x.AudioFileOutput, context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, As32Bit  (x.AudioFileOutput, context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            Set8Bit  (x.Buff           , context));
-                          if (value == 16) AreEqual(x.Buff,            Set16Bit (x.Buff           , context));
-                          if (value == 32) AreEqual(x.Buff,            Set32Bit (x.Buff           , context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, Set8Bit  (x.AudioFileOutput, context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, Set16Bit (x.AudioFileOutput, context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, Set32Bit (x.AudioFileOutput, context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            ConfigWishes.With8Bit (x.Buff           , context));
-                          if (value == 16) AreEqual(x.Buff,            ConfigWishes.With16Bit(x.Buff           , context));
-                          if (value == 32) AreEqual(x.Buff,            ConfigWishes.With32Bit(x.Buff           , context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, ConfigWishes.With8Bit (x.AudioFileOutput, context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, ConfigWishes.With16Bit(x.AudioFileOutput, context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, ConfigWishes.With32Bit(x.AudioFileOutput, context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            ConfigWishes.As8Bit   (x.Buff           , context));
-                          if (value == 16) AreEqual(x.Buff,            ConfigWishes.As16Bit  (x.Buff           , context));
-                          if (value == 32) AreEqual(x.Buff,            ConfigWishes.As32Bit  (x.Buff           , context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, ConfigWishes.As8Bit   (x.AudioFileOutput, context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, ConfigWishes.As16Bit  (x.AudioFileOutput, context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, ConfigWishes.As32Bit  (x.AudioFileOutput, context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            ConfigWishes.Set8Bit  (x.Buff           , context));
-                          if (value == 16) AreEqual(x.Buff,            ConfigWishes.Set16Bit (x.Buff           , context));
-                          if (value == 32) AreEqual(x.Buff,            ConfigWishes.Set32Bit (x.Buff           , context)); });
-        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, ConfigWishes.Set8Bit  (x.AudioFileOutput, context));
-                          if (value == 16) AreEqual(x.AudioFileOutput, ConfigWishes.Set16Bit (x.AudioFileOutput, context));
-                          if (value == 32) AreEqual(x.AudioFileOutput, ConfigWishes.Set32Bit (x.AudioFileOutput, context)); });
+        AssertProp(x => AreEqual(x.Buff,            x.Buff           .Bits     (value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.Bits     (value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            x.Buff           .WithBits (value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.WithBits (value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            x.Buff           .AsBits   (value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.AsBits   (value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            x.Buff           .SetBits  (value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, x.AudioFileOutput.SetBits  (value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            Bits    (x.Buff,            value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, Bits    (x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            WithBits(x.Buff,            value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, WithBits(x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            AsBits  (x.Buff,            value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, AsBits  (x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            SetBits (x.Buff,            value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, SetBits (x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.Bits    (x.Buff,            value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.Bits    (x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.WithBits(x.Buff,            value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.WithBits(x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.AsBits  (x.Buff,            value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.AsBits  (x.AudioFileOutput, value, context!)));
+        AssertProp(x => AreEqual(x.Buff,            ConfigWishes.SetBits (x.Buff,            value, context!)));
+        AssertProp(x => AreEqual(x.AudioFileOutput, ConfigWishes.SetBits (x.AudioFileOutput, value, context!)));
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            x.Buff           .With8Bit (context!));
+                          if (value == 16) AreEqual(x.Buff,            x.Buff           .With16Bit(context!));
+                          if (value == 32) AreEqual(x.Buff,            x.Buff           .With32Bit(context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, x.AudioFileOutput.With8Bit (context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, x.AudioFileOutput.With16Bit(context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, x.AudioFileOutput.With32Bit(context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            x.Buff           .As8Bit   (context!));
+                          if (value == 16) AreEqual(x.Buff,            x.Buff           .As16Bit  (context!));
+                          if (value == 32) AreEqual(x.Buff,            x.Buff           .As32Bit  (context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, x.AudioFileOutput.As8Bit   (context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, x.AudioFileOutput.As16Bit  (context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, x.AudioFileOutput.As32Bit  (context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            x.Buff           .Set8Bit  (context!));
+                          if (value == 16) AreEqual(x.Buff,            x.Buff           .Set16Bit (context!));
+                          if (value == 32) AreEqual(x.Buff,            x.Buff           .Set32Bit (context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, x.AudioFileOutput.Set8Bit  (context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, x.AudioFileOutput.Set16Bit (context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, x.AudioFileOutput.Set32Bit (context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            With8Bit (x.Buff           , context!));
+                          if (value == 16) AreEqual(x.Buff,            With16Bit(x.Buff           , context!));
+                          if (value == 32) AreEqual(x.Buff,            With32Bit(x.Buff           , context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, With8Bit (x.AudioFileOutput, context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, With16Bit(x.AudioFileOutput, context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, With32Bit(x.AudioFileOutput, context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            As8Bit   (x.Buff           , context!));
+                          if (value == 16) AreEqual(x.Buff,            As16Bit  (x.Buff           , context!));
+                          if (value == 32) AreEqual(x.Buff,            As32Bit  (x.Buff           , context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, As8Bit   (x.AudioFileOutput, context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, As16Bit  (x.AudioFileOutput, context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, As32Bit  (x.AudioFileOutput, context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            Set8Bit  (x.Buff           , context!));
+                          if (value == 16) AreEqual(x.Buff,            Set16Bit (x.Buff           , context!));
+                          if (value == 32) AreEqual(x.Buff,            Set32Bit (x.Buff           , context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, Set8Bit  (x.AudioFileOutput, context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, Set16Bit (x.AudioFileOutput, context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, Set32Bit (x.AudioFileOutput, context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            ConfigWishes.With8Bit (x.Buff           , context!));
+                          if (value == 16) AreEqual(x.Buff,            ConfigWishes.With16Bit(x.Buff           , context!));
+                          if (value == 32) AreEqual(x.Buff,            ConfigWishes.With32Bit(x.Buff           , context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, ConfigWishes.With8Bit (x.AudioFileOutput, context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, ConfigWishes.With16Bit(x.AudioFileOutput, context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, ConfigWishes.With32Bit(x.AudioFileOutput, context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            ConfigWishes.As8Bit   (x.Buff           , context!));
+                          if (value == 16) AreEqual(x.Buff,            ConfigWishes.As16Bit  (x.Buff           , context!));
+                          if (value == 32) AreEqual(x.Buff,            ConfigWishes.As32Bit  (x.Buff           , context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, ConfigWishes.As8Bit   (x.AudioFileOutput, context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, ConfigWishes.As16Bit  (x.AudioFileOutput, context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, ConfigWishes.As32Bit  (x.AudioFileOutput, context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.Buff,            ConfigWishes.Set8Bit  (x.Buff           , context!));
+                          if (value == 16) AreEqual(x.Buff,            ConfigWishes.Set16Bit (x.Buff           , context!));
+                          if (value == 32) AreEqual(x.Buff,            ConfigWishes.Set32Bit (x.Buff           , context!)); });
+        AssertProp(x => { if (value ==  8) AreEqual(x.AudioFileOutput, ConfigWishes.Set8Bit  (x.AudioFileOutput, context!));
+                          if (value == 16) AreEqual(x.AudioFileOutput, ConfigWishes.Set16Bit (x.AudioFileOutput, context!));
+                          if (value == 32) AreEqual(x.AudioFileOutput, ConfigWishes.Set32Bit (x.AudioFileOutput, context!)); });
     }
     
     [TestMethod]
@@ -787,11 +787,11 @@ public class BitWishesTests
 
         var sampleDataTypes = new List<SampleDataType>();
         {
-            void AssertProp(Func<SampleDataType> setter)
+            void AssertProp(Func<SampleDataType?> setter)
             {
                 Assert_Immutable_Getters(x.Immutable.SampleDataType, init);
 
-                SampleDataType sampleDataType2 = setter();
+                SampleDataType? sampleDataType2 = setter();
                 
                 Assert_Immutable_Getters(x.Immutable.SampleDataType, init);
                 Assert_Immutable_Getters(sampleDataType2, value);
@@ -876,7 +876,7 @@ public class BitWishesTests
 
         var types = new List<Type>();
         {
-            void AssertProp(Func<Type> setter)
+            void AssertProp(Func<Type?> setter)
             {
                 Assert_Immutable_Getters(x.Immutable.Type, init);
                 
@@ -1372,7 +1372,7 @@ public class BitWishesTests
         AreEqual(bits == 32, ConfigWishes.Is32Bit   (sampleDataTypeEnum));
     }
     
-    private static void Assert_Immutable_Getters(SampleDataType sampleDataType, int bits)
+    private static void Assert_Immutable_Getters([NotNull]SampleDataType? sampleDataType, int bits)
     {
         IsNotNull(sampleDataType);
         AreEqual(bits,       sampleDataType.Bits        ());
@@ -1467,7 +1467,7 @@ public class BitWishesTests
         AreEqual(null, ConfigWishes.SizeOfBitDepthToBits(nullySizeOfBitDepth));
     }
 
-    private static void Assert_Immutable_Getters(Type type, int bits)
+    private static void Assert_Immutable_Getters([NotNull]Type? type, int bits)
     {
         IsNotNull(type);
         AreEqual(bits,       type.Bits      ());
@@ -1495,10 +1495,10 @@ public class BitWishesTests
 
     // Test Data Helpers
 
-    private TestEntities CreateTestEntities(int? bits, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities(int? bits, [CallerMemberName] string name = "") 
         => new(x => x.NoLog().Bits(bits).SamplingRate(HighPerfHz), name);
             
-    static object TestParametersInit => new object[][] // ncrunch: no coverage
+    static object TestParametersInit => new object?[][] // ncrunch: no coverage
     {
         [ null ],
         [ 0    ],
@@ -1514,7 +1514,7 @@ public class BitWishesTests
         [ 16, 32 ]
     };
 
-    static object TestParametersWithEmpty => new object[][] // ncrunch: no coverage
+    static object TestParametersWithEmpty => new object?[][] // ncrunch: no coverage
     {
         [ 32,   8    ],
         [ 32,   16   ],

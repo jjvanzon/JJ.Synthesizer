@@ -156,6 +156,7 @@ public partial class ConfigWishes
     public static int FrameCount(SynthWishes obj) => GetFrameCount(obj);
     public static int GetFrameCount(SynthWishes obj)
     {
+        ThrowIfNull(obj);
         return ConfigWishes.FrameCountFromAudioLength(obj.AudioLength().Value, obj.SamplingRate());
     }
         
@@ -163,6 +164,7 @@ public partial class ConfigWishes
     public static SynthWishes WithFrameCount(SynthWishes obj, int? value) => SetFrameCount(obj, value);
     public static SynthWishes SetFrameCount(SynthWishes obj, int? value)
     {
+        ThrowIfNull(obj);
         return obj.AudioLength(AudioLengthFromFrameCount(value, obj.SamplingRate()));
     }
         
@@ -211,6 +213,7 @@ public partial class ConfigWishes
     public static int FrameCount(Tape obj) => GetFrameCount(obj);
     public static int GetFrameCount(Tape obj)
     {
+        ThrowIfNull(obj);
         if (obj.IsBuff)
         {
             return ConfigWishes.FrameCountFromBytes(obj.Bytes, obj.FilePathResolved, obj.FrameSize(), obj.HeaderLength());
@@ -298,7 +301,7 @@ public partial class ConfigWishes
     {
         // Buff is too Buff to change his FrameCount,
         // but he can still send the message to his buddy "Out", who does the books.
-        obj.NotNull().UnderlyingAudioFileOutput.FrameCount(value);
+        obj.NotNull().UnderlyingAudioFileOutput.NotNull().FrameCount(value);
         return obj;
     }
         

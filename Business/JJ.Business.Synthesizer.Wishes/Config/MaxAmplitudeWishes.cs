@@ -92,7 +92,7 @@ public partial class ConfigWishes
     public static double MaxAmplitude(SynthWishes obj) => GetMaxAmplitude(obj);
     public static double GetMaxAmplitude(SynthWishes obj)
     {
-        return obj.Bits().MaxAmplitude();
+        return obj.NotNull().Bits().MaxAmplitude();
     }
         
     public static double MaxAmplitude(FlowNode obj) => GetMaxAmplitude(obj);

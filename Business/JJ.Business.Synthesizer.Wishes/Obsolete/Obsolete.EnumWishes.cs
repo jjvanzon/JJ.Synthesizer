@@ -15,7 +15,7 @@ public static class ObsoleteEnumToEntityWishes
 {
 
     [Obsolete(ObsoleteMessage)]
-    public static Channel ToEntity(this ChannelEnum enumValue, IContext context)
+    public static Channel? ToEntity(this ChannelEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
         var repository = CreateRepository<IChannelRepository>(context);
@@ -23,7 +23,7 @@ public static class ObsoleteEnumToEntityWishes
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static NodeType ToEntity(this NodeTypeEnum enumValue, IContext context)
+    public static NodeType? ToEntity(this NodeTypeEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
         var repository = CreateRepository<INodeTypeRepository>(context);
@@ -31,7 +31,7 @@ public static class ObsoleteEnumToEntityWishes
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType ToEntity(this SampleDataTypeEnum enumValue, IContext context)
+    public static SampleDataType? ToEntity(this SampleDataTypeEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
         var repository = CreateRepository<ISampleDataTypeRepository>(context);
@@ -39,7 +39,7 @@ public static class ObsoleteEnumToEntityWishes
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static SpeakerSetup ToEntity(this SpeakerSetupEnum enumValue, IContext context)
+    public static SpeakerSetup? ToEntity(this SpeakerSetupEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
         var repository = CreateRepository<ISpeakerSetupRepository>(context);
@@ -52,28 +52,28 @@ public static class ObsoleteEnumToEntityWishes
 public static class ObsoleteEntityToEnumWishes
 {
     [Obsolete(ObsoleteMessage)]
-    public static ChannelEnum ToEnum(this Channel enumEntity)
+    public static ChannelEnum ToEnum(this Channel? enumEntity)
     {
         if (enumEntity == default) return default;
         return (ChannelEnum)enumEntity.ID;
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static NodeTypeEnum ToEnum(this NodeType enumEntity)
+    public static NodeTypeEnum ToEnum(this NodeType? enumEntity)
     {
         if (enumEntity == default) return default;
         return (NodeTypeEnum)enumEntity.ID;
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataTypeEnum ToEnum(this SampleDataType enumEntity)
+    public static SampleDataTypeEnum ToEnum(this SampleDataType? enumEntity)
     {
         if (enumEntity == default) return default;
         return (SampleDataTypeEnum)enumEntity.ID;
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static SpeakerSetupEnum ToEnum(this SpeakerSetup enumEntity)
+    public static SpeakerSetupEnum ToEnum(this SpeakerSetup? enumEntity)
     {
         if (enumEntity == default) return default;
         return (SpeakerSetupEnum)enumEntity.ID;
@@ -87,7 +87,7 @@ public static class ObsoleteEnumSetterWishes
     // AudioFileOutput
         
     [Obsolete(ObsoleteMessage)]
-    public static void SetSampleDataTypeEnum(this AudioFileOutput audioFileOutput, SampleDataTypeEnum enumValue, IContext context = null)
+    public static void SetSampleDataTypeEnum(this AudioFileOutput audioFileOutput, SampleDataTypeEnum enumValue, IContext? context = null)
     {
         ThrowIfNull(audioFileOutput);
         var repository = CreateRepository<ISampleDataTypeRepository>(context);
@@ -97,7 +97,7 @@ public static class ObsoleteEnumSetterWishes
     // Sample
         
     [Obsolete(ObsoleteMessage)]
-    public static void SetSampleDataTypeEnum(this Sample sample, SampleDataTypeEnum enumValue, IContext context = null)
+    public static void SetSampleDataTypeEnum(this Sample sample, SampleDataTypeEnum enumValue, IContext? context = null)
     {
         ThrowIfNull(sample);
         var repository = CreateRepository<ISampleDataTypeRepository>(context);
@@ -105,7 +105,7 @@ public static class ObsoleteEnumSetterWishes
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static void SetSpeakerSetupEnum(this Sample sample, SpeakerSetupEnum enumValue, IContext context = null)
+    public static void SetSpeakerSetupEnum(this Sample sample, SpeakerSetupEnum enumValue, IContext? context = null)
     {
         ThrowIfNull(sample);
         var repository = CreateRepository<ISpeakerSetupRepository>(context);
@@ -134,11 +134,11 @@ public static class ObsoleteSpecialEnumWishes
     // SpeakerSetupChannel by Channel
 
     [Obsolete(ObsoleteMessage)]
-    public static SpeakerSetupChannel TryGetSpeakerSetupChannel(
+    public static SpeakerSetupChannel? TryGetSpeakerSetupChannel(
         this SpeakerSetup speakerSetup, Channel channel)
     {
-        if (speakerSetup == null) throw new ArgumentNullException(nameof(speakerSetup));
-        if (channel == null) throw new ArgumentNullException(nameof(channel));
+        ThrowIfNull(speakerSetup);
+        ThrowIfNull(channel);
         return speakerSetup.TryGetSpeakerSetupChannel(channel.ToEnum());
     }
 
@@ -146,8 +146,8 @@ public static class ObsoleteSpecialEnumWishes
     public static SpeakerSetupChannel GetSpeakerSetupChannel(
         this SpeakerSetup speakerSetup, Channel channel)
     {
-        if (speakerSetup == null) throw new ArgumentNullException(nameof(speakerSetup));
-        if (channel == null) throw new ArgumentNullException(nameof(channel));
+        ThrowIfNull(speakerSetup);
+        ThrowIfNull(channel);
         return speakerSetup.GetSpeakerSetupChannel(channel.ToEnum());
     }
 
@@ -157,7 +157,7 @@ public static class ObsoleteSpecialEnumWishes
     public static AudioFileOutputChannel GetAudioFileOutputChannel(
         this AudioFileOutput parent, Channel channel)
     {
-        AudioFileOutputChannel child = TryGetAudioFileOutputChannel(parent, channel);
+        AudioFileOutputChannel? child = TryGetAudioFileOutputChannel(parent, channel);
 
         if (child == null)
         {
@@ -169,11 +169,11 @@ public static class ObsoleteSpecialEnumWishes
     }
 
     [Obsolete(ObsoleteMessage)]
-    public static AudioFileOutputChannel TryGetAudioFileOutputChannel(
+    public static AudioFileOutputChannel? TryGetAudioFileOutputChannel(
         this AudioFileOutput parent, Channel channel)
     {
-        if (parent == null) throw new ArgumentNullException(nameof(parent));
-        if (channel == null) throw new ArgumentNullException(nameof(channel));
+        ThrowIfNull(parent);
+        ThrowIfNull(channel);
 
         var children = parent.AudioFileOutputChannels
             .Where(x => x.Index == channel.Index)
@@ -194,14 +194,15 @@ public static class ObsoleteSpecialEnumWishes
     /// <inheritdoc cref="_setnodetype"/>
     public static void SetNodeTypeEnumEntity(this Curve curve, NodeType nodeType)
     {
-        if (curve == null) throw new ArgumentNullException(nameof(curve));
+        ThrowIfNull(curve);
+        ThrowIfNull(nodeType);
         curve.Nodes.ForEach(x => x.NodeType = nodeType);
     }
     
     /// <inheritdoc cref="_trygetnodetype"/>
-    public static NodeType TryGetNodeTypeEnumEntity(this Curve curve)
+    public static NodeType? TryGetNodeTypeEnumEntity(this Curve curve)
     {
-        if (curve == null) throw new ArgumentNullException(nameof(curve));
+        ThrowIfNull(curve);
 
         IList<NodeType> distinctNodeTypes = curve.Nodes.Select(x => x.NodeType)
             .GroupBy(x => x.ID)

@@ -195,7 +195,7 @@ public class FrameSizeWishesTests
 
         // WavHeader
         Assert_Immutable_Getter(x.Immutable.WavHeader, init.frameSize);
-        var wavHeader = x.Immutable.WavHeader.Bits(val.bits).Channels(val.channels);
+        WavHeaderStruct wavHeader = x.Immutable.WavHeader.Bits(val.bits).Channels(val.channels);
         Assert_Immutable_Getter(x.Immutable.WavHeader, init.frameSize);
         Assert_Immutable_Getter(wavHeader, val.frameSize);
 
@@ -203,14 +203,14 @@ public class FrameSizeWishesTests
         Assert_Immutable_Getter(x.Immutable.SampleDataTypeEnum, x.Immutable.SpeakerSetupEnum, init.frameSize);
         Assert_Immutable_Getter(x.Immutable.SampleDataTypeEnum, x.Immutable.SpeakerSetupEnum, init.frameSize);
         SampleDataTypeEnum sampleDataTypeEnum = val.bits.BitsToEnum();
-        SpeakerSetupEnum speakerSetupEnum   = val.channels.ChannelsToEnum();
+        SpeakerSetupEnum speakerSetupEnum = val.channels.ChannelsToEnum();
         Assert_Immutable_Getter(sampleDataTypeEnum, speakerSetupEnum, val.frameSize);
 
         // Entities
         Assert_Immutable_Getter(x.Immutable.SampleDataType, x.Immutable.SpeakerSetup, init.frameSize);
         Assert_Immutable_Getter(x.Immutable.SampleDataType, x.Immutable.SpeakerSetup, init.frameSize);
-        SampleDataType sampleDataType = val.bits.BitsToEntity(x.SynthBound.Context);
-        SpeakerSetup speakerSetup = val.channels.ChannelsToEntity(x.SynthBound.Context);
+        SampleDataType? sampleDataType = val.bits.BitsToEntity(x.SynthBound.Context);
+        SpeakerSetup? speakerSetup = val.channels.ChannelsToEntity(x.SynthBound.Context);
         Assert_Immutable_Getter(sampleDataType, speakerSetup, val.frameSize);
         
         // After-Record
@@ -403,8 +403,10 @@ public class FrameSizeWishesTests
         AreEqual(frameSize, ConfigWishes.GetFrameSize(sampleDataTypeEnum, speakerSetupEnum));
     }
     
-    private void Assert_Immutable_Getter(SampleDataType sampleDataType, SpeakerSetup speakerSetup, int frameSize)
+    private void Assert_Immutable_Getter([NotNull] SampleDataType? sampleDataType, [NotNull] SpeakerSetup? speakerSetup, int frameSize)
     {
+        IsNotNull(sampleDataType);
+        IsNotNull(speakerSetup);
         var entities = (sampleDataType, speakerSetup);
         AreEqual(frameSize, entities.FrameSize());
         AreEqual(frameSize, entities.ToFrameSize());
@@ -464,7 +466,7 @@ public class FrameSizeWishesTests
 
     // Test Data Helpers
     
-    private TestEntities CreateTestEntities((int frameSize, int? bits, int? channels) init, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities((int frameSize, int? bits, int? channels) init, [CallerMemberName] string name = "") 
         => new (x => x.NoLog().WithBits(init.bits).WithChannels(init.channels).SamplingRate(HighPerfHz), name);
              
     private static readonly int [] _bitsValues              = [ 8, 16, 32 ];
@@ -474,7 +476,7 @@ public class FrameSizeWishesTests
 
     // ncrunch: no coverage start
     
-    static IEnumerable<object[]> TestParametersInit
+    static IEnumerable<object?[]> TestParametersInit
     {
         get
         {
@@ -488,13 +490,13 @@ public class FrameSizeWishesTests
         }
     }
     
-    static IEnumerable<object[]> TestParametersWithEmpty 
+    static IEnumerable<object?[]> TestParametersWithEmpty 
         => GetTestParameters(_bitsValuesWithEmpty, _channelsValuesWithEmpty);
     
-    static IEnumerable<object[]> TestParameters 
+    static IEnumerable<object?[]> TestParameters 
         => GetTestParameters([ .. _bitsValues.Cast<int?>() ], [ .. _channelsValues.Cast<int?>() ]);
     
-    static IEnumerable<object[]> GetTestParameters(int?[] bitsValues, int?[] channelsValues)
+    static IEnumerable<object?[]> GetTestParameters(int?[] bitsValues, int?[] channelsValues)
     {
         foreach (int? initBits in bitsValues)
         foreach (int? initChannels in channelsValues)

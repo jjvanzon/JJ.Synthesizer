@@ -212,61 +212,61 @@ public static class InterpolationExtensionWishes
 
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType Linear(this InterpolationType oldEntity, IContext context) => ConfigWishes.Linear(oldEntity, context);
+    public static InterpolationType Linear(this InterpolationType? oldEntity, IContext context) => ConfigWishes.Linear(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType Blocky(this InterpolationType oldEntity, IContext context) => ConfigWishes.Blocky(oldEntity, context);
+    public static InterpolationType Blocky(this InterpolationType? oldEntity, IContext context) => ConfigWishes.Blocky(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType WithLinear(this InterpolationType oldEntity, IContext context) => ConfigWishes.WithLinear(oldEntity, context);
+    public static InterpolationType WithLinear(this InterpolationType? oldEntity, IContext context) => ConfigWishes.WithLinear(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType WithBlocky(this InterpolationType oldEntity, IContext context) => ConfigWishes.WithBlocky(oldEntity, context);
+    public static InterpolationType WithBlocky(this InterpolationType? oldEntity, IContext context) => ConfigWishes.WithBlocky(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType AsLinear(this InterpolationType oldEntity, IContext context) => ConfigWishes.AsLinear(oldEntity, context);
+    public static InterpolationType AsLinear(this InterpolationType? oldEntity, IContext context) => ConfigWishes.AsLinear(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType AsBlocky(this InterpolationType oldEntity, IContext context) => ConfigWishes.AsBlocky(oldEntity, context);
+    public static InterpolationType AsBlocky(this InterpolationType? oldEntity, IContext context) => ConfigWishes.AsBlocky(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType ToLinear(this InterpolationType oldEntity, IContext context) => ConfigWishes.ToLinear(oldEntity, context);
+    public static InterpolationType ToLinear(this InterpolationType? oldEntity, IContext context) => ConfigWishes.ToLinear(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType ToBlocky(this InterpolationType oldEntity, IContext context) => ConfigWishes.ToBlocky(oldEntity, context);
+    public static InterpolationType ToBlocky(this InterpolationType? oldEntity, IContext context) => ConfigWishes.ToBlocky(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType SetLinear(this InterpolationType oldEntity, IContext context) => ConfigWishes.SetLinear(oldEntity, context);
+    public static InterpolationType SetLinear(this InterpolationType? oldEntity, IContext context) => ConfigWishes.SetLinear(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType SetBlocky(this InterpolationType oldEntity, IContext context) => ConfigWishes.SetBlocky(oldEntity, context);
+    public static InterpolationType SetBlocky(this InterpolationType? oldEntity, IContext context) => ConfigWishes.SetBlocky(oldEntity, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType Interpolation(this InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.Interpolation(oldEntity, newEnumValue, context);
+    public static InterpolationType? Interpolation(this InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.Interpolation(oldEntity, newEnumValue, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType WithInterpolation(this InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.WithInterpolation(oldEntity, newEnumValue, context);
+    public static InterpolationType? WithInterpolation(this InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.WithInterpolation(oldEntity, newEnumValue, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType AsInterpolation(this InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.AsInterpolation(oldEntity, newEnumValue, context);
+    public static InterpolationType? AsInterpolation(this InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.AsInterpolation(oldEntity, newEnumValue, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType ToInterpolation(this InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.ToInterpolation(oldEntity, newEnumValue, context);
+    public static InterpolationType? ToInterpolation(this InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.ToInterpolation(oldEntity, newEnumValue, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType SetInterpolation(this InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.SetInterpolation(oldEntity, newEnumValue, context);
+    public static InterpolationType? SetInterpolation(this InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => ConfigWishes.SetInterpolation(oldEntity, newEnumValue, context);
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType InterpolationEnumToEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.InterpolationEnumToEntity(enumValue, context);
+    public static InterpolationType? InterpolationEnumToEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.InterpolationEnumToEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType InterpolationEnumAsEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.InterpolationEnumAsEntity(enumValue, context);
+    public static InterpolationType? InterpolationEnumAsEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.InterpolationEnumAsEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType ToEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.ToEntity(enumValue, context);
+    public static InterpolationType? ToEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.ToEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType AsEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.AsEntity(enumValue, context);
+    public static InterpolationType? AsEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.AsEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType EnumAsEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.EnumAsEntity(enumValue, context);
+    public static InterpolationType? EnumAsEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.EnumAsEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType EnumToEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.EnumToEntity(enumValue, context);
+    public static InterpolationType? EnumToEntity(this InterpolationTypeEnum enumValue, IContext context) => ConfigWishes.EnumToEntity(enumValue, context);
 }
     
 public partial class ConfigWishes
@@ -560,61 +560,61 @@ public partial class ConfigWishes
 
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType Linear(InterpolationType oldEntity, IContext context) => EnumToEntity(Line, context);
+    public static InterpolationType Linear(InterpolationType? oldEntity, IContext context) => EnumToEntity(Line, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType Blocky(InterpolationType oldEntity, IContext context) => EnumToEntity(Block, context);
+    public static InterpolationType Blocky(InterpolationType? oldEntity, IContext context) => EnumToEntity(Block, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType WithLinear(InterpolationType oldEntity, IContext context) => EnumToEntity(Line, context);
+    public static InterpolationType WithLinear(InterpolationType? oldEntity, IContext context) => EnumToEntity(Line, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType WithBlocky(InterpolationType oldEntity, IContext context) => EnumToEntity(Block, context);
+    public static InterpolationType WithBlocky(InterpolationType? oldEntity, IContext context) => EnumToEntity(Block, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType AsLinear(InterpolationType oldEntity, IContext context) => EnumToEntity(Line, context);
+    public static InterpolationType AsLinear(InterpolationType? oldEntity, IContext context) => EnumToEntity(Line, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType AsBlocky(InterpolationType oldEntity, IContext context) => EnumToEntity(Block, context);
+    public static InterpolationType AsBlocky(InterpolationType? oldEntity, IContext context) => EnumToEntity(Block, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType ToLinear(InterpolationType oldEntity, IContext context) => EnumToEntity(Line, context);
+    public static InterpolationType ToLinear(InterpolationType? oldEntity, IContext context) => EnumToEntity(Line, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType ToBlocky(InterpolationType oldEntity, IContext context) => EnumToEntity(Block, context);
+    public static InterpolationType ToBlocky(InterpolationType? oldEntity, IContext context) => EnumToEntity(Block, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType SetLinear(InterpolationType oldEntity, IContext context) => EnumToEntity(Line, context);
+    public static InterpolationType SetLinear(InterpolationType? oldEntity, IContext context) => EnumToEntity(Line, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static InterpolationType SetBlocky(InterpolationType oldEntity, IContext context) => EnumToEntity(Block, context);
+    public static InterpolationType SetBlocky(InterpolationType? oldEntity, IContext context) => EnumToEntity(Block, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType Interpolation(InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
+    public static InterpolationType? Interpolation(InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType WithInterpolation(InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
+    public static InterpolationType? WithInterpolation(InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType AsInterpolation(InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
+    public static InterpolationType? AsInterpolation(InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType ToInterpolation(InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
+    public static InterpolationType? ToInterpolation(InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType SetInterpolation(InterpolationType oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
+    public static InterpolationType? SetInterpolation(InterpolationType? oldEntity, InterpolationTypeEnum newEnumValue, IContext context) => EnumToEntity(newEnumValue, context);
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType InterpolationEnumToEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
+    public static InterpolationType? InterpolationEnumToEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType InterpolationEnumAsEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
+    public static InterpolationType? InterpolationEnumAsEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType ToEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
+    public static InterpolationType? ToEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType AsEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
+    public static InterpolationType? AsEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType EnumAsEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
+    public static InterpolationType? EnumAsEntity(InterpolationTypeEnum enumValue, IContext context) => EnumToEntity(enumValue, context);
     [Obsolete(ObsoleteMessage)] 
-    public static InterpolationType EnumToEntity(InterpolationTypeEnum enumValue, IContext context)
+    public static InterpolationType? EnumToEntity(InterpolationTypeEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
         AssertInterpolation(enumValue);

@@ -323,54 +323,54 @@ public static class BitExtensionWishes
 
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType With8Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.With8Bit(oldSampleDataType, context);
+    public static SampleDataType With8Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.With8Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType With16Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.With16Bit(oldSampleDataType, context);
+    public static SampleDataType With16Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.With16Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType With32Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.With32Bit(oldSampleDataType, context);
+    public static SampleDataType With32Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.With32Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType As8Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.As8Bit(oldSampleDataType, context);
+    public static SampleDataType As8Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.As8Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType As16Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.As16Bit(oldSampleDataType, context);
+    public static SampleDataType As16Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.As16Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType As32Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.As32Bit(oldSampleDataType, context);
+    public static SampleDataType As32Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.As32Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType Set8Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.Set8Bit(oldSampleDataType, context);
+    public static SampleDataType Set8Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.Set8Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType Set16Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.Set16Bit(oldSampleDataType, context);
+    public static SampleDataType Set16Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.Set16Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType Set32Bit(this SampleDataType oldSampleDataType, IContext context) => ConfigWishes.Set32Bit(oldSampleDataType, context);
+    public static SampleDataType Set32Bit(this SampleDataType? oldSampleDataType, IContext context) => ConfigWishes.Set32Bit(oldSampleDataType, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType Bits(this SampleDataType oldSampleDataType, int newBits, IContext context) => ConfigWishes.Bits(oldSampleDataType, newBits, context);
+    public static SampleDataType? Bits(this SampleDataType? oldSampleDataType, int newBits, IContext context) => ConfigWishes.Bits(oldSampleDataType, newBits, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType WithBits(this SampleDataType oldSampleDataType, int newBits, IContext context) => ConfigWishes.WithBits(oldSampleDataType, newBits, context);
+    public static SampleDataType? WithBits(this SampleDataType? oldSampleDataType, int newBits, IContext context) => ConfigWishes.WithBits(oldSampleDataType, newBits, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType AsBits(this SampleDataType oldSampleDataType, int newBits, IContext context) => ConfigWishes.AsBits(oldSampleDataType, newBits, context);
+    public static SampleDataType? AsBits(this SampleDataType? oldSampleDataType, int newBits, IContext context) => ConfigWishes.AsBits(oldSampleDataType, newBits, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType SetBits(this SampleDataType oldSampleDataType, int newBits, IContext context) => ConfigWishes.SetBits(oldSampleDataType, newBits, context);
+    public static SampleDataType? SetBits(this SampleDataType? oldSampleDataType, int newBits, IContext context) => ConfigWishes.SetBits(oldSampleDataType, newBits, context);
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType BitsToEntity(this int bits, IContext context) => ConfigWishes.BitsToEntity(bits, context);
+    public static SampleDataType? BitsToEntity(this int bits, IContext context) => ConfigWishes.BitsToEntity(bits, context);
 
-    public static int Bits(this int sizeOfBitDepth) => ConfigWishes.Bits(sizeOfBitDepth);
-    public static int? Bits(this int? sizeOfBitDepth) => ConfigWishes.Bits(sizeOfBitDepth);
-    public static int GetBits(this int sizeOfBitDepth) => ConfigWishes.GetBits(sizeOfBitDepth);
+    public static int  Bits   (this int  sizeOfBitDepth) => ConfigWishes.Bits   (sizeOfBitDepth);
+    public static int? Bits   (this int? sizeOfBitDepth) => ConfigWishes.Bits   (sizeOfBitDepth);
+    public static int  GetBits(this int  sizeOfBitDepth) => ConfigWishes.GetBits(sizeOfBitDepth);
     public static int? GetBits(this int? sizeOfBitDepth) => ConfigWishes.GetBits(sizeOfBitDepth);
-    public static int AsBits(this int sizeOfBitDepth) => ConfigWishes.AsBits(sizeOfBitDepth);
-    public static int? AsBits(this int? sizeOfBitDepth) => ConfigWishes.AsBits(sizeOfBitDepth);
-    public static int ToBits(this int sizeOfBitDepth) => ConfigWishes.ToBits(sizeOfBitDepth);
-    public static int? ToBits(this int? sizeOfBitDepth) => ConfigWishes.ToBits(sizeOfBitDepth);
+    public static int  AsBits (this int  sizeOfBitDepth) => ConfigWishes.AsBits (sizeOfBitDepth);
+    public static int? AsBits (this int? sizeOfBitDepth) => ConfigWishes.AsBits (sizeOfBitDepth);
+    public static int  ToBits (this int  sizeOfBitDepth) => ConfigWishes.ToBits (sizeOfBitDepth);
+    public static int? ToBits (this int? sizeOfBitDepth) => ConfigWishes.ToBits (sizeOfBitDepth);
 
     /// <inheritdoc cref="_quasisetter" />
     public static int Bits(this int oldSizeOfBitDepth, int newBits) => ConfigWishes.Bits(oldSizeOfBitDepth, newBits);
@@ -635,7 +635,7 @@ public partial class ConfigWishes
     public static int Bits(Buff obj) => GetBits(obj);
     public static int GetBits(Buff obj)
     {
-        return obj.NotNull().UnderlyingAudioFileOutput.Bits();
+        return obj.NotNull().UnderlyingAudioFileOutput.NotNull().Bits();
     }
         
     public static Buff With8Bit(Buff obj, IContext context) => SetBits(obj, 8, context);
@@ -652,7 +652,7 @@ public partial class ConfigWishes
     public static Buff AsBits(Buff obj, int value, IContext context) => SetBits(obj, value, context);
     public static Buff SetBits(Buff obj, int value, IContext context)
     {
-        obj.NotNull().UnderlyingAudioFileOutput.Bits(value, context);
+        obj.NotNull().UnderlyingAudioFileOutput.NotNull().Bits(value, context);
         return obj;
     }
         
@@ -847,8 +847,9 @@ public partial class ConfigWishes
             case 32: return SampleDataTypeEnum.Float32;
             case 16: return SampleDataTypeEnum.Int16;
             case 8: return SampleDataTypeEnum.Byte;
+            case 0: return SampleDataTypeEnum.Undefined;
+            default: throw new InvalidValueException(bits);
         }
-        AssertBits(bits, strict: false); return default;
     }
 
     [Obsolete(ObsoleteMessage)] public static bool Is8Bit(SampleDataType  obj) => EntityToBits(obj) == 8;
@@ -865,45 +866,45 @@ public partial class ConfigWishes
 
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType With8Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(8, context);
+    public static SampleDataType With8Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(8, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType With16Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(16, context);
+    public static SampleDataType With16Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(16, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType With32Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(32, context);
+    public static SampleDataType With32Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(32, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType As8Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(8, context);
+    public static SampleDataType As8Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(8, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType As16Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(16, context);
+    public static SampleDataType As16Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(16, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType As32Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(32, context);
+    public static SampleDataType As32Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(32, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType Set8Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(8, context);
+    public static SampleDataType Set8Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(8, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType Set16Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(16, context);
+    public static SampleDataType Set16Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(16, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType Set32Bit(SampleDataType oldSampleDataType, IContext context) => BitsToEntity(32, context);
+    public static SampleDataType Set32Bit(SampleDataType? oldSampleDataType, IContext context) => BitsToEntity(32, context)!;
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType Bits(SampleDataType oldSampleDataType, int newBits, IContext context) => BitsToEntity(newBits, context);
+    public static SampleDataType? Bits(SampleDataType? oldSampleDataType, int newBits, IContext context) => BitsToEntity(newBits, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType WithBits(SampleDataType oldSampleDataType, int newBits, IContext context) => BitsToEntity(newBits, context);
+    public static SampleDataType? WithBits(SampleDataType? oldSampleDataType, int newBits, IContext context) => BitsToEntity(newBits, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType AsBits(SampleDataType oldSampleDataType, int newBits, IContext context) => BitsToEntity(newBits, context);
+    public static SampleDataType? AsBits(SampleDataType? oldSampleDataType, int newBits, IContext context) => BitsToEntity(newBits, context);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType SetBits(SampleDataType oldSampleDataType, int newBits, IContext context) => BitsToEntity(newBits, context);
+    public static SampleDataType? SetBits(SampleDataType? oldSampleDataType, int newBits, IContext context) => BitsToEntity(newBits, context);
     [Obsolete(ObsoleteMessage)]
-    public static SampleDataType BitsToEntity(int bits, IContext context)
+    public static SampleDataType? BitsToEntity(int bits, IContext context)
     {
         return BitsToEnum(bits).ToEntity(context);
     }
@@ -977,7 +978,7 @@ public partial class ConfigWishes
             case 8 : return typeof(byte);
             case 16: return typeof(Int16);
             case 32: return typeof(float);
-            default: return default; // ncrunch: no coverage
+            default: return typeof(object); // ncrunch: no coverage
         }
     }
 

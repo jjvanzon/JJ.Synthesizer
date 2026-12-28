@@ -24,11 +24,11 @@ public static class StringifyExtensionWishes
     /// <inheritdoc cref="_stringify"/>
     public static string Stringify(this Tape tape, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
             
-        string monoChannelString = tape.Outlet?.Stringify(singleLine, canOmitNameForBasicMath);
-        string leftChannelString = tape.Outlets?.ElementAtOrDefault(0)?.Stringify(singleLine, canOmitNameForBasicMath);
-        string rightChannelString = tape.Outlets?.ElementAtOrDefault(1)?.Stringify(singleLine, canOmitNameForBasicMath);
+        string monoChannelString = tape.Outlet?.Stringify(singleLine, canOmitNameForBasicMath) ?? "";
+        string leftChannelString = tape.Outlets.ElementAtOrDefault(0)?.Stringify(singleLine, canOmitNameForBasicMath) ?? "";
+        string rightChannelString = tape.Outlets.ElementAtOrDefault(1)?.Stringify(singleLine, canOmitNameForBasicMath) ?? "";
 
         var sb = new StringBuilder();
 
@@ -60,23 +60,20 @@ public static class StringifyExtensionWishes
     /// <inheritdoc cref="_stringify"/>
     public static string Stringify(this Buff buff, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
-        if (buff == null) throw new ArgumentNullException(nameof(buff));
-        return Stringify(buff.UnderlyingAudioFileOutput, singleLine, canOmitNameForBasicMath);
+        ThrowIfNull(buff);
+        return Stringify(buff.UnderlyingAudioFileOutput.NotNull(), singleLine, canOmitNameForBasicMath);
     }
         
     /// <inheritdoc cref="_stringify"/>
     public static string Stringify(this AudioFileOutput entity, bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         return Join(NewLine, entity.AudioFileOutputChannels.Select(x => x.Stringify(singleLine, canOmitNameForBasicMath)));
     }
         
     /// <inheritdoc cref="_stringify"/>
-    public static string Stringify(this AudioFileOutputChannel entity, bool singleLine = false, bool canOmitNameForBasicMath = false)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return entity.Outlet?.Stringify(singleLine, canOmitNameForBasicMath) ?? "";
-    }
+    public static string Stringify(this AudioFileOutputChannel entity, bool singleLine = false, bool canOmitNameForBasicMath = false) 
+        => entity.NotNull().Outlet?.Stringify(singleLine, canOmitNameForBasicMath) ?? "";
 }
 
 // Stringifier
@@ -86,7 +83,7 @@ internal class Stringifier
 {
     private readonly bool _singleLine;
     private readonly bool _canOmitNameForBasicMath;
-    internal StringBuilderWithIndentationEx _sb; // Internal for obsolete extension methods
+    internal StringBuilderWithIndentationEx _sb = new(); // Internal for obsolete extension methods
 
     public Stringifier(bool singleLine = false, bool canOmitNameForBasicMath = false)
     {
@@ -99,6 +96,7 @@ internal class Stringifier
     /// <inheritdoc cref="_stringify"/>
     public string StringifyRecursive(Operator entity)
     {
+        ThrowIfNull(entity);
         _sb = CreateStringBuilder();
         BuildStringRecursive(entity);
         return RemoveOuterBraces(_sb.ToString());
@@ -107,6 +105,7 @@ internal class Stringifier
     /// <inheritdoc cref="_stringify"/>
     public string StringifyRecursive(Outlet outlet)
     {
+        ThrowIfNull(outlet);
         _sb = CreateStringBuilder();
         BuildStringRecursive(outlet);
         return RemoveOuterBraces(_sb.ToString());
@@ -129,11 +128,18 @@ internal class Stringifier
 
     // Recursive String Building
 
-    private void BuildStringRecursive(Outlet outlet)
-        => BuildStringRecursive(outlet?.Operator);
-
-    private void BuildStringRecursive(Operator op)
+    private void BuildStringRecursive(Outlet? outlet)
     {
+        BuildStringRecursive(outlet?.Operator);
+    }
+
+    private void BuildStringRecursive(Operator? op)
+    {
+        if (op == null)
+        {
+            return;
+        }
+
         if (op.IsConst())
         {
             _sb.Append(op.AsConst());
@@ -171,7 +177,7 @@ internal class Stringifier
     }
 
     // Internal for obsolete extension methods
-    internal void BuildStringRecursive(Inlet inlet)
+    internal void BuildStringRecursive(Inlet? inlet)
     {
         if (inlet?.Input?.Operator == null) return;
 
@@ -231,8 +237,8 @@ internal class Stringifier
     private static bool IsSimpleMath(Operator op) 
         => op.IsAdd() || op.IsSubtract() || op.IsMultiply() || op.IsDivide();
 
-    private bool HasCustomName(Operator op) => !IsNullOrWhiteSpace(op.Name) && 
-                                               !NameIsOperatorTypeName(op);
+    private static bool HasCustomName(Operator op) => !IsNullOrWhiteSpace(op.Name) && 
+                                                      !NameIsOperatorTypeName(op);
 
     // Separator
         
@@ -256,7 +262,7 @@ internal class Stringifier
     private static readonly string[] _curveSynonyms = [ "Curve", "Envelope", "Bend" ];
     private static readonly string[] _sampleSynonyms = [ "Sample", "Audio", "Wav" ];
 
-    private static string FormatName(Operator op)
+    private static string FormatName(Operator? op)
     {
         if (op == null) return "null";
             

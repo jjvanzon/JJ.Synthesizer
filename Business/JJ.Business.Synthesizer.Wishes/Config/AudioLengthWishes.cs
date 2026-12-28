@@ -365,14 +365,14 @@ public partial class ConfigWishes
     public static double GetAudioLength(Buff obj)
     {
         // TODO: From bytes[] / filePath?
-        return AudioLength(obj.NotNull().UnderlyingAudioFileOutput);
+        return AudioLength(obj.NotNull().UnderlyingAudioFileOutput.NotNull());
     }
         
     public static Buff AudioLength(Buff obj, double value) => SetAudioLength(obj, value);
     public static Buff WithAudioLength(Buff obj, double value) => SetAudioLength(obj, value);
     public static Buff SetAudioLength(Buff obj, double value)
     {
-        obj.NotNull().UnderlyingAudioFileOutput.AudioLength(AssertAudioLength(value));
+        obj.NotNull().UnderlyingAudioFileOutput.NotNull().AudioLength(AssertAudioLength(value));
         return obj;
     }
         

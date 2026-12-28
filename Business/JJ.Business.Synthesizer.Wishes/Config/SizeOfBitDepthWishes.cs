@@ -145,15 +145,15 @@ public static class SizeOfBitDepthExtensionWishes
     [Obsolete(ObsoleteMessage)] public static int GetSizeOfBitDepth(this SampleDataType obj) => ConfigWishes.GetSizeOfBitDepth(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType SizeOfBitDepth(this SampleDataType oldSampleDataType, int newByteSize, IContext context)
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? SizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteSize, IContext context)
         => ConfigWishes.SizeOfBitDepth(oldSampleDataType, newByteSize, context);
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType WithSizeOfBitDepth(this SampleDataType oldSampleDataType, int newByteSize, IContext context)
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? WithSizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteSize, IContext context)
         => ConfigWishes.WithSizeOfBitDepth(oldSampleDataType, newByteSize, context);
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType SetSizeOfBitDepth(this SampleDataType oldSampleDataType, int newByteSize, IContext context)
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? SetSizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteSize, IContext context)
         => ConfigWishes.SetSizeOfBitDepth(oldSampleDataType, newByteSize, context);
         
     /// <inheritdoc cref="_quasisetter" />
@@ -186,15 +186,15 @@ public static class SizeOfBitDepthExtensionWishes
     public static int TypeToSizeOfBitDepth(this Type obj) => ConfigWishes.TypeToSizeOfBitDepth(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SizeOfBitDepth(this Type oldType, int newByteSize) => ConfigWishes.SizeOfBitDepth(oldType, newByteSize);
+    public static Type SizeOfBitDepth(this Type? oldType, int newByteSize) => ConfigWishes.SizeOfBitDepth(oldType, newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SetSizeOfBitDepth(this Type oldType, int newByteSize) => ConfigWishes.SetSizeOfBitDepth(oldType, newByteSize);
+    public static Type SetSizeOfBitDepth(this Type? oldType, int newByteSize) => ConfigWishes.SetSizeOfBitDepth(oldType, newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type WithSizeOfBitDepth(this Type oldType, int newByteSize) => ConfigWishes.WithSizeOfBitDepth(oldType, newByteSize);
+    public static Type WithSizeOfBitDepth(this Type? oldType, int newByteSize) => ConfigWishes.WithSizeOfBitDepth(oldType, newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type AsSizeOfBitDepth(this Type oldType, int newByteSize) => ConfigWishes.AsSizeOfBitDepth(oldType, newByteSize);
+    public static Type AsSizeOfBitDepth(this Type? oldType, int newByteSize) => ConfigWishes.AsSizeOfBitDepth(oldType, newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type ToSizeOfBitDepth(this Type oldType, int newByteSize) => ConfigWishes.ToSizeOfBitDepth(oldType, newByteSize);
+    public static Type ToSizeOfBitDepth(this Type? oldType, int newByteSize) => ConfigWishes.ToSizeOfBitDepth(oldType, newByteSize);
     /// <inheritdoc cref="_quasisetter" />
     public static Type SizeOfBitDepthToType(this int value) => ConfigWishes.SizeOfBitDepthToType(value);
 }
@@ -206,14 +206,14 @@ public partial class ConfigWishes
     public static int SizeOfBitDepth(SynthWishes obj) => GetSizeOfBitDepth(obj);
     public static int GetSizeOfBitDepth(SynthWishes obj)
     {
-        return obj.Bits().ToSizeOfBitDepth();
+        return obj.NotNull().Bits().ToSizeOfBitDepth();
     }
         
     public static SynthWishes SizeOfBitDepth(SynthWishes obj, int? sizeOfBitDepth) => SetSizeOfBitDepth(obj, sizeOfBitDepth);
     public static SynthWishes WithSizeOfBitDepth(SynthWishes obj, int? sizeOfBitDepth) => SetSizeOfBitDepth(obj, sizeOfBitDepth);
     public static SynthWishes SetSizeOfBitDepth(SynthWishes obj, int? sizeOfBitDepth)
     {
-        return obj.Bits(sizeOfBitDepth.ToBits());
+        return obj.NotNull().Bits(sizeOfBitDepth.ToBits());
     }
         
     public static int SizeOfBitDepth(FlowNode obj) => GetSizeOfBitDepth(obj);
@@ -325,10 +325,8 @@ public partial class ConfigWishes
         return obj.Bits().ToSizeOfBitDepth();
     }
         
-    public static AudioFileOutput SizeOfBitDepth(AudioFileOutput obj, int sizeOfBitDepth, IContext context)
-        => SetSizeOfBitDepth(obj, sizeOfBitDepth, context);
-    public static AudioFileOutput WithSizeOfBitDepth(AudioFileOutput obj, int sizeOfBitDepth, IContext context)
-        => SetSizeOfBitDepth(obj, sizeOfBitDepth, context);
+    public static AudioFileOutput SizeOfBitDepth(AudioFileOutput obj, int sizeOfBitDepth, IContext context) => SetSizeOfBitDepth(obj, sizeOfBitDepth, context);
+    public static AudioFileOutput WithSizeOfBitDepth(AudioFileOutput obj, int sizeOfBitDepth, IContext context) => SetSizeOfBitDepth(obj, sizeOfBitDepth, context);
     public static AudioFileOutput SetSizeOfBitDepth(AudioFileOutput obj, int sizeOfBitDepth, IContext context)
     {
         return obj.Bits(sizeOfBitDepth.ToBits(), context);
@@ -401,11 +399,9 @@ public partial class ConfigWishes
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteSize)
-        => SetSizeOfBitDepth(oldEnumValue, newByteSize);
+    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteSize) => SetSizeOfBitDepth(oldEnumValue, newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum WithSizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteSize)
-        => SetSizeOfBitDepth(oldEnumValue, newByteSize);
+    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum WithSizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteSize) => SetSizeOfBitDepth(oldEnumValue, newByteSize);
     /// <inheritdoc cref="_quasisetter" />
     [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SetSizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteSize)
     {
@@ -421,13 +417,13 @@ public partial class ConfigWishes
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType SizeOfBitDepth(SampleDataType oldSampleDataType, int newByteSize, IContext context)
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? SizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteSize, IContext context)
         => SetSizeOfBitDepth(oldSampleDataType, newByteSize, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType WithSizeOfBitDepth(SampleDataType oldSampleDataType, int newByteSize, IContext context)
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? WithSizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteSize, IContext context)
         => SetSizeOfBitDepth(oldSampleDataType, newByteSize, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType SetSizeOfBitDepth(SampleDataType oldSampleDataType, int newByteSize, IContext context)
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? SetSizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteSize, IContext context)
     {
         return newByteSize.Bits().BitsToEntity(context);
     }
@@ -465,15 +461,15 @@ public partial class ConfigWishes
     }
 
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SizeOfBitDepth(Type oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
+    public static Type SizeOfBitDepth(Type? oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SetSizeOfBitDepth(Type oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
+    public static Type SetSizeOfBitDepth(Type? oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type WithSizeOfBitDepth(Type oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
+    public static Type WithSizeOfBitDepth(Type? oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type AsSizeOfBitDepth(Type oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
+    public static Type AsSizeOfBitDepth(Type? oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type ToSizeOfBitDepth(Type oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
+    public static Type ToSizeOfBitDepth(Type? oldType, int newByteSize) => ConfigWishes.SizeOfBitDepthToType(newByteSize);
     public static Type SizeOfBitDepthToType(int value)
     {
         switch (value)
@@ -481,8 +477,8 @@ public partial class ConfigWishes
             case 1: return typeof(byte);
             case 2: return typeof(short);
             case 4: return typeof(float);
+            default: throw new InvalidValueException(value);
         }
-        AssertSizeOfBitDepth(value, strict: false); return default;
     }
         
     public static int SizeOfBitDepth<TValueType>() => TypeToSizeOfBitDepth<TValueType>();

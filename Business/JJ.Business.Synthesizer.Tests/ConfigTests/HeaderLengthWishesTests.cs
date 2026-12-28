@@ -484,31 +484,31 @@ public class HeaderLengthWishesTests
 
     // Test Data Helpers
     
-    private TestEntities CreateTestEntities((int headerLength, AudioFileFormatEnum? audioFormat) init, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities((int headerLength, AudioFileFormatEnum? audioFormat) init, [CallerMemberName] string name = "") 
         => new(x => x.NoLog().AudioFormat(init.audioFormat).SamplingRate(HighPerfHz), name);
     
     // ncrunch: no coverage start
     
-    static object TestParametersInit => new[] 
-    {
-        new object[] { 44,  null    },
-        new object[] {  0, (int)Raw },
-        new object[] { 44, (int)Wav }
-    };
+    static object?[][] TestParametersInit => 
+    [
+        [ 44,  null    ],
+        [  0, (int)Raw ],
+        [ 44, (int)Wav ]
+    ];
     
-    static object TestParametersWithEmpty => new[]
-    {
-        new object[] { 44,  null   ,  0, (int)Raw },
-        new object[] {  0, (int)Raw, 44,  null    },
-        new object[] {  0, (int)Raw, 44, (int)Wav },
-        new object[] { 44, (int)Wav,  0, (int)Raw }
-    };
+    static object?[][] TestParametersWithEmpty => 
+    [
+        [ 44,  null   ,  0, (int)Raw ],
+        [  0, (int)Raw, 44,  null    ],
+        [  0, (int)Raw, 44, (int)Wav ],
+        [ 44, (int)Wav,  0, (int)Raw ]
+    ];
     
-    static object TestParameters => new[]
-    {
-        new object[] {  0, (int)Raw, 44, (int)Wav },
-        new object[] { 44, (int)Wav,  0, (int)Raw }
-    };
+    static object[][] TestParameters =>
+    [
+        [  0, (int)Raw, 44, (int)Wav ],
+        [ 44, (int)Wav,  0, (int)Raw ]
+    ];
     
     // ncrunch: no coverage end
 } 

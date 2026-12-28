@@ -7,7 +7,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         private void LogConfig      (string message) => Log      (LogCats.Config, message);
         private void LogConfigSpaced(string message) => LogSpaced(LogCats.Config, message);
 
-        public string ConfigLog(string title, string group1, string group2 = null, string group3 = null, string sep = null)
+        public string ConfigLog(string title, string group1, string group2 = "", string group3 = "", string sep = "")
         {
             string titleElement = Has(title) ? PrettyTitle(title) + NewLine + NewLine : "";
             string[] groups = [ group1, group2, group3 ];
@@ -88,8 +88,8 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             return descriptor;
         }
         
-        public string ConfigLog(              SynthWishes synthWishes, string sep = default) => ConfigLog("Options", synthWishes, sep);
-        public string ConfigLog(string title, SynthWishes synthWishes, string sep = default)
+        public string ConfigLog(              SynthWishes synthWishes, string sep = "") => ConfigLog("Options", synthWishes, sep);
+        public string ConfigLog(string title, SynthWishes synthWishes, string sep = "")
         {
             ThrowIfNull(synthWishes);
             
@@ -131,10 +131,10 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             return ConfigLog(title, flowNode.SynthWishes, sep);
         }
                 
-        internal string ConfigLog(              ConfigResolver configWishes,                          string sep = " | ") => ConfigLog("",    configWishes,              sep);
-        internal string ConfigLog(              ConfigResolver configWishes, SynthWishes synthWishes, string sep = " | ") => ConfigLog("",    configWishes, synthWishes, sep);
-        internal string ConfigLog(string title, ConfigResolver configWishes,                          string sep = " | ") => ConfigLog(title, configWishes, null,        sep);
-        internal string ConfigLog(string title, ConfigResolver configWishes, SynthWishes synthWishes, string sep = " | ")
+        internal string ConfigLog(              ConfigResolver configWishes,                           string sep = " | ") => ConfigLog("",    configWishes,              sep);
+        internal string ConfigLog(              ConfigResolver configWishes, SynthWishes? synthWishes, string sep = " | ") => ConfigLog("",    configWishes, synthWishes, sep);
+        internal string ConfigLog(string title, ConfigResolver configWishes,                           string sep = " | ") => ConfigLog(title, configWishes, null,        sep);
+        internal string ConfigLog(string title, ConfigResolver configWishes, SynthWishes? synthWishes, string sep = " | ")
         {
             ThrowIfNull(configWishes);
             
@@ -237,9 +237,9 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
                         
         public string ConfigLog(TapeConfig tapeConfig)
         {
-            if (tapeConfig == null) throw new ArgumentNullException(nameof(tapeConfig));
+            ThrowIfNull(tapeConfig);
             
-            var configLog = AudioFormatDescriptor(
+            string configLog = AudioFormatDescriptor(
                 tapeConfig.SamplingRate,
                 tapeConfig.Bits,
                 tapeConfig.Channels,
@@ -268,7 +268,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string ConfigLog(string title, Buff buff, string sep = " | ")
         {
             ThrowIfNull(buff);
-            if (buff.UnderlyingAudioFileOutput == null) return default;
+            if (buff.UnderlyingAudioFileOutput == null) return "";
             return ConfigLog(title, buff.UnderlyingAudioFileOutput, sep);
         }
                 
@@ -553,7 +553,7 @@ namespace JJ.Business.Synthesizer.Wishes
         public   void   LogConfig(              WavHeaderStruct wavHeaderStruct, string sep) => Logging.LogConfig(       wavHeaderStruct, sep);
         public   void   LogConfig(string title, WavHeaderStruct wavHeaderStruct, string sep) => Logging.LogConfig(title, wavHeaderStruct, sep);
 
-        public string ConfigLog(string title, string group1, string group2 = null, string group3 = null, string sep = null)
+        public string ConfigLog(string title, string group1, string group2 = "", string group3 = "", string sep = "")
             => Logging.ConfigLog(title, group1, group2, group3, sep);
 
         public string DurationsDescriptor(

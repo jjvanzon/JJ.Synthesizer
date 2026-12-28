@@ -10,23 +10,22 @@ internal class TapeCollection : IEnumerable<Tape>
         
     public TapeCollection(SynthWishes synthWishes)
     {
-        SynthWishes = synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
+        SynthWishes = synthWishes.NotNull();
     }
         
     public int Count => _tapes.Count;
 
     public Tape Upsert(
-        ActionEnum actionType, FlowNode signal, FlowNode duration,
+        ActionEnum actionType, FlowNode signal, FlowNode? duration,
         string name,
-        string filePath = null,
-        Action<Tape> callback = default,
-        [CallerMemberName] string callerMemberName = null)
+        string filePath = "",
+        Action<Tape>? callback = null,
+        [CallerMemberName] string callerMemberName = "")
     {
-        if (signal == null) throw new ArgumentNullException(nameof(signal));
         if (!Has(actionType)) throw new Exception("actionType not specified.");
 
         bool isNew = false;
-        if (!_tapes.TryGetValue(signal, out Tape tape))
+        if (!_tapes.TryGetValue(signal, out Tape? tape))
         {
             isNew = true;
             _tapes[signal] = tape = new Tape(SynthWishes);
@@ -41,7 +40,7 @@ internal class TapeCollection : IEnumerable<Tape>
         double newDuration = (duration ?? SynthWishes.GetAudioLength).Value;
         tape.Duration = Max(tape.Duration, newDuration);
             
-        TapeAction action = tape.Actions.TryGet(actionType);
+        TapeAction? action = tape.Actions.TryGet(actionType);
         if (action != null)
         {
             action.On = true;
@@ -60,10 +59,10 @@ internal class TapeCollection : IEnumerable<Tape>
     /// <summary>
     /// Detect conflicting callback
     /// </summary>
-    private void AssertCallback(TapeAction action, Action<Tape> callback)
+    private void AssertCallback(TapeAction action, Action<Tape>? callback)
     {
-        if (action == null) throw new ArgumentNullException(nameof(action));
-            
+        ThrowIfNull(action);
+
         if (callback != null &&
             action.Callback != null &&
             action.Callback != callback)
@@ -74,14 +73,14 @@ internal class TapeCollection : IEnumerable<Tape>
         
     public bool IsTape(Outlet outlet)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         return _tapes.ContainsKey(outlet);
     }
         
-    public Tape TryGet(Outlet outlet)
+    public Tape? TryGet(Outlet outlet)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
-        _tapes.TryGetValue(outlet, out Tape tape);
+        ThrowIfNull(outlet);
+        _tapes.TryGetValue(outlet, out Tape? tape);
         return tape;
     }
         

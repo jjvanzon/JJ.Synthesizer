@@ -8,14 +8,14 @@ internal class StereoTapeRecombiner
         
     public StereoTapeRecombiner(SynthWishes synthWishes)
     {
-        _synthWishes = synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
+        _synthWishes = synthWishes.NotNull();
     }
         
     // Whole List
         
     public IList<Tape> RecombineChannelsConcurrent(IList<(Tape Left, Tape Right)> tapePairs)
     {
-        if (tapePairs == null) throw new ArgumentNullException(nameof(tapePairs));
+        ThrowIfNull(tapePairs);
         if (tapePairs.Count == 0) return new List<Tape>();
             
         tapePairs.ForEach(AssertTapePair);
@@ -53,7 +53,7 @@ internal class StereoTapeRecombiner
     private IList<FlowNode> RecombineSignals((Tape Left, Tape Right) tapePair)
     {
         string name = tapePair.Left.GetName();
-        return [ tapePair.Left.Sample.SetName(name), tapePair.Right.Sample.SetName(name) ];
+        return [ tapePair.Left.Sample.NotNull().SetName(name), tapePair.Right.Sample.NotNull().SetName(name) ];
     }
 
     private static Tape CloneStereoTape(Tape sourceTape)

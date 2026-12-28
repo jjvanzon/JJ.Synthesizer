@@ -225,7 +225,7 @@ public class FMTests : MySynthWishes
     [ ChordPitchCurve3.Stretch(bars[1]), Pad, SpeedUp(ChordVolumeCurve.Delay(1), 8), len: bars[8] ];
     
     /// <param name="volume">Used to promote clipping for distortion (only works for 16-bit, not 32-bit).</param>
-    FlowNode DistortionChords(FlowNode volume = null)
+    FlowNode DistortionChords(FlowNode? volume = null)
     {
         return Multiply
         (
@@ -267,7 +267,7 @@ public class FMTests : MySynthWishes
     // Instruments
 
     /// <inheritdoc cref="_flute1" />
-    FlowNode Flute1(FlowNode freq = null, FlowNode duration = null)
+    FlowNode Flute1(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A4;
 
@@ -279,7 +279,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_flute2" />
-    FlowNode Flute2(FlowNode freq = null, FlowNode duration = null)
+    FlowNode Flute2(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A4;
 
@@ -292,7 +292,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_flute3" />
-    FlowNode Flute3(FlowNode freq = null, FlowNode duration = null)
+    FlowNode Flute3(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A4;
 
@@ -305,7 +305,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_flute4" />
-    FlowNode Flute4(FlowNode freq = null, FlowNode duration = null)
+    FlowNode Flute4(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A4;
 
@@ -318,7 +318,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_default" />
-    FlowNode Organ(FlowNode freq = null, FlowNode duration = null)
+    FlowNode Organ(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq     ??= A4;
         duration ??= GetAudioLength;
@@ -334,7 +334,7 @@ public class FMTests : MySynthWishes
     }
     
     /// <inheritdoc cref="_default" />
-    FlowNode Organ2(FlowNode delay = null, FlowNode freq = null, FlowNode volume = null, FlowNode duration = null)
+    FlowNode Organ2(FlowNode? delay = null, FlowNode? freq = null, FlowNode? volume = null, FlowNode? duration = null)
     {
         freq     ??= A4;
         duration ??= GetAudioLength;
@@ -352,7 +352,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_default" />
-    FlowNode Pad(FlowNode freq = null, FlowNode duration = null)
+    FlowNode Pad(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq     ??= A4;
         duration ??= GetAudioLength;
@@ -375,7 +375,7 @@ public class FMTests : MySynthWishes
     }
     
     /// <inheritdoc cref="_default" />
-    FlowNode DistortedNote(FlowNode delay = null, FlowNode freq = null, FlowNode volume = null, FlowNode duration = null)
+    FlowNode DistortedNote(FlowNode? delay = null, FlowNode? freq = null, FlowNode? volume = null, FlowNode? duration = null)
     {
         freq     ??= A4;
         duration ??= GetAudioLength;
@@ -400,7 +400,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_horn" />
-    FlowNode Horn(FlowNode freq = null, FlowNode duration = null)
+    FlowNode Horn(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A2;
 
@@ -414,7 +414,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_trombone" />
-    FlowNode Trombone(FlowNode freq = null, FlowNode durationFactor = null)
+    FlowNode Trombone(FlowNode? freq = null, FlowNode? durationFactor = null)
     {
         freq           ??= A1;
         durationFactor ??= _[1];
@@ -434,7 +434,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_default" />
-    FlowNode ElectricNote(FlowNode freq = null, FlowNode duration = null)
+    FlowNode ElectricNote(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq     ??= A4;
         duration ??= GetAudioLength;
@@ -455,7 +455,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_ripplebass" />
-    FlowNode RippleBass(FlowNode freq = null, FlowNode duration = null)
+    FlowNode RippleBass(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A1;
         var fmSignal = FMAroundFreq(freq * 8, freq / 2, _[0.005]);
@@ -464,7 +464,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_ripplenotesharpmetallic" />
-    FlowNode RippleNote_SharpMetallic(FlowNode freq = null, FlowNode duration = null)
+    FlowNode RippleNote_SharpMetallic(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A3;
         var fmSignal = FMInHertz(freq, freq / 2, _[10]);
@@ -473,7 +473,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_ripplesoundclean" />
-    FlowNode RippleSound_Clean(FlowNode freq = null, FlowNode duration = null)
+    FlowNode RippleSound_Clean(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A4;
         var fmSignal = FMAroundFreq(freq, _[20], _[0.005]);
@@ -482,7 +482,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_ripplesoundfantasyeffect" />
-    FlowNode RippleSound_FantasyEffect(FlowNode freq = null, FlowNode duration = null)
+    FlowNode RippleSound_FantasyEffect(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A5;
         var fmSignal = FMAroundFreq(freq, _[10], _[0.02]);
@@ -491,7 +491,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_ripplesoundcooldouble" />
-    FlowNode RippleSound_CoolDouble(FlowNode freq = null, FlowNode duration = null)
+    FlowNode RippleSound_CoolDouble(FlowNode? freq = null, FlowNode? duration = null)
     {
         freq ??= A5;
         var fmSignal = FMAroundFreq(freq, _[10], _[0.05]);
@@ -500,7 +500,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_shaperipplesound" />
-    FlowNode ShapeRippleSound(FlowNode input, FlowNode duration)
+    FlowNode ShapeRippleSound(FlowNode? input, FlowNode? duration)
     {
         duration = GetNoteLength(duration);
         var envelope = Stretch(RippleCurve, duration);
@@ -510,7 +510,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_createfmnoisebeating" />
-    FlowNode Create_FM_Noise_Beating(FlowNode pitch = null, FlowNode duration = null)
+    FlowNode Create_FM_Noise_Beating(FlowNode? pitch = null, FlowNode? duration = null)
     {
         duration ??= GetAudioLength;
         

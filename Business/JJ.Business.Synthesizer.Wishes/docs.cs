@@ -132,8 +132,8 @@ public struct _beatindexer;
 /// </summary> 
 public struct _beatsindexer;
 
-/// <summary> Nullable. Not supplied when DiskCache. </summary> 
-/// <param name="bytes"> Nullable. Not supplied when DiskCache. </param> 
+/// <summary> Not always there. Not supplied when DiskCache. </summary> 
+/// <param name="bytes"> Not always there. Not supplied when DiskCache. </param> 
 public struct _buffbytes;
 
 /// <summary> Formula based on primary audio properties. </summary>
@@ -537,7 +537,7 @@ public struct _operand;
 
 /// <summary>
 /// Returns the operator name, except when it is the same as the operator type name.
-/// Then it returns a default string.
+/// Then it returns an empty.
 /// </summary>
 public struct _operatorgetname;
         
@@ -716,15 +716,20 @@ public struct _note;
 /// 
 /// <strong> Programming Technicalities </strong> <br/> <br/>
 ///
+/// <para>
 /// These quasi-setters are a strange kind of value setters. <br/>
 /// They are executed upon objects they don't even use. <br/>
 /// The <c> this </c> object before the dot <c> . </c> is only used to discriminate between object types. <br/>
 /// So when you have <c> sampleDataTypeEnum.With32Bit() </c> it returns an <c> enum </c>. <br/>
-/// Another example: <c> With8Bit&lt;float&gt;() </c> returns <c> typeof(byte) </c> even though the call mentioned <c> float </c> not <c>byte</c>. <br/>
-/// What happens is that it returns the 8-bit variation of a data type compatible to what a float data type is to 32-bit audio. <br/>
-/// These kinds of quasi-setters are used for immutable types and structs. Instead of setting a property of the target object, <br/>
-/// they return a different object, that has that different property. It makes these immutable types have setters with fluent syntax, <br/>
+/// Another example: <c> With8Bit&lt;float&gt;() </c> returns <c> typeof(byte) </c> even though the call mentioned <c> float </c> not <c>byte</c>.
+/// </para>
+/// 
+/// <para>
+/// What happens is that it returns the 8-bit variation of a data type compatible to what a float data type is to 32-bit audio.
+/// These kinds of quasi-setters are used for immutable types and structs. Instead of setting a property of the target object,
+/// they return a different object, that has that different property. It makes these immutable types have setters with fluent syntax,
 /// just like types that are mutable, allowing for consistent fluent syntax throughout.
+/// </para>
 /// </summary>
 public struct _quasisetter;
         
@@ -821,19 +826,38 @@ public struct _trimasciicurves;
 /// </summary> 
 public struct _trygetnodetype;
 
+/// <inheritdoc cref="_underlyingcurvebase" />
+/// <remarks> 
+/// an <c>Exception</c> will be thrown.
+/// </remarks> 
+public struct _underlyingcurve;
+
+/// <inheritdoc cref="_underlyingcurvebase" />
+/// <remarks> 
+/// <c>null</c> is returned.
+/// </remarks> 
+public struct _underlyingcurveornull;
+
 /// <summary> 
 /// If this is a curve operator, this will return the underlying Curve entity,
 /// that contains specifics about the nodes and how they are connected.
-/// If it's called on something that isn't a Curve, an exception will be thrown.
+/// If it's called on something that isn't a Curve:
 /// </summary> 
-public struct _underlyingcurve;
+public struct _underlyingcurvebase;
 
-/// <summary> 
-/// If this is a sample operator, this will return the underlying Sample entity,
-/// with configuration, byte array, etc. If it's not a sample operator,
-/// it will throw an exception.
-/// </summary> 
+/// <inheritdoc cref="_underlyingsamplebase" />
+/// <remarks> an <c>Exception</c> is thrown. </remarks> 
 public struct _underlyingsample;
+
+/// <inheritdoc cref="_underlyingsamplebase" />
+/// <remarks> <c>null</c> is returned. </remarks>
+public struct _underlyingsampleornull;
+
+/// <summary>
+/// If this is a sample operator, this will return the underlying Sample entity,
+/// with configuration, byte array, etc. If it's not a sample operator or the sample is otherwise not filled in:
+/// </summary>
+public struct _underlyingsamplebase;
 
 /// <summary> 
 /// Applies vibrato modulation to a given frequency by modulating it with a sine wave. <br /> 

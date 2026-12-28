@@ -8,7 +8,7 @@ public partial class SynthWishes
         
     public static TapeAction Save(
         TapeAction action, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(action);
         action.Log();
@@ -18,7 +18,7 @@ public partial class SynthWishes
 
     public static Tape Save(
         Tape tape, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(tape);
         tape.LogAction(ActionEnum.Save);
@@ -29,7 +29,7 @@ public partial class SynthWishes
         
     public static Buff Save(
         Buff buff,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(buff);
         buff.LogAction(ActionEnum.Save);
@@ -40,7 +40,7 @@ public partial class SynthWishes
 
     public static Buff Save(
         AudioFileOutput audioFileOutput,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(audioFileOutput);
             
@@ -65,8 +65,9 @@ public partial class SynthWishes
 
     public static string Save(
         Sample sample, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
+        ThrowIfNull(sample);
         sample.LogAction(ActionEnum.Save);
         string resolvedFilePath = ResolveFilePath(sample.AudioFormat(), filePath, ResolveName(sample, callerMemberName));
         return sample.Location = InternalSave(sample.Bytes, resolvedFilePath, callerMemberName);
@@ -74,15 +75,16 @@ public partial class SynthWishes
         
     public static string Save(
         byte[] bytes, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
+        ThrowIfNull(bytes);
         bytes.LogAction(ActionEnum.Save);
         return InternalSave(bytes, filePath, callerMemberName);
     }
         
     public static string Save(
         string sourceFilePath, 
-        string destFilePath = null, [CallerMemberName] string callerMemberName = null)
+        string destFilePath = "", [CallerMemberName] string callerMemberName = "")
     {
         destFilePath.LogFileAction(sourceFilePath);
         return InternalSave(sourceFilePath, destFilePath, callerMemberName);
@@ -143,15 +145,15 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     public FlowNode Save(
         FlowNode signal, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => Save(signal, null, filePath, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode Save(
-        FlowNode signal, FlowNode duration, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration, 
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
-        _tapes.Upsert(ActionEnum.Save, signal, duration, null, filePath, null, callerMemberName);
+        _tapes.Upsert(ActionEnum.Save, signal, duration, "", filePath, null, callerMemberName);
         return signal;
     }
         
@@ -160,15 +162,15 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     public FlowNode SaveChannels(
         FlowNode signal, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => SaveChannels(signal, null, filePath, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode SaveChannels(
-        FlowNode signal, FlowNode duration, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration = null, 
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     {
-        _tapes.Upsert(ActionEnum.SaveChannels, signal, duration, null, filePath, null, callerMemberName);
+        _tapes.Upsert(ActionEnum.SaveChannels, signal, duration, "", filePath, null, callerMemberName);
         return signal;
     }
 }
@@ -179,53 +181,53 @@ public partial class FlowNode
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode Save(
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.Save(this, filePath, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode Save(
         FlowNode duration,
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.Save(this, duration, filePath, callerMemberName);
 
     // FlowNode SaveChannels (Mid-Chain)
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode SaveChannels(
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.SaveChannels(this, filePath, callerMemberName);
         
     /// <inheritdoc cref="_makebuff" />
     public FlowNode SaveChannels(
         FlowNode duration, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.SaveChannels(this, duration, filePath, callerMemberName);
 
     // FlowNode Save (Buff-to-Buff) (End-of-Chain)
 
     public FlowNode Save(
         Tape tape, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     { SynthWishes.Save(tape, filePath, callerMemberName); return this; }
 
     public FlowNode Save(
         Buff buff, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null)
+        string filePath = "", [CallerMemberName] string callerMemberName = "")
     { SynthWishes.Save(buff, filePath, callerMemberName); return this; }
         
     public FlowNode Save(
         AudioFileOutput audioFileOutput, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
     { SynthWishes.Save(audioFileOutput, filePath, callerMemberName); return this; }
 
     public FlowNode Save(
         Sample sample, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
     { SynthWishes.Save(sample, filePath, callerMemberName); return this; }
         
     public FlowNode Save(
         byte[] bytes, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
     { SynthWishes.Save(bytes, filePath, callerMemberName); return this; }
 }
 
@@ -237,32 +239,32 @@ public static class SaveExtensionWishes
         
     public static TapeAction Save(
         this TapeAction tapeAction,
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
         => SynthWishes.Save(tapeAction, filePath, callerMemberName);
 
     public static Tape Save(
         this Tape tape,
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
         => SynthWishes.Save(tape, filePath, callerMemberName);
         
     public static Buff Save(
         this Buff buff,
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
         => SynthWishes.Save(buff, filePath, callerMemberName);
         
     public static Buff Save(
         this AudioFileOutput audioFileOutput,
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
         => SynthWishes.Save(audioFileOutput, filePath, callerMemberName);
         
     public static void Save(
         this Sample sample, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
         => SynthWishes.Save(sample, filePath, callerMemberName);
 
     public static void Save(
         this byte[] bytes, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
         => SynthWishes.Save(bytes, filePath, callerMemberName);
     
     // Statics Turned Instance (Buff-to-Buff) (End-of-Chain)
@@ -270,45 +272,45 @@ public static class SaveExtensionWishes
     public static SynthWishes Save(
         this SynthWishes synthWishes, 
         Tape tape, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
     {
         SynthWishes.Save(tape, filePath, callerMemberName);
-        return synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
+        return synthWishes.NotNull();
     }
 
     public static SynthWishes Save(
         this SynthWishes synthWishes, 
         Buff buff, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
     {
         SynthWishes.Save(buff, filePath, callerMemberName);
-        return synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
+        return synthWishes.NotNull();
     }
         
     public static SynthWishes Save(
         this SynthWishes synthWishes, 
         AudioFileOutput audioFileOutput, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
     {
         SynthWishes.Save(audioFileOutput, filePath, callerMemberName);
-        return synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
+        return synthWishes.NotNull();
     }
 
     public static SynthWishes Save(
         this SynthWishes synthWishes, 
         Sample sample, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
     {
         SynthWishes.Save(sample, filePath, callerMemberName);
-        return synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
+        return synthWishes.NotNull();
     }
         
     public static SynthWishes Save(
         this SynthWishes synthWishes,
         byte[] bytes, 
-        string filePath = null, [CallerMemberName] string callerMemberName = null) 
+        string filePath = "", [CallerMemberName] string callerMemberName = "") 
     {
         SynthWishes.Save(bytes, filePath, callerMemberName);
-        return synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
+        return synthWishes.NotNull();
     }
 }

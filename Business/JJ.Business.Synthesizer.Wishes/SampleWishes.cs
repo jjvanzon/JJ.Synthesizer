@@ -8,7 +8,7 @@ public partial class SynthWishes
 {
     public FlowNode Sample(
         Tape tape, 
-        int bytesToSkip = 0/*, string name = null, [CallerMemberName] string callerMemberName = null*/)
+        int bytesToSkip = 0/*, string name = null, [CallerMemberName] string callerMemberName = ""*/)
     {
         return SampleFromTape(tape, bytesToSkip);
     }
@@ -16,7 +16,7 @@ public partial class SynthWishes
     /// <inheritdoc cref="_sample"/>
     public FlowNode Sample(
         Buff buff,
-        int bytesToSkip = 0, string name = null, [CallerMemberName] string callerMemberName = null)
+        int bytesToSkip = 0, string name = "", [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(buff);
         return SampleBase(
@@ -27,7 +27,7 @@ public partial class SynthWishes
     /// <inheritdoc cref="_sample"/>
     public FlowNode Sample(
         byte[] bytes, string filePath, 
-        int bytesToSkip = 0, string name = null, [CallerMemberName] string callerMemberName = null)
+        int bytesToSkip = 0, string name = "", [CallerMemberName] string callerMemberName = "")
         => SampleBase(
             null, bytes, filePath, 
             bytesToSkip, name, callerMemberName);
@@ -35,38 +35,38 @@ public partial class SynthWishes
     /// <inheritdoc cref="_sample"/>
     public FlowNode Sample(
         byte[] bytes, 
-        int bytesToSkip = 0, string name = null, [CallerMemberName] string callerMemberName = null)
+        int bytesToSkip = 0, string name = "", [CallerMemberName] string callerMemberName = "")
         => SampleBase(
-            null, bytes, null, 
+            null, bytes, "", 
             bytesToSkip, name, callerMemberName);
 
     /// <inheritdoc cref="_sample"/>
     public FlowNode Sample(
         string filePath, 
-        int bytesToSkip = 0, string name = null, [CallerMemberName] string callerMemberName = null)
+        int bytesToSkip = 0, string name = "", [CallerMemberName] string callerMemberName = "")
         => SampleBase(
-            null, null, filePath, 
+            null, [], filePath, 
             bytesToSkip, name, callerMemberName);
         
     /// <inheritdoc cref="_sample"/>
     public FlowNode Sample(
         Stream stream, 
-        int bytesToSkip = 0, string name = null, [CallerMemberName] string callerMemberName = null)
+        int bytesToSkip = 0, string name = "", [CallerMemberName] string callerMemberName = "")
         => SampleBase(
-            stream, null, null, 
+            stream, [], "", 
             bytesToSkip, name, callerMemberName);
 
     /// <inheritdoc cref="_sample"/>
     private FlowNode SampleBase(
-        Stream stream, byte[] bytes, string filePath, 
-        int bytesToSkip, string name, [CallerMemberName] string callerMemberName = null)
+        Stream? stream, byte[] bytes, string filePath, 
+        int bytesToSkip, string name, [CallerMemberName] string callerMemberName = "")
         => SampleBaseOld(stream, bytes, filePath, bytesToSkip, name, callerMemberName);
 
     // TODO: Still gives audio problems in Metallophone tests.
     /// <inheritdoc cref="_sample"/>
     private FlowNode SampleBaseLegacy(
         Stream stream, byte[] bytes, string filePath, 
-        int bytesToSkip, string name, [CallerMemberName] string callerMemberName = null)
+        int bytesToSkip, string name, [CallerMemberName] string callerMemberName = "")
     {
         Tape dummyTape = CloneTape(this);
             
@@ -84,8 +84,8 @@ public partial class SynthWishes
         
     /// <inheritdoc cref="_sample"/>
     private FlowNode SampleBaseOld(
-        Stream stream, byte[] bytes, string filePath, 
-        int bytesToSkip, string name, [CallerMemberName] string callerMemberName = null)
+        Stream? stream, byte[] bytes, string filePath, 
+        int bytesToSkip, string name, [CallerMemberName] string callerMemberName = "")
     {
         // Resolve where our data comes from
         name = ResolveName(name, filePath, callerMemberName);
@@ -118,7 +118,7 @@ public partial class SynthWishes
         return sampleNode;
     }
         
-    private static Stream ResolveStream(Stream stream, byte[] bytes, string filePath)
+    private static Stream ResolveStream(Stream? stream, byte[] bytes, string filePath)
     {
         // Return Stream if supplied
         if (stream != null)
@@ -127,7 +127,7 @@ public partial class SynthWishes
         }
 
         // Optionally Load Bytes from File
-        if (bytes == null)
+        if (!Has(bytes))
         { 
             using (var fileStream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.Read))
             {
@@ -141,9 +141,9 @@ public partial class SynthWishes
 
     // SampleFromTape
         
-    private FlowNode SampleFromTape(Tape tape, int bytesToSkip = 0, Stream stream = null)
+    private FlowNode SampleFromTape(Tape tape, int bytesToSkip = 0, Stream? stream = null)
     {
-        if (tape == null) throw new ArgumentNullException(nameof(tape));
+        ThrowIfNull(tape);
             
         stream ??= ResolveStream(null, tape.Bytes, tape.FilePathResolved);
         Sample sample = _sampleManager.CreateSample(stream);
@@ -175,9 +175,9 @@ public partial class SynthWishes
     /// <inheritdoc cref="_samplefromfluentconfig" />
     private FlowNode SampleFromFluentConfig(
         byte[] bytes, int bytesToSkip = 0, 
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
-        if (bytes == null) throw new ArgumentNullException(nameof(bytes));
+        ThrowIfNull(bytes);
         FlowNode sampleOutlet = SampleFromFluentConfig(name, callerMemberName);
         Sample sample = sampleOutlet.UnderlyingSample();
         sample.Bytes = bytes;
@@ -188,7 +188,7 @@ public partial class SynthWishes
 
     /// <inheritdoc cref="_samplefromfluentconfig" />
     private FlowNode SampleFromFluentConfig(
-        string name = null, [CallerMemberName] string callerMemberName = null) 
+        string name = "", [CallerMemberName] string callerMemberName = "") 
     {
         name = ResolveName(name, callerMemberName);
         name = Path.GetFileNameWithoutExtension(name);

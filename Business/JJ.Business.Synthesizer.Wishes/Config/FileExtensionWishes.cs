@@ -244,7 +244,7 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_fileextension" />
     public static SynthWishes SetFileExtension(SynthWishes obj, string value)
     {
-        return obj.SetAudioFormat(value.ToAudioFormat());
+        return obj.NotNull().SetAudioFormat(value.ToAudioFormat());
     }
         
     /// <inheritdoc cref="_fileextension" />
@@ -294,7 +294,7 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_fileextension"/>
     internal static string GetFileExtension(ConfigSection obj)
     {
-        return obj.AudioFormat()?.FileExtension();
+        return obj.AudioFormat()?.FileExtension() ?? "";
     }
         
     // Tape-Bound
@@ -468,7 +468,7 @@ public partial class ConfigWishes
         {
             case Wav: return ".wav";
             case Raw: return ".raw";
-            case Undefined: return default;
+            case Undefined: return "";
             default: throw new ValueNotSupportedException(obj);
         }
     }

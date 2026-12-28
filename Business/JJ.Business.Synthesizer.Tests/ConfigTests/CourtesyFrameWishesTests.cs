@@ -204,46 +204,46 @@ public class CourtesyFrameWishesTests
  
     // Test Data Helpers
 
-    private TestEntities CreateTestEntities(int? courtesyFrames = default, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities(int? courtesyFrames = default, [CallerMemberName] string name = "") 
         => new (x => x.NoLog().CourtesyFrames(courtesyFrames).SamplingRate(HighPerfHz), name);
         
     // ncrunch: no coverage start
         
-    static object TestParametersInit => new [] 
-    {        
-        new object[] { null },
-        new object[] { 2 },
-        new object[] { 3 },
-        new object[] { 4 },
-        new object[] { 5 },
-        new object[] { 100 }
-    };
+    static object?[][] TestParametersInit =>
+    [        
+        [ null ],
+        [ 2    ],
+        [ 3    ],
+        [ 4    ],
+        [ 5    ],
+        [ 100  ]
+    ];
 
-    static object TestParameters => new[]
-    {
-        new object[] { 2, 3 },
-        new object[] { 2, 4 },
-        new object[] { 3, 2 },
-        new object[] { 3, 4 },
-        new object[] { 4, 2 },
-        new object[] { 4, 3 },
-        new object[] { 4, 5 },
-        new object[] { 4, 100 },
-    };
+    static object[][] TestParameters => 
+    [
+        [ 2, 3   ],
+        [ 2, 4   ],
+        [ 3, 2   ],
+        [ 3, 4   ],
+        [ 4, 2   ],
+        [ 4, 3   ],
+        [ 4, 5   ],
+        [ 4, 100 ]
+    ];
         
-    static object TestParametersWithEmpty => new[] 
-    {
-        new object[] { 2, null },
-        new object[] { null, 4 },
-        new object[] { 2, 3 },
-        new object[] { 2, 4 },
-        new object[] { 3, 2 },
-        new object[] { 3, 4 },
-        new object[] { 4, 2 },
-        new object[] { 4, 3 },
-        new object[] { 4, 5 },
-        new object[] { 4, 100 },
-    };
+    static object?[][] TestParametersWithEmpty => 
+    [
+        [ 2, null ],
+        [ null, 4 ],
+        [ 2, 3    ],
+        [ 2, 4    ],
+        [ 3, 2    ],
+        [ 3, 4    ],
+        [ 4, 2    ],
+        [ 4, 3    ],
+        [ 4, 5    ],
+        [ 4, 100  ]
+    ];
         
     // ncrunch: no coverage end
         

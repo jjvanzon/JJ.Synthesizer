@@ -1,4 +1,5 @@
-﻿#pragma warning disable IDE0130 // Namespace != folder
+﻿// ReSharper disable ParameterHidesMember
+#pragma warning disable IDE0130 // Namespace != folder
 // // ReSharper disable ParameterHidesMember
 
 namespace JJ.Business.Synthesizer.Wishes;
@@ -18,8 +19,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         Func<FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(), default, vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(), default, vol, len, ResolveName(sound)); } }
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -31,8 +32,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         Func<FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(), default, vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(), default, vol, len, ResolveName(sound)); } }
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -43,8 +44,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, Func<FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(), _[t], vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -56,8 +57,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, Func<FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(), _[t], vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -68,8 +69,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, Func<FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(), t, vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(), t, vol, len, ResolveName(sound)); } }
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -81,8 +82,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, Func<FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(), t, vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(), t, vol, len, ResolveName(sound)); } }
         
     // Instrument with 1 Parameter Freq
         
@@ -95,8 +96,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode freq, Func<FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq), default, vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -108,8 +109,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode freq, Func<FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq), default, vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -120,8 +121,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, FlowNode freq, Func<FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq), _[t], vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -133,8 +134,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, FlowNode freq, Func<FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq), _[t], vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -145,8 +146,8 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, FlowNode freq, Func<FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq), t, vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq), t, vol, len, ResolveName(sound)); } }
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -158,26 +159,26 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, FlowNode freq, Func<FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq), t, vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq), t, vol, len, ResolveName(sound)); } }
         
     // Instrument with 2 Parameters Freq and Len
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode freq, FlowNode len) <br/><br/>
     /// _[ A4, Flute3, 0.8 ],
     /// _[ A4, Flute3, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len), default, vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode freq, FlowNode len) <br/><br/>
     /// _[ A4, Flute3 ],
     /// _[ A4, Flute3, MyCurve ],
     /// _[ A4, Flute3, MyCurve, l[0.5] ]
@@ -185,24 +186,24 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len), default, vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode freq, FlowNode len) <br/><br/>
     /// _[ 0.00, A4, Flute3, 0.8 ],
     /// _[ 0.25, C5, Flute3, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len), _[t], vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode freq, FlowNode len) <br/><br/>
     /// _[ 0.00, A4, Flute3 ],
     /// _[ 0.25, C5, Flute3, MyCurve ],
     /// _[ 0.50, E5, Flute3, MyCurve, l[0.5] ]
@@ -210,24 +211,24 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len), _[t], vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode freq, FlowNode len) <br/><br/>
     /// _[ t[1, 1], A4, Flute3, 0.8 ],
     /// _[ t[1, 2], C5, Flute3, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len), t, vol, len, ResolveName(sound)); } }
+        double vol, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len), t, vol, len, ResolveName(sound)); } }
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode freq, FlowNode len) <br/><br/>
     /// _[ t[1, 1], A4, Flute3 ],
     /// _[ t[1, 2], C5, Flute3, MyCurve ],
     /// _[ t[1, 3], E5, Flute3, MyCurve, l[0.5] ]
@@ -235,27 +236,27 @@ public partial class SynthWishes
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len), t, vol, len, ResolveName(sound)); } }
+        FlowNode? vol = null, FlowNode? len = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len), t, vol, len, ResolveName(sound)); } }
 
     // Instruments with 1 Effect Parameter (Optional)
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null) <br/><br/>
     /// _[ A4, Flute4, 0.8 ],
     /// _[ A4, Flute4, 0.8, l[0.5] ],
     /// _[ A4, Flute4, 0.8, l[0.5], _[0.14] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1), default, vol, len, ResolveName(sound)); } }
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode fx1 = null) <br/><br/>
     /// _[ A4, Flute4 ],
     /// _[ A4, Flute4, MyCurve ],
     /// _[ A4, Flute4, MyCurve, l[0.5] ],
@@ -263,9 +264,9 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1), default, vol, len, ResolveName(sound)); } }
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
@@ -276,13 +277,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1), _[t], vol, len, ResolveName(sound)); } }
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode fx1 = null) <br/><br/>
     /// _[ 0.00, A4, Flute4 ],
     /// _[ 0.25, C5, Flute4, MyCurve ],
     /// _[ 0.50, E5, Flute4, MyCurve, l[0.5] ],
@@ -290,26 +291,26 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1), _[t], vol, len, ResolveName(sound)); } }
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode fx1 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute4, 0.8 ],
     /// _[ t[1, 2], C5, Flute4, 0.8, l[0.5] ],
     /// _[ t[1, 3], E5, Flute4, 0.8, l[0.5], _[0.14] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1), t, vol, len, ResolveName(sound)); } }
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1), t, vol, len, ResolveName(sound)); } }
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode fx1 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute4 ],
     /// _[ t[1, 2], C5, Flute4, MyCurve ],
     /// _[ t[1, 3], E5, Flute4, MyCurve, l[0.5] ],
@@ -317,15 +318,15 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound, 
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null] 
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1), t, vol, len, ResolveName(sound)); } }
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound, 
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null] 
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1), t, vol, len, ResolveName(sound)); } }
         
     // Instruments with 2 Effect Parameters (Optional)
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
     /// _[ A4, Flute5, 0.8 ],
     /// _[ A4, Flute5, 0.8, l[0.5] ],
     /// _[ A4, Flute5, 0.8, l[0.5], _[0.14] ],
@@ -333,13 +334,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2), default, vol, len, ResolveName(sound)); } }
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
     /// _[ A4, Flute5 ],
     /// _[ A4, Flute5, MyCurve ],
     /// _[ A4, Flute5, MyCurve, l[0.5] ],
@@ -348,13 +349,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2), default, vol, len, ResolveName(sound)); } }
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
     /// _[ 0.00, A4, Flute5, 0.8 ],
     /// _[ 0.25, C5, Flute5, 0.8, l[0.5] ],
     /// _[ 0.50, E5, Flute5, 0.8, l[0.5], _[0.14] ],
@@ -362,13 +363,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2), _[t], vol, len, ResolveName(sound)); } }
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
     /// _[ 0.00, A4, Flute5 ],
     /// _[ 0.25, C5, Flute5, MyCurve ],
     /// _[ 0.50, E5, Flute5, MyCurve, l[0.5] ],
@@ -377,13 +378,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2), _[t], vol, len, ResolveName(sound)); } }
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute5, 0.8 ],
     /// _[ t[1, 2], C5, Flute5, 0.8, l[0.5] ],
     /// _[ t[1, 3], E5, Flute5, 0.8, l[0.5], _[0.14] ],
@@ -391,13 +392,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2), t, vol, len, ResolveName(sound)); } }
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2), t, vol, len, ResolveName(sound)); } }
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute5 ],
     /// _[ t[1, 2], C5, Flute5, MyCurve ],
     /// _[ t[1, 3], E5, Flute5, MyCurve, l[0.5] ],
@@ -406,15 +407,15 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2), t, vol, len, ResolveName(sound)); } }
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2), t, vol, len, ResolveName(sound)); } }
         
     // Instruments with 3 Effect Parameters (Optional)
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
     /// _[ A4, Flute6, 0.8 ],
     /// _[ A4, Flute6, 0.8, l[0.5] ],
     /// _[ A4, Flute6, 0.8, l[0.5], _[0.14] ],
@@ -422,13 +423,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3), default, vol, len, ResolveName(sound)); } }
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
     /// _[ A4, Flute6 ],
     /// _[ A4, Flute6, MyCurve ],
     /// _[ A4, Flute6, MyCurve, l[0.5] ],
@@ -437,13 +438,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3), default, vol, len, ResolveName(sound)); } }
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
     /// _[ 0.00, A4, Flute6, 0.8 ],
     /// _[ 0.25, C5, Flute6, 0.8, l[0.5] ],
     /// _[ 0.50, E5, Flute6, 0.8, l[0.5], _[0.14] ],
@@ -451,13 +452,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3), _[t], vol, len, ResolveName(sound)); } }
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
     /// _[ 0.00, A4, Flute6 ],
     /// _[ 0.25, C5, Flute6, MyCurve ],
     /// _[ 0.50, E5, Flute6, MyCurve, l[0.5] ],
@@ -466,13 +467,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3), _[t], vol, len, ResolveName(sound)); } }
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute6, 0.8 ],
     /// _[ t[1, 2], C5, Flute6, 0.8, l[0.5] ],
     /// _[ t[1, 3], E5, Flute6, 0.8, l[0.5], _[0.14] ],
@@ -480,13 +481,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3), t, vol, len, ResolveName(sound)); } }
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3), t, vol, len, ResolveName(sound)); } }
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute6 ],
     /// _[ t[1, 2], C5, Flute6, MyCurve ],
     /// _[ t[1, 3], E5, Flute6, MyCurve, l[0.5] ],
@@ -495,15 +496,15 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3), t, vol, len, ResolveName(sound)); } }
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3), t, vol, len, ResolveName(sound)); } }
 
     // Instruments with 4 Effect Parameters (Optional)
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
     /// _[ A4, Flute7, 0.8 ],
     /// _[ A4, Flute7, 0.8, l[0.5] ],
     /// _[ A4, Flute7, 0.8, l[0.5], _[0.14] ],
@@ -513,13 +514,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3, fx4), default, vol, len, ResolveName(sound)); } }
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3, fx4), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
     /// _[ A4, Flute7 ],
     /// _[ A4, Flute7, MyCurve ],
     /// _[ A4, Flute7, MyCurve, l[0.5] ],
@@ -530,13 +531,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3, fx4), default, vol, len, ResolveName(sound)); } }
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3, fx4), default, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
     /// _[ 0.00, A4, Flute7, 0.8 ],
     /// _[ 0.25, C5, Flute7, 0.8, l[0.5] ],
     /// _[ 0.50, E5, Flute7, 0.8, l[0.5], _[0.14] ],
@@ -546,13 +547,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3, fx4), _[t], vol, len, ResolveName(sound)); } }
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3, fx4), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
     /// _[ 0.00, A4, Flute7 ],
     /// _[ 0.25, C5, Flute7, MyCurve ],
     /// _[ 0.50, E5, Flute7, MyCurve, l[0.5] ],
@@ -563,13 +564,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3, fx4), _[t], vol, len, ResolveName(sound)); } }
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3, fx4), _[t], vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute7, 0.8 ],
     /// _[ t[1, 2], C5, Flute7, 0.8, l[0.5] ],
     /// _[ t[1, 3], E5, Flute7, 0.8, l[0.5], _[0.14] ],
@@ -579,13 +580,13 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3, fx4), t, vol, len, ResolveName(sound)); } }
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3, fx4), t, vol, len, ResolveName(sound)); } }
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute7 ],
     /// _[ t[1, 2], C5, Flute7, MyCurve ],
     /// _[ t[1, 3], E5, Flute7, MyCurve, l[0.5] ],
@@ -596,7 +597,7 @@ public partial class SynthWishes
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null]
-    { get { len = GetNoteLengthSnapShot(len); return Note(sound(freq, len, fx1, fx2, fx3, fx4), t, vol, len, ResolveName(sound)); } }
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
+    { get { len = GetNoteLengthSnapShot(len); return Note(NotNull(sound)(freq, len, fx1, fx2, fx3, fx4), t, vol, len, ResolveName(sound)); } }
 }

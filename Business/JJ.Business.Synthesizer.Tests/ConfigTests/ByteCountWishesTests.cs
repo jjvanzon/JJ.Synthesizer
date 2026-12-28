@@ -15,17 +15,17 @@ public class ByteCountWishesTests
     class Case : CaseBase<int>
     {
         public CaseProp<int>    ByteCount      => MainProp;
-        public CaseProp<double> AudioLength    { get; set; }
-        public CaseProp<int>    FrameCount     { get; set; }
+        public CaseProp<double> AudioLength    { get; set; } = new();
+        public CaseProp<int>    FrameCount     { get; set; } = new();
         
-        public CaseProp<int>    SamplingRate   { get; set; }
-        public CaseProp<int>    Channels       { get; set; }
-        public CaseProp<int>    Bits           { get; set; }
-        public CaseProp<int>    SizeOfBitDepth { get; set; }
+        public CaseProp<int>    SamplingRate   { get; set; } = new();
+        public CaseProp<int>    Channels       { get; set; } = new();
+        public CaseProp<int>    Bits           { get; set; } = new();
+        public CaseProp<int>    SizeOfBitDepth { get; set; } = new();
         
-        public CaseProp<int>    HeaderLength   { get; set; }
-        public CaseProp<int>    CourtesyFrames { get; set; }
-        public CaseProp<int>    Plus           { get; set; }
+        public CaseProp<int>    HeaderLength   { get; set; } = new();
+        public CaseProp<int>    CourtesyFrames { get; set; } = new();
+        public CaseProp<int>    Plus           { get; set; } = new();
         
         public override IList<object> KeyElements =>
         [
@@ -38,7 +38,6 @@ public class ByteCountWishesTests
 
     static CaseCollection<Case> Cases { get; } = new();
     
-    [UsedImplicitly]
     static CaseCollection<Case> BasicCases { get; } = Cases.FromTemplate(new Case
         { 
             Name = "Basic", 
@@ -49,7 +48,6 @@ public class ByteCountWishesTests
         new Case { From = 200, To = 100, SizeOfBitDepth = { From = 2, To = 4 }  }
     );
 
-    [UsedImplicitly]
     static CaseCollection<Case> DependencyCases { get; } = Cases.FromTemplate(new Case
         {
             Name = "Dependency",
@@ -72,7 +70,6 @@ public class ByteCountWishesTests
         // TODO: Add case where CourtesyFrames shrinks.
     );
 
-    [UsedImplicitly]
     static CaseCollection<Case> WavDependencyCases { get; } = Cases.FromTemplate(new Case
         {
             Name = "Wav",
@@ -96,11 +93,11 @@ public class ByteCountWishesTests
         // TODO: Add case where CourtesyFrames shrinks.
     );
     
-    static TestEntities CreateTestEntities(int init, int sizeOfBitDepthInit, [CallerMemberName] string name = null)
+    static TestEntities CreateTestEntities(int init, int sizeOfBitDepthInit, [CallerMemberName] string name = "")
         // Change bit depth first, or it'll change the byte count.
         => new (x => x.NoLog().SizeOfBitDepth(sizeOfBitDepthInit).ByteCount(init).SamplingRate(HighPerfHz), name);
 
-    static TestEntities CreateTestEntities(Case val, [CallerMemberName] string name = null) 
+    static TestEntities CreateTestEntities(Case val, [CallerMemberName] string name = "") 
         => new (synth => 
         {
             // Change primary properties before ByteCount, or they will change the byte count.
@@ -591,13 +588,13 @@ public class ByteCountWishesTests
 
         // SampleDataType
 
-        var sampleDataTypes = new List<SampleDataType>();
+        var sampleDataTypes = new List<SampleDataType?>();
         {
-            void AssertProp(Func<SampleDataType> setter)
+            void AssertProp(Func<SampleDataType?> setter)
             {
                 Assert_Bitness_Getters(x.Immutable.SampleDataType, sizeOfBitDepth.Init);
 
-                SampleDataType sampleDataType2 = setter();
+                SampleDataType? sampleDataType2 = setter();
                 
                 Assert_Bitness_Getters(x.Immutable.SampleDataType, sizeOfBitDepth.Init);
                 Assert_Bitness_Getters(sampleDataType2, sizeOfBitDepth.Value);
@@ -905,7 +902,7 @@ public class ByteCountWishesTests
         AreEqual(sizeOfBitDepth, ConfigWishes.ToByteCount (sampleDataTypeEnum));
     }
     
-    private void Assert_Bitness_Getters(SampleDataType sampleDataType, int sizeOfBitDepth)
+    private void Assert_Bitness_Getters(SampleDataType? sampleDataType, int sizeOfBitDepth)
     {
         if (sizeOfBitDepth.IsNully()) return;
         

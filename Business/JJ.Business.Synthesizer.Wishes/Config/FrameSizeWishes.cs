@@ -91,6 +91,7 @@ public partial class ConfigWishes
     public static int FrameSize(SynthWishes obj) => GetFrameSize(obj);
     public static int GetFrameSize(SynthWishes obj)
     {
+        ThrowIfNull(obj);
         return GetFrameSize(obj.Bits(), obj.Channels());
     }
         

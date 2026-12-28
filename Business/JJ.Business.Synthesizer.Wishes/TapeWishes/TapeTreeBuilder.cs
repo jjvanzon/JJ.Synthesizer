@@ -7,8 +7,8 @@ internal class TapeTreeBuilder
         
     public TapeTreeBuilder(SynthWishes synthWishes, TapeCollection tapes)
     {
-        _synthWishes = synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
-        _tapes = tapes ?? throw new ArgumentNullException(nameof(tapes));
+        _synthWishes = synthWishes.NotNull();
+        _tapes = tapes.NotNull();
     }
         
     public void BuildTapeHierarchyRecursive(Tape[] tapes)
@@ -17,11 +17,11 @@ internal class TapeTreeBuilder
         SetTapeNestingLevelsRecursive(tapes);
     }
         
-    private void BuildTapeHierarchyRecursive(Tape tape) => BuildTapeHierarchyRecursive(_synthWishes[tape.Outlet], null);
+    private void BuildTapeHierarchyRecursive(Tape tape) => BuildTapeHierarchyRecursive(_synthWishes[tape.Outlet.NotNull()], null);
         
-    private void BuildTapeHierarchyRecursive(FlowNode node, Tape parentTape)
+    private void BuildTapeHierarchyRecursive(FlowNode node, Tape? parentTape)
     {
-        Tape tape = _tapes.TryGet(node);
+        Tape? tape = _tapes.TryGet(node);
         if (tape != null)
         {
             if (parentTape != null)

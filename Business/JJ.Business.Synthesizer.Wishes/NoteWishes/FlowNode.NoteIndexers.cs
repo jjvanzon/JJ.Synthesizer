@@ -19,8 +19,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         Func<FlowNode> sound,
-        double vol, FlowNode len = null,
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null,
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[sound, vol, len]).SetName(callerMemberName);
 
     /// <summary>
@@ -34,8 +34,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         Func<FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null,
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null,
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[sound, vol, len]).SetName(callerMemberName);
 
     /// <summary>
@@ -48,8 +48,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, Func<FlowNode> sound,
-        double vol, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, sound, vol, len]).SetName(callerMemberName);
 
     /// <summary>
@@ -63,8 +63,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, Func<FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
@@ -77,8 +77,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, Func<FlowNode> sound,
-        double vol, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, sound, vol, len]).SetName(callerMemberName);
 
     /// <summary>
@@ -92,8 +92,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, Func<FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, sound, vol, len]).SetName(callerMemberName);
         
     // Instrument with 1 Parameter Freq
@@ -108,8 +108,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode freq, Func<FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
@@ -123,8 +123,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode freq, Func<FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
@@ -137,8 +137,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, FlowNode freq, Func<FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
@@ -152,8 +152,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, FlowNode freq, Func<FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
@@ -166,8 +166,8 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, FlowNode freq, Func<FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len]).SetName(callerMemberName);
 
     /// <summary>
@@ -181,15 +181,15 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, FlowNode freq, Func<FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len]).SetName(callerMemberName);
         
     // Instrument with 2 Parameters Freq and Len
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null);
+    /// FlowNode Flute3(FlowNode freq, FlowNode len);
     /// _
     /// [ A4, Flute3, 0.8 ]
     /// [ A4, Flute3, 0.8, l[0.5] ]
@@ -197,13 +197,13 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null);
+    /// FlowNode Flute3(FlowNode freq, FlowNode len);
     /// _
     /// [ A4, Flute3 ]
     /// [ A4, Flute3, MyCurve ]
@@ -212,13 +212,13 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null);
+    /// FlowNode Flute3(FlowNode freq, FlowNode len);
     /// _
     /// [ 0.00, A4, Flute3, 0.8 ]
     /// [ 0.25, C5, Flute3, 0.8, l[0.5] ]
@@ -226,13 +226,13 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null);
+    /// FlowNode Flute3(FlowNode freq, FlowNode len);
     /// _
     /// [ 0.00, A4, Flute3 ]
     /// [ 0.25, C5, Flute3, MyCurve ]
@@ -241,13 +241,13 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null);
+    /// FlowNode Flute3(FlowNode freq, FlowNode len);
     /// _
     /// [ t[1, 1], A4, Flute3, 0.8 ]
     /// [ t[1, 2], C5, Flute3, 0.8, l[0.5] ]
@@ -255,13 +255,13 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null,
-        [CallerMemberName] string callerMemberName = null]
+        double vol, FlowNode? len = null,
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len]).SetName(callerMemberName);
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode len = null);
+    /// FlowNode Flute3(FlowNode freq, FlowNode len);
     /// _
     /// [ t[1, 1], A4, Flute3 ]
     /// [ t[1, 2], C5, Flute3, MyCurve ]
@@ -270,15 +270,15 @@ public partial class FlowNode
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
         FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode? vol = null, FlowNode? len = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len]).SetName(callerMemberName);
 
     // Instruments with 1 Effect Parameter (Optional)
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null);
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null);
     /// _
     /// [ A4, Flute4, 0.8 ]
     /// [ A4, Flute4, 0.8, l[0.5] ]
@@ -286,14 +286,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len, fx1]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null);
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null);
     /// _
     /// [ A4, Flute4 ]
     /// [ A4, Flute4, MyCurve ]
@@ -302,14 +302,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len, fx1]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null);
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null);
     /// _
     /// [ 0.00, A4, Flute4, 0.8 ]
     /// [ 0.25, C5, Flute4, 0.8, l[0.5] ]
@@ -317,14 +317,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null);
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null);
     /// _
     /// [ 0.00, A4, Flute4 ]
     /// [ 0.25, C5, Flute4, MyCurve ]
@@ -333,14 +333,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null);
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null);
     /// _
     /// [ t[1, 1], A4, Flute4, 0.8 ]
     /// [ t[1, 2], C5, Flute4, 0.8, l[0.5] ]
@@ -348,14 +348,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1]).SetName(callerMemberName);
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len = null, FlowNode fx1 = null);
+    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null);
     /// _
     /// [ t[1, 1], A4, Flute4 ]
     /// [ t[1, 2], C5, Flute4, MyCurve ]
@@ -364,16 +364,16 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode> sound, 
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound, 
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1]).SetName(callerMemberName);
         
     // Instruments with 2 Effect Parameters (Optional)
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null);
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null);
     /// _
     /// [ A4, Flute5, 0.8 ]
     /// [ A4, Flute5, 0.8, l[0.5] ]
@@ -382,14 +382,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len, fx1, fx2]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null);
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null);
     /// _
     /// [ A4, Flute5 ]
     /// [ A4, Flute5, MyCurve ]
@@ -399,14 +399,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len, fx1, fx2]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null);
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null);
     /// _
     /// [ 0.00, A4, Flute5, 0.8 ]
     /// [ 0.25, C5, Flute5, 0.8, l[0.5] ]
@@ -415,14 +415,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null);
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null);
     /// _
     /// [ 0.00, A4, Flute5 ]
     /// [ 0.25, C5, Flute5, MyCurve ]
@@ -432,14 +432,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null);
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null);
     /// _
     /// [ t[1, 1], A4, Flute5, 0.8 ]
     /// [ t[1, 2], C5, Flute5, 0.8, l[0.5] ]
@@ -448,14 +448,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2]).SetName(callerMemberName);
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null);
+    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null);
     /// _
     /// [ t[1, 1], A4, Flute5 ]
     /// [ t[1, 2], C5, Flute5, MyCurve ]
@@ -465,16 +465,16 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2]).SetName(callerMemberName);
         
     // Instruments with 3 Effect Parameters (Optional)
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null);
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null);
     /// _
     /// [ A4, Flute6, 0.8 ]
     /// [ A4, Flute6, 0.8, l[0.5] ]
@@ -483,14 +483,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len, fx1, fx2, fx3]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null);
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null);
     /// _
     /// [ A4, Flute6 ]
     /// [ A4, Flute6, MyCurve ]
@@ -500,14 +500,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len, fx1, fx2, fx3]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null);
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null);
     /// _
     /// [ 0.00, A4, Flute6, 0.8 ]
     /// [ 0.25, C5, Flute6, 0.8, l[0.5] ]
@@ -516,14 +516,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2, fx3]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null);
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null);
     /// _
     /// [ 0.00, A4, Flute6 ]
     /// [ 0.25, C5, Flute6, MyCurve ]
@@ -533,14 +533,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2, fx3]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null);
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null);
     /// _
     /// [ t[1, 1], A4, Flute6, 0.8 ]
     /// [ t[1, 2], C5, Flute6, 0.8, l[0.5] ]
@@ -549,14 +549,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2, fx3]).SetName(callerMemberName);
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null);
+    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null);
     /// _
     /// [ t[1, 1], A4, Flute6 ]
     /// [ t[1, 2], C5, Flute6, MyCurve ]
@@ -566,16 +566,16 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2, fx3]).SetName(callerMemberName);
 
     // Instruments with 4 Effect Parameters (Optional)
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null);
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null);
     /// _
     /// [ A4, Flute7, 0.8 ]
     /// [ A4, Flute7, 0.8, l[0.5] ]
@@ -586,14 +586,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len, fx1, fx2, fx3, fx4]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null);
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null);
     /// _
     /// [ A4, Flute7 ]
     /// [ A4, Flute7, MyCurve ]
@@ -605,14 +605,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[freq, sound, vol, len, fx1, fx2, fx3, fx4]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null);
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null);
     /// _
     /// [ 0.00, A4, Flute7, 0.8 ]
     /// [ 0.25, C5, Flute7, 0.8, l[0.5] ]
@@ -623,14 +623,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2, fx3, fx4]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null);
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null);
     /// _
     /// [ 0.00, A4, Flute7 ]
     /// [ 0.25, C5, Flute7, MyCurve ]
@@ -642,14 +642,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2, fx3, fx4]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null);
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null);
     /// _
     /// [ t[1, 1], A4, Flute7, 0.8 ]
     /// [ t[1, 2], C5, Flute7, 0.8, l[0.5] ]
@@ -660,14 +660,14 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        double vol, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2, fx3, fx4]).SetName(callerMemberName);
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null);
+    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null);
     /// _
     /// [ t[1, 1], A4, Flute7 ]
     /// [ t[1, 2], C5, Flute7, MyCurve ]
@@ -679,8 +679,8 @@ public partial class FlowNode
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode, FlowNode> sound,
-        FlowNode vol = null, FlowNode len = null, FlowNode fx1 = null, FlowNode fx2 = null, FlowNode fx3 = null, FlowNode fx4 = null, 
-        [CallerMemberName] string callerMemberName = null]
+        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null, 
+        [CallerMemberName] string callerMemberName = ""]
         => Add(_[t, freq, sound, vol, len, fx1, fx2, fx3, fx4]).SetName(callerMemberName);
 }

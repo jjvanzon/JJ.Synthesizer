@@ -9,13 +9,13 @@ internal class AdditiveTestsAccessor(AdditiveTests obj)
     
     /// <inheritdoc cref="_metallophone"/>
     public FlowNode MetallophoneJingle()
-        => (FlowNode)_accessor.Call();
+        => (FlowNode)_accessor.Call()!;
     
     /// <inheritdoc cref="_metallophone"/>
     public FlowNode MetallophoneChord
-        => (FlowNode)_accessor.Get();
+        => _accessor.Get<FlowNode>();
     
     /// <inheritdoc cref="_metallophone"/>
-    public FlowNode Metallophone(FlowNode freq, FlowNode duration = null)
-        => (FlowNode)_accessor.Call(freq, duration);
+    public FlowNode Metallophone(FlowNode freq, FlowNode? duration = null)
+        => (FlowNode)_accessor.Call(freq, duration)!;
 }

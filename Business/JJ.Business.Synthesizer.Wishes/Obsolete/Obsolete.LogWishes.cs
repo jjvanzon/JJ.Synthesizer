@@ -19,7 +19,7 @@ internal static class ObsoleteLogWishes
         lines.Add("Audio Length: " + buff.ConfigLog());
         lines.Add("");
             
-        int channels = buff.UnderlyingAudioFileOutput.AudioFileOutputChannels.Count;
+        int channels = buff.UnderlyingAudioFileOutput.NotNull().AudioFileOutputChannels.Count;
         foreach (var audioFileOutputChannel in buff.UnderlyingAudioFileOutput.AudioFileOutputChannels)
         {
             string channelString = buff.ChannelDescriptor(channels, audioFileOutputChannel.Channel());

@@ -113,11 +113,11 @@ public static class ByteCountExtensionWishes
     [Obsolete(ObsoleteMessage)] public static int GetByteCount(this SampleDataType obj) => ConfigWishes.GetByteCount(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType ByteCount(this SampleDataType oldSampleDataType, int newByteCount, IContext context) => ConfigWishes.ByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? ByteCount(this SampleDataType oldSampleDataType, int newByteCount, IContext context) => ConfigWishes.ByteCount(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType WithByteCount(this SampleDataType oldSampleDataType, int newByteCount, IContext context)  => ConfigWishes.WithByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? WithByteCount(this SampleDataType oldSampleDataType, int newByteCount, IContext context)  => ConfigWishes.WithByteCount(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType SetByteCount(this SampleDataType oldSampleDataType, int newByteCount, IContext context) => ConfigWishes.SetByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? SetByteCount(this SampleDataType oldSampleDataType, int newByteCount, IContext context) => ConfigWishes.SetByteCount(oldSampleDataType, newByteCount, context);
 
     public static int ByteCount(this    Type type)  => ConfigWishes.ByteCount(type);
     public static int GetByteCount(this Type type)  => ConfigWishes.GetByteCount(type);
@@ -197,6 +197,7 @@ public partial class ConfigWishes
     public static int ByteCount(SynthWishes obj) => GetByteCount(obj);
     public static int GetByteCount(SynthWishes obj)
     {
+        ThrowIfNull(obj);
         return ByteCountFromFrameCount(obj.FrameCount(), obj.FrameSize(), obj.HeaderLength());
     }
         
@@ -204,6 +205,7 @@ public partial class ConfigWishes
     public static SynthWishes WithByteCount(SynthWishes obj, int? value) => SetByteCount(obj, value);
     public static SynthWishes SetByteCount(SynthWishes obj, int? value)
     {
+        ThrowIfNull(obj);
         return obj.AudioLength(AudioLengthFromByteCount(value, obj.FrameSize(), obj.SamplingRate(), obj.HeaderLength()));
     }
         
@@ -341,7 +343,7 @@ public partial class ConfigWishes
     {
         // Buff is too Buff to change his ByteCount,
         // but he can still send the message to his buddy "Out", who does the books.
-        obj.NotNull().UnderlyingAudioFileOutput.SetByteCount(value);
+        obj.NotNull().UnderlyingAudioFileOutput.NotNull().SetByteCount(value);
         return obj;
     }
 
@@ -420,11 +422,11 @@ public partial class ConfigWishes
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType ByteCount(SampleDataType oldSampleDataType, int newByteCount, IContext context) => SetByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? ByteCount(SampleDataType oldSampleDataType, int newByteCount, IContext context) => SetByteCount(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType WithByteCount(SampleDataType oldSampleDataType, int newByteCount, IContext context) => SetByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? WithByteCount(SampleDataType oldSampleDataType, int newByteCount, IContext context) => SetByteCount(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType SetByteCount(SampleDataType oldSampleDataType, int newByteCount, IContext context)
+    [Obsolete(ObsoleteMessage)] public static SampleDataType? SetByteCount(SampleDataType oldSampleDataType, int newByteCount, IContext context)
     {
         return oldSampleDataType.SizeOfBitDepth(newByteCount, context);
     }
@@ -474,8 +476,11 @@ public partial class ConfigWishes
     // Conversion Formula
     // From Buff
         
-    public static int ByteCountFromBuff(byte[] bytes, string filePath) 
-        => Has(bytes) ? bytes.Length : AssertFileSize(filePath);
+    public static int ByteCountFromBuff(byte[] bytes, string filePath)
+    {
+        ThrowIfNull(bytes);
+        return Has(bytes) ? bytes.Length : AssertFileSize(filePath);
+    }
 
     public static int ByteCount(byte[] bytes, string filePath) 
         => ByteCountFromBuff(bytes, filePath);

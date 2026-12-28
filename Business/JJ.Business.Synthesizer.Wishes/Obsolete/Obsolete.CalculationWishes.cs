@@ -16,15 +16,15 @@ public static class ObsoleteCalculationExtensionWishes
     [Obsolete(ObsoleteMessage)]
     public static double Calculate(this Sample sample, double time, Channel channel)
     {
-        if (sample == null) throw new ArgumentNullException(nameof(sample));
-        if (channel == null) throw new ArgumentNullException(nameof(channel));
+        ThrowIfNull(sample);
+        ThrowIfNull(channel);
         return sample.Calculate(time, channel.Index);
     }
 
     [Obsolete(ObsoleteMessage)]
     public static double Calculate(this Sample sample, double time, ChannelEnum channelEnum)
     {
-        if (sample == null) throw new ArgumentNullException(nameof(sample));
+        ThrowIfNull(sample);
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
         return sample.Calculate(time, channelEnum.Channel()!.Value);
     }
@@ -32,7 +32,7 @@ public static class ObsoleteCalculationExtensionWishes
     [Obsolete(ObsoleteMessage)]
     public static double Calculate(this Outlet outlet, double time, ChannelEnum channelEnum)
     {
-        if (outlet == null) throw new ArgumentNullException(nameof(outlet));
+        ThrowIfNull(outlet);
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
         return outlet.Calculate(time, channelEnum.Channel()!.Value);
     }
@@ -40,7 +40,7 @@ public static class ObsoleteCalculationExtensionWishes
     [Obsolete(ObsoleteMessage)]
     public static double Calculate(this Operator op, double time, ChannelEnum channelEnum)
     {
-        if (op == null) throw new ArgumentNullException(nameof(op));
+        ThrowIfNull(op);
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
         return op.Calculate(time, channelEnum.Channel()!.Value);
     }
@@ -48,7 +48,7 @@ public static class ObsoleteCalculationExtensionWishes
     [Obsolete(ObsoleteMessage)]
     public static double Calculate(this FlowNode flowNode, double time, ChannelEnum channelEnum)
     {
-        if (flowNode == null) throw new ArgumentNullException(nameof(flowNode));
+        ThrowIfNull(flowNode);
         return flowNode.UnderlyingOutlet.Calculate(time, channelEnum);
     }
 }

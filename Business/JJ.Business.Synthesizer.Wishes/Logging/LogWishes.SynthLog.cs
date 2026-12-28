@@ -4,10 +4,10 @@
     {
         // Pretty Calculation Graphs
 
-        public void LogSynth(Tape tape, double? calculationDuration = null) 
-            => tape.LogSpaced(LogCats.SynthLog, SynthLog(tape, calculationDuration));
+        public void LogSynth(Tape? tape, double? calculationDuration = null) 
+            => LogSpaced(LogCats.SynthLog, SynthLog(tape, calculationDuration));
         
-        public string SynthLog(Tape tape, double? calculationDuration = null)
+        public string SynthLog(Tape? tape, double? calculationDuration = null)
         {
             if (!Logger.WillLog(LogCats.SynthLog)) return "";
 
@@ -40,7 +40,7 @@
             {
                 var warnings = audioFileOutput.GetWarnings();
                 var warnings2 = audioFileOutput.AudioFileOutputChannels?
-                                               .SelectMany(x => x?.Outlet?.GetWarnings())
+                                               .SelectMany(x => x?.Outlet?.GetWarnings() ?? [ ])
                                                .ToArray();
                 if (warnings2 != null) warnings.AddRange(warnings2);
 
@@ -92,7 +92,8 @@
         internal string FormatMetrics(double audioDuration, double calculationDuration, int complexity)
         {
             string realTimeMessage = FormatRealTimeMessage(audioDuration, calculationDuration);
-            string sep = realTimeMessage != default ? " | " : "";
+            //string sep = realTimeMessage != default ? " | " : "";
+            const string sep = " | ";
             string complexityMessage = $"Complexity Ｏ ( {complexity} )";
             string metricsMessage = $"{realTimeMessage}{sep}{complexityMessage}";
             return metricsMessage;

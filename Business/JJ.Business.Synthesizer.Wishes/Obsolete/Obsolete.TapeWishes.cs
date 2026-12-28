@@ -67,7 +67,7 @@ public static class ObsoleteTapeWishesExtensions
     private static FlowNode ParallelAdd_MixedGraphBuildUpAndParallelExecution(
         this SynthWishes synthWishes,
         IList<Func<FlowNode>> termFuncs,
-        string name = null, [CallerMemberName] string callerMemberName = null)
+        string name = "", [CallerMemberName] string callerMemberName = "")
     {
         name = ResolveName(name, callerMemberName);
             
@@ -139,7 +139,7 @@ public static class ObsoleteTapeWishesExtensions
         stopWatch.Stop();
             
         // Report total real-time and complexity metrics.
-        double audioDuration = recordedBuffs.Max(x => x.UnderlyingAudioFileOutput.Duration);
+        double audioDuration = recordedBuffs.Max(x => x.UnderlyingAudioFileOutput.NotNull().Duration);
         double calculationDuration = stopWatch.Elapsed.TotalSeconds;
         int complexity = recordedBuffs.Sum(x => x.Complexity());
         string formattedMetrics = synthWishes.FormatMetrics(audioDuration, calculationDuration, complexity);
@@ -171,7 +171,7 @@ public static class ObsoleteTapeWishesExtensions
     [Obsolete]
     private static string GetDisplayName(string fileName)
     {
-        if (fileName == null) return null;
+        if (!Has(fileName)) return "";
         return Path.GetFileNameWithoutExtension(fileName.WithShortGuids(4));
     }
 }

@@ -14,7 +14,7 @@ public static class ConfigNightmareExtensions
         return ConfigNightmares.ChannelToEnum(thisChannel, speakerSetupEnumForContext);
     }
         
-    [Obsolete(ObsoleteMessage)] public static Channel ChannelToEntity(this int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext, IContext context)
+    [Obsolete(ObsoleteMessage)] public static Channel? ChannelToEntity(this int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext, IContext context)
     {
         return ConfigNightmares.ChannelToEntity(thisChannel, speakerSetupEnumForContext, context);
     }
@@ -57,7 +57,7 @@ public static class ConfigNightmares
     }
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetChannels(Channel thisChannelEntity, int channelsForContext, IContext context)
+    [Obsolete(ObsoleteMessage)] public static Channel? SetChannels(Channel? thisChannelEntity, int channelsForContext, IContext context)
     {
         if (channelsForContext == NoChannels) return null;
         if (channelsForContext == MonoChannels) return ChannelEnum.Single.ToEntity(context);
@@ -113,7 +113,7 @@ public static class ConfigNightmares
     }
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel SetChannel(Channel oldChannelEntity, int? newChannelValue, IContext context)
+    [Obsolete(ObsoleteMessage)] public static Channel? SetChannel(Channel? oldChannelEntity, int? newChannelValue, IContext context)
     {
         // Unspecified
         if (newChannelValue == null) return ChannelEnum.Undefined.ToEntity(context);
@@ -140,7 +140,7 @@ public static class ConfigNightmares
             if (newChannelValue == 1) return ChannelEnum.Right.ToEntity(context);
         }
          
-        throw new Exception($"Unsupported combination of values: {new{ oldChannels, oldChannelEntity_Name = oldChannelEntity.Name, newChannelValue }}");
+        throw new Exception($"Unsupported combination of values: {new{ oldChannels, oldChannelEntity_Name = oldChannelEntity?.Name, newChannelValue }}");
     }
         
     // Conversion To/From Channels (Mono/Stereo)
@@ -197,7 +197,7 @@ public static class ConfigNightmares
         throw new Exception($"Unsupported combination of values: {new{ channels = channelsForContext, channel = thisChannel }}");
     }
                 
-    [Obsolete(ObsoleteMessage)] public static Channel ChannelToEntity(int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext, IContext context)
+    [Obsolete(ObsoleteMessage)] public static Channel? ChannelToEntity(int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext, IContext context)
     {
         return ConfigNightmares.ChannelToEnum(thisChannel, speakerSetupEnumForContext).ToEntity(context);
     }
@@ -267,9 +267,9 @@ public static class ConfigNightmares
         switch (channel)
         {
             case null: return SetNoChannel(obj, context);
-            case    0: return SetCenter      (obj, context);
-            case    1: return SetRight       (obj, context);
-            default  : AssertChannel(channel); return default;
+            case    0: return SetCenter   (obj, context);
+            case    1: return SetRight    (obj, context);
+            default  : throw new ValueNotSupportedException(channel);
         } 
     }
 
@@ -306,6 +306,8 @@ public static class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static AudioFileOutput SetNoChannel(AudioFileOutput obj, IContext context)
     {
+        ThrowIfNull(obj);
+
         const int channelCount = 2;
             
         obj.SpeakerSetup = GetSubstituteSpeakerSetup(channelCount, context);
@@ -322,6 +324,8 @@ public static class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static AudioFileOutput SetCenter(AudioFileOutput obj, IContext context)
     {
+        ThrowIfNull(obj);
+
         const int channelCount = 1;
 
         obj.SpeakerSetup = GetSubstituteSpeakerSetup(channelCount, context);
@@ -337,6 +341,8 @@ public static class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static AudioFileOutput SetLeft(AudioFileOutput obj, IContext context)
     {
+        ThrowIfNull(obj);
+
         const int channelCount = 1;
             
         // Left channel is represented as mono.
@@ -353,6 +359,8 @@ public static class ConfigNightmares
     /// <inheritdoc cref="_channeltoaudiofileoutput" />
     public static AudioFileOutput SetRight(AudioFileOutput obj, IContext context)
     {
+        ThrowIfNull(obj);
+
         const int channelCount = 1;
             
         // Right channel is represented as mono.

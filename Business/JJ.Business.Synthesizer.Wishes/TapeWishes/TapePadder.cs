@@ -14,23 +14,25 @@ internal class TapePadder
     /// <inheritdoc cref="_tapepadder" />
     public TapePadder(SynthWishes synthWishes, TapeCollection tapes)
     {
-        _synthWishes = synthWishes ?? throw new ArgumentNullException(nameof(synthWishes));
-        _tapes = tapes ?? throw new ArgumentNullException(nameof(tapes));
+        _synthWishes = synthWishes.NotNull();
+        _tapes = tapes.NotNull();
         _ = synthWishes;
     }
         
     /// <inheritdoc cref="_tapepadder" />
     public Tape[] PadTapesIfNeeded(Tape[] tapes)
     {
-        if (tapes == null) throw new ArgumentNullException(nameof(tapes));
+        ThrowIfNull(tapes);
+
         Tape[] newTapes = tapes.Select(PadIfNeeded)
-            .Where(x => x != null)
-            .ToArray();
+                               .Where(x => x != null)
+                               .Select(x => x!)
+                               .ToArray();
         return newTapes;
     }
         
     /// <inheritdoc cref="_tapepadder" />
-    public Tape PadIfNeeded(Tape tape)
+    public Tape? PadIfNeeded(Tape tape)
     {
         ThrowIfNull(tape);
         ThrowIfNull(tape.Outlet);
@@ -77,10 +79,10 @@ internal class TapePadder
         if (originalTape.LeadingSilence == 0) return originalTape;
             
         // Apply delay
-        FlowNode newNode = _synthWishes.Delay(_[originalTape.Outlet], originalTape.LeadingSilence).SetName(originalTape.GetName() + " Padded");
+        FlowNode newNode = _synthWishes.Delay(_[originalTape.Outlet.NotNull()], originalTape.LeadingSilence).SetName(originalTape.GetName() + " Padded");
             
         // Add tape
-        Tape paddedTape = _tapes.Upsert(Pad, newNode, _[originalTape.Duration], null, originalTape.FilePathSuggested);
+        Tape paddedTape = _tapes.Upsert(Pad, newNode, _[originalTape.Duration], "", originalTape.FilePathSuggested);
             
         // Copy data from original
         DeepClone(originalTape, paddedTape);

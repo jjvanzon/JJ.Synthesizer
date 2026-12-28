@@ -2,10 +2,12 @@
   <PropertyGroup>
     <TargetFrameworks>net10.0</TargetFrameworks>
     <LangVersion>latest</LangVersion>
-    <!--<Nullable>enable</Nullable>-->
     <Description>An intuitive API for sound synthesis and music composition.</Description>
     <PackageTags>synth; synthesizer; music; tracker; composition; sound; synthesis additivel; sampling; sample; samples; envelopes</PackageTags>
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <Nullable>Enable</Nullable>
+    <WarningsAsErrors>$(WarningsAsErrors);Nullable</WarningsAsErrors>
+    <WarningsAsErrors>$(WarningsAsErrors);CA1062</WarningsAsErrors> <!-- API surface nulls -->
   </PropertyGroup>
 
   <PropertyGroup>
@@ -28,12 +30,12 @@
   <ItemGroup>
     <PackageReference Include="JetBrains.Annotations" Version="2024.3.0" />
     <PackageReference Include="JJ.Business.CanonicalModel" Version="0.250.1905" />
-    <PackageReference Include="JJ.Framework.IO.Core" Version="5.4.7984" />
-    <PackageReference Include="JJ.Framework.Logging.Core" Version="5.4.7984" />
-    <PackageReference Include="JJ.Framework.Exceptions.Core" Version="5.4.7984" />
-    <PackageReference Include="JJ.Framework.Reflection.Core" Version="5.4.7984" />
-    <PackageReference Include="JJ.Framework.Mathematics.Legacy" Version="0.262.7984" />
-    <PackageReference Include="JJ.Framework.Text.Legacy" Version="0.262.7984" />
+    <PackageReference Include="JJ.Framework.IO.Core" Version="5.4.7990" />
+    <PackageReference Include="JJ.Framework.Logging.Core" Version="5.4.7990" />
+    <PackageReference Include="JJ.Framework.Exceptions.Core" Version="5.4.7990" />
+    <PackageReference Include="JJ.Framework.Reflection.Core" Version="5.4.7990" />
+    <PackageReference Include="JJ.Framework.Mathematics.Legacy" Version="0.262.7990" />
+    <PackageReference Include="JJ.Framework.Text.Legacy" Version="0.262.7990" />
     <PackageReference Include="System.Windows.Extensions" Version="9.0.3" />
   </ItemGroup>
 </Project>

@@ -16,25 +16,29 @@ public class Buff
     public override string ToString() => GetDebuggerDisplay(this);
         
     /// <inheritdoc cref="_buffbytes"/>
-    public byte[] Bytes { get; set; }
+    public byte[] Bytes 
+    {
+        get;
+        set; 
+    } = [ ];
 
     public string FilePath
     {
         get => Coalesce(UnderlyingAudioFileOutput?.FilePath, field);
         set
         {
-            if (UnderlyingAudioFileOutput != null) UnderlyingAudioFileOutput.FilePath = value;
+            UnderlyingAudioFileOutput?.FilePath = value;
             field = value;
         }
     }
         
-    public AudioFileOutput UnderlyingAudioFileOutput { get; internal set; }
+    public AudioFileOutput? UnderlyingAudioFileOutput { get; internal set; }
         
     /// <summary> Not always filled in. </summary>
-    public Tape Tape { get; internal set; }
+    public Tape? Tape { get; internal set; }
 
     /// <summary> Not always filled in.</summary>
-    public SynthWishes SynthWishes { get => field ?? Tape?.SynthWishes; set; }
+    public SynthWishes? SynthWishes { get => field ?? Tape?.SynthWishes; set; }
 
     public string Name => ResolveName(UnderlyingAudioFileOutput, FilePath);
 }
@@ -46,7 +50,7 @@ public partial class SynthWishes
     // On Tape
         
     /// <inheritdoc cref="_makebuff" />
-    internal void MakeBuff(Tape tape, [CallerMemberName] string callerMemberName = null)
+    internal void MakeBuff(Tape tape, [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(tape);
 
@@ -60,7 +64,7 @@ public partial class SynthWishes
     }
 
     internal AudioFileOutput ConfigureAudioFileOutput(
-        Tape tape, [CallerMemberName] string callerMemberName = null)
+        Tape tape, [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(tape);
             
@@ -108,10 +112,10 @@ public partial class SynthWishes
         
     /// <inheritdoc cref="_makebuff" />
     internal static void InternalMakeBuff(
-        Tape tape, [CallerMemberName] string callerMemberName = null)
+        Tape tape, [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(tape);
-        if (tape.UnderlyingAudioFileOutput == null) throw new ArgumentNullException(nameof(tape.UnderlyingAudioFileOutput));
+        ThrowIfNull(tape.UnderlyingAudioFileOutput);
             
         var audioFileOutput = tape.UnderlyingAudioFileOutput;
 
@@ -172,17 +176,17 @@ public partial class SynthWishes
         
     /// <inheritdoc cref="_makebuff" />
     internal Buff MakeBuffLegacy(
-        FlowNode signal, FlowNode duration, bool inMemory, bool mustPad,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        FlowNode signal, FlowNode? duration, bool inMemory, bool mustPad,
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacy(
             [ signal ], duration, inMemory, mustPad, name, filePath, callerMemberName);
 
     /// <inheritdoc cref="_makebuff" />
     internal Buff MakeBuffLegacy(
-        IList<FlowNode> channelSignals, FlowNode duration, bool inMemory, bool mustPad,
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        IList<FlowNode> channelSignals, FlowNode? duration, bool inMemory, bool mustPad,
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
     {
-        if (channelSignals == null) throw new ArgumentNullException(nameof(channelSignals));
+        ThrowIfNull(channelSignals);
             
         channelSignals.ForEach(Assert);
 
@@ -214,7 +218,7 @@ public partial class SynthWishes
     internal static Buff MakeBuffLegacy(
         AudioFileOutput audioFileOutput,
         bool inMemory, int courtesyFrames, 
-        string name, string filePath, [CallerMemberName] string callerMemberName = null)
+        string name, string filePath, [CallerMemberName] string callerMemberName = "")
     {
         Tape dummyTape = CloneTape(audioFileOutput);
             
@@ -237,7 +241,7 @@ public partial class SynthWishes
         {
             case 1: return GetMonoSpeakerSetupSubstitute(context);
             case 2: return GetStereoSpeakerSetupSubstitute(context);
-            default: return default; // ncrunch: no coverage
+            default: return new(); // ncrunch: no coverage
         }
     }
         
@@ -245,7 +249,7 @@ public partial class SynthWishes
     private static readonly object _stereoSpeakerSetupSubstituteLock = new();
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
-    private static SpeakerSetup _stereoSpeakerSetupSubstitute;
+    private static SpeakerSetup? _stereoSpeakerSetupSubstitute;
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
     private static SpeakerSetup GetStereoSpeakerSetupSubstitute(IContext context)
@@ -294,10 +298,10 @@ public partial class SynthWishes
     }
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
-    private static readonly object _monoSpeakerSetupSubstituteLock = new();
+    private static readonly Lock _monoSpeakerSetupSubstituteLock = new();
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
-    private static SpeakerSetup _monoSpeakerSetupSubstitute;
+    private static SpeakerSetup? _monoSpeakerSetupSubstitute;
 
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
     private static SpeakerSetup GetMonoSpeakerSetupSubstitute(IContext context)

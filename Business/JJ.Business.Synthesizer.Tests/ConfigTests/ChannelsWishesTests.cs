@@ -689,11 +689,11 @@ public class ChannelsWishesTests
         
         var speakerSetups = new List<SpeakerSetup>();
         {
-            void AssertProp(Func<SpeakerSetup> setter)
+            void AssertProp(Func<SpeakerSetup?> setter)
             {
                 Assert_Immutable_Getters(x.Immutable.SpeakerSetup, init);
 
-                SpeakerSetup speakerSetup2 = setter();
+                SpeakerSetup? speakerSetup2 = setter();
                 
                 Assert_Immutable_Getters(x.Immutable.SpeakerSetup, init);
                 Assert_Immutable_Getters(speakerSetup2, value);
@@ -777,19 +777,19 @@ public class ChannelsWishesTests
             AssertProp(() => value == 1 ? ConfigWishes.SetMono (channelEnum) : ConfigWishes.SetStereo (channelEnum));
         }
         
-        var channelEntities = new List<Channel>();
+        var channelEntities = new List<Channel?>();
         {
-            Channel channelEntity = x.Immutable.ChannelEntity;
+            Channel? channelEntity = x.Immutable.ChannelEntity;
             IContext context = x.SynthBound.Context;
             
-            void AssertProp(Func<Channel> setter)
+            void AssertProp(Func<Channel?> setter)
             {
                 channelEntity = x.Immutable.ChannelEntity;
                 context = x.SynthBound.Context;
                 
                 Assert_Immutable_Getters(channelEntity, init);
                 
-                Channel channelEntity2 = setter();
+                Channel? channelEntity2 = setter();
                 
                 Assert_Immutable_Getters(channelEntity, init);
                 Assert_Immutable_Getters(channelEntity2, value);
@@ -1147,7 +1147,7 @@ public class ChannelsWishesTests
         AreEqual(channels == 2, ConfigWishes.IsStereo      (speakerSetupEnum));
     }
             
-    private static void Assert_Immutable_Getters(SpeakerSetup speakerSetup, int channels)
+    private static void Assert_Immutable_Getters([NotNull]SpeakerSetup? speakerSetup, int channels)
     {
         IsNotNull(speakerSetup);
         AreEqual(channels,      speakerSetup.Channels        ());
@@ -1192,7 +1192,7 @@ public class ChannelsWishesTests
         AreEqual(channels == 2, ConfigWishes.IsStereo             (channelEnum));
     }
             
-    private static void Assert_Immutable_Getters(Channel channelEntity, int channels)
+    private static void Assert_Immutable_Getters(Channel? channelEntity, int channels)
     {
         AreEqual(channels,      channelEntity.ChannelEntityToChannels());
         AreEqual(channels,      channelEntity.Channels               ());
@@ -1216,22 +1216,22 @@ public class ChannelsWishesTests
 
     // Test Data Helpers
     
-    private TestEntities CreateTestEntities(int? channels, [CallerMemberName] string name = null) 
+    private TestEntities CreateTestEntities(int? channels, [CallerMemberName] string name = "") 
         => new(x => x.NoLog().WithChannels(channels).SamplingRate(HighPerfHz), name);
 
-    static object TestParameters => new[] // ncrunch: no coverage
+    static object TestParameters => new object[][] // ncrunch: no coverage
     {
-        new object[] { 1, 2 },
-        new object[] { 2, 1 }
+        [ 1, 2 ],
+        [ 2, 1 ]
     };
 
-    static object TestParametersWithEmpties => new[] // ncrunch: no coverage
+    static object TestParametersWithEmpties => new object?[][] // ncrunch: no coverage
     {
-        new object[] { 1   , 2    },
-        new object[] { 2   , 1    },
-        new object[] { 0   , 2    },
-        new object[] { 2   , null },
-        new object[] { 1   , 0    },
-        new object[] { null, 1    }
+        [ 1   , 2    ],
+        [ 2   , 1    ],
+        [ 0   , 2    ],
+        [ 2   , null ],
+        [ 1   , 0    ],
+        [ null, 1    ]
     };
 } 

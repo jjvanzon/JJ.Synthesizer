@@ -498,13 +498,13 @@ public class TechnicalOperatorTests : MySynthWishes
         // Test on Buff only once for efficiency, because it requires materialization.
         {
             var  accessor = new FMTestsAccessor(new FMTests());
-            Buff buff     = null;
+            Buff? buff     = null;
             accessor.Run(() => accessor.Jingle().AfterRecord(x => buff = x.Buff));
             TestBuffComplexity(buff);
         }
     }
         
-    void TestBuffComplexity(Buff buff)
+    void TestBuffComplexity([NotNull]Buff? buff)
     {
         IsNotNull(buff);
         {
@@ -515,7 +515,7 @@ public class TechnicalOperatorTests : MySynthWishes
             AreEqual(complexityOld, complexity);
         }
             
-        AudioFileOutput audioFileOutput = buff.UnderlyingAudioFileOutput;
+        AudioFileOutput? audioFileOutput = buff.UnderlyingAudioFileOutput;
         IsNotNull(audioFileOutput);
         {
             string stringify = audioFileOutput.Stringify();

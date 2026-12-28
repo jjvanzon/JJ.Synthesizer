@@ -19,13 +19,13 @@ public static class InletCalculationExtensions
     public static double Calculate(this Inlet inlet, double time, ChannelEnum channelEnum)
     {
         if (!Has(channelEnum)) throw new Exception($"{nameof(channelEnum)} not defined.");
-        return Calculate(inlet, time, channelEnum.Channel().Value);
+        return Calculate(inlet, time, channelEnum.Channel()!.Value);
     }
         
     [Obsolete(ObsoleteMessage)]
     public static double Calculate(this Inlet inlet, double time = 0, int channel = 0)
     {
-        if (inlet == null) throw new ArgumentNullException(nameof(inlet));
+        ThrowIfNull(inlet);
         var calculator = new OperatorCalculator(channel);
         return calculator.CalculateValue(inlet.Input, time);
     }
@@ -46,18 +46,14 @@ public static class InletIsExtensions
 
     /// <inheritdoc cref="_asconst" />
     [Obsolete(ObsoleteMessage)]
-    public static double? AsConst(this Inlet inlet) => inlet?.Input?.AsConst();
+    public static double? AsConst(this Inlet inlet) => inlet.NotNull().Input?.AsConst();
 
     /// <inheritdoc cref="_asconst" />
     [Obsolete(ObsoleteMessage)]
-    public static bool IsConst(this Inlet inlet) => inlet?.AsConst() != null;
+    public static bool IsConst(this Inlet inlet) => inlet.NotNull().AsConst() != null;
 
     [Obsolete(ObsoleteMessage)]
-    public static bool IsVar(this Inlet inlet)
-    {
-        if (inlet == null) throw new ArgumentNullException(nameof(inlet));
-        return inlet.AsConst() == null;
-    }
+    public static bool IsVar(this Inlet inlet) => inlet.NotNull().AsConst() == null;
 
     [Obsolete(ObsoleteMessage)]
     public static bool IsAdd(this Inlet entity) => HasOperatorTypeName(entity, Name().CutLeft("Is"));
@@ -98,9 +94,7 @@ public static class InletIsExtensions
     [Obsolete(ObsoleteMessage)]
     internal static bool HasOperatorTypeName(this Inlet inlet, string operatorTypeName)
     {
-        if (inlet == null) throw new ArgumentNullException(nameof(inlet));
-        // TODO: Exception is possible here?
-        return inlet.Input.HasOperatorTypeName(operatorTypeName);
+        return inlet.NotNull().Input?.HasOperatorTypeName(operatorTypeName) ?? false;
     }
 }
 
@@ -113,7 +107,7 @@ public static class InletNameExtensions
     [Obsolete(ObsoleteMessage)]
     public static Inlet SetName(this Inlet entity, string name)
     {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
+        ThrowIfNull(entity);
         entity.Input.SetName(name);
         return entity;
     }
@@ -126,19 +120,13 @@ public static class UnderlyingInletExtensions
 {
     /// <inheritdoc cref="_getcurve" />"/>
     [Obsolete(ObsoleteMessage)]
-    public static Curve Curve(this Inlet entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return entity.Input.UnderlyingCurve();
-    }
+    public static Curve Curve(this Inlet entity) 
+        => entity.NotNull().Input.NotNull().UnderlyingCurve();
 
     /// <inheritdoc cref="_getsample" />
     [Obsolete(ObsoleteMessage)]
-    public static Sample Sample(this Inlet entity)
-    {
-        if (entity == null) throw new ArgumentNullException(nameof(entity));
-        return entity.Input.UnderlyingSample();
-    }
+    public static Sample Sample(this Inlet entity) 
+        => entity.NotNull().Input.NotNull().UnderlyingSample();
 }
     
 // InletWishes from StringifyWishes
@@ -154,7 +142,7 @@ public static class InletStringifyExtensions
     [Obsolete(InletObsoleteMessages.ObsoleteMessage)]
     internal static string StringifyRecursive(this Stringifier operatorStringifier, Inlet entity)
     {
-        if (operatorStringifier == null) throw new ArgumentNullException(nameof(operatorStringifier));
+        ThrowIfNull(operatorStringifier);
         operatorStringifier._sb = operatorStringifier.CreateStringBuilder();
         operatorStringifier.BuildStringRecursive(entity);
         return Stringifier.RemoveOuterBraces(operatorStringifier._sb.ToString());
@@ -169,7 +157,6 @@ public static class InletComplexityExtensions
     [Obsolete(ObsoleteMessage)]
     public static int Complexity(this Inlet inlet)
     {
-        if (inlet == null) throw new ArgumentNullException(nameof(inlet));
-        return inlet.Input?.Complexity() ?? 0;
+        return inlet.NotNull().Input?.Complexity() ?? 0;
     }
 }

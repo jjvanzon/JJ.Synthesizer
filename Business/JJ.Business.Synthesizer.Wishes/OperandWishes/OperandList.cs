@@ -1,21 +1,23 @@
 ﻿namespace JJ.Business.Synthesizer.Wishes.OperandWishes;
 
-public class OperandList : IList<Outlet>
+public class OperandList : IList<Outlet?>
 {
     private IList<Inlet> _inlets;
         
-    internal OperandList(Outlet   outlet) => Initialize(outlet);
+    #pragma warning disable CS8618 // Non-nullable field init
+    internal OperandList(Outlet outlet) => Initialize(outlet);
     internal OperandList(Operator op) => Initialize(op);
+    #pragma warning restore CS8618 // Non-nullable field init
         
     public int Count => _inlets.Count;
         
-    public Outlet this[int index]
+    public Outlet? this[int index]
     {
         get => _inlets[index].Input;
         set => _inlets[index].LinkTo(value);
     }
         
-    public int IndexOf(Outlet item)
+    public int IndexOf(Outlet? item)
     {
         for (var i = 0; i < Count; i++)
         {
@@ -28,33 +30,33 @@ public class OperandList : IList<Outlet>
         return -1;
     }
         
-    public bool Contains(Outlet item) => _inlets.Any(x => x.Input == item);
+    public bool Contains(Outlet? item) => _inlets.Any(x => x.Input == item);
         
-    public void Add(Outlet item) => ThrowListCannotBeExtended();
+    public void Add(Outlet? item) => ThrowListCannotBeExtended();
         
-    public void Insert(int index, Outlet item) => ThrowListCannotBeExtended();
+    public void Insert(int index, Outlet? item) => ThrowListCannotBeExtended();
         
-    public bool Remove(Outlet item)
+    public bool Remove(Outlet? item)
     {
         var inlet = _inlets.FirstOrDefault(x => x.Input == item);
         if (inlet != null)
         {
             // TODO: Add UnlinkOutlet to Wishes project. UnlinkWishes or something.
-            inlet.LinkTo((Outlet)null);
+            inlet.LinkTo((Outlet?)null);
             return true;
         }
             
         return false;
     }
         
-    public void RemoveAt(int index) => _inlets[index].LinkTo((Outlet)null);
+    public void RemoveAt(int index) => _inlets[index].LinkTo((Outlet?)null);
         
-    public void Clear() => _inlets.ForEach(x => x.LinkTo((Outlet)null));
+    public void Clear() => _inlets.ForEach(x => x.LinkTo((Outlet?)null));
         
-    public void CopyTo(Outlet[] array, int arrayIndex)
+    public void CopyTo(Outlet?[] array, int arrayIndex)
     {
-        if (array                     == null) throw new ArgumentNullException(nameof(array));
-        if (arrayIndex                < 0) throw new ArgumentOutOfRangeException(nameof(arrayIndex));
+        ThrowIfNull(array);
+        ThrowIf(arrayIndex < 0);
         if (array.Length - arrayIndex < _inlets.Count) throw new ArgumentException("The number of elements in the source OperandList is greater than the available space from arrayIndex to the end of the destination array.");
             
         for (var i = 0; i < _inlets.Count; i++)
