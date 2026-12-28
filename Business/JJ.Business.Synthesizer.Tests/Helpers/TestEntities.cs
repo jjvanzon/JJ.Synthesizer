@@ -99,24 +99,28 @@ internal class TestEntities : TapeEntities, IDisposable
     public required SynthBoundEntities SynthBound { get; init; }
     public IList<TapeEntities> ChannelEntities { get; private set; }  // Channel-Tape-Bound
 
+    [SetsRequiredMembers]
     public TestEntities([CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(default, default, name);
         (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound);
     }
 
+    [SetsRequiredMembers]
     public TestEntities(Action<SynthWishes> initialize, [CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(initialize, default, name);
         (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound);
     }
 
+    [SetsRequiredMembers]
     public TestEntities(IContext context, [CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(default, context, name);
         (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound);
     }
 
+    [SetsRequiredMembers]
     public TestEntities(Action<SynthWishes> initialize, IContext context, [CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(initialize, context, name);
@@ -125,18 +129,21 @@ internal class TestEntities : TapeEntities, IDisposable
 
     // Name in Front
     
+    [SetsRequiredMembers]
     public TestEntities(string name, Action<SynthWishes> initialize)
     {
         SynthBound = InitSynthBound(initialize, default, name);
         (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound);
     }
 
+    [SetsRequiredMembers]
     public TestEntities(string name, IContext context)
     {
         SynthBound = InitSynthBound(default, context, name);
         (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound);
     }
 
+    [SetsRequiredMembers]
     public TestEntities(string name, Action<SynthWishes> initialize, IContext context)
     {
         SynthBound = InitSynthBound(initialize, context, name);
@@ -145,18 +152,21 @@ internal class TestEntities : TapeEntities, IDisposable
 
     // WithDisk
     
+    [SetsRequiredMembers]
     public TestEntities(Action<SynthWishes> initialize, bool withDisk, [CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(initialize, default, name);
         (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound, withDisk);
     }
 
+    [SetsRequiredMembers]
     public TestEntities(IContext context, bool withDisk, [CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(default, context, name);
         (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound, withDisk);
     }
 
+    [SetsRequiredMembers]
     public TestEntities(Action<SynthWishes> initialize, IContext context, bool withDisk, [CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(initialize, context, name);
@@ -165,12 +175,14 @@ internal class TestEntities : TapeEntities, IDisposable
 
     // WithDisk in Front
     
+    [SetsRequiredMembers]
     public TestEntities(bool withDisk, [CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(default, default, name);
         (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound, withDisk);
     }
 
+    [SetsRequiredMembers]
     public TestEntities(bool withDisk, Action<SynthWishes> initialize, [CallerMemberName] string name = "")
     {
         SynthBound = InitSynthBound(initialize, default, name);
@@ -244,14 +256,12 @@ internal class TestEntities : TapeEntities, IDisposable
     
     public void Record(bool withDisk = false) => (TapeBound, BuffBound, Independent, Immutable, ChannelEntities) = StaticRecord(SynthBound, withDisk);
 
-    // TODO: Rename to "StaticRecord" once you can make it static/no direct field use.
     private static(
-            TapeBoundEntities   tapeBound,
-            BuffBoundEntities   buffBound,
-            IndependentEntities independent,
-            ImmutableEntities   immutable,
-            IList<TapeEntities> channelEntities
-        ) 
+        TapeBoundEntities   tapeBound,
+        BuffBoundEntities   buffBound,
+        IndependentEntities independent,
+        ImmutableEntities   immutable,
+        IList<TapeEntities> channelEntities) 
         StaticRecord(
             SynthBoundEntities  synthBound,
             bool withDisk = false
