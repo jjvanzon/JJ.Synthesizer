@@ -10,7 +10,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\Business\JJ.Business.Synthesizer.Wishes\JJ.Business.Synthesizer.Wishes.csproj" />
     <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer.Memory\JJ.Persistence.Synthesizer.Memory.csproj" />
-    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.7999" />
+    <PackageReference Include="JJ.Framework.Configuration.Core" Version="5.4.8003" />
   </ItemGroup>
 
   <!-- Publish -->
