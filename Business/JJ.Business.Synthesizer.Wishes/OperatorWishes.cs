@@ -62,14 +62,14 @@ public partial class SynthWishes
        
     // Tape
     
-    public FlowNode Tape(FlowNode signal, FlowNode? duration = null, [CallerMemberName] string callerMemberName = "")
+    public FlowNode Tape(FlowNode? signal, FlowNode? duration = null, [CallerMemberName] string callerMemberName = "")
     {
         ThrowIfNull(signal);
         _tapes.Upsert(ActionEnum.Tape, signal, duration, callerMemberName);
         return signal;
     }
         
-    public FlowNode Tape(FlowNode signal, double duration, [CallerMemberName] string callerMemberName = "")
+    public FlowNode Tape(FlowNode? signal, double duration, [CallerMemberName] string callerMemberName = "")
         => Tape(signal, _[duration], callerMemberName);
 
     // Add
@@ -798,7 +798,7 @@ public partial class SynthWishes
     }
 
     /// <inheritdoc cref="_panning" />
-    public FlowNode Panning(FlowNode sound, double panning)
+    public FlowNode Panning(FlowNode? sound, double panning)
     {
         ThrowIfNull(sound);
             
@@ -834,17 +834,17 @@ public partial class SynthWishes
     }
 
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(FlowNode sound, double speed, FlowNode? depth = null)
+    public FlowNode Panbrello(FlowNode? sound, double speed, FlowNode? depth = null)
     {
         return Panbrello(sound, speed == default ? default : _[speed], depth);
     }
 
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(FlowNode sound, FlowNode? speed, double depth)
+    public FlowNode Panbrello(FlowNode? sound, FlowNode? speed, double depth)
         => Panbrello(sound, speed, depth == default ? default : _[depth]);
         
     /// <inheritdoc cref="_panbrello" />
-    public FlowNode Panbrello(FlowNode sound, double speed, double depth) 
+    public FlowNode Panbrello(FlowNode? sound, double speed, double depth) 
         => Panbrello(sound, speed == default ? default : _[speed], 
             depth == default ? default : _[depth]);
         
@@ -930,13 +930,13 @@ public partial class SynthWishes
 
     // Echo
 
-    public FlowNode Echo(FlowNode signal, int count, double magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode Echo(FlowNode? signal, int count, double magnitude, double delay, [CallerMemberName] string name = "")
         => Echo(signal, count, _[magnitude], _[delay], name);
 
-    public FlowNode Echo(FlowNode signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode Echo(FlowNode? signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => Echo(signal, count, magnitude, _[delay], name);
 
-    public FlowNode Echo(FlowNode signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
+    public FlowNode Echo(FlowNode? signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => Echo(signal, count, _[magnitude], delay, name);
 
     public FlowNode Echo(
@@ -944,17 +944,17 @@ public partial class SynthWishes
         [CallerMemberName] string name = "")
         => EchoTape(signal, count, magnitude, delay, name);
 
-    public FlowNode EchoAdditive(FlowNode signal, int count, double magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode EchoAdditive(FlowNode? signal, int count, double magnitude, double delay, [CallerMemberName] string name = "")
         => EchoAdditive(signal, count, _[magnitude], _[delay], name);
 
-    public FlowNode EchoAdditive(FlowNode signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode EchoAdditive(FlowNode? signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => EchoAdditive(signal, count, magnitude, _[delay], name);
 
-    public FlowNode EchoAdditive(FlowNode signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoAdditive(FlowNode? signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => EchoAdditive(signal, count, _[magnitude], delay, name);
 
     public FlowNode EchoAdditive(
-        FlowNode signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
+        FlowNode? signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
         [CallerMemberName] string name = "")
     {
         magnitude ??= _[0.66];
@@ -980,20 +980,20 @@ public partial class SynthWishes
     }
 
     /// <inheritdoc cref="_echofeedback"/>
-    public FlowNode EchoFeedBack(FlowNode signal, int count, double magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode EchoFeedBack(FlowNode? signal, int count, double magnitude, double delay, [CallerMemberName] string name = "")
         => EchoFeedBack(signal, count, _[magnitude], _[delay], name);
 
     /// <inheritdoc cref="_echofeedback"/>
-    public FlowNode EchoFeedBack(FlowNode signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
+    public FlowNode EchoFeedBack(FlowNode? signal, int count, FlowNode? magnitude, double delay, [CallerMemberName] string name = "")
         => EchoFeedBack(signal, count, magnitude, _[delay], name);
 
     /// <inheritdoc cref="_echofeedback"/>
-    public FlowNode EchoFeedBack(FlowNode signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
+    public FlowNode EchoFeedBack(FlowNode? signal, int count, double magnitude, FlowNode? delay = default, [CallerMemberName] string name = "")
         => EchoFeedBack(signal, count, _[magnitude], delay, name);
 
     /// <inheritdoc cref="_echofeedback"/>
     public FlowNode EchoFeedBack(
-        FlowNode signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
+        FlowNode? signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
         [CallerMemberName] string name = "")
     {
         ThrowIfNull(signal);
@@ -1022,7 +1022,7 @@ public partial class SynthWishes
     }
 
     public FlowNode EchoParallel(
-        FlowNode signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
+        FlowNode? signal, int count = 4, FlowNode? magnitude = default, FlowNode? delay = default,
         [CallerMemberName] string name = "")
     {
         magnitude ??= _[0.66];
