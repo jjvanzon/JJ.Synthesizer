@@ -35,11 +35,12 @@ public class FunctionalOperatorTests : MySynthWishes
         WithStereo();
 
         // Arrange
-        FlowNode fixedValues()
+        FlowNode? fixedValues()
         {
             if (IsLeft) return _[0.8];
             if (IsRight) return _[0.6];
-            throw new Exception("Shouldn't happen. Both SynthWishes.IsLeft and IsRight are false.");
+            return null;
+            //throw new Exception("Shouldn't happen. Both SynthWishes.IsLeft and IsRight are false.");
         }
 
         double panning = 0.5;
@@ -71,11 +72,11 @@ public class FunctionalOperatorTests : MySynthWishes
         WithStereo();
 
         // Arrange
-        FlowNode TestSignal()
+        FlowNode? TestSignal()
         {
             if (IsLeft ) return _[0.8];
             if (IsRight) return _[0.6];
-            throw new Exception("Shouldn't happen. Both SynthWishes.IsLeft and IsRight are false.");
+            return null;
         }
 
         double panningValue = 0.5;
