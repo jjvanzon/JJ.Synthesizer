@@ -126,11 +126,11 @@ public static class ByteCountExtensionWishes
     public static int TypeToByteCount(this Type type) => ConfigWishes.TypeToByteCount(type);
 
     /// <inheritdoc cref="_quasisetter" />
-    public static Type ByteCount(this Type oldType, int newByteCount) => ConfigWishes.ByteCount(oldType, newByteCount);
+    public static Type? ByteCount(this Type oldType, int newByteCount) => ConfigWishes.ByteCount(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type WithByteCount(this Type oldType, int newByteCount) => ConfigWishes.WithByteCount(oldType, newByteCount);
+    public static Type? WithByteCount(this Type oldType, int newByteCount) => ConfigWishes.WithByteCount(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SetByteCount(this Type oldType, int newByteCount) => ConfigWishes.SetByteCount(oldType, newByteCount);
+    public static Type? SetByteCount(this Type oldType, int newByteCount) => ConfigWishes.SetByteCount(oldType, newByteCount);
 
     public static int ByteCount(this int bits) => ConfigWishes.ByteCount(bits);
     public static int GetByteCount(this int bits) => ConfigWishes.GetByteCount(bits);
@@ -441,11 +441,11 @@ public partial class ConfigWishes
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    public static Type ByteCount(Type oldType, int newByteCount) => SetByteCount(oldType, newByteCount);
+    public static Type? ByteCount(Type oldType, int newByteCount) => SetByteCount(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type WithByteCount(Type oldType, int newByteCount) => SetByteCount(oldType, newByteCount);
+    public static Type? WithByteCount(Type oldType, int newByteCount) => SetByteCount(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SetByteCount(Type oldType, int newByteCount)
+    public static Type? SetByteCount(Type oldType, int newByteCount)
     {
         return oldType.SizeOfBitDepth(newByteCount);
     }

@@ -186,17 +186,17 @@ public static class SizeOfBitDepthExtensionWishes
     public static int TypeToSizeOfBitDepth(this Type obj) => ConfigWishes.TypeToSizeOfBitDepth(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepth(oldType, newByteCount);
+    public static Type? SizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepth(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SetSizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.SetSizeOfBitDepth(oldType, newByteCount);
+    public static Type? SetSizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.SetSizeOfBitDepth(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type WithSizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.WithSizeOfBitDepth(oldType, newByteCount);
+    public static Type? WithSizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.WithSizeOfBitDepth(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type AsSizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.AsSizeOfBitDepth(oldType, newByteCount);
+    public static Type? AsSizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.AsSizeOfBitDepth(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type ToSizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.ToSizeOfBitDepth(oldType, newByteCount);
+    public static Type? ToSizeOfBitDepth(this Type? oldType, int newByteCount) => ConfigWishes.ToSizeOfBitDepth(oldType, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SizeOfBitDepthToType(this int value) => ConfigWishes.SizeOfBitDepthToType(value);
+    public static Type? SizeOfBitDepthToType(this int value) => ConfigWishes.SizeOfBitDepthToType(value);
 }
 
 public partial class ConfigWishes
@@ -452,31 +452,35 @@ public partial class ConfigWishes
     public static int GetSizeOfBitDepth(Type obj) => TypeToSizeOfBitDepth(obj);
     public static int AsSizeOfBitDepth(Type obj) => TypeToSizeOfBitDepth(obj);
     public static int ToSizeOfBitDepth(Type obj) => TypeToSizeOfBitDepth(obj);
-    public static int TypeToSizeOfBitDepth(Type obj)
+    public static int TypeToSizeOfBitDepth(Type? obj)
     {
         if (obj == typeof(byte)) return 1;
         if (obj == typeof(short)) return 2;
         if (obj == typeof(float)) return 4;
+        // Type is related to SampleDataType here: enum-like, can be null mapping to Undefined (value 0).
+        if (obj == null) return 0;
         throw new ValueNotSupportedException(obj);
     }
 
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
+    public static Type? SizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SetSizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
+    public static Type? SetSizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type WithSizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
+    public static Type? WithSizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type AsSizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
+    public static Type? AsSizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type ToSizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
-    public static Type SizeOfBitDepthToType(int value)
+    public static Type? ToSizeOfBitDepth(Type? oldType, int newByteCount) => ConfigWishes.SizeOfBitDepthToType(newByteCount);
+    public static Type? SizeOfBitDepthToType(int value)
     {
         switch (value)
         {
             case 1: return typeof(byte);
             case 2: return typeof(short);
             case 4: return typeof(float);
+            // Type is related to SampleDataType here: enum-like, can be Undefined (value 0).
+            case 0 : return null;
             default: throw new Exception($"Invalid {nameof(SizeOfBitDepth)} {value}.");
         }
     }
@@ -488,15 +492,15 @@ public partial class ConfigWishes
     public static int TypeToSizeOfBitDepth<TValueType>() => TypeToSizeOfBitDepth(typeof(TValueType));
 
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
+    public static Type? SizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SetSizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
+    public static Type? SetSizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type WithSizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
+    public static Type? WithSizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type AsSizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
+    public static Type? AsSizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type ToSizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
+    public static Type? ToSizeOfBitDepth<TValueType>(int value) => SizeOfBitDepthToType<TValueType>(value);
     /// <inheritdoc cref="_quasisetter" />
-    public static Type SizeOfBitDepthToType<TValueType>(int value) => SizeOfBitDepthToType(value);
+    public static Type? SizeOfBitDepthToType<TValueType>(int value) => SizeOfBitDepthToType(value);
 }

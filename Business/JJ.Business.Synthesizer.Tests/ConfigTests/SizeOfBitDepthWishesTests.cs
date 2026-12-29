@@ -384,7 +384,7 @@ public class SizeOfBitDepthWishesTests
 
         var types = new List<Type>();
         {
-            void AssertProp(Func<Type> setter)
+            void AssertProp(Func<Type?> setter)
             {
                 Assert_Immutable_Getters(x.Immutable.Type, init);
                 

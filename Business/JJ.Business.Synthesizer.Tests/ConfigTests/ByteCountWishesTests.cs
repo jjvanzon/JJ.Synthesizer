@@ -617,13 +617,13 @@ public class ByteCountWishesTests
         
         // Type
 
-        var types = new List<Type>();
+        var types = new List<Type?>();
         {
-            void AssertProp(Func<Type> setter)
+            void AssertProp(Func<Type?> setter)
             {
                 Assert_Bitness_Getters(x.Immutable.Type, sizeOfBitDepth.Init);
                 
-                var type2 = setter();
+                Type? type2 = setter();
                 
                 Assert_Bitness_Getters(x.Immutable.Type, sizeOfBitDepth.Init);
                 Assert_Bitness_Getters(type2, sizeOfBitDepth.Value);
@@ -923,9 +923,14 @@ public class ByteCountWishesTests
         AreEqual(sizeOfBitDepth, ConfigWishes.ToByteCount (sampleDataType));
     }
     
-    private void Assert_Bitness_Getters(Type type, int sizeOfBitDepth)
+    private void Assert_Bitness_Getters(Type? type, int sizeOfBitDepth)
     {
-        if (sizeOfBitDepth.IsNully()) return;
+        if (sizeOfBitDepth.IsNully()) 
+        {
+            IsNull(type); 
+            return; 
+        }
+
         IsNotNull(type);
         AreEqual(sizeOfBitDepth, type.ByteCount      ());
         AreEqual(sizeOfBitDepth, type.GetByteCount   ());
