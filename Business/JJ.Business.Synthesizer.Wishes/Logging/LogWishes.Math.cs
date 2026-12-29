@@ -88,7 +88,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             bool oneTermLeft = optimizedTerms.Count == 1;
             if (oneTermLeft)
             {
-                LogMath(Pad($"Eliminate {symbol}") + $" : {Stringify(opName, symbol, flattenedTermsNully)} => {Stringify(symbol, optimizedTermsNully)}");
+                LogMath(Pad($"Eliminate {symbol}") + $" : {Stringify(opName, symbol, optimizedTermsNully)} => {Stringify(symbol, optimizedTermsNully)}");
             }
         }
         
