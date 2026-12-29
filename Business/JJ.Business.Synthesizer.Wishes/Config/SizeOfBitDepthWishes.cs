@@ -477,7 +477,7 @@ public partial class ConfigWishes
             case 1: return typeof(byte);
             case 2: return typeof(short);
             case 4: return typeof(float);
-            default: throw new InvalidValueException(value);
+            default: throw new Exception($"Invalid {nameof(SizeOfBitDepth)} value {value}.");
         }
     }
         
