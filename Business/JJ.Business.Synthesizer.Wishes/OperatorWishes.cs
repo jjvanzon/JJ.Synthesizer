@@ -90,12 +90,11 @@ public partial class SynthWishes
             var consts = flattenedTerms.Where(x => x.IsConst).ToArray();
             double constant = consts.Sum(x => x.Value);
                 
-            optimizedTerms = new List<FlowNode>();
+            optimizedTerms = new List<FlowNode>(vars);
             if (constant != 0) // Skip Identity 0
             {
                 optimizedTerms.Add(_[constant]);
             }
-            optimizedTerms.Add(vars);
                 
             LogAdditionOptimizations(terms, flattenedTerms, optimizedTerms, consts, constant);
         }
@@ -221,12 +220,14 @@ public partial class SynthWishes
             var consts = filledFactors.Where(x => x.IsConst).ToArray();
             double constant = consts.Product(x => x.Value);
 
-            optimizedFactors = new List<FlowNode>();
+            optimizedFactors = new List<FlowNode>(vars);
             if (constant != 1) // Skip Identity 1
             {
+                // Add constant last, so Curves have a higher chance of coming first.
+                // (Note length may be longer than curve and would then be just zeroes, 
+                // so this would optimize that a bit by not calculating the audio for zeroed out curves.)
                 optimizedFactors.Add(_[constant]);
             }
-            optimizedFactors.Add(vars);
                 
             LogMultiplicationOptimizations(factors, optimizedFactors, consts, constant);
         }
