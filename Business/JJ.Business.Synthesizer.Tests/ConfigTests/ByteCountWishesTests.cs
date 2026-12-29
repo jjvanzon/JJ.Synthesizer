@@ -52,6 +52,7 @@ public class ByteCountWishesTests
         {
             Name = "Dependency",
             Bits = 32,
+            SizeOfBitDepth = 4,
             Channels = 1,
             SamplingRate = 1000,
             AudioLength = 0.1,
@@ -74,6 +75,7 @@ public class ByteCountWishesTests
         {
             Name = "Wav",
             Bits = 32,
+            SizeOfBitDepth = 4,
             Channels = 1,
             SamplingRate = 1000, 
             AudioLength = 0.1, 
