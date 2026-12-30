@@ -1,4 +1,5 @@
-﻿namespace JJ.Business.Synthesizer.Wishes;
+﻿#pragma warning disable IDE0063 // Convert into 'using' declaration
+namespace JJ.Business.Synthesizer.Wishes;
 
 using static LogActions;
 

@@ -46,6 +46,7 @@ global using static System.IO.File;
 global using static System.IO.Path;
 global using static System.Threading.Thread;
 global using static System.MidpointRounding;
+global using static JJ.Framework.Common.Core.NameHelper;
 global using static JJ.Framework.Existence.Core.FilledInHelper;
 global using static JJ.Framework.IO.Core.FileHelperCore;
 global using static JJ.Framework.Mathematics.Legacy.RandomizerLegacy;

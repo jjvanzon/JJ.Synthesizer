@@ -4,8 +4,8 @@
 // ReSharper disable AccessToModifiedClosure
 // ReSharper disable once PossibleLossOfFraction
 // ReSharper disable once InvokeAsExtensionMethod
+#pragma warning disable IDE0017 // Use object initializer
 
-#pragma warning disable IDE0028
 
 namespace JJ.Business.Synthesizer.Wishes;
 
@@ -102,7 +102,7 @@ public partial class SynthWishes
                 break;
 
             default:
-                throw new Exception($"Value not supported: {GetText(() => tape.Outlets.Count)} = {tape.Outlets.Count}");
+                throw new Exception($"Value not supported: {TextOf(tape.Outlets.Count)} = {tape.Outlets.Count}");
         }
             
         LogAction(audioFileOutput, Create);

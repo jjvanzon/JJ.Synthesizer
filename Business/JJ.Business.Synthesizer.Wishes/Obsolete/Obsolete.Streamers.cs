@@ -86,8 +86,8 @@ public static class MakeBuffOldStatics
         // Check Parameters
         ThrowIfNull(synthWishes);
         ThrowIfNull(channelSignals);
-        if (channelSignals.Count == 0) throw new ArgumentException("channelSignals.Count == 0", nameof(channelSignals));
-        if (channelSignals.Contains(null!)) throw new ArgumentException("channelSignals.Contains(null)", nameof(channelSignals));
+        ThrowIf(channelSignals.Count == 0);
+        ThrowIf(channelSignals.Contains(null!));
             
         // Resolve Name
         name = ResolveName(name, filePath, channelSignals, callerMemberName);
@@ -603,7 +603,7 @@ public static class RecordLegacyStatics
         string name = "", [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacy(
             buff, 
-            inMemory: true, buff?.SynthWishes?.GetCourtesyFrames ?? DefaultCourtesyFrames, 
+            inMemory: true, buff.NotNull().SynthWishes?.GetCourtesyFrames ?? DefaultCourtesyFrames, 
             name, "", callerMemberName);
 
     [Obsolete(ObsoleteMessage)]

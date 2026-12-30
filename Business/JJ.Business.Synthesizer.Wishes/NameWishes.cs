@@ -316,11 +316,6 @@ public static class NameWishes
 
         return title + NewLine + dashes;
     }
-    
-    // TODO: Use the one from JJ.Framework.Common.Core.
-    /// <inheritdoc cref="_membername"/>
-    public static string Name([CallerMemberName] string name = "")
-        => name.CutLeft("get_").CutLeft("set_");
 }
 
 // NameWishes Entity Extensions

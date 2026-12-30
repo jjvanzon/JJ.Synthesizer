@@ -156,7 +156,7 @@ public class ThrowTests : SynthWishes
 
         // AudioFileOutputCalculatorBase.Execute AudioFileFormatNotSupported
         {
-            string fileName = NameWishes.Name() + "_AudioFileOutputCalculatorBase.Execute AudioFileFormatNotSupported.wav";
+            string fileName = Name() + "_AudioFileOutputCalculatorBase.Execute AudioFileFormatNotSupported.wav";
             Save(Sine(), fileName);
             AudioFileOutputManager audioFileOutputManager = CreateAudioFileOutputManager(Context);
             AudioFileOutput        audioFileOutput        = audioFileOutputManager.CreateAudioFileOutput();

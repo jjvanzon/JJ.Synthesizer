@@ -57,6 +57,7 @@ global using static System.IO.File;
 global using static System.ArgumentNullException;
 global using static System.ArgumentException;
 global using static JJ.Framework.Common.Core.EnvironmentHelper;
+global using static JJ.Framework.Common.Core.NameHelper;
 global using static JJ.Framework.Text.Core.StringHelperCore;
 global using static JJ.Framework.Existence.Core.FilledInHelper;
 global using static JJ.Framework.Exceptions.Core.Throw;
