@@ -3,15 +3,10 @@
     <TargetFrameworks>net10.0</TargetFrameworks>
     <Description>An intuitive API for sound synthesis and music composition.</Description>
     <PackageTags>synth; synthesizer; music; tracker; composition; sound; synthesis additivel; sampling; sample; samples; envelopes</PackageTags>
-    <Nullable>Enable</Nullable>
-    <WarningsAsErrors>$(WarningsAsErrors);Nullable</WarningsAsErrors>
-    <WarningsAsErrors>$(WarningsAsErrors);CA1062</WarningsAsErrors> <!-- API surface nulls -->
   </PropertyGroup>
 
   <PropertyGroup>
-    <NoWarn>$(NoWarn);CS0618</NoWarn>
     <NoWarn>$(NoWarn);IDE0002</NoWarn> <!-- Redundant static qualifier -->
-    <WarningsAsErrors>$(WarningsAsErrors)</WarningsAsErrors>
   </PropertyGroup>
   
   <ItemGroup>

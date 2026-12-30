@@ -17,20 +17,28 @@
     <IsNew Condition="$(IsTest)">True</IsNew>
     <IsLegacy>False</IsLegacy>
     <IsLegacy Condition="!$(IsNew)">True</IsLegacy>
+    <SolutionDirjj>$(SolutionDir)</SolutionDirjj>
+    <SolutionDirjj Condition="'$(SolutionDirjj)'==''">$(MSBuildThisFileDirectory)\</SolutionDirjj>
   </PropertyGroup>
   
-  <!-- Project Properties -->
+  <!-- Project Props -->
   <PropertyGroup>
-    <LangVersion>latest</LangVersion>
-    <ImplicitUsings>enable</ImplicitUsings>
     <Authors>JJ van Zon</Authors>
     <Copyright>Copyright © Jan Joost van Zon 2015 - 2026</Copyright>
     <Description>A JJ.Synthesizer component</Description>
-    <PackageTags>audio sound synth music synthesizer api</PackageTags>
     <Version>0.250.$(BuildNum)</Version>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="!$(IsDemo)"> <!-- Demo needs self-sufficiency -->
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="$(IsLib)">
+    <TargetFrameworks>net10.0;netstandard2.1</TargetFrameworks>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>    
-    <TargetFrameworks Condition="$(IsLib)">net10.0;netstandard2.1</TargetFrameworks>
-    <GeneratePackageOnBuild Condition="$(IsLib)">True</GeneratePackageOnBuild>
+    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <PackageTags>audio sound synth music synthesizer api</PackageTags>
   </PropertyGroup>
   
   <!-- Warnings -->
@@ -40,10 +48,41 @@
     <NoWarn>$(NoWarn);CS0659</NoWarn> <!--Type overrides Object.Equals(object o) but does not override Object.GetHashCode()-->
     <NoWarn>$(NoWarn);IDE0055</NoWarn> <!--Fix formatting-->
   </PropertyGroup>
+  
+  <PropertyGroup Condition="$(IsNew)">
+    <Nullable>Enable</Nullable>
+    <WarningsAsErrors>$(WarningsAsErrors);Nullable</WarningsAsErrors>
+    <WarningsAsErrors>$(WarningsAsErrors);CA1062</WarningsAsErrors> <!-- API surface nulls -->
+    <!--<TreatWarningsAsErrors>True</TreatWarningsAsErrors>--> <!-- It's not ready... -->
+  </PropertyGroup>
+
+  <!-- README -->
+  <PropertyGroup Condition="!Exists('$(MSBuildProjectDirectory)/README.md')">
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup Condition="!Exists('$(MSBuildProjectDirectory)/README.md')">
+    <Content Include="$(SolutionDirjj)\README.md" Visible="False">
+      <Pack>True</Pack>
+      <PackagePath>\README.md</PackagePath>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)/README.md')">
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>       
+
+  <ItemGroup Condition="Exists('$(MSBuildProjectDirectory)/README.md')">
+    <Content Include="README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
 
   <!-- Diagnostics -->
   <Target Name="JJ_Vars_BuildType" BeforeTargets="Build">
     <Message Text="$(MSBuildProjectName) > IsTest = $(IsTest) | IsDemo = $(IsDemo) | IsTopLevel = $(IsTopLevel) | IsLib = $(IsLib) | IsNew = $(IsNew) | IsLegacy = $(IsLegacy)" Importance="High" />
   </Target>
-  
 </Project>

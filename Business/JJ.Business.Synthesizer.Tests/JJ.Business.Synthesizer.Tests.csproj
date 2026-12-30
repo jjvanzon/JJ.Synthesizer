@@ -1,9 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0</TargetFrameworks>
-    <Nullable>Enable</Nullable>
-    <WarningsAsErrors>$(WarningsAsErrors);Nullable</WarningsAsErrors>
-    <!--<WarningsAsErrors>$(WarningsAsErrors);CA1062</WarningsAsErrors>--> <!-- API surface nulls -->
   </PropertyGroup>
   
   <PropertyGroup>
