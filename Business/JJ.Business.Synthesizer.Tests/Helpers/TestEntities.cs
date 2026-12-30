@@ -431,7 +431,7 @@ internal class TestEntities : TapeEntities, IDisposable
         // TODO: Assert other types of being filled in.
         // Isolate in Assert method and execute once for this tape results and once for the synth-central ones below.
         
-        // Written by tape
+        // Written by tape; make them SynthBound again
         independent.AudioInfoWish         = synthBound.SynthWishes.ToInfo();
         independent.AudioFileInfo         = synthBound.SynthWishes.ToInfo().ToLegacy();
         immutable  .Bits                  = synthBound.SynthWishes.GetBits;

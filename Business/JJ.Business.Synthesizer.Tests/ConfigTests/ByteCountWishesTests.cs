@@ -42,10 +42,11 @@ public class ByteCountWishesTests
         { 
             Name = "Basic", 
             CourtesyFrames = { Nully = null, Coalesced = DefaultCourtesyFrames }, // CourtesyFrames needed in BuffBound tests where methods take it as nullable or non-nullable parameter.
-            Plus  = { Nully = null, Coalesced = DefaultCourtesyBytes  }
+            Plus  = { Nully = null, Coalesced = DefaultCourtesyBytes  },
+            HeaderLength = 0
         }, 
-        new Case { From = 100, To = 200, SizeOfBitDepth = { From = 4, To = 2 }  },
-        new Case { From = 200, To = 100, SizeOfBitDepth = { From = 2, To = 4 }  }
+        new Case { From = 100, To = 200, SizeOfBitDepth = { From = 2, To = 4 }, Bits = { From = 16, To = 32 } },
+        new Case { From = 200, To = 100, SizeOfBitDepth = { From = 4, To = 2 }, Bits = { From = 32, To = 16 } }
     );
 
     static CaseCollection<Case> DependencyCases { get; } = Cases.FromTemplate(new Case
@@ -65,7 +66,7 @@ public class ByteCountWishesTests
         new Case { Name = "Len", AudioLength = { To = 0.2 } },
         new Case { Name = "Hz", SamplingRate = { To = 2000 } },
         new Case { Name = "Channels", Channels = { To = 2  }, ByteCount = { To = 800 }, Plus = { To = 16 } },
-        new Case { Name = "Bits", Bits = { To = 16 }, ByteCount = { To = 200 }, Plus = { To = 4  } },
+        new Case { Name = "Bits", Bits = { To = 16 }, SizeOfBitDepth = { To = 2 }, ByteCount = { To = 200 }, Plus = { To = 4  } },
         new Case { Name = "Header", HeaderLength = { To = WavHeaderLength }, ByteCount = { To = 400 + WavHeaderLength } },
         new Case { Name = "Courtesy", CourtesyFrames = { To = 3 }, ByteCount = { To = 400 }, Plus = { To = 12 } }
         // TODO: Add case where CourtesyFrames shrinks.
@@ -88,7 +89,7 @@ public class ByteCountWishesTests
         new Case { Name = "Len+Wav", AudioLength = { To = 0.2 } },
         new Case { Name = "Hz+Wav", SamplingRate = { To = 2000 } },
         new Case { Name = "Channels+Wav", Channels = { To = 2 }, ByteCount = { To = 800 + WavHeaderLength }, Plus = { To = 16 } },
-        new Case { Name = "Bits+Wav", Bits = { To = 16 }, ByteCount = { To = 200 + WavHeaderLength }, Plus = { To = 4  } },
+        new Case { Name = "Bits+Wav", Bits = { To = 16 }, SizeOfBitDepth = { To = 2 }, ByteCount = { To = 200 + WavHeaderLength }, Plus = { To = 4  } },
         // TODO: { To = 0 } becomes (0,44). Separate test for case definition?
         //new Case { HeaderLength = { To = 0 }, ByteCount = { To = 400 + 8 } }, 
         new Case { Name = "Courtesy+Wav", CourtesyFrames = { To = 3 }, ByteCount = { To = 400 + WavHeaderLength }, Plus = { To = 12 } }
@@ -307,7 +308,7 @@ public class ByteCountWishesTests
             Assert_Bitness_Getters    (x, sizeOfBitDepth.Init);
             
             x.Record();
-            Assert_All_Getters(x, value, sizeOfBitDepth.Init, courtesyBytes.To); // By Design: Entities that represent bit-ness don't change their ByteCount in these tests.
+            Assert_All_Getters(x, value, sizeOfBitDepth.To, courtesyBytes.To);
         }
 
         if (test.Bits          .Changed) { AssertProp(x => x.SynthWishes.SetBits          (test.Bits          )); return; }
@@ -441,7 +442,7 @@ public class ByteCountWishesTests
             Assert_SynthBound_Getters     (x, init);
             Assert_TapeBound_Getters      (x, init, courtesyBytes.Init);
             Assert_Buff_Getters           (x, init, courtesyBytes.Init); // By Design: Buff's "too buff" to change! FrameCount will be based on bytes!
-            Assert_AudioFileOutput_Getters(x, value); // By Design: "Out" will take on new properties when asked.
+            Assert_AudioFileOutput_Getters(x, value); // By Design: AudioFileOutput will take on new properties, even though buff is too buff to change.
             Assert_Independent_Getters    (x, init, courtesyBytes.Init);
             Assert_Immutable_Getters      (x, init);
             Assert_Bitness_Getters        (x, sizeOfBitDepth.Init);
