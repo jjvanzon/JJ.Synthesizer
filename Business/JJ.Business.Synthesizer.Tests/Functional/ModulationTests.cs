@@ -100,7 +100,7 @@ public class ModulationTests : SynthWishes
         FlowNode? depth = null, FlowNode? chorusRate = null)
         => Detunica
         (
-            (freq ?? A4) [ VibratoFreq, 3, 0.00010 ], 
+            freq! [ VibratoFreq, 3, 0.00010 ], 
             duration,
             depth ?? _[0.8],
             chorusRate: (chorusRate ?? _[0.03]) * RateCurve1,
@@ -113,7 +113,7 @@ public class ModulationTests : SynthWishes
     FlowNode Detunica2(FlowNode? freq, FlowNode? duration = null)
         => Detunica
         (
-            (freq ?? A4) [ VibratoFreq, 10, 0.00020 ],
+            freq! [ VibratoFreq, 10, 0.00020 ],
             duration,
             depth: _[1.0],
             churnRate: 0.1 * RateCurve2
@@ -127,7 +127,7 @@ public class ModulationTests : SynthWishes
     FlowNode Detunica3(FlowNode? freq, FlowNode? duration = null)
         => Detunica
         (
-            (freq ?? A4) [ VibratoFreq, 5.5, 0.0005 ],
+            freq! [ VibratoFreq, 5.5, 0.0005 ],
             duration,
             depth: _[0.5],
             interferenceRate: Multiply(0.002, RateCurve1),
@@ -142,7 +142,7 @@ public class ModulationTests : SynthWishes
     FlowNode Detunica4(FlowNode? freq, FlowNode? duration = null)
         => Detunica
         (
-            (freq ?? A4) [ VibratoFreq, 7, 0.0003 ],
+            freq! [ VibratoFreq, 7, 0.0003 ],
             duration,
             depth: _[0.5],
             interferenceRate: 0.003 * RateCurve3
@@ -155,7 +155,7 @@ public class ModulationTests : SynthWishes
     FlowNode Detunica5(FlowNode? freq, FlowNode? duration = null)
         => Detunica
         (
-            (freq ?? A4) [ VibratoFreq, 5.5, 0.00005 ], 
+            freq! [ VibratoFreq, 5.5, 0.00005 ], 
             duration,
             depth: _[0.8],
             churnRate: 0.001 * RateCurve1,
