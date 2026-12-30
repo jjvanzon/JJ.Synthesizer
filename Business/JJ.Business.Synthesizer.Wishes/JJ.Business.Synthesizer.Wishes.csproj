@@ -4,7 +4,6 @@
     <LangVersion>latest</LangVersion>
     <Description>An intuitive API for sound synthesis and music composition.</Description>
     <PackageTags>synth; synthesizer; music; tracker; composition; sound; synthesis additivel; sampling; sample; samples; envelopes</PackageTags>
-    <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
     <Nullable>Enable</Nullable>
     <WarningsAsErrors>$(WarningsAsErrors);Nullable</WarningsAsErrors>
     <WarningsAsErrors>$(WarningsAsErrors);CA1062</WarningsAsErrors> <!-- API surface nulls -->
