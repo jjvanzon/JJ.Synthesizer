@@ -179,20 +179,20 @@ public static class HeaderLengthExtensionWishes
     public static AudioFileFormatEnum HeaderLengthToAudioFormat(this int headerLength) => ConfigWishes.HeaderLengthToAudioFormat(headerLength);
 
     /// <inheritdoc cref="_headerlength"/>
-    [Obsolete(ObsoleteMessage)] public static int HeaderLength(this AudioFileFormat obj) => ConfigWishes.HeaderLength(obj);
+    [Obsolete(DiscouragedMessage)] public static int HeaderLength(this AudioFileFormat obj) => ConfigWishes.HeaderLength(obj);
     /// <inheritdoc cref="_headerlength"/>
-    [Obsolete(ObsoleteMessage)] public static int ToHeaderLength(this AudioFileFormat obj) => ConfigWishes.ToHeaderLength(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToHeaderLength(this AudioFileFormat obj) => ConfigWishes.ToHeaderLength(obj);
     /// <inheritdoc cref="_headerlength"/>
-    [Obsolete(ObsoleteMessage)] public static int GetHeaderLength(this AudioFileFormat obj) => ConfigWishes.GetHeaderLength(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetHeaderLength(this AudioFileFormat obj) => ConfigWishes.GetHeaderLength(obj);
 
     /// <inheritdoc cref="_headerlengthquasisetter"/>
-    [Obsolete(ObsoleteMessage)] public static AudioFileFormat HeaderLength(this AudioFileFormat? oldEntity, int headerLength, IContext context)
+    [Obsolete(DiscouragedMessage)] public static AudioFileFormat HeaderLength(this AudioFileFormat? oldEntity, int headerLength, IContext context)
         => ConfigWishes.HeaderLength(oldEntity, headerLength, context);
     /// <inheritdoc cref="_headerlengthquasisetter"/>
-    [Obsolete(ObsoleteMessage)] public static AudioFileFormat WithHeaderLength(this AudioFileFormat? oldEntity, int headerLength, IContext context)
+    [Obsolete(DiscouragedMessage)] public static AudioFileFormat WithHeaderLength(this AudioFileFormat? oldEntity, int headerLength, IContext context)
         => ConfigWishes.WithHeaderLength(oldEntity, headerLength, context);
     /// <inheritdoc cref="_headerlengthquasisetter"/>
-    [Obsolete(ObsoleteMessage)] public static AudioFileFormat SetHeaderLength(this AudioFileFormat? oldEntity, int headerLength, IContext context)
+    [Obsolete(DiscouragedMessage)] public static AudioFileFormat SetHeaderLength(this AudioFileFormat? oldEntity, int headerLength, IContext context)
         => ConfigWishes.SetHeaderLength(oldEntity, headerLength, context);
 }
 
@@ -460,23 +460,23 @@ public partial class ConfigWishes
     }
         
     /// <inheritdoc cref="_headerlength"/>
-    [Obsolete(ObsoleteMessage)] public static int HeaderLength(AudioFileFormat obj) => GetHeaderLength(obj);
+    [Obsolete(DiscouragedMessage)] public static int HeaderLength(AudioFileFormat obj) => GetHeaderLength(obj);
     /// <inheritdoc cref="_headerlength"/>
-    [Obsolete(ObsoleteMessage)] public static int ToHeaderLength(AudioFileFormat obj) => GetHeaderLength(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToHeaderLength(AudioFileFormat obj) => GetHeaderLength(obj);
     /// <inheritdoc cref="_headerlength"/>
-    [Obsolete(ObsoleteMessage)] public static int GetHeaderLength(AudioFileFormat obj)
+    [Obsolete(DiscouragedMessage)] public static int GetHeaderLength(AudioFileFormat obj)
     {
         return obj.ToEnum().AudioFormatToHeaderLength();
     }
         
     /// <inheritdoc cref="_headerlengthquasisetter"/>
-    [Obsolete(ObsoleteMessage)] public static AudioFileFormat HeaderLength(AudioFileFormat? oldEntity, int headerLength, IContext context)
+    [Obsolete(DiscouragedMessage)] public static AudioFileFormat HeaderLength(AudioFileFormat? oldEntity, int headerLength, IContext context)
         => SetHeaderLength(oldEntity, headerLength, context);
     /// <inheritdoc cref="_headerlengthquasisetter"/>
-    [Obsolete(ObsoleteMessage)] public static AudioFileFormat WithHeaderLength(AudioFileFormat? oldEntity, int headerLength, IContext context)
+    [Obsolete(DiscouragedMessage)] public static AudioFileFormat WithHeaderLength(AudioFileFormat? oldEntity, int headerLength, IContext context)
         => SetHeaderLength(oldEntity, headerLength, context);
     /// <inheritdoc cref="_headerlengthquasisetter"/>
-    [Obsolete(ObsoleteMessage)] public static AudioFileFormat SetHeaderLength(AudioFileFormat? oldEntity, int headerLength, IContext context)
+    [Obsolete(DiscouragedMessage)] public static AudioFileFormat SetHeaderLength(AudioFileFormat? oldEntity, int headerLength, IContext context)
     {
         return oldEntity.WithAudioFormat(HeaderLengthToAudioFormat(headerLength), context);
     }

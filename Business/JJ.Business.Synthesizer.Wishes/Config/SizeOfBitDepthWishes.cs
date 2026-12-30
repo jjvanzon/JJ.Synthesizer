@@ -122,38 +122,38 @@ public static class SizeOfBitDepthExtensionWishes
     public static WavHeaderStruct WithSizeOfBitDepth(this WavHeaderStruct obj, int sizeOfBitDepth) => ConfigWishes.WithSizeOfBitDepth(obj, sizeOfBitDepth);
     public static WavHeaderStruct SetSizeOfBitDepth(this WavHeaderStruct obj, int sizeOfBitDepth) => ConfigWishes.SetSizeOfBitDepth(obj, sizeOfBitDepth);
 
-    [Obsolete(ObsoleteMessage)] public static int SizeOfBitDepth(this SampleDataTypeEnum obj) => ConfigWishes.SizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToSizeOfBitDepth(this SampleDataTypeEnum obj) => ConfigWishes.ToSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int AsSizeOfBitDepth(this SampleDataTypeEnum obj) => ConfigWishes.AsSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetSizeOfBitDepth(this SampleDataTypeEnum obj) => ConfigWishes.GetSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int SizeOfBitDepth(this SampleDataTypeEnum obj) => ConfigWishes.SizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToSizeOfBitDepth(this SampleDataTypeEnum obj) => ConfigWishes.ToSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int AsSizeOfBitDepth(this SampleDataTypeEnum obj) => ConfigWishes.AsSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetSizeOfBitDepth(this SampleDataTypeEnum obj) => ConfigWishes.GetSizeOfBitDepth(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SizeOfBitDepth(this SampleDataTypeEnum oldEnumValue, int newByteCount)
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum SizeOfBitDepth(this SampleDataTypeEnum oldEnumValue, int newByteCount)
         => ConfigWishes.SizeOfBitDepth(oldEnumValue, newByteCount);
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum WithSizeOfBitDepth(this SampleDataTypeEnum oldEnumValue, int newByteCount)
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum WithSizeOfBitDepth(this SampleDataTypeEnum oldEnumValue, int newByteCount)
         => ConfigWishes.WithSizeOfBitDepth(oldEnumValue, newByteCount);
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SetSizeOfBitDepth(this SampleDataTypeEnum oldEnumValue, int newByteCount)
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum SetSizeOfBitDepth(this SampleDataTypeEnum oldEnumValue, int newByteCount)
         => ConfigWishes.SetSizeOfBitDepth(oldEnumValue, newByteCount);
         
-    [Obsolete(ObsoleteMessage)] public static int SizeOfBitDepth(this SampleDataType obj) => ConfigWishes.SizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToSizeOfBitDepth(this SampleDataType obj) => ConfigWishes.ToSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int AsSizeOfBitDepth(this SampleDataType obj) => ConfigWishes.AsSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetSizeOfBitDepth(this SampleDataType obj) => ConfigWishes.GetSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int SizeOfBitDepth(this SampleDataType obj) => ConfigWishes.SizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToSizeOfBitDepth(this SampleDataType obj) => ConfigWishes.ToSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int AsSizeOfBitDepth(this SampleDataType obj) => ConfigWishes.AsSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetSizeOfBitDepth(this SampleDataType obj) => ConfigWishes.GetSizeOfBitDepth(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? SizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteCount, IContext context)
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? SizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteCount, IContext context)
         => ConfigWishes.SizeOfBitDepth(oldSampleDataType, newByteCount, context);
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? WithSizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteCount, IContext context)
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? WithSizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteCount, IContext context)
         => ConfigWishes.WithSizeOfBitDepth(oldSampleDataType, newByteCount, context);
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? SetSizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteCount, IContext context)
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? SetSizeOfBitDepth(this SampleDataType? oldSampleDataType, int newByteCount, IContext context)
         => ConfigWishes.SetSizeOfBitDepth(oldSampleDataType, newByteCount, context);
         
     /// <inheritdoc cref="_quasisetter" />
@@ -390,40 +390,40 @@ public partial class ConfigWishes
         return obj.Bits(sizeOfBitDepth.ToBits());
     }
         
-    [Obsolete(ObsoleteMessage)] public static int SizeOfBitDepth(SampleDataTypeEnum obj) => GetSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToSizeOfBitDepth(SampleDataTypeEnum obj) => GetSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int AsSizeOfBitDepth(SampleDataTypeEnum obj) => GetSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetSizeOfBitDepth(SampleDataTypeEnum obj)
+    [Obsolete(DiscouragedMessage)] public static int SizeOfBitDepth(SampleDataTypeEnum obj) => GetSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToSizeOfBitDepth(SampleDataTypeEnum obj) => GetSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int AsSizeOfBitDepth(SampleDataTypeEnum obj) => GetSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetSizeOfBitDepth(SampleDataTypeEnum obj)
     {
         return SizeOf(obj);
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteCount) => SetSizeOfBitDepth(oldEnumValue, newByteCount);
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum SizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteCount) => SetSizeOfBitDepth(oldEnumValue, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum WithSizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteCount) => SetSizeOfBitDepth(oldEnumValue, newByteCount);
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum WithSizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteCount) => SetSizeOfBitDepth(oldEnumValue, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SetSizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteCount)
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum SetSizeOfBitDepth(SampleDataTypeEnum oldEnumValue, int newByteCount)
     {
         return newByteCount.Bits().BitsToEnum();
     }
         
-    [Obsolete(ObsoleteMessage)] public static int SizeOfBitDepth(SampleDataType obj) => GetSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToSizeOfBitDepth(SampleDataType obj) => GetSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int AsSizeOfBitDepth(SampleDataType obj) => GetSizeOfBitDepth(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetSizeOfBitDepth(SampleDataType obj)
+    [Obsolete(DiscouragedMessage)] public static int SizeOfBitDepth(SampleDataType obj) => GetSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToSizeOfBitDepth(SampleDataType obj) => GetSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int AsSizeOfBitDepth(SampleDataType obj) => GetSizeOfBitDepth(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetSizeOfBitDepth(SampleDataType obj)
     {
         return SizeOf(obj);
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? SizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteCount, IContext context)
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? SizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteCount, IContext context)
         => SetSizeOfBitDepth(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? WithSizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteCount, IContext context)
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? WithSizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteCount, IContext context)
         => SetSizeOfBitDepth(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? SetSizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteCount, IContext context)
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? SetSizeOfBitDepth(SampleDataType? oldSampleDataType, int newByteCount, IContext context)
     {
         return newByteCount.Bits().BitsToEntity(context);
     }

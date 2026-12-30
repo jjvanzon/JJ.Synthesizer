@@ -448,92 +448,92 @@ public partial class ConfigWishes
         return newAudioFormat;
     }
         
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static bool IsWav(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj) == Wav;
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static bool IsRaw(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj) == Raw;
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum AudioFormat(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum AsAudioFormat(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum ToAudioFormat(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum GetAudioFormat(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum AsEnum(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum ToEnum(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum GetEnum(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum AsAudioFormatEnum(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum ToAudioFormatEnum(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum GetAudioFormatEnum(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum EntityToEnum(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum EntityToAudioFormat(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum EntityToAudioFormatEnum(AudioFileFormat? obj) => AudioFormatEntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormatEnum AudioFormatEntityToEnum(AudioFileFormat? obj)
     {
         return (AudioFileFormatEnum)(obj?.ID ?? 0);
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat WithWav(AudioFileFormat? oldEnumEntity, IContext context) => AudioFormatEnumToEntity(Wav, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AsWav(AudioFileFormat? oldEnumEntity, IContext context) => AudioFormatEnumToEntity(Wav, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat ToWav(AudioFileFormat? oldEnumEntity, IContext context) => AudioFormatEnumToEntity(Wav, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat SetWav(AudioFileFormat? oldEnumEntity, IContext context) => AudioFormatEnumToEntity(Wav, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat WithRaw(AudioFileFormat? oldEnumEntity, IContext context) => AudioFormatEnumToEntity(Raw, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AsRaw(AudioFileFormat? oldEnumEntity, IContext context) => AudioFormatEnumToEntity(Raw, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat ToRaw(AudioFileFormat? oldEnumEntity, IContext context) => AudioFormatEnumToEntity(Raw, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat SetRaw(AudioFileFormat? oldEnumEntity, IContext context) => AudioFormatEnumToEntity(Raw, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AudioFormat(AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => AudioFormatEnumToEntity(newAudioFormat, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat WithAudioFormat(AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => AudioFormatEnumToEntity(newAudioFormat, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AsAudioFormat(AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => AudioFormatEnumToEntity(newAudioFormat, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat ToAudioFormat(AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => AudioFormatEnumToEntity(newAudioFormat, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat SetAudioFormat(AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => AudioFormatEnumToEntity(newAudioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AsEntity(AudioFileFormatEnum audioFormat, IContext context) => AudioFormatEnumToEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat ToEntity(AudioFileFormatEnum audioFormat, IContext context) => AudioFormatEnumToEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat GetEntity(AudioFileFormatEnum audioFormat, IContext context) => AudioFormatEnumToEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat EnumToEntity(AudioFileFormatEnum audioFormat, IContext context) => AudioFormatEnumToEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AudioFormatToEntity(AudioFileFormatEnum audioFormat, IContext context) => AudioFormatEnumToEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AudioFormatEnumToEntity(AudioFileFormatEnum audioFormat, IContext context)
     {
         return ServiceFactory.CreateRepository<IAudioFileFormatRepository>(context).Get(audioFormat.ToID());
@@ -869,88 +869,88 @@ public static class AudioFormatExtensionWishes
     /// <inheritdoc cref="_quasisetter" />
     public static AudioFileFormatEnum? SetAudioFormat(this AudioFileFormatEnum? oldAudioFormat, AudioFileFormatEnum? newAudioFormat) => ConfigWishes.SetAudioFormat(oldAudioFormat, newAudioFormat);
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static bool IsWav(this AudioFileFormat obj) => ConfigWishes.IsWav(obj);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static bool IsRaw(this AudioFileFormat obj) => ConfigWishes.IsRaw(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum AudioFormat(this AudioFileFormat obj) => ConfigWishes.AudioFormat(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum AsAudioFormat(this AudioFileFormat obj) => ConfigWishes.AsAudioFormat(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum ToAudioFormat(this AudioFileFormat obj) => ConfigWishes.ToAudioFormat(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum GetAudioFormat(this AudioFileFormat obj) => ConfigWishes.GetAudioFormat(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum AsEnum(this AudioFileFormat obj) => ConfigWishes.AsEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum ToEnum(this AudioFileFormat obj) => ConfigWishes.ToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum GetEnum(this AudioFileFormat obj) => ConfigWishes.GetEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum AsAudioFormatEnum(this AudioFileFormat obj) => ConfigWishes.AsAudioFormatEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum ToAudioFormatEnum(this AudioFileFormat obj) => ConfigWishes.ToAudioFormatEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum GetAudioFormatEnum(this AudioFileFormat obj) => ConfigWishes.GetAudioFormatEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum EntityToEnum(this AudioFileFormat obj) => ConfigWishes.EntityToEnum(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum EntityToAudioFormat(this AudioFileFormat obj) => ConfigWishes.EntityToAudioFormat(obj);
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormatEnum EntityToAudioFormatEnum(this AudioFileFormat obj) => ConfigWishes.EntityToAudioFormatEnum(obj);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormatEnum AudioFormatEntityToEnum(this AudioFileFormat obj) => ConfigWishes.AudioFormatEntityToEnum(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat WithWav(this AudioFileFormat? oldEnumEntity, IContext context) => ConfigWishes.WithWav(oldEnumEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AsWav(this AudioFileFormat? oldEnumEntity, IContext context) => ConfigWishes.AsWav(oldEnumEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat ToWav(this AudioFileFormat? oldEnumEntity, IContext context) => ConfigWishes.ToWav(oldEnumEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat SetWav(this AudioFileFormat? oldEnumEntity, IContext context) => ConfigWishes.SetWav(oldEnumEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat WithRaw(this AudioFileFormat? oldEnumEntity, IContext context) => ConfigWishes.WithRaw(oldEnumEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AsRaw(this AudioFileFormat? oldEnumEntity, IContext context) => ConfigWishes.AsRaw(oldEnumEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat ToRaw(this AudioFileFormat? oldEnumEntity, IContext context) => ConfigWishes.ToRaw(oldEnumEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat SetRaw(this AudioFileFormat? oldEnumEntity, IContext context) => ConfigWishes.SetRaw(oldEnumEntity, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AudioFormat(this AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => ConfigWishes.AudioFormat(oldEnumEntity, newAudioFormat, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat WithAudioFormat(this AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => ConfigWishes.WithAudioFormat(oldEnumEntity, newAudioFormat, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AsAudioFormat(this AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => ConfigWishes.AsAudioFormat(oldEnumEntity, newAudioFormat, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat ToAudioFormat(this AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => ConfigWishes.ToAudioFormat(oldEnumEntity, newAudioFormat, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat SetAudioFormat(this AudioFileFormat? oldEnumEntity, AudioFileFormatEnum newAudioFormat, IContext context) => ConfigWishes.SetAudioFormat(oldEnumEntity, newAudioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AsEntity(this AudioFileFormatEnum audioFormat, IContext context) => ConfigWishes.AsEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat ToEntity(this AudioFileFormatEnum audioFormat, IContext context) => ConfigWishes.ToEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat GetEntity(this AudioFileFormatEnum audioFormat, IContext context) => ConfigWishes.GetEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat EnumToEntity(this AudioFileFormatEnum audioFormat, IContext context) => ConfigWishes.EnumToEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AudioFormatToEntity(this AudioFileFormatEnum audioFormat, IContext context) => ConfigWishes.AudioFormatToEntity(audioFormat, context);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat AudioFormatEnumToEntity(this AudioFileFormatEnum audioFormat, IContext context) => ConfigWishes.AudioFormatEnumToEntity(audioFormat, context);
 }

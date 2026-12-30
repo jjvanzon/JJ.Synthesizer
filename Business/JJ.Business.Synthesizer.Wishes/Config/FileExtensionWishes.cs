@@ -188,36 +188,36 @@ public static class FileExtensionWishes
     public static AudioFileFormatEnum ToFileExtension(this AudioFileFormatEnum oldAudioFormat, string newExtension) => ConfigWishes.ToFileExtension(oldAudioFormat, newExtension);
         
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static string FileExtension(this AudioFileFormat obj) => ConfigWishes.FileExtension(obj);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static string GetFileExtension(this AudioFileFormat obj) => ConfigWishes.GetFileExtension(obj);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static string AsFileExtension(this AudioFileFormat obj) => ConfigWishes.AsFileExtension(obj);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static string ToFileExtension(this AudioFileFormat obj) => ConfigWishes.ToFileExtension(obj);
 
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat FileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.FileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormat WithFileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.WithFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormat AsFileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.AsFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormat ToFileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.ToFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormat SetFileExtension(this AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
         => ConfigWishes.SetFileExtension(oldAudioFormat, newExtension, context);
 }
@@ -490,35 +490,35 @@ public partial class ConfigWishes
         => FileExtensionToAudioFormat(newExtension);
 
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static string FileExtension(AudioFileFormat obj) => GetFileExtension(obj);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static string AsFileExtension(AudioFileFormat obj) => GetFileExtension(obj);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static string ToFileExtension(AudioFileFormat obj) => GetFileExtension(obj);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static string GetFileExtension(AudioFileFormat obj)
     {
         return obj.ToEnum().FileExtension();
     }
         
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileFormat FileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormat WithFileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormat AsFileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormat ToFileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context) => SetFileExtension(oldAudioFormat, newExtension, context);
     /// <inheritdoc cref="_fileextension"/>
-    [Obsolete(ObsoleteMessage)] 
+    [Obsolete(DiscouragedMessage)] 
     public static AudioFileFormat SetFileExtension(AudioFileFormat? oldAudioFormat, string newExtension, IContext context)
     {
         return FileExtensionToAudioFormat(newExtension).ToEntity(context);

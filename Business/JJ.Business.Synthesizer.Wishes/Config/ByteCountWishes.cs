@@ -95,29 +95,29 @@ public static class ByteCountExtensionWishes
     public static WavHeaderStruct WithByteCount(this WavHeaderStruct wavHeader, int value)  => ConfigWishes.WithByteCount(wavHeader, value);
     public static WavHeaderStruct SetByteCount(this WavHeaderStruct wavHeader, int value) => ConfigWishes.SetByteCount(wavHeader, value);
 
-    [Obsolete(ObsoleteMessage)] public static int ByteCount(this SampleDataTypeEnum obj)    => ConfigWishes.ByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToByteCount(this SampleDataTypeEnum obj)  => ConfigWishes.ToByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int AsByteCount(this SampleDataTypeEnum obj)  => ConfigWishes.AsByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetByteCount(this SampleDataTypeEnum obj) => ConfigWishes.GetByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int ByteCount(this SampleDataTypeEnum obj)    => ConfigWishes.ByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToByteCount(this SampleDataTypeEnum obj)  => ConfigWishes.ToByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int AsByteCount(this SampleDataTypeEnum obj)  => ConfigWishes.AsByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetByteCount(this SampleDataTypeEnum obj) => ConfigWishes.GetByteCount(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum ByteCount(this SampleDataTypeEnum oldEnumValue, int newByteCount)  => ConfigWishes.ByteCount(oldEnumValue, newByteCount);
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum ByteCount(this SampleDataTypeEnum oldEnumValue, int newByteCount)  => ConfigWishes.ByteCount(oldEnumValue, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum WithByteCount(this SampleDataTypeEnum oldEnumValue, int newByteCount) => ConfigWishes.WithByteCount(oldEnumValue, newByteCount);
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum WithByteCount(this SampleDataTypeEnum oldEnumValue, int newByteCount) => ConfigWishes.WithByteCount(oldEnumValue, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SetByteCount(this SampleDataTypeEnum oldEnumValue, int newByteCount) => ConfigWishes.SetByteCount(oldEnumValue, newByteCount);
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum SetByteCount(this SampleDataTypeEnum oldEnumValue, int newByteCount) => ConfigWishes.SetByteCount(oldEnumValue, newByteCount);
 
-    [Obsolete(ObsoleteMessage)] public static int ByteCount(this SampleDataType obj)  => ConfigWishes.ByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToByteCount(this SampleDataType obj)  => ConfigWishes.ToByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int AsByteCount(this SampleDataType obj)  => ConfigWishes.AsByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetByteCount(this SampleDataType obj) => ConfigWishes.GetByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int ByteCount(this SampleDataType obj)  => ConfigWishes.ByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToByteCount(this SampleDataType obj)  => ConfigWishes.ToByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int AsByteCount(this SampleDataType obj)  => ConfigWishes.AsByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetByteCount(this SampleDataType obj) => ConfigWishes.GetByteCount(obj);
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? ByteCount(this SampleDataType? oldSampleDataType, int newByteCount, IContext context) => ConfigWishes.ByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? ByteCount(this SampleDataType? oldSampleDataType, int newByteCount, IContext context) => ConfigWishes.ByteCount(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? WithByteCount(this SampleDataType? oldSampleDataType, int newByteCount, IContext context)  => ConfigWishes.WithByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? WithByteCount(this SampleDataType? oldSampleDataType, int newByteCount, IContext context)  => ConfigWishes.WithByteCount(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? SetByteCount(this SampleDataType? oldSampleDataType, int newByteCount, IContext context) => ConfigWishes.SetByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? SetByteCount(this SampleDataType? oldSampleDataType, int newByteCount, IContext context) => ConfigWishes.SetByteCount(oldSampleDataType, newByteCount, context);
 
     public static int ByteCount(this    Type type)  => ConfigWishes.ByteCount(type);
     public static int GetByteCount(this Type type)  => ConfigWishes.GetByteCount(type);
@@ -395,38 +395,38 @@ public partial class ConfigWishes
     }
         
         
-    [Obsolete(ObsoleteMessage)] public static int ByteCount(SampleDataTypeEnum obj) => GetByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToByteCount(SampleDataTypeEnum obj) => GetByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int AsByteCount(SampleDataTypeEnum obj) => GetByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetByteCount(SampleDataTypeEnum obj)
+    [Obsolete(DiscouragedMessage)] public static int ByteCount(SampleDataTypeEnum obj) => GetByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToByteCount(SampleDataTypeEnum obj) => GetByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int AsByteCount(SampleDataTypeEnum obj) => GetByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetByteCount(SampleDataTypeEnum obj)
     {
         return obj.SizeOfBitDepth();
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum ByteCount(SampleDataTypeEnum oldEnumValue, int newByteCount) => SetByteCount(oldEnumValue, newByteCount);
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum ByteCount(SampleDataTypeEnum oldEnumValue, int newByteCount) => SetByteCount(oldEnumValue, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum WithByteCount(SampleDataTypeEnum oldEnumValue, int newByteCount) => SetByteCount(oldEnumValue, newByteCount);
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum WithByteCount(SampleDataTypeEnum oldEnumValue, int newByteCount) => SetByteCount(oldEnumValue, newByteCount);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataTypeEnum SetByteCount(SampleDataTypeEnum oldEnumValue, int newByteCount)
+    [Obsolete(DiscouragedMessage)] public static SampleDataTypeEnum SetByteCount(SampleDataTypeEnum oldEnumValue, int newByteCount)
     {
         return oldEnumValue.SizeOfBitDepth(newByteCount);
     }
         
-    [Obsolete(ObsoleteMessage)] public static int ByteCount(SampleDataType obj) => GetByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int ToByteCount(SampleDataType obj) => GetByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int AsByteCount(SampleDataType obj) => GetByteCount(obj);
-    [Obsolete(ObsoleteMessage)] public static int GetByteCount(SampleDataType obj)
+    [Obsolete(DiscouragedMessage)] public static int ByteCount(SampleDataType obj) => GetByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int ToByteCount(SampleDataType obj) => GetByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int AsByteCount(SampleDataType obj) => GetByteCount(obj);
+    [Obsolete(DiscouragedMessage)] public static int GetByteCount(SampleDataType obj)
     {
         return obj.SizeOfBitDepth();
     }
         
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? ByteCount(SampleDataType? oldSampleDataType, int newByteCount, IContext context) => SetByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? ByteCount(SampleDataType? oldSampleDataType, int newByteCount, IContext context) => SetByteCount(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? WithByteCount(SampleDataType? oldSampleDataType, int newByteCount, IContext context) => SetByteCount(oldSampleDataType, newByteCount, context);
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? WithByteCount(SampleDataType? oldSampleDataType, int newByteCount, IContext context) => SetByteCount(oldSampleDataType, newByteCount, context);
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static SampleDataType? SetByteCount(SampleDataType? oldSampleDataType, int newByteCount, IContext context)
+    [Obsolete(DiscouragedMessage)] public static SampleDataType? SetByteCount(SampleDataType? oldSampleDataType, int newByteCount, IContext context)
     {
         return oldSampleDataType.SizeOfBitDepth(newByteCount, context);
     }

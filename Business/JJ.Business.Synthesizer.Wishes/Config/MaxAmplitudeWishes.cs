@@ -64,13 +64,13 @@ public static class MaxAmplitudeExtensionWishes
     public static double MaxAmplitude(this WavHeaderStruct obj) => ConfigWishes.MaxAmplitude(obj);
     public static double GetMaxAmplitude(this WavHeaderStruct obj) => ConfigWishes.GetMaxAmplitude(obj);
 
-    [Obsolete(ObsoleteMessage)] public static double MaxAmplitude(this SampleDataType obj) => ConfigWishes.MaxAmplitude(obj);
-    [Obsolete(ObsoleteMessage)] public static double ToMaxAmplitude(this SampleDataType obj) => ConfigWishes.ToMaxAmplitude(obj);
-    [Obsolete(ObsoleteMessage)] public static double GetMaxAmplitude(this SampleDataType obj) => ConfigWishes.GetMaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double MaxAmplitude(this SampleDataType obj) => ConfigWishes.MaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double ToMaxAmplitude(this SampleDataType obj) => ConfigWishes.ToMaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double GetMaxAmplitude(this SampleDataType obj) => ConfigWishes.GetMaxAmplitude(obj);
 
-    [Obsolete(ObsoleteMessage)] public static double MaxAmplitude(this SampleDataTypeEnum obj) => ConfigWishes.MaxAmplitude(obj);
-    [Obsolete(ObsoleteMessage)] public static double ToMaxAmplitude(this SampleDataTypeEnum obj) => ConfigWishes.ToMaxAmplitude(obj);
-    [Obsolete(ObsoleteMessage)] public static double GetMaxAmplitude(this SampleDataTypeEnum obj) => ConfigWishes.GetMaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double MaxAmplitude(this SampleDataTypeEnum obj) => ConfigWishes.MaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double ToMaxAmplitude(this SampleDataTypeEnum obj) => ConfigWishes.ToMaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double GetMaxAmplitude(this SampleDataTypeEnum obj) => ConfigWishes.GetMaxAmplitude(obj);
 
     public static double MaxAmplitude(this Type valueType) => ConfigWishes.MaxAmplitude(valueType);
     public static double ToMaxAmplitude(this Type valueType) => ConfigWishes.ToMaxAmplitude(valueType);
@@ -185,16 +185,16 @@ public partial class ConfigWishes
         return obj.Bits().MaxAmplitude();
     }
         
-    [Obsolete(ObsoleteMessage)] public static double MaxAmplitude(SampleDataType obj) => GetMaxAmplitude(obj);
-    [Obsolete(ObsoleteMessage)] public static double ToMaxAmplitude(SampleDataType obj) => GetMaxAmplitude(obj);
-    [Obsolete(ObsoleteMessage)] public static double GetMaxAmplitude(SampleDataType obj)
+    [Obsolete(DiscouragedMessage)] public static double MaxAmplitude(SampleDataType obj) => GetMaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double ToMaxAmplitude(SampleDataType obj) => GetMaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double GetMaxAmplitude(SampleDataType obj)
     {
         return obj.Bits().MaxAmplitude();
     }
         
-    [Obsolete(ObsoleteMessage)] public static double MaxAmplitude(SampleDataTypeEnum obj) => GetMaxAmplitude(obj);
-    [Obsolete(ObsoleteMessage)] public static double ToMaxAmplitude(SampleDataTypeEnum obj) => GetMaxAmplitude(obj);
-    [Obsolete(ObsoleteMessage)] public static double GetMaxAmplitude(SampleDataTypeEnum obj)
+    [Obsolete(DiscouragedMessage)] public static double MaxAmplitude(SampleDataTypeEnum obj) => GetMaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double ToMaxAmplitude(SampleDataTypeEnum obj) => GetMaxAmplitude(obj);
+    [Obsolete(DiscouragedMessage)] public static double GetMaxAmplitude(SampleDataTypeEnum obj)
     {
         return obj.Bits().MaxAmplitude();
     }

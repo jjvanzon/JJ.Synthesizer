@@ -60,18 +60,18 @@ public static class FrameSizeExtensionWishes
     public static int FrameSize(this WavHeaderStruct obj) => ConfigWishes.FrameSize(obj);
     public static int GetFrameSize(this WavHeaderStruct obj) => ConfigWishes.GetFrameSize(obj);
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int FrameSize(this (SampleDataType sampleDataType, SpeakerSetup speakerSetup) entities) => ConfigWishes.FrameSize(entities);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToFrameSize(this (SampleDataType sampleDataType, SpeakerSetup speakerSetup) entities) => ConfigWishes.ToFrameSize(entities);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int GetFrameSize(this (SampleDataType sampleDataType, SpeakerSetup speakerSetup) entities) => ConfigWishes.GetFrameSize(entities);
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int FrameSize(this (SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum) enums) => ConfigWishes.FrameSize(enums);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToFrameSize(this (SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum) enums) => ConfigWishes.ToFrameSize(enums);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int GetFrameSize(this (SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum) enums) => ConfigWishes.GetFrameSize(enums);
 
     // Conversion Formula
@@ -183,43 +183,43 @@ public partial class ConfigWishes
         return GetFrameSize(obj.Bits(), obj.Channels());
     }
         
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int FrameSize((SampleDataType sampleDataType, SpeakerSetup speakerSetup) entities) => GetFrameSize(entities);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToFrameSize((SampleDataType sampleDataType, SpeakerSetup speakerSetup) entities) => GetFrameSize(entities);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int GetFrameSize((SampleDataType sampleDataType, SpeakerSetup speakerSetup) entities)
     {
         return GetFrameSize(entities.sampleDataType.Bits(), entities.speakerSetup.Channels());
     }
 
         
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int FrameSize(SampleDataType sampleDataType, SpeakerSetup speakerSetup) => GetFrameSize(sampleDataType, speakerSetup);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToFrameSize(SampleDataType sampleDataType, SpeakerSetup speakerSetup) => GetFrameSize(sampleDataType, speakerSetup);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int GetFrameSize(SampleDataType sampleDataType, SpeakerSetup speakerSetup)
     {
         return GetFrameSize(sampleDataType.Bits(), speakerSetup.Channels());
     }
         
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int FrameSize((SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum) enums) => GetFrameSize(enums);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToFrameSize((SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum) enums) => GetFrameSize(enums);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int GetFrameSize((SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum) enums)
     {
         return GetFrameSize(enums.sampleDataTypeEnum.Bits(), enums.speakerSetupEnum.Channels());
     }
 
         
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int FrameSize(SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum) => GetFrameSize(sampleDataTypeEnum, speakerSetupEnum);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToFrameSize(SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum) => GetFrameSize(sampleDataTypeEnum, speakerSetupEnum);
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int GetFrameSize(SampleDataTypeEnum sampleDataTypeEnum, SpeakerSetupEnum speakerSetupEnum)
     {
         return GetFrameSize(sampleDataTypeEnum.Bits(), speakerSetupEnum.Channels());

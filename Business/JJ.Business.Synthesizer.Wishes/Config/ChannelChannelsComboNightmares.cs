@@ -9,12 +9,12 @@ using static SynthWishes;
 /// <inheritdoc cref="_configextensionwishes"/>
 public static class ConfigNightmareExtensions
 {
-    [Obsolete(ObsoleteMessage)] public static ChannelEnum ChannelToEnum(this int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext)
+    [Obsolete(DiscouragedMessage)] public static ChannelEnum ChannelToEnum(this int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext)
     {
         return ConfigNightmares.ChannelToEnum(thisChannel, speakerSetupEnumForContext);
     }
         
-    [Obsolete(ObsoleteMessage)] public static Channel? ChannelToEntity(this int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext, IContext context)
+    [Obsolete(DiscouragedMessage)] public static Channel? ChannelToEntity(this int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext, IContext context)
     {
         return ConfigNightmares.ChannelToEntity(thisChannel, speakerSetupEnumForContext, context);
     }
@@ -25,11 +25,11 @@ public static class ConfigNightmares
 {
     // Channels (Mono/Stereo)
 
-    [Obsolete(ObsoleteMessage)] public static bool IsStereo(ChannelEnum channelEnum) 
+    [Obsolete(DiscouragedMessage)] public static bool IsStereo(ChannelEnum channelEnum) 
         => channelEnum == ChannelEnum.Left || channelEnum == ChannelEnum.Right || channelEnum == ChannelEnum.Undefined; // Undefined = stereo signal with 2 channels = not a specific channel
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static ChannelEnum SetChannels(ChannelEnum oldChannelEnum, int newChannelsValue)
+    [Obsolete(DiscouragedMessage)] public static ChannelEnum SetChannels(ChannelEnum oldChannelEnum, int newChannelsValue)
     {
         if (newChannelsValue == NoChannels) return ChannelEnum.Undefined;
         if (newChannelsValue == MonoChannels) return ChannelEnum.Single;
@@ -44,7 +44,7 @@ public static class ConfigNightmares
     }
                 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static ChannelEnum SetStereo(ChannelEnum oldChannelEnum)
+    [Obsolete(DiscouragedMessage)] public static ChannelEnum SetStereo(ChannelEnum oldChannelEnum)
     {
         switch (oldChannelEnum)
         {
@@ -57,7 +57,7 @@ public static class ConfigNightmares
     }
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel? SetChannels(Channel? thisChannelEntity, int channelsForContext, IContext context)
+    [Obsolete(DiscouragedMessage)] public static Channel? SetChannels(Channel? thisChannelEntity, int channelsForContext, IContext context)
     {
         if (channelsForContext == NoChannels) return null;
         if (channelsForContext == MonoChannels) return ChannelEnum.Single.ToEntity(context);
@@ -81,7 +81,7 @@ public static class ConfigNightmares
     // Channel (Center/Left/Right)
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static ChannelEnum SetChannel(ChannelEnum oldChannelEnumForContext, int? newChannelValue)
+    [Obsolete(DiscouragedMessage)] public static ChannelEnum SetChannel(ChannelEnum oldChannelEnumForContext, int? newChannelValue)
     {
         // Unspecified
         if (newChannelValue == null) return ChannelEnum.Undefined;
@@ -113,7 +113,7 @@ public static class ConfigNightmares
     }
 
     /// <inheritdoc cref="_quasisetter" />
-    [Obsolete(ObsoleteMessage)] public static Channel? SetChannel(Channel? oldChannelEntity, int? newChannelValue, IContext context)
+    [Obsolete(DiscouragedMessage)] public static Channel? SetChannel(Channel? oldChannelEntity, int? newChannelValue, IContext context)
     {
         // Unspecified
         if (newChannelValue == null) return ChannelEnum.Undefined.ToEntity(context);
@@ -145,7 +145,7 @@ public static class ConfigNightmares
         
     // Conversion To/From Channels (Mono/Stereo)
 
-    [Obsolete(ObsoleteMessage)] public static ChannelEnum ChannelsToChannelEnum(int theseChannels, int? channelForContext)
+    [Obsolete(DiscouragedMessage)] public static ChannelEnum ChannelsToChannelEnum(int theseChannels, int? channelForContext)
     {
         AssertChannels(theseChannels);
         AssertChannel(channelForContext);
@@ -157,7 +157,7 @@ public static class ConfigNightmares
         throw new Exception($"Unsupported combination of values {new { theseChannels, channelForContext }}");
     }
         
-    [Obsolete(ObsoleteMessage)] public static int ChannelEnumToChannels(ChannelEnum channelEnum)
+    [Obsolete(DiscouragedMessage)] public static int ChannelEnumToChannels(ChannelEnum channelEnum)
     {
         switch (channelEnum)
         {
@@ -171,7 +171,7 @@ public static class ConfigNightmares
         
     // Conversion To/From Channel (Center/Left/Right)
 
-    [Obsolete(ObsoleteMessage)] public static ChannelEnum ChannelToEnum(int? thisChannel, int channelsForContext)
+    [Obsolete(DiscouragedMessage)] public static ChannelEnum ChannelToEnum(int? thisChannel, int channelsForContext)
     {
         // Mono
         if (channelsForContext == MonoChannels)
@@ -197,12 +197,12 @@ public static class ConfigNightmares
         throw new Exception($"Unsupported combination of values: {new{ channels = channelsForContext, channel = thisChannel }}");
     }
                 
-    [Obsolete(ObsoleteMessage)] public static Channel? ChannelToEntity(int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext, IContext context)
+    [Obsolete(DiscouragedMessage)] public static Channel? ChannelToEntity(int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext, IContext context)
     {
         return ConfigNightmares.ChannelToEnum(thisChannel, speakerSetupEnumForContext).ToEntity(context);
     }
 
-    [Obsolete(ObsoleteMessage)] public static ChannelEnum ChannelToEnum(int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext)
+    [Obsolete(DiscouragedMessage)] public static ChannelEnum ChannelToEnum(int? thisChannel, SpeakerSetupEnum speakerSetupEnumForContext)
     {
         switch (speakerSetupEnumForContext)
         {

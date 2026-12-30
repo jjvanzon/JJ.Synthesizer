@@ -4,17 +4,17 @@ using static ObsoleteEnumWishesMessages;
 
 internal static class ObsoleteEnumWishesMessages
 {
-    public const string ObsoleteMessage = 
+    public const string DiscouragedMessage = 
         "Direct use of enum-like entities is discouraged. Use for legacy purposes. " +
         "Prefer using integers or enums directly, like AudioFormat/AudioFileFormatEnum," +
         "integer Bits, and int instead of ChannelEnum. ";
 }
 
-[Obsolete(ObsoleteMessage)]
+[Obsolete(DiscouragedMessage)]
 public static class ObsoleteEnumToEntityWishes
 {
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static Channel? ToEntity(this ChannelEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
@@ -22,7 +22,7 @@ public static class ObsoleteEnumToEntityWishes
         return repository.Get((int)enumValue);
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static NodeType? ToEntity(this NodeTypeEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
@@ -30,7 +30,7 @@ public static class ObsoleteEnumToEntityWishes
         return repository.Get((int)enumValue);
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static SampleDataType? ToEntity(this SampleDataTypeEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
@@ -38,7 +38,7 @@ public static class ObsoleteEnumToEntityWishes
         return repository.Get((int)enumValue);
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static SpeakerSetup? ToEntity(this SpeakerSetupEnum enumValue, IContext context)
     {
         if (enumValue == default) return default;
@@ -48,31 +48,31 @@ public static class ObsoleteEnumToEntityWishes
 }
     
     
-[Obsolete(ObsoleteMessage)]
+[Obsolete(DiscouragedMessage)]
 public static class ObsoleteEntityToEnumWishes
 {
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static ChannelEnum ToEnum(this Channel? enumEntity)
     {
         if (enumEntity == default) return default;
         return (ChannelEnum)enumEntity.ID;
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static NodeTypeEnum ToEnum(this NodeType? enumEntity)
     {
         if (enumEntity == default) return default;
         return (NodeTypeEnum)enumEntity.ID;
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static SampleDataTypeEnum ToEnum(this SampleDataType? enumEntity)
     {
         if (enumEntity == default) return default;
         return (SampleDataTypeEnum)enumEntity.ID;
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static SpeakerSetupEnum ToEnum(this SpeakerSetup? enumEntity)
     {
         if (enumEntity == default) return default;
@@ -81,12 +81,12 @@ public static class ObsoleteEntityToEnumWishes
 }
 
 /// <inheritdoc cref="_setenumwishes"/>
-[Obsolete(ObsoleteMessage)]
+[Obsolete(DiscouragedMessage)]
 public static class ObsoleteEnumSetterWishes
 {
     // AudioFileOutput
         
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static void SetSampleDataTypeEnum(this AudioFileOutput audioFileOutput, SampleDataTypeEnum enumValue, IContext? context = null)
     {
         ThrowIfNull(audioFileOutput);
@@ -96,7 +96,7 @@ public static class ObsoleteEnumSetterWishes
         
     // Sample
         
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static void SetSampleDataTypeEnum(this Sample sample, SampleDataTypeEnum enumValue, IContext? context = null)
     {
         ThrowIfNull(sample);
@@ -104,7 +104,7 @@ public static class ObsoleteEnumSetterWishes
         sample.SetSampleDataTypeEnum(enumValue, repository);
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static void SetSpeakerSetupEnum(this Sample sample, SpeakerSetupEnum enumValue, IContext? context = null)
     {
         ThrowIfNull(sample);
@@ -115,25 +115,25 @@ public static class ObsoleteEnumSetterWishes
 
 // To ID
 
-[Obsolete(ObsoleteMessage)]
+[Obsolete(DiscouragedMessage)]
 public static class ObsoleteEnumToIDWishes
 {
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToID(this ChannelEnum enumValue) => (int)enumValue;
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToID(this SampleDataTypeEnum enumValue) => (int)enumValue;
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static int ToID(this SpeakerSetupEnum enumValue) => (int)enumValue;
 }
 
-[Obsolete(ObsoleteMessage)]
+[Obsolete(DiscouragedMessage)]
 public static class ObsoleteSpecialEnumWishes
 {
     // ToIndex for ChannelEnum
 
     // SpeakerSetupChannel by Channel
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static SpeakerSetupChannel? TryGetSpeakerSetupChannel(
         this SpeakerSetup speakerSetup, Channel channel)
     {
@@ -142,7 +142,7 @@ public static class ObsoleteSpecialEnumWishes
         return speakerSetup.TryGetSpeakerSetupChannel(channel.ToEnum());
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static SpeakerSetupChannel GetSpeakerSetupChannel(
         this SpeakerSetup speakerSetup, Channel channel)
     {
@@ -153,7 +153,7 @@ public static class ObsoleteSpecialEnumWishes
 
     // AudioFileOutputChannel by Channel
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileOutputChannel GetAudioFileOutputChannel(
         this AudioFileOutput parent, Channel channel)
     {
@@ -168,7 +168,7 @@ public static class ObsoleteSpecialEnumWishes
         return child;
     }
 
-    [Obsolete(ObsoleteMessage)]
+    [Obsolete(DiscouragedMessage)]
     public static AudioFileOutputChannel? TryGetAudioFileOutputChannel(
         this AudioFileOutput parent, Channel channel)
     {

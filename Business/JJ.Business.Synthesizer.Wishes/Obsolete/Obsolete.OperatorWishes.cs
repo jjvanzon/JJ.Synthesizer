@@ -57,12 +57,12 @@ public static class OperatorObsoleteExtensionsWishes
 public static class FlowNodeObsoleteExtensions
 {
     /// <inheritdoc cref="_getcurvewrapper"/>
-    [Obsolete(WrappersObsoleteMessages.ObsoleteMessage)]
+    [Obsolete(WrapperUseDiscouragedMessages.DiscouragedMessage)]
     public static CurveInWrapper GetCurveWrapper(this FlowNode flowNode ) 
         => flowNode.NotNull().UnderlyingOutlet.GetCurveWrapper();
 
     /// <inheritdoc cref="_getsamplewrapper" />
-    [Obsolete(WrappersObsoleteMessages.ObsoleteMessage)]
+    [Obsolete(WrapperUseDiscouragedMessages.DiscouragedMessage)]
     public static SampleOperatorWrapper GetSampleWrapper(this FlowNode flowNode ) 
         => flowNode.NotNull().UnderlyingOutlet.GetSampleWrapper();
 }
