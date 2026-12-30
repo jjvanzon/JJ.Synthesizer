@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.TapeWishes;
+﻿#pragma warning disable CS0162 // Unreachable code detected
+
+namespace JJ.Business.Synthesizer.Wishes.TapeWishes;
 
 internal class StereoTapeMatcher
 {
@@ -16,7 +18,7 @@ internal class StereoTapeMatcher
     {
         ThrowIfNull(tapes);
             
-        _unprocessedTapes = tapes.ToHashSet();
+        _unprocessedTapes = [ .. tapes ];
         _matchedPairs = new List<(Tape, Tape)>();
             
         // Return single stereo tape
@@ -94,6 +96,7 @@ internal class StereoTapeMatcher
                 
             throw new Exception(message);
                 
+            // ReSharper disable HeuristicUnreachableCode
             SynthWishes synthWishes = _unprocessedTapes.First().SynthWishes;
             synthWishes.LogSpaced(message);
                 
@@ -125,7 +128,7 @@ internal class StereoTapeMatcher
     {
         ThrowIfNull(potentialPair);
             
-        var array = potentialPair as Tape[] ?? potentialPair.ToArray();
+        var array = potentialPair as Tape[] ?? [ .. potentialPair ];
         if (array.Length != 2) return default;
             
         var left = array.FirstOrDefault(x => x.Config.Channel == 0);

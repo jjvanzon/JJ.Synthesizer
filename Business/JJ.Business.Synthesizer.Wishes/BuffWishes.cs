@@ -246,7 +246,7 @@ public partial class SynthWishes
     }
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
-    private static readonly object _stereoSpeakerSetupSubstituteLock = new();
+    private static readonly Lock _stereoSpeakerSetupSubstituteLock = new();
         
     /// <inheritdoc cref="_avoidspeakersetupsbackend" />
     private static SpeakerSetup? _stereoSpeakerSetupSubstitute;

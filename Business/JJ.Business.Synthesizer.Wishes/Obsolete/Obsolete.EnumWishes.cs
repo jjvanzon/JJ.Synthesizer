@@ -204,10 +204,13 @@ public static class ObsoleteSpecialEnumWishes
     {
         ThrowIfNull(curve);
 
-        IList<NodeType> distinctNodeTypes = curve.Nodes.Select(x => x.NodeType)
-            .GroupBy(x => x.ID)
-            .Select(x => x.First())
-            .ToArray();
+        IList<NodeType> distinctNodeTypes =
+        [
+            .. curve.Nodes.Select(x => x.NodeType)
+                          .GroupBy(x => x.ID)
+                          .Select(x => x.First())
+        ];
+
         if (distinctNodeTypes.Count == 1)
         {
             return distinctNodeTypes[0];

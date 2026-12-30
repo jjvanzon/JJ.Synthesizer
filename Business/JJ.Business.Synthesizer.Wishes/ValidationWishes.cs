@@ -111,7 +111,7 @@ namespace JJ.Business.Synthesizer.Wishes
                 validator = new VersatileOperatorWarningValidator(entity);
             }
 
-            return validator.ValidationMessages.Select(x => x.Text).ToList();
+            return [ .. validator.ValidationMessages.Select(x => x.Text) ];
         }
 
         public static IList<string> GetWarnings(this Outlet entity, bool recursive = true)
@@ -192,7 +192,7 @@ namespace JJ.Business.CanonicalModel
         public static List<CanonicalModel.ValidationMessage> ToCanonical(this IList<string> messages)
         {
             ThrowIfNull(messages);
-            return messages.Select(ToCanonical).ToList();
+            return [ .. messages.Select(ToCanonical) ];
         }
 
         public static CanonicalModel.ValidationMessage ToCanonical(this string message) => new() { Text = message };
@@ -223,7 +223,7 @@ namespace JJ.Business.CanonicalModel
         public static string Format(this IList<CanonicalModel.ValidationMessage> validationMessages)
         {
             ThrowIfNull(validationMessages);
-            return Format(validationMessages.Select(x => x.Text).ToArray());
+            return Format([ .. validationMessages.Select(x => x.Text) ]);
         }
 
         public static string Format(this IList<string> messages)
@@ -241,8 +241,8 @@ namespace JJ.Business.CanonicalModel
             ThrowIfNull(result1);
             ThrowIfNull(result2);
             
-            List<ValidationMessage> validationMessages1 = result1.ValidationMessages ?? new List<ValidationMessage>();
-            List<ValidationMessage> validationMessages2 = result2.ValidationMessages ?? new List<ValidationMessage>();
+            List<ValidationMessage> validationMessages1 = result1.ValidationMessages ?? [ ];
+            List<ValidationMessage> validationMessages2 = result2.ValidationMessages ?? [ ];
             
             var result = new CanonicalModel.Result<Data>
             {

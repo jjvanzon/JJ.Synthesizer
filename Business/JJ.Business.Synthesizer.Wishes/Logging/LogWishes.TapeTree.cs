@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Logging
+﻿// ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+
+namespace JJ.Business.Synthesizer.Wishes.Logging
 {
     using static LogCats;
 

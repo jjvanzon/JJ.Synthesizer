@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Wishes;
+﻿// ReSharper disable ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
+
+namespace JJ.Business.Synthesizer.Wishes;
 
 // Is/As
 

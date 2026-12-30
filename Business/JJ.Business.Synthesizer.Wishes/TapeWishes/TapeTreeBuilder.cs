@@ -62,7 +62,7 @@ internal class TapeTreeBuilder
             
         foreach (Tape child in tape.ChildTapes)
         {
-            if (child == null) continue;
+            //if (child == null) continue;
             if (child.ParentTapes.Count > 1) continue;
             SetTapeNestingLevelsRecursive(child, level);
         }

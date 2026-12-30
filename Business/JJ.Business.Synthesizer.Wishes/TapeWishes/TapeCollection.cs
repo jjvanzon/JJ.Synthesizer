@@ -96,7 +96,7 @@ internal class TapeCollection : IEnumerable<Tape>
         
     public void Clear() => _tapes.Clear();
 
-    public Tape[] ToArray() => _tapes.Values.ToArray(); // For availability in debugger.
+    public Tape[] ToArray() => [ .. _tapes.Values ]; // For availability in debugger.
 
     public IEnumerator<Tape> GetEnumerator()
     {

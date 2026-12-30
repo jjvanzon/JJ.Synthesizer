@@ -125,11 +125,11 @@ public class Tape
                                 "Please Set the SynthWishes property or use the Outlets property instead.");
         }
 
-        return _outlets.Select(x => SynthWishes[x]).ToList();
+        return [ .. _outlets.Select(x => SynthWishes[x]) ];
     }
         
     internal void SetSignals(IList<FlowNode> signals) 
-        => Outlets = signals.NotNull().Select(x => x.UnderlyingOutlet).ToList();
+        => Outlets = [ .. signals.NotNull().Select(x => x.UnderlyingOutlet) ];
         
     internal void ClearSignals() => Outlets = [];
         
@@ -167,8 +167,8 @@ public class Tape
 
     #region Hierarchy
         
-    internal HashSet<Tape> ParentTapes { get; } = new();
-    internal HashSet<Tape> ChildTapes { get; } = new();
+    internal HashSet<Tape> ParentTapes { get; } = [ ];
+    internal HashSet<Tape> ChildTapes { get; } = [ ];
     internal int NestingLevel { get; set; }
     internal bool IsRoot => ParentTapes.Count == 0;
         

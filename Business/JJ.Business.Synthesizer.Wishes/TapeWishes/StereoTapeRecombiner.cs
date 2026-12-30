@@ -19,7 +19,7 @@ internal class StereoTapeRecombiner
         if (tapePairs.Count == 0) return new List<Tape>();
             
         tapePairs.ForEach(AssertTapePair);
-        Tape[] stereoTapes = tapePairs.Select(CreateStereoTape).ToArray();
+        Tape[] stereoTapes = [ .. tapePairs.Select(CreateStereoTape) ];
         stereoTapes.ForEach(Assert);
 
         int count = stereoTapes.Length;

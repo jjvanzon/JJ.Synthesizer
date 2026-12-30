@@ -1,4 +1,7 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Helpers;
+﻿// ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+#pragma warning disable IDE0028 // Use initializer
+
+namespace JJ.Business.Synthesizer.Wishes.Helpers;
 
 internal static class DebuggerDisplayFormatter
 {

@@ -41,6 +41,7 @@ internal class ConfigResolver
             config = LoggerConfigFetcher.CreateLoggerConfig(_section.Logging);
         }
             
+        // ReSharper disable once ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
         if (config == null)
         {
             config = LoggerConfigFetcher.CreateLoggerConfig(ConfigWishes.CreateDefaultRootLoggerXml());
@@ -64,9 +65,10 @@ internal class ConfigResolver
             
         foreach (LoggerConfig loggerConfig in LoggerConfig.Loggers)
         {
-            loggerConfig.Categories = categories.ToList();
+            loggerConfig.Categories = [ .. categories ];
+
             // Remove from exclusions
-            loggerConfig.ExcludedCategories = loggerConfig.ExcludedCategories.Except(x => x.In(categories)).ToList();
+            loggerConfig.ExcludedCategories = [ .. loggerConfig.ExcludedCategories.Except(x => x.In(categories)) ];
         }
             
         return this;
@@ -118,9 +120,8 @@ internal class ConfigResolver
             
         foreach (LoggerConfig loggerConfig in LoggerConfig.Loggers)
         {
-            loggerConfig.Categories         = loggerConfig.Categories        .Except(x => x.Is(category)).ToList();
-            loggerConfig.ExcludedCategories = loggerConfig.ExcludedCategories.Except(x => x.Is(category)).ToList();
-            loggerConfig.ExcludedCategories.Add(category);
+            loggerConfig.Categories         = [ .. loggerConfig.Categories.Except(x => x.Is(category)) ];
+            loggerConfig.ExcludedCategories = [ .. loggerConfig.ExcludedCategories.Except(x => x.Is(category)), category ];
         }
             
         return this;

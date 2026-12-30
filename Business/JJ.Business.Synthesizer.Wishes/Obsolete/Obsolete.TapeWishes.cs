@@ -18,7 +18,7 @@ public static class ObsoleteTapeWishesExtensions
     private static Tape[] RunTapeLeafBatch(this TapeRunner tapeRunner,Tape[] tapes)
     {
         // Get leaves
-        Tape[] leaves = tapes.Where(x => x.ChildTapes.Count == 0).ToArray();
+        Tape[] leaves = [ .. tapes.Where(x => x.ChildTapes.Count == 0) ];
             
         // Execute tasks for the leaves
         Task[] tasks = new Task[leaves.Length];
@@ -38,7 +38,7 @@ public static class ObsoleteTapeWishesExtensions
         }
             
         // Return remaining tapes
-        Tape[] remainingTapes = tapes.Except(leaves).ToArray();
+        Tape[] remainingTapes = [ .. tapes.Except(leaves) ];
         return remainingTapes;
     }
         
@@ -75,7 +75,7 @@ public static class ObsoleteTapeWishesExtensions
         int termCount = termFuncs.Count;
         int channels = synthWishes.GetChannels;
         string[] names = GetParallelNames(termCount, name);
-        string[] displayNames = names.Select(GetDisplayName).ToArray();
+        string[] displayNames = [ .. names.Select(GetDisplayName) ];
         var recordedBuffs = new Buff[termCount];
         var reloadedSamples = new FlowNode[termCount];
             

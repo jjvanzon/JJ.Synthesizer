@@ -102,7 +102,7 @@ internal class TapeRunner
         return originalTapeCollection;
     }
         
-    private readonly object _hierarchyLock = new();
+    private readonly Lock _hierarchyLock = new();
         
     internal void RunTape(Tape tape)
     {
@@ -119,7 +119,7 @@ internal class TapeRunner
             // Replace All References
             //lock (_hierarchyLock)
             {
-                IList<Inlet> connectedInlets = tape.Outlet.NotNull().ConnectedInlets.ToArray();
+                IList<Inlet> connectedInlets = [ .. tape.Outlet.NotNull().ConnectedInlets ];
                 foreach (Inlet inlet in connectedInlets)
                 {
                     inlet.LinkTo(tape.Sample.NotNull());
@@ -172,12 +172,13 @@ internal class TapeRunner
     {
         //_synthWishes.LogTitle("Post-Processing");
             
-        IList<Tape> relevantStereoChannelTapes
-            = tapes.Where(x => x.Config.IsStereo && x.Config.Channel.HasValue)
-                   .Where(x => x.Actions.Play.On || x.Actions.Save.On ||
+        IList<Tape> relevantStereoChannelTapes =
+        [
+            .. tapes.Where(x => x.Config.IsStereo && x.Config.Channel.HasValue)
+                    .Where(x => x.Actions.Play.On || x.Actions.Save.On ||
                                (x.Actions.BeforeRecord.On && x.Actions.BeforeRecord.Callback != null) ||
-                               (x.Actions.AfterRecord.On  && x.Actions.AfterRecord.Callback != null))
-                   .ToArray();
+                               (x.Actions.AfterRecord .On && x.Actions.AfterRecord .Callback != null))
+        ];
 
         IList<Tape> stereoTapes = Array.Empty<Tape>();
         if (relevantStereoChannelTapes.Count > 0)

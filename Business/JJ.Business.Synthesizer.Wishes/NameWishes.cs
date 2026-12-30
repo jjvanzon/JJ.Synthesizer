@@ -55,7 +55,7 @@ public static class NameWishes
             case null: return "";
             case string str: return str;
             case Outlet outlet: return outlet.GetName();
-            case IEnumerable<object> coll: return TryGetName(coll.ToArray());
+            case IEnumerable<object> coll: return TryGetName([ .. coll ]);
             case Tape tape: return tape.GetName();
             case Delegate d: return d.Method.Name;
             case AudioFileOutput audioFileOutput: return TryGetName(audioFileOutput.FilePath, audioFileOutput.Name);

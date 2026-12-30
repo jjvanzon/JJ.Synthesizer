@@ -168,11 +168,12 @@ public class ModulationTests : SynthWishes
 
     /// <inheritdoc cref="_detunica" />
     internal FlowNode Detunica(
-        FlowNode? freq = default, FlowNode? duration = default,
+        FlowNode? freq = null, FlowNode? duration = null,
         FlowNode? depth = null, FlowNode? churnRate = null, 
         FlowNode? interferenceRate = null, FlowNode? chorusRate = null,
         bool patchyEnvelope = true)
     {
+        freq ??= A4;
         duration ??= _[1];
 
         var baseHarmonics    = BaseHarmonics(freq, duration);

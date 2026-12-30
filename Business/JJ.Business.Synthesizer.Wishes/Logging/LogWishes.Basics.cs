@@ -71,7 +71,7 @@ internal partial class LogWishes
     {
         ThrowIfNull(tapes);
         if (tapes.Count == 0) return _static;
-        if (tapes[0] == null) return _static;
+        //if (tapes[0] == null) return _static;
         return tapes[0].SynthWishes.Logging;
     }
 }

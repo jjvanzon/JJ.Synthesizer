@@ -1,4 +1,6 @@
 ﻿// ReSharper disable CompareOfFloatsByEqualityOperator
+// ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+
 namespace JJ.Business.Synthesizer.Wishes.Logging
 {
     internal partial class LogWishes
@@ -88,7 +90,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
                 }
             }
 
-            flags = flags.Where(FilledIn).ToList();
+            flags = [ .. flags.Where(FilledIn) ];
             
             string flagDescriptor = "";
             if (flags.Count > 0)
@@ -104,7 +106,7 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public string Descriptors(IList<Tape> tapes)
         {
            if (!Has(tapes)) return "";
-           string[] tapeDescriptors = tapes.Select(Descriptor).ToArray();
+           string[] tapeDescriptors = [ .. tapes.Select(Descriptor) ];
            return Join(NewLine, tapeDescriptors);
         }
         

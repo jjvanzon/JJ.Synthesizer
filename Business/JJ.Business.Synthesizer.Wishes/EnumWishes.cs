@@ -112,7 +112,7 @@ public static class EnumExtensionWishes
     {
         ThrowIfNull(curve);
 
-        IList<NodeTypeEnum> distinctNodeTypeEnums = curve.Nodes.Select(x => x.GetNodeTypeEnum()).Distinct().ToArray();
+        IList<NodeTypeEnum> distinctNodeTypeEnums = [ .. curve.Nodes.Select(x => x.GetNodeTypeEnum()).Distinct() ];
 
         if (distinctNodeTypeEnums.Count == 1) return distinctNodeTypeEnums[0];
         else return NodeTypeEnum.Undefined;

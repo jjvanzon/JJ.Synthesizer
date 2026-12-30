@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Wishes.Obsolete;
+﻿#pragma warning disable IDE0028 // Use initializer
+
+namespace JJ.Business.Synthesizer.Wishes.Obsolete;
 
 internal static class ObsoleteLogWishes
 {

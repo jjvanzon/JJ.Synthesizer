@@ -12,7 +12,7 @@ public static class CurveExtensionWishes
     {
         ThrowIfNull(curveFactory);
         nodeInfos = nodeInfos.OneBecomesTwo();
-        return curveFactory.CreateCurve(nodeInfos.ToArray());
+        return curveFactory.CreateCurve([ .. nodeInfos ]);
     }
         
     /// <inheritdoc cref="_createcurvewithtuples" />
@@ -85,7 +85,7 @@ public static class CurveExtensionWishes
         }
 
         // Sort by time
-        nodes = nodes.OrderBy(x => x.Time).ToArray();
+        nodes = [ .. nodes.OrderBy(x => x.Time) ];
             
         return curveFactory.CreateCurve(nodes);
     }
@@ -99,33 +99,33 @@ public static class CurveExtensionWishes
         var lines2 = lines;
             
         // Replace nulls
-        lines2 = lines2.Select(x => Coalesce(x)).ToList();
+        lines2 = [ .. lines2.Select(x => Coalesce(x)) ];
             
         // Split strings with enters in it.
-        lines2 = lines2.SelectMany(x => x.Split(NewLine)).ToList();
+        lines2 = [ .. lines2.SelectMany(x => x.Split(NewLine)) ];
             
         // Trim off leading empty lines
         int lineFirstIndex = lines2.TakeWhile(string.IsNullOrWhiteSpace).Count(); // Index of first non-empty line
-        lines2 = lines2.Skip(lineFirstIndex).ToList();
+        lines2 = [ .. lines2.Skip(lineFirstIndex) ];
             
         // Trim off trailing empty lines
         int trailingEmptyLineCount = lines2.Reverse().TakeWhile(string.IsNullOrWhiteSpace).Count(); // Index of last non-empty line
         int lineLastIndex = lines2.Count - 1 - trailingEmptyLineCount;
-        lines2 = lines2.Take(lineLastIndex + 1).ToList();
+        lines2 = [ .. lines2.Take(lineLastIndex + 1) ];
             
         // Make all the lines equally long
         int maxLineLength = lines2.Max(x => x.Length);
-        lines2 = lines2.Select(x => x.PadRight(maxLineLength, ' ')).ToList();
+        lines2 = [ .. lines2.Select(x => x.PadRight(maxLineLength, ' ')) ];
             
         // Determine start of block of characters:
         // Find first non-empty character in any line
         int firstCharIndex = lines2.Min(x => x.TakeWhile(char.IsWhiteSpace).Count());
             
         // Trim off block of empty space at the beginning
-        lines2 = lines2.Select(x => x.Substring(firstCharIndex)).ToList();
+        lines2 = [ .. lines2.Select(x => x.Substring(firstCharIndex)) ];
             
         // Trim off empty space at the end
-        lines2 = lines2.Select(x => x.TrimEnd()).ToList();
+        lines2 = [ .. lines2.Select(x => x.TrimEnd()) ];
             
         return lines2;
     }
@@ -140,7 +140,7 @@ public partial class SynthWishes
     /// <inheritdoc cref="_createcurve" />
     public FlowNode Curve(IEnumerable<NodeInfo> nodeInfos, [CallerMemberName] string callerMemberName = "")
     {
-        return Curve(nodeInfos.ToArray(), callerMemberName);
+        return Curve([ .. nodeInfos ], callerMemberName);
     }
 
     /// <inheritdoc cref="_createcurve" />
