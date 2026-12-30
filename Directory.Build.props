@@ -1,18 +1,6 @@
 <Project>
   <!-- Build Num -->
   <PropertyGroup><BuildNum>0</BuildNum></PropertyGroup><Import Project="BuildNum.xml" Condition="Exists('BuildNum.xml') And '$(Configuration)'=='Release'" />
-
-  <!-- Project Properties -->
-  <PropertyGroup>
-    <LangVersion>latest</LangVersion>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Authors>JJ van Zon</Authors>
-    <Copyright>Copyright © Jan Joost van Zon 2015 - 2026</Copyright>
-    <Description>A JJ.Synthesizer component</Description>
-    <PackageTags>audio sound synth music synthesizer api</PackageTags>
-    <Version>0.250.$(BuildNum)</Version>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>    
-  </PropertyGroup>
   
   <!-- Vars -->
   <PropertyGroup>
@@ -24,10 +12,18 @@
     <IsTopLevel Condition="$(IsTest) Or $(IsDemo)">True</IsTopLevel>
   </PropertyGroup>
   
-  <!-- Frameworks -->
+  <!-- Project Properties -->
   <PropertyGroup>
-    <TargetFrameworks Condition="$(IsTopLevel)">net10.0</TargetFrameworks> <!-- Central setting -->
-    <TargetFrameworks Condition="!$(IsTopLevel)">net10.0;netstandard2.1</TargetFrameworks> <!-- Central setting -->
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Authors>JJ van Zon</Authors>
+    <Copyright>Copyright © Jan Joost van Zon 2015 - 2026</Copyright>
+    <Description>A JJ.Synthesizer component</Description>
+    <PackageTags>audio sound synth music synthesizer api</PackageTags>
+    <Version>0.250.$(BuildNum)</Version>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>    
+    <TargetFrameworks>net10.0;netstandard2.1</TargetFrameworks>
+    <GeneratePackageOnBuild Condition="!$(IsTopLevel)">True</GeneratePackageOnBuild>
   </PropertyGroup>
   
   <!-- Warnings -->
