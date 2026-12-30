@@ -37,7 +37,6 @@
   </ItemGroup>
       
   <ItemGroup>
-    <!--<ProjectReference Include="..\..\Build\JJ.Build.Synthesizer.csproj" />-->
     <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer.DefaultRepositories\JJ.Persistence.Synthesizer.DefaultRepositories.csproj" />
     <ProjectReference Include="..\..\Persistence\JJ.Persistence.Synthesizer\JJ.Persistence.Synthesizer.csproj" />
   </ItemGroup>
