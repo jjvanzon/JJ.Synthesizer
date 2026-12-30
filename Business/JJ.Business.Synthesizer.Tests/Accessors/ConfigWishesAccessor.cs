@@ -1,4 +1,5 @@
-﻿namespace JJ.Business.Synthesizer.Tests.Accessors;
+﻿// ReSharper disable UnusedMember.Global
+namespace JJ.Business.Synthesizer.Tests.Accessors;
 
 internal static class ConfigWishesAccessor
 {

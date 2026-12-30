@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Tests.Helpers;
+﻿// ReSharper disable ConditionIsAlwaysTrueOrFalseAccordingToNullableAPIContract
+// ReSharper disable ConditionalAccessQualifierIsNonNullableAccordingToAPIContract
+namespace JJ.Business.Synthesizer.Tests.Helpers;
 
 internal static class DebuggerDisplayFormatter
 {

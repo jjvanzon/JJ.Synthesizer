@@ -1,4 +1,6 @@
 ﻿// ReSharper disable UseObjectOrCollectionInitializer
+// ReSharper disable UnusedMember.Global
+// ReSharper disable UnusedAutoPropertyAccessor.Global
 namespace JJ.Business.Synthesizer.Tests.Helpers;
 
 internal class SynthBoundEntities

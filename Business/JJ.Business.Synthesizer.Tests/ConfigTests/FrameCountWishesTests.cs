@@ -1,4 +1,5 @@
-﻿#pragma warning disable IDE0002 // Redundant static qualifier
+﻿// ReSharper disable UnusedMember.Global
+#pragma warning disable IDE0002 // Redundant static qualifier
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests;
 

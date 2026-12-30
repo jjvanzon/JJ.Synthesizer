@@ -1,5 +1,4 @@
-﻿#pragma warning disable CS0611
-
+﻿// ReSharper disable UnusedMember.Global
 namespace JJ.Business.Synthesizer.Tests.Helpers;
 
 internal enum TestEntityEnum

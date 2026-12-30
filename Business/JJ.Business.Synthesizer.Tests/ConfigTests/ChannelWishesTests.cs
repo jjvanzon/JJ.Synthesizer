@@ -1,5 +1,6 @@
-﻿#pragma warning disable IDE0002 // Redundant static qualifier 
+﻿// ReSharper disable UnusedMember.Local
 // ReSharper disable AccessToModifiedClosure
+#pragma warning disable IDE0002 // Redundant static qualifier 
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests;
 
@@ -1728,7 +1729,7 @@ public class ChannelWishesTests
         
         var channelEnums = new List<ChannelEnum>();
         {
-            ChannelEnum channelEnum = default;
+            ChannelEnum channelEnum;
             
             void AssertProp(Func<ChannelEnum> setter)
             {
@@ -1949,7 +1950,7 @@ public class ChannelWishesTests
         
         var channelEntities = new List<Channel?>();
         {
-            Channel? entity = null;
+            Channel? entity;
             IContext? context = null;
             
             void AssertProp(Func<Channel?> setter)

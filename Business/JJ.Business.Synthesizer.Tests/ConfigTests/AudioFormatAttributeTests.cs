@@ -1141,7 +1141,7 @@ public class AudioFormatAttributeTests
     // Test Data Helpers
     
     private TestEntities CreateTestEntities(AudioFileFormatEnum? audioFormat, [CallerMemberName] string name = "") 
-        => new TestEntities(x => x.NoLog().WithAudioFormat(audioFormat).WithSamplingRate(HighPerfHz), name);
+        => new (x => x.NoLog().WithAudioFormat(audioFormat).WithSamplingRate(HighPerfHz), name);
 
     static object TestParameters => (object[][])
     [

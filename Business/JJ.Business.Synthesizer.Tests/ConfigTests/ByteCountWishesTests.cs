@@ -2,6 +2,9 @@
 // ReSharper disable ArrangeStaticMemberQualifier
 // ReSharper disable PropertyCanBeMadeInitOnly.Local
 // ReSharper disable ObjectCreationAsStatement
+// ReSharper disable UnusedMember.Local
+// ReSharper disable AutoPropertyCanBeMadeGetOnly.Local
+#pragma warning disable IDE0051 // Unused private members (Cases)
 #pragma warning disable CA1806 // Unused new object
 
 namespace JJ.Business.Synthesizer.Tests.ConfigTests;

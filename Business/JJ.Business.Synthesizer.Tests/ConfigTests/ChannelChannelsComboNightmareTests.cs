@@ -1,4 +1,6 @@
-﻿namespace JJ.Business.Synthesizer.Tests.ConfigTests;
+﻿#pragma warning disable IDE0051 // Unused overload for CreateTestEntities
+
+namespace JJ.Business.Synthesizer.Tests.ConfigTests;
 
 [TestClass]
 [TestCategory("Config")]

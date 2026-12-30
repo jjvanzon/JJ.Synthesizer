@@ -1,4 +1,5 @@
-﻿namespace JJ.Business.Synthesizer.Tests.Helpers;
+﻿// ReSharper disable UnusedMember.Global
+namespace JJ.Business.Synthesizer.Tests.Helpers;
 
 public class MySynthWishes : SynthWishes
 {

@@ -779,7 +779,7 @@ public class ChannelsWishesTests
         
         var channelEntities = new List<Channel?>();
         {
-            Channel? channelEntity = x.Immutable.ChannelEntity;
+            Channel? channelEntity;
             IContext context = x.SynthBound.Context;
             
             void AssertProp(Func<Channel?> setter)

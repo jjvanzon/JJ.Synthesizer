@@ -1278,7 +1278,6 @@ public class WavWishesTests : SynthWishes
     public void WriteWavHeader_Test_Extensions_StreamyThenTuple(string caseKey)
     {
         Case test = Cases[caseKey];
-        int frameCount = test.FrameCount;
         TestEntities entities = CreateEntities(test);
         var x = entities.Immutable;
         AssertInvariant(entities, test);
@@ -1361,7 +1360,6 @@ public class WavWishesTests : SynthWishes
     public void WriteWavHeader_Test_ShortStatic_StreamyThenTuples(string caseKey)
     {
         Case test = Cases[caseKey];
-        int frameCount = test.FrameCount;
         TestEntities entities = CreateEntities(test);
         var x = entities.Immutable;
         
@@ -1469,7 +1467,6 @@ public class WavWishesTests : SynthWishes
     public void WriteWavHeader_Test_LongStatic_StreamyThenTuples(string caseKey)
     {
         Case test = Cases[caseKey];
-        int frameCount = test.FrameCount;
         TestEntities entities = CreateEntities(test);
         var x = entities.Immutable;
         AssertInvariant(entities, test);
