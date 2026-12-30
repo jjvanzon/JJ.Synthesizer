@@ -11,13 +11,13 @@ public partial class FlowNode
         
     /// <inheritdoc cref="_default" />
     public FlowNode Note(
-        FlowNode sound, FlowNode delay, double volume, FlowNode duration,
+        FlowNode sound, FlowNode? delay, double volume, FlowNode? duration,
         string name = "", [CallerMemberName] string callerMemberName = "")
         => _synthWishes.Note(sound, delay, volume, duration, name, callerMemberName);
         
     /// <inheritdoc cref="_default" />
     public FlowNode Note(
-        FlowNode delay, double volume,
+        FlowNode? delay, double volume,
         string name = "", [CallerMemberName] string callerMemberName = "") 
         => _synthWishes.Note(this, delay, volume, name, callerMemberName);
 }

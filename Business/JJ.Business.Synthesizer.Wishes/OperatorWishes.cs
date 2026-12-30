@@ -586,11 +586,11 @@ public partial class SynthWishes
         return _[_operatorFactory.TimeAdd(signal, delay)];
     }
 
-    public FlowNode Delay(FlowNode signal, double delay) => Delay(signal, _[delay]);
+    public FlowNode Delay(FlowNode? signal, double delay) => Delay(signal, _[delay]);
 
     // Skip
 
-    public FlowNode Skip(FlowNode signal, FlowNode? skip)
+    public FlowNode Skip(FlowNode? signal, FlowNode? skip)
     {
         signal ??= _[0];
         skip ??= _[0];
@@ -612,11 +612,11 @@ public partial class SynthWishes
         return _[_operatorFactory.TimeSubstract(signal, skip)];
     }
 
-    public FlowNode Skip(FlowNode signal, double skip) => Skip(signal, _[skip]);
+    public FlowNode Skip(FlowNode? signal, double skip) => Skip(signal, _[skip]);
 
     // Stretch
 
-    public FlowNode Stretch(FlowNode signal, FlowNode? timeScale)
+    public FlowNode Stretch(FlowNode? signal, FlowNode? timeScale)
     {
         signal ??= _[0];
         timeScale ??= _[1];
@@ -650,11 +650,11 @@ public partial class SynthWishes
         return _[_operatorFactory.TimeMultiply(signal, timeScale)];
     }
         
-    public FlowNode Stretch(FlowNode signal, double timeScale) => Stretch(signal, _[timeScale]);
+    public FlowNode Stretch(FlowNode? signal, double timeScale) => Stretch(signal, _[timeScale]);
 
     // SpeedUp
 
-    public FlowNode SpeedUp(FlowNode signal, FlowNode? factor)
+    public FlowNode SpeedUp(FlowNode? signal, FlowNode? factor)
     {
         signal ??= _[0];
         factor ??= _[1];
@@ -678,11 +678,11 @@ public partial class SynthWishes
         return _[_operatorFactory.TimeDivide(signal, factor)];
     }
 
-    public FlowNode SpeedUp(FlowNode signal, double factor) => SpeedUp(signal, _[factor]);
+    public FlowNode SpeedUp(FlowNode? signal, double factor) => SpeedUp(signal, _[factor]);
 
     // TimePower
 
-    public FlowNode TimePower(FlowNode signal, FlowNode? exponent)
+    public FlowNode TimePower(FlowNode? signal, FlowNode? exponent)
     {
         signal ??= _[0];
         exponent ??= _[1];
@@ -716,7 +716,7 @@ public partial class SynthWishes
         return _[_operatorFactory.TimePower(signal, exponent)];
     }
 
-    public FlowNode TimePower(FlowNode signal, double exponent) => TimePower(signal, _[exponent]);
+    public FlowNode TimePower(FlowNode? signal, double exponent) => TimePower(signal, _[exponent]);
 
     // Tremolo
 
@@ -730,15 +730,15 @@ public partial class SynthWishes
     }
         
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(FlowNode sound, double speed, FlowNode? depth = null) 
+    public FlowNode Tremolo(FlowNode? sound, double speed, FlowNode? depth = null) 
         => Tremolo(sound, speed == default ? default : _[speed], depth);
 
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(FlowNode sound, FlowNode? speed, double depth) 
+    public FlowNode Tremolo(FlowNode? sound, FlowNode? speed, double depth) 
         => Tremolo(sound, speed, depth == default ? default : _[depth]);
         
     /// <inheritdoc cref="_tremolo" />
-    public FlowNode Tremolo(FlowNode sound, double speed, double depth) 
+    public FlowNode Tremolo(FlowNode? sound, double speed, double depth) 
         => Tremolo(sound, speed == default ? default : _[speed],
             depth == default ? default : _[depth]);
         
@@ -755,15 +755,15 @@ public partial class SynthWishes
     }
         
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(FlowNode freq, double speed, FlowNode? depth = null) 
+    public FlowNode VibratoFreq(FlowNode? freq, double speed, FlowNode? depth = null) 
         => VibratoFreq(freq, speed == default ? default : _[speed], depth);
 
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(FlowNode freq, FlowNode? speed, double depth) 
+    public FlowNode VibratoFreq(FlowNode? freq, FlowNode? speed, double depth) 
         => VibratoFreq(freq, speed, depth == default ? default : _[depth]);
         
     /// <inheritdoc cref="_vibrato" />
-    public FlowNode VibratoFreq(FlowNode freq, double speed, double depth) 
+    public FlowNode VibratoFreq(FlowNode? freq, double speed, double depth) 
         => VibratoFreq(freq, speed == default ? default : _[speed],
             depth == default ? default : _[depth]);
         

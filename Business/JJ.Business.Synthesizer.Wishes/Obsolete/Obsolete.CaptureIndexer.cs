@@ -132,20 +132,20 @@ public class CaptureIndexer
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute2(FlowNode freq) <br/><br/>
+    /// FlowNode Flute2(FlowNode? freq) <br/><br/>
     /// _[ A4, Flute2, 0.8 ],
     /// _[ A4, Flute2, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null]
         => _synthWishes[freq, sound, vol, len];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute2(FlowNode freq) <br/><br/>
+    /// FlowNode Flute2(FlowNode? freq) <br/><br/>
     /// _[ A4, Flute2 ],
     /// _[ A4, Flute2, MyCurve ],
     /// _[ A4, Flute2, MyCurve, l[0.5] ]
@@ -153,26 +153,26 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null]
         => _synthWishes[freq, sound, vol, len];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute2(FlowNode freq) <br/><br/>
+    /// FlowNode Flute2(FlowNode? freq) <br/><br/>
     /// _[ 0.00, A4, Flute2, 0.8 ],
     /// _[ 0.25, C4, Flute2, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null]
         => _synthWishes[t, freq, sound, vol, len];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute2(FlowNode freq) <br/><br/>
+    /// FlowNode Flute2(FlowNode? freq) <br/><br/>
     /// _[ 0.00, A4, Flute2 ],
     /// _[ 0.25, C4, Flute2, MyCurve ],
     /// _[ 0.50, E5, Flute2, MyCurve, l[0.5] ]
@@ -180,26 +180,26 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null]
         => _synthWishes[t, freq, sound, vol, len];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute2(FlowNode freq) <br/><br/>
+    /// FlowNode Flute2(FlowNode? freq) <br/><br/>
     /// _[ t[1, 1], A4, Flute2, 0.8 ],
     /// _[ t[1, 2], C5, Flute2, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null]
         => _synthWishes[t, freq, sound, vol, len];
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute2(FlowNode freq) <br/><br/>
+    /// FlowNode Flute2(FlowNode? freq) <br/><br/>
     /// _[ t[1, 1], A4, Flute2 ],
     /// _[ t[1, 2], C5, Flute2, MyCurve ],
     /// _[ t[1, 3], E5, Flute2, MyCurve, l[0.5] ]
@@ -207,7 +207,7 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null]
         => _synthWishes[t, freq, sound, vol, len];
         
@@ -215,20 +215,20 @@ public class CaptureIndexer
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode? len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode? freq, FlowNode? len = null) <br/><br/>
     /// _[ A4, Flute3, 0.8 ],
     /// _[ A4, Flute3, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null]
         => _synthWishes[freq, sound, vol, len];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode? len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode? freq, FlowNode? len = null) <br/><br/>
     /// _[ A4, Flute3 ],
     /// _[ A4, Flute3, MyCurve ],
     /// _[ A4, Flute3, MyCurve, l[0.5] ]
@@ -236,26 +236,26 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null]
         => _synthWishes[freq, sound, vol, len];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode? len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode? freq, FlowNode? len = null) <br/><br/>
     /// _[ 0.00, A4, Flute3, 0.8 ],
     /// _[ 0.25, C5, Flute3, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null]
         => _synthWishes[t, freq, sound, vol, len];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode? len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode? freq, FlowNode? len = null) <br/><br/>
     /// _[ 0.00, A4, Flute3 ],
     /// _[ 0.25, C5, Flute3, MyCurve ],
     /// _[ 0.50, E5, Flute3, MyCurve, l[0.5] ]
@@ -263,26 +263,26 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null]
         => _synthWishes[t, freq, sound, vol, len];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode? len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode? freq, FlowNode? len = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute3, 0.8 ],
     /// _[ t[1, 2], C5, Flute3, 0.8, l[0.5] ]
     /// </code></summary>
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null]
         => _synthWishes[t, freq, sound, vol, len];
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute3(FlowNode freq, FlowNode? len = null) <br/><br/>
+    /// FlowNode Flute3(FlowNode? freq, FlowNode? len = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute3 ],
     /// _[ t[1, 2], C5, Flute3, MyCurve ],
     /// _[ t[1, 3], E5, Flute3, MyCurve, l[0.5] ]
@@ -290,7 +290,7 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null]
         => _synthWishes[t, freq, sound, vol, len];
 
@@ -298,7 +298,7 @@ public class CaptureIndexer
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null) <br/><br/>
     /// _[ A4, Flute4, 0.8 ],
     /// _[ A4, Flute4, 0.8, l[0.5] ],
     /// _[ A4, Flute4, 0.8, l[0.5], _[0.14] ]
@@ -306,13 +306,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null]
         => _synthWishes[freq, sound, vol, len, fx1];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null) <br/><br/>
     /// _[ A4, Flute4 ],
     /// _[ A4, Flute4, MyCurve ],
     /// _[ A4, Flute4, MyCurve, l[0.5] ],
@@ -321,13 +321,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null]
         => _synthWishes[freq, sound, vol, len, fx1];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null) <br/><br/>
     /// _[ 0.00, A4, Flute4, 0.8 ],
     /// _[ 0.25, C5, Flute4, 0.8, l[0.5] ],
     /// _[ 0.50, E5, Flute4, 0.8, l[0.5], _[0.14] ]
@@ -335,13 +335,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null) <br/><br/>
     /// _[ 0.00, A4, Flute4 ],
     /// _[ 0.25, C5, Flute4, MyCurve ],
     /// _[ 0.50, E5, Flute4, MyCurve, l[0.5] ],
@@ -350,13 +350,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute4, 0.8 ],
     /// _[ t[1, 2], C5, Flute4, 0.8, l[0.5] ],
     /// _[ t[1, 3], E5, Flute4, 0.8, l[0.5], _[0.14] ]
@@ -364,13 +364,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1];
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute4(FlowNode freq, FlowNode len, FlowNode? fx1 = null) <br/><br/>
+    /// FlowNode Flute4(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute4 ],
     /// _[ t[1, 2], C5, Flute4, MyCurve ],
     /// _[ t[1, 3], E5, Flute4, MyCurve, l[0.5] ],
@@ -379,7 +379,7 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode> sound, 
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> sound, 
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null] 
         => _synthWishes[t, freq, sound, vol, len, fx1];
         
@@ -387,7 +387,7 @@ public class CaptureIndexer
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
     /// _[ A4, Flute5, 0.8 ],
     /// _[ A4, Flute5, 0.8, l[0.5] ],
     /// _[ A4, Flute5, 0.8, l[0.5], _[0.14] ],
@@ -396,13 +396,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
         => _synthWishes[freq, sound, vol, len, fx1, fx2];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
     /// _[ A4, Flute5 ],
     /// _[ A4, Flute5, MyCurve ],
     /// _[ A4, Flute5, MyCurve, l[0.5] ],
@@ -412,13 +412,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
         => _synthWishes[freq, sound, vol, len, fx1, fx2];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
     /// _[ 0.00, A4, Flute5, 0.8 ],
     /// _[ 0.25, C5, Flute5, 0.8, l[0.5] ],
     /// _[ 0.50, E5, Flute5, 0.8, l[0.5], _[0.14] ],
@@ -427,13 +427,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
     /// _[ 0.00, A4, Flute5 ],
     /// _[ 0.25, C5, Flute5, MyCurve ],
     /// _[ 0.50, E5, Flute5, MyCurve, l[0.5] ],
@@ -443,13 +443,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute5, 0.8 ],
     /// _[ t[1, 2], C5, Flute5, 0.8, l[0.5] ],
     /// _[ t[1, 3], E5, Flute5, 0.8, l[0.5], _[0.14] ],
@@ -458,13 +458,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2];
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute5(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
+    /// FlowNode Flute5(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute5 ],
     /// _[ t[1, 2], C5, Flute5, MyCurve ],
     /// _[ t[1, 3], E5, Flute5, MyCurve, l[0.5] ],
@@ -474,7 +474,7 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2];
         
@@ -482,7 +482,7 @@ public class CaptureIndexer
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
     /// _[ A4, Flute6, 0.8 ],
     /// _[ A4, Flute6, 0.8, l[0.5] ],
     /// _[ A4, Flute6, 0.8, l[0.5], _[0.14] ],
@@ -491,13 +491,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
         => _synthWishes[freq, sound, vol, len, fx1, fx2, fx3];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
     /// _[ A4, Flute6 ],
     /// _[ A4, Flute6, MyCurve ],
     /// _[ A4, Flute6, MyCurve, l[0.5] ],
@@ -507,13 +507,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
         => _synthWishes[freq, sound, vol, len, fx1, fx2, fx3];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
     /// _[ 0.00, A4, Flute6, 0.8 ],
     /// _[ 0.25, C5, Flute6, 0.8, l[0.5] ],
     /// _[ 0.50, E5, Flute6, 0.8, l[0.5], _[0.14] ],
@@ -522,13 +522,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2, fx3];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
     /// _[ 0.00, A4, Flute6 ],
     /// _[ 0.25, C5, Flute6, MyCurve ],
     /// _[ 0.50, E5, Flute6, MyCurve, l[0.5] ],
@@ -538,13 +538,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2, fx3];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute6, 0.8 ],
     /// _[ t[1, 2], C5, Flute6, 0.8, l[0.5] ],
     /// _[ t[1, 3], E5, Flute6, 0.8, l[0.5], _[0.14] ],
@@ -553,13 +553,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2, fx3];
 
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute6(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
+    /// FlowNode Flute6(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute6 ],
     /// _[ t[1, 2], C5, Flute6, MyCurve ],
     /// _[ t[1, 3], E5, Flute6, MyCurve, l[0.5] ],
@@ -569,7 +569,7 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2, fx3];
 
@@ -577,7 +577,7 @@ public class CaptureIndexer
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
     /// _[ A4, Flute7, 0.8 ],
     /// _[ A4, Flute7, 0.8, l[0.5] ],
     /// _[ A4, Flute7, 0.8, l[0.5], _[0.14] ],
@@ -588,13 +588,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
         => _synthWishes[freq, sound, vol, len, fx1, fx2, fx3, fx4];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
     /// _[ A4, Flute7 ],
     /// _[ A4, Flute7, MyCurve ],
     /// _[ A4, Flute7, MyCurve, l[0.5] ],
@@ -606,13 +606,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
         => _synthWishes[freq, sound, vol, len, fx1, fx2, fx3, fx4];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
     /// _[ 0.00, A4, Flute7, 0.8 ],
     /// _[ 0.25, C5, Flute7, 0.8, l[0.5] ],
     /// _[ 0.50, E5, Flute7, 0.8, l[0.5], _[0.14] ],
@@ -623,13 +623,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2, fx3, fx4];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
     /// _[ 0.00, A4, Flute7 ],
     /// _[ 0.25, C5, Flute7, MyCurve ],
     /// _[ 0.50, E5, Flute7, MyCurve, l[0.5] ],
@@ -641,13 +641,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        double t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        double t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2, fx3, fx4];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute7, 0.8 ],
     /// _[ t[1, 2], C5, Flute7, 0.8, l[0.5] ],
     /// _[ t[1, 3], E5, Flute7, 0.8, l[0.5], _[0.14] ],
@@ -658,13 +658,13 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         double vol, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2, fx3, fx4];
         
     /// <summary>
     /// <strong> Note Indexers </strong> <code>
-    /// FlowNode Flute7(FlowNode freq, FlowNode len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
+    /// FlowNode Flute7(FlowNode? freq, FlowNode? len, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null) <br/><br/>
     /// _[ t[1, 1], A4, Flute7 ],
     /// _[ t[1, 2], C5, Flute7, MyCurve ],
     /// _[ t[1, 3], E5, Flute7, MyCurve, l[0.5] ],
@@ -676,7 +676,7 @@ public class CaptureIndexer
     /// <inheritdoc cref="_noteindexer" />
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
-        FlowNode t, FlowNode freq, Func<FlowNode, FlowNode, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
+        FlowNode t, FlowNode? freq, Func<FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode?, FlowNode> sound,
         FlowNode? vol = null, FlowNode? len = null, FlowNode? fx1 = null, FlowNode? fx2 = null, FlowNode? fx3 = null, FlowNode? fx4 = null]
         => _synthWishes[t, freq, sound, vol, len, fx1, fx2, fx3, fx4];
     
@@ -763,21 +763,21 @@ public class CaptureIndexer
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
         Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
-        FlowNode param1, FlowNode param2, double param3]
+        FlowNode? param1, FlowNode? param2, double param3]
         => _synthWishes[command, param1, param2, param3];
 
     /// <inheritdoc cref="_commandindexer"/>
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
         Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
-        double param1, double param2, FlowNode param3]
+        double param1, double param2, FlowNode? param3]
         => _synthWishes[command, param1, param2, param3];
 
     /// <inheritdoc cref="_commandindexer"/>
     [Obsolete(ObsoleteMessage, true)]
     public FlowNode this[
         Func<FlowNode?, FlowNode?, FlowNode?, FlowNode> command,
-        double param1, FlowNode param2, double param3]
+        double param1, FlowNode? param2, double param3]
         => _synthWishes[command, param1, param2, param3];
 
     /// <inheritdoc cref="_commandindexer"/>

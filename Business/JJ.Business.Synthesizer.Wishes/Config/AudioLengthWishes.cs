@@ -18,15 +18,15 @@ public static class AudioLengthExtensionWishes
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode AudioLength(this FlowNode obj, double? newLength) => ConfigWishes.AudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public static FlowNode AudioLength(this FlowNode obj, FlowNode newLength) => ConfigWishes.AudioLength(obj, newLength);
+    public static FlowNode AudioLength(this FlowNode obj, FlowNode? newLength) => ConfigWishes.AudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode WithAudioLength(this FlowNode obj, double? newLength) => ConfigWishes.WithAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public static FlowNode WithAudioLength(this FlowNode obj, FlowNode newLength) => ConfigWishes.WithAudioLength(obj, newLength);
+    public static FlowNode WithAudioLength(this FlowNode obj, FlowNode? newLength) => ConfigWishes.WithAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode SetAudioLength(this FlowNode obj, double? newLength) => ConfigWishes.SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public static FlowNode SetAudioLength(this FlowNode obj, FlowNode newLength) => ConfigWishes.SetAudioLength(obj, newLength);
+    public static FlowNode SetAudioLength(this FlowNode obj, FlowNode? newLength) => ConfigWishes.SetAudioLength(obj, newLength);
 
     /// <inheritdoc cref="_audiolength" />
     internal static FlowNode AudioLength(this ConfigResolver obj, SynthWishes synthWishes) => ConfigWishes.AudioLength(obj, synthWishes);
@@ -36,15 +36,15 @@ public static class AudioLengthExtensionWishes
     /// <inheritdoc cref="_audiolength" />
     internal static ConfigResolver AudioLength(this ConfigResolver obj, double? newLength, SynthWishes synthWishes) => ConfigWishes.AudioLength(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
-    internal static ConfigResolver AudioLength(this ConfigResolver obj, FlowNode newLength) => ConfigWishes.AudioLength(obj, newLength);
+    internal static ConfigResolver AudioLength(this ConfigResolver obj, FlowNode? newLength) => ConfigWishes.AudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     internal static ConfigResolver WithAudioLength(this ConfigResolver obj, double? newLength, SynthWishes synthWishes) => ConfigWishes.WithAudioLength(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
-    internal static ConfigResolver WithAudioLength(this ConfigResolver obj, FlowNode newLength) => ConfigWishes.WithAudioLength(obj, newLength);
+    internal static ConfigResolver WithAudioLength(this ConfigResolver obj, FlowNode? newLength) => ConfigWishes.WithAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     internal static ConfigResolver SetAudioLength(this ConfigResolver obj, double? newLength, SynthWishes synthWishes) => ConfigWishes.SetAudioLength(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
-    internal static ConfigResolver SetAudioLength(this ConfigResolver obj, FlowNode newLength) => ConfigWishes.SetAudioLength(obj, newLength);
+    internal static ConfigResolver SetAudioLength(this ConfigResolver obj, FlowNode? newLength) => ConfigWishes.SetAudioLength(obj, newLength);
 
     // Global-Bound
 
@@ -217,11 +217,11 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     public static SynthWishes AudioLength(SynthWishes obj, double? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public static SynthWishes AudioLength(SynthWishes obj, FlowNode newLength) => SetAudioLength(obj, newLength);
+    public static SynthWishes AudioLength(SynthWishes obj, FlowNode? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     public static SynthWishes WithAudioLength(SynthWishes obj, double? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public static SynthWishes WithAudioLength(SynthWishes obj, FlowNode newLength) => SetAudioLength(obj, newLength);
+    public static SynthWishes WithAudioLength(SynthWishes obj, FlowNode? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     public static SynthWishes SetAudioLength(SynthWishes obj, double? newLength)
     {
@@ -229,7 +229,7 @@ public partial class ConfigWishes
         return obj;
     }
     /// <inheritdoc cref="_audiolength" />
-    public static SynthWishes SetAudioLength(SynthWishes obj, FlowNode newLength)
+    public static SynthWishes SetAudioLength(SynthWishes obj, FlowNode? newLength)
     {
         obj.NotNull().WithAudioLength(newLength);
         return obj;
@@ -246,11 +246,11 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode AudioLength(FlowNode obj, double? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public static FlowNode AudioLength(FlowNode obj, FlowNode newLength) => SetAudioLength(obj, newLength);
+    public static FlowNode AudioLength(FlowNode obj, FlowNode? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode WithAudioLength(FlowNode obj, double? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public static FlowNode WithAudioLength(FlowNode obj, FlowNode newLength) => SetAudioLength(obj, newLength);
+    public static FlowNode WithAudioLength(FlowNode obj, FlowNode? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     public static FlowNode SetAudioLength(FlowNode obj, double? newLength)
     {
@@ -258,7 +258,7 @@ public partial class ConfigWishes
         return obj;
     }
     /// <inheritdoc cref="_audiolength" />
-    public static FlowNode SetAudioLength(FlowNode obj, FlowNode newLength)
+    public static FlowNode SetAudioLength(FlowNode obj, FlowNode? newLength)
     {
         obj.NotNull().WithAudioLength(newLength);
         return obj;
@@ -275,11 +275,11 @@ public partial class ConfigWishes
     /// <inheritdoc cref="_audiolength" />
     internal static ConfigResolver AudioLength(ConfigResolver obj, double? newLength, SynthWishes synthWishes) => SetAudioLength(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
-    internal static ConfigResolver AudioLength(ConfigResolver obj, FlowNode newLength) => SetAudioLength(obj, newLength);
+    internal static ConfigResolver AudioLength(ConfigResolver obj, FlowNode? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     internal static ConfigResolver WithAudioLength(ConfigResolver obj, double? newLength, SynthWishes synthWishes) => SetAudioLength(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
-    internal static ConfigResolver WithAudioLength(ConfigResolver obj, FlowNode newLength) => SetAudioLength(obj, newLength);
+    internal static ConfigResolver WithAudioLength(ConfigResolver obj, FlowNode? newLength) => SetAudioLength(obj, newLength);
     /// <inheritdoc cref="_audiolength" />
     internal static ConfigResolver SetAudioLength(ConfigResolver obj, double? newLength, SynthWishes synthWishes)
     {
@@ -287,7 +287,7 @@ public partial class ConfigWishes
         return obj;
     }
     /// <inheritdoc cref="_audiolength" />
-    internal static ConfigResolver SetAudioLength(ConfigResolver obj, FlowNode newLength)
+    internal static ConfigResolver SetAudioLength(ConfigResolver obj, FlowNode? newLength)
     {
         obj.NotNull().WithAudioLength(newLength);
         return obj;

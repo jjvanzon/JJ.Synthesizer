@@ -99,7 +99,7 @@ public static class CurveExtensionWishes
         var lines2 = lines;
             
         // Replace nulls
-        lines2 = lines2.Select(x => x ?? "").ToList();
+        lines2 = lines2.Select(x => Coalesce(x)).ToList();
             
         // Split strings with enters in it.
         lines2 = lines2.SelectMany(x => x.Split(NewLine)).ToList();
@@ -225,7 +225,7 @@ public partial class SynthWishes
 public partial class FlowNode
 {
     /// <inheritdoc cref="_curvewithoperator"/>
-    public FlowNode Curve(FlowNode curve)
+    public FlowNode Curve(FlowNode? curve)
         => _underlyingOutlet * curve;
 
     public FlowNode Curve(IList<NodeInfo> nodeInfos, [CallerMemberName] string callerMemberName = "")

@@ -15,7 +15,7 @@ public partial class SynthWishes
     /// <inheritdoc cref="_makebuff" />
     [Obsolete(ObsoleteMessage)]
     public Buff Record(
-        FlowNode signal, FlowNode duration,
+        FlowNode signal, FlowNode? duration,
         string name = "", [CallerMemberName] string callerMemberName = "")
         => MakeBuffLegacy(
             signal, duration,

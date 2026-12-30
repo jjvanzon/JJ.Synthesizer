@@ -35,7 +35,7 @@ internal class TapeTreeBuilder
             
         foreach (FlowNode child in node.Operands)
         {
-            if (child == null) continue;
+            //if (child == null) continue;
             BuildTapeHierarchyRecursive(child, parentTape);
         }
     }

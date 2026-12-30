@@ -11,28 +11,28 @@ internal class ModulationTestsAccessor(ModulationTests obj) : AccessorCore(obj)
     public void WithRight() => _obj.WithRight();
     
     /// <inheritdoc cref="_detunica" />
-    public FlowNode Detunica1(FlowNode freq, FlowNode? duration = null, FlowNode? detuneDepth = null, FlowNode? chorusRate = null)
+    public FlowNode Detunica1(FlowNode? freq, FlowNode? duration = null, FlowNode? detuneDepth = null, FlowNode? chorusRate = null)
         => (FlowNode)Call(freq, duration, detuneDepth, chorusRate)!;
 
     /// <inheritdoc cref="_detunica" />
-    public FlowNode Detunica2(FlowNode freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
+    public FlowNode Detunica2(FlowNode? freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
     /// <inheritdoc cref="_detunica" />
     
-    public FlowNode Detunica3(FlowNode freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
+    public FlowNode Detunica3(FlowNode? freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
     
     /// <inheritdoc cref="_detunica" />
-    public FlowNode Detunica4(FlowNode freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
+    public FlowNode Detunica4(FlowNode? freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
     
     /// <inheritdoc cref="_detunica" />
-    public FlowNode Detunica5(FlowNode freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
+    public FlowNode Detunica5(FlowNode? freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
     
     /// <inheritdoc cref="_detunica" />
-    public FlowNode DetunicaBass(FlowNode freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
+    public FlowNode DetunicaBass(FlowNode? freq, FlowNode? duration = null) => (FlowNode)Call(freq, duration)!;
 
     /// <inheritdoc cref="_detunica" />
     public FlowNode DetunicaJingle => Get<FlowNode>();
 
-    public FlowNode Vibraphase(FlowNode freq, FlowNode? duration = null, FlowNode? depthAdjust1 = null, FlowNode? depthAdjust2 = null)
+    public FlowNode Vibraphase(FlowNode? freq, FlowNode? duration = null, FlowNode? depthAdjust1 = null, FlowNode? depthAdjust2 = null)
         => (FlowNode)Call(freq, duration, depthAdjust1, depthAdjust2)!;
     
     public FlowNode VibraphaseChord => Get<FlowNode>();

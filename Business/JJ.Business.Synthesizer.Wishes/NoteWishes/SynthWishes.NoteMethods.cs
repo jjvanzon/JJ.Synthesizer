@@ -46,13 +46,13 @@ public partial class SynthWishes
         
     /// <inheritdoc cref="_note" />
     public FlowNode Note(
-        FlowNode sound, FlowNode? delay, double volume, FlowNode noteLength, 
+        FlowNode sound, FlowNode? delay, double volume, FlowNode? noteLength, 
         string name = "", [CallerMemberName] string callerMemberName = "")
         => Note(sound, delay, _[volume], noteLength, name, callerMemberName);
         
     /// <inheritdoc cref="_note" />
     public FlowNode Note(
-        FlowNode sound, FlowNode delay, double volume,
+        FlowNode sound, FlowNode? delay, double volume,
         string name = "", [CallerMemberName] string callerMemberName = "") 
         => Note(sound, delay, _[volume], default, name, callerMemberName);
                

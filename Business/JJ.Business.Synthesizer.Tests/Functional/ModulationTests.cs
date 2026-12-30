@@ -78,7 +78,7 @@ public class ModulationTests : SynthWishes
     // Notes
 
     /// <inheritdoc cref="_detunica" />
-    FlowNode DetunicaBass(FlowNode freq, FlowNode? duration = null)
+    FlowNode DetunicaBass(FlowNode? freq, FlowNode? duration = null)
     {
         duration ??= GetAudioLength;
 
@@ -96,11 +96,11 @@ public class ModulationTests : SynthWishes
 
     /// <inheritdoc cref="_detunica" />
     FlowNode Detunica1(
-        FlowNode freq, FlowNode? duration = null,
+        FlowNode? freq, FlowNode? duration = null,
         FlowNode? depth = null, FlowNode? chorusRate = null)
         => Detunica
         (
-            freq [ VibratoFreq, 3, 0.00010 ], 
+            (freq ?? A4) [ VibratoFreq, 3, 0.00010 ], 
             duration,
             depth ?? _[0.8],
             chorusRate: (chorusRate ?? _[0.03]) * RateCurve1,
@@ -110,10 +110,10 @@ public class ModulationTests : SynthWishes
         .SetName();
     
     /// <inheritdoc cref="_detunica" />
-    FlowNode Detunica2(FlowNode freq, FlowNode? duration = null)
+    FlowNode Detunica2(FlowNode? freq, FlowNode? duration = null)
         => Detunica
         (
-            freq [ VibratoFreq, 10, 0.00020 ],
+            (freq ?? A4) [ VibratoFreq, 10, 0.00020 ],
             duration,
             depth: _[1.0],
             churnRate: 0.1 * RateCurve2
@@ -124,10 +124,10 @@ public class ModulationTests : SynthWishes
         [ MildEcho ];
     
     /// <inheritdoc cref="_detunica" />
-    FlowNode Detunica3(FlowNode freq, FlowNode? duration = null)
+    FlowNode Detunica3(FlowNode? freq, FlowNode? duration = null)
         => Detunica
         (
-            freq [ VibratoFreq, 5.5, 0.0005 ],
+            (freq ?? A4) [ VibratoFreq, 5.5, 0.0005 ],
             duration,
             depth: _[0.5],
             interferenceRate: Multiply(0.002, RateCurve1),
@@ -139,10 +139,10 @@ public class ModulationTests : SynthWishes
         [ Panning, Curve(0.7, 0.3).Stretch(duration) ];
 
     /// <inheritdoc cref="_detunica" />
-    FlowNode Detunica4(FlowNode freq, FlowNode? duration = null)
+    FlowNode Detunica4(FlowNode? freq, FlowNode? duration = null)
         => Detunica
         (
-            freq [ VibratoFreq, 7, 0.0003 ],
+            (freq ?? A4) [ VibratoFreq, 7, 0.0003 ],
             duration,
             depth: _[0.5],
             interferenceRate: 0.003 * RateCurve3
@@ -152,10 +152,11 @@ public class ModulationTests : SynthWishes
         [ Panning, Curve(0.2, 0.8).Stretch(duration) ];
 
     /// <inheritdoc cref="_detunica" />
-    FlowNode Detunica5(FlowNode freq, FlowNode? duration = null)
+    FlowNode Detunica5(FlowNode? freq, FlowNode? duration = null)
         => Detunica
         (
-            freq [ VibratoFreq, 5.5, 0.00005 ], duration,
+            (freq ?? A4) [ VibratoFreq, 5.5, 0.00005 ], 
+            duration,
             depth: _[0.8],
             churnRate: 0.001 * RateCurve1,
             chorusRate: _[0.001]
@@ -186,7 +187,7 @@ public class ModulationTests : SynthWishes
 
     /// <inheritdoc cref="_vibraphase" />
     FlowNode Vibraphase(
-        FlowNode freq,
+        FlowNode? freq,
         FlowNode? duration = null,
         FlowNode? depthAdjust1 = null, FlowNode? depthAdjust2 = null)
     {
@@ -207,7 +208,7 @@ public class ModulationTests : SynthWishes
     // WaveForms
 
     /// <inheritdoc cref="_semisaw" />
-    FlowNode SemiSaw(FlowNode freq) =>
+    FlowNode SemiSaw(FlowNode? freq) =>
     ( freq * 1 ) [ Sine ] [ Volume, 1.0 ] +
     ( freq * 2 ) [ Sine ] [ Volume, 0.5 ] +
     ( freq * 3 ) [ Sine ] [ Volume, 0.3 ] + 

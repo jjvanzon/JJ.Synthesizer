@@ -127,7 +127,7 @@ public class TechnicalOperatorTests : MySynthWishes
             var    sine = _[freq].Sine();
         }
         {
-            FlowNode freq = A4;
+            FlowNode? freq = A4;
             var      sine = freq.Sine();
         }
         {

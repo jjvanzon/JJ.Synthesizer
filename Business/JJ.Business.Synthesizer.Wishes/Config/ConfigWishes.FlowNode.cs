@@ -59,9 +59,9 @@ public partial class FlowNode
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLength() => _synthWishes.GetNoteLength();
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLength(FlowNode noteLength) => _synthWishes.GetNoteLength(noteLength);
+    public FlowNode GetNoteLength(FlowNode? noteLength) => _synthWishes.GetNoteLength(noteLength);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode WithNoteLength(FlowNode newLength) { _synthWishes.WithNoteLength(newLength); return this; }
+    public FlowNode WithNoteLength(FlowNode? newLength) { _synthWishes.WithNoteLength(newLength); return this; }
     /// <inheritdoc cref="_notelength" />
     public FlowNode WithNoteLength(double newLength) { _synthWishes.WithNoteLength(newLength); return this; }
     /// <inheritdoc cref="_notelength" />
@@ -76,29 +76,29 @@ public partial class FlowNode
     public FlowNode GetNoteLengthSnapShot(double time, int channel) 
         => _synthWishes.GetNoteLengthSnapShot(time, channel);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(FlowNode noteLength) 
+    public FlowNode GetNoteLengthSnapShot(FlowNode? noteLength) 
         => _synthWishes.GetNoteLengthSnapShot(noteLength);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(FlowNode noteLength, double time) 
+    public FlowNode GetNoteLengthSnapShot(FlowNode? noteLength, double time) 
         => _synthWishes.GetNoteLengthSnapShot(noteLength, time);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(FlowNode noteLength, double time, int channel) 
+    public FlowNode GetNoteLengthSnapShot(FlowNode? noteLength, double time, int channel) 
         => _synthWishes.GetNoteLengthSnapShot(noteLength, time, channel);
 
     public FlowNode GetBarLength => _synthWishes.GetBarLength;
-    public FlowNode WithBarLength(FlowNode newLength) { _synthWishes.WithBarLength(newLength); return this; }
+    public FlowNode WithBarLength(FlowNode? newLength) { _synthWishes.WithBarLength(newLength); return this; }
     public FlowNode WithBarLength(double newLength) { _synthWishes.WithBarLength(newLength); return this; }
     public FlowNode ResetBarLength() { _synthWishes.ResetBarLength(); return this; }
 
     public FlowNode GetBeatLength => _synthWishes.GetBeatLength;
-    public FlowNode WithBeatLength(FlowNode newLength) { _synthWishes.WithBeatLength(newLength); return this; }
+    public FlowNode WithBeatLength(FlowNode? newLength) { _synthWishes.WithBeatLength(newLength); return this; }
     public FlowNode WithBeatLength(double newLength) { _synthWishes.WithBeatLength(newLength); return this; }
     public FlowNode ResetBeatLength() { _synthWishes.ResetBeatLength(); return this; }
 
     /// <inheritdoc cref="_audiolength" />
     public FlowNode GetAudioLength => _synthWishes.GetAudioLength;
     /// <inheritdoc cref="_audiolength" />
-    public FlowNode WithAudioLength(FlowNode newLength) { _synthWishes.WithAudioLength(newLength); return this; }
+    public FlowNode WithAudioLength(FlowNode? newLength) { _synthWishes.WithAudioLength(newLength); return this; }
     /// <inheritdoc cref="_audiolength" />
     public FlowNode WithAudioLength(double? newLength) { _synthWishes.WithAudioLength(newLength); return this; }
     /// <inheritdoc cref="_audiolength" />
@@ -121,7 +121,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_padding"/>
     public FlowNode WithLeadingSilence(double seconds) { _synthWishes.WithLeadingSilence(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
-    public FlowNode WithLeadingSilence(FlowNode seconds) { _synthWishes.WithLeadingSilence(seconds); return this; }
+    public FlowNode WithLeadingSilence(FlowNode? seconds) { _synthWishes.WithLeadingSilence(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
     public FlowNode ResetLeadingSilence() { _synthWishes.ResetLeadingSilence(); return this; }
         
@@ -130,7 +130,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_padding"/>
     public FlowNode WithTrailingSilence(double seconds) { _synthWishes.WithTrailingSilence(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
-    public FlowNode WithTrailingSilence(FlowNode seconds) { _synthWishes.WithTrailingSilence(seconds); return this; }
+    public FlowNode WithTrailingSilence(FlowNode? seconds) { _synthWishes.WithTrailingSilence(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
     public FlowNode ResetTrailingSilence() { _synthWishes.ResetTrailingSilence(); return this; }
         
@@ -139,7 +139,7 @@ public partial class FlowNode
     /// <inheritdoc cref="_padding"/>
     public FlowNode WithPadding(double seconds) { _synthWishes.WithPadding(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
-    public FlowNode WithPadding(FlowNode seconds) { _synthWishes.WithPadding(seconds); return this; }
+    public FlowNode WithPadding(FlowNode? seconds) { _synthWishes.WithPadding(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
     public FlowNode ResetPadding() { _synthWishes.ResetPadding(); return this; }
         

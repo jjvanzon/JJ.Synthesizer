@@ -142,60 +142,60 @@ internal class SynthWishesDerived : SynthWishes
     // Durations
     
     /// <inheritdoc cref="_notelength" />
-    public FlowNode NoteLength_Call           ()                                              => NoteLength();
+    public FlowNode NoteLength_Call           ()                                               => NoteLength();
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLength_Call        ()                                              => GetNoteLength();
+    public FlowNode GetNoteLength_Call        ()                                               => GetNoteLength();
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLength_Call        (FlowNode noteLength)                           => GetNoteLength(noteLength);
+    public FlowNode GetNoteLength_Call        (FlowNode? noteLength)                           => GetNoteLength(noteLength);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot_Call()                                              => GetNoteLengthSnapShot();
+    public FlowNode GetNoteLengthSnapShot_Call()                                               => GetNoteLengthSnapShot();
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot_Call(double time)                                   => GetNoteLengthSnapShot(time);
+    public FlowNode GetNoteLengthSnapShot_Call(double time)                                    => GetNoteLengthSnapShot(time);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot_Call(double time, int channel)                      => GetNoteLengthSnapShot(time, channel);
+    public FlowNode GetNoteLengthSnapShot_Call(double time, int channel)                       => GetNoteLengthSnapShot(time, channel);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot_Call(FlowNode noteLength)                           => GetNoteLengthSnapShot(noteLength);
+    public FlowNode GetNoteLengthSnapShot_Call(FlowNode? noteLength)                           => GetNoteLengthSnapShot(noteLength);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot_Call(FlowNode noteLength, double time)              => GetNoteLengthSnapShot(noteLength, time);
+    public FlowNode GetNoteLengthSnapShot_Call(FlowNode? noteLength, double time)              => GetNoteLengthSnapShot(noteLength, time);
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot_Call(FlowNode noteLength, double time, int channel) => GetNoteLengthSnapShot(noteLength, time, channel);
+    public FlowNode GetNoteLengthSnapShot_Call(FlowNode? noteLength, double time, int channel) => GetNoteLengthSnapShot(noteLength, time, channel);
     
     
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes WithNoteLength_Call (FlowNode seconds) { _other.WithNoteLength (seconds); return WithNoteLength (seconds); }
+    public SynthWishes WithNoteLength_Call (FlowNode? seconds) { _other.WithNoteLength (seconds); return WithNoteLength (seconds); }
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes SetNoteLength_Call  (FlowNode seconds) { _other.SetNoteLength  (seconds); return SetNoteLength  (seconds); }
+    public SynthWishes SetNoteLength_Call  (FlowNode? seconds) { _other.SetNoteLength  (seconds); return SetNoteLength  (seconds); }
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes NoteLength_Call     (FlowNode seconds) { _other.NoteLength     (seconds); return NoteLength     (seconds); }
+    public SynthWishes NoteLength_Call     (FlowNode? seconds) { _other.NoteLength     (seconds); return NoteLength     (seconds); }
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes WithNoteLength_Call (double   seconds) { _other.WithNoteLength (seconds); return WithNoteLength (seconds); }
+    public SynthWishes WithNoteLength_Call (double    seconds) { _other.WithNoteLength (seconds); return WithNoteLength (seconds); }
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes SetNoteLength_Call  (double   seconds) { _other.SetNoteLength  (seconds); return SetNoteLength  (seconds); }
+    public SynthWishes SetNoteLength_Call  (double    seconds) { _other.SetNoteLength  (seconds); return SetNoteLength  (seconds); }
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes NoteLength_Call     (double   seconds) { _other.NoteLength     (seconds); return NoteLength     (seconds); }
+    public SynthWishes NoteLength_Call     (double    seconds) { _other.NoteLength     (seconds); return NoteLength     (seconds); }
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes ResetNoteLength_Call()                 { _other.ResetNoteLength();        return ResetNoteLength();        }
+    public SynthWishes ResetNoteLength_Call()                  { _other.ResetNoteLength();        return ResetNoteLength();        }
     
     public FlowNode BarLength_Call()  => BarLength();
     public FlowNode GetBarLength_Call => GetBarLength;
-    public SynthWishes WithBarLength_Call (FlowNode seconds) { _other.WithBarLength (seconds); return WithBarLength (seconds); }
-    public SynthWishes SetBarLength_Call  (FlowNode seconds) { _other.SetBarLength  (seconds); return SetBarLength  (seconds); }
-    public SynthWishes BarLength_Call     (FlowNode seconds) { _other.BarLength     (seconds); return BarLength     (seconds); }
-    public SynthWishes WithBarLength_Call (double   seconds) { _other.WithBarLength (seconds); return WithBarLength (seconds); }
-    public SynthWishes SetBarLength_Call  (double   seconds) { _other.SetBarLength  (seconds); return SetBarLength  (seconds); }
-    public SynthWishes BarLength_Call     (double   seconds) { _other.BarLength     (seconds); return BarLength     (seconds); }
-    public SynthWishes ResetBarLength_Call()                 { _other.ResetBarLength();        return ResetBarLength();        }
+    public SynthWishes WithBarLength_Call (FlowNode? seconds) { _other.WithBarLength (seconds); return WithBarLength (seconds); }
+    public SynthWishes SetBarLength_Call  (FlowNode? seconds) { _other.SetBarLength  (seconds); return SetBarLength  (seconds); }
+    public SynthWishes BarLength_Call     (FlowNode? seconds) { _other.BarLength     (seconds); return BarLength     (seconds); }
+    public SynthWishes WithBarLength_Call (double    seconds) { _other.WithBarLength (seconds); return WithBarLength (seconds); }
+    public SynthWishes SetBarLength_Call  (double    seconds) { _other.SetBarLength  (seconds); return SetBarLength  (seconds); }
+    public SynthWishes BarLength_Call     (double    seconds) { _other.BarLength     (seconds); return BarLength     (seconds); }
+    public SynthWishes ResetBarLength_Call()                  { _other.ResetBarLength();        return ResetBarLength();        }
     
     public FlowNode    BeatLength_Call()  => BeatLength();
     public FlowNode    GetBeatLength_Call => GetBeatLength;
     
-    public SynthWishes WithBeatLength_Call (FlowNode seconds) { _other.WithBeatLength (seconds); return WithBeatLength (seconds); }
-    public SynthWishes SetBeatLength_Call  (FlowNode seconds) { _other.SetBeatLength  (seconds); return SetBeatLength  (seconds); }
-    public SynthWishes BeatLength_Call     (FlowNode seconds) { _other.BeatLength     (seconds); return BeatLength     (seconds); }
-    public SynthWishes WithBeatLength_Call (double   seconds) { _other.WithBeatLength (seconds); return WithBeatLength (seconds); }
-    public SynthWishes SetBeatLength_Call  (double   seconds) { _other.SetBeatLength  (seconds); return SetBeatLength  (seconds); }
-    public SynthWishes BeatLength_Call     (double   seconds) { _other.BeatLength     (seconds); return BeatLength     (seconds); }
-    public SynthWishes ResetBeatLength_Call()                 { _other.ResetBeatLength();        return ResetBeatLength();        }
+    public SynthWishes WithBeatLength_Call (FlowNode? seconds) { _other.WithBeatLength (seconds); return WithBeatLength (seconds); }
+    public SynthWishes SetBeatLength_Call  (FlowNode? seconds) { _other.SetBeatLength  (seconds); return SetBeatLength  (seconds); }
+    public SynthWishes BeatLength_Call     (FlowNode? seconds) { _other.BeatLength     (seconds); return BeatLength     (seconds); }
+    public SynthWishes WithBeatLength_Call (double    seconds) { _other.WithBeatLength (seconds); return WithBeatLength (seconds); }
+    public SynthWishes SetBeatLength_Call  (double    seconds) { _other.SetBeatLength  (seconds); return SetBeatLength  (seconds); }
+    public SynthWishes BeatLength_Call     (double    seconds) { _other.BeatLength     (seconds); return BeatLength     (seconds); }
+    public SynthWishes ResetBeatLength_Call()                  { _other.ResetBeatLength();        return ResetBeatLength();        }
     
     /// <inheritdoc cref="_audiolength" />
     public FlowNode AudioLength_Call()  => AudioLength();
@@ -203,9 +203,9 @@ internal class SynthWishesDerived : SynthWishes
     public FlowNode GetAudioLength_Call => GetAudioLength;
     
     /// <inheritdoc cref="_audiolength" />
-    public SynthWishes AudioLength_Call      (double?  newLength) { _other.AudioLength    (newLength); return AudioLength    (newLength); }
+    public SynthWishes AudioLength_Call      (double?   newLength) { _other.AudioLength    (newLength); return AudioLength    (newLength); }
     /// <inheritdoc cref="_audiolength" />
-    public SynthWishes AudioLength_Call      (FlowNode newLength) { _other.AudioLength    (newLength); return AudioLength    (newLength); }
+    public SynthWishes AudioLength_Call      (FlowNode? newLength) { _other.AudioLength    (newLength); return AudioLength    (newLength); }
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes WithAudioLength_Call  (double?  newLength) { _other.WithAudioLength(newLength); return WithAudioLength(newLength); }
     /// <inheritdoc cref="_audiolength" />

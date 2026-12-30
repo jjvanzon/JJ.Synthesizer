@@ -276,7 +276,7 @@ internal class ConfigResolver
     }
         
     /// <inheritdoc cref="_notelength" />
-    public ConfigResolver WithNoteLength(FlowNode noteLength) { _noteLength = noteLength; return this; }
+    public ConfigResolver WithNoteLength(FlowNode? noteLength) { _noteLength = noteLength; return this; }
         
     /// <inheritdoc cref="_notelength" />
     public ConfigResolver WithNoteLength(double noteLength, SynthWishes synthWishes)
@@ -332,7 +332,7 @@ internal class ConfigResolver
         return synthWishes[Coalesce(_section.BarLength, DefaultBarLength)];
     }
         
-    public ConfigResolver WithBarLength(FlowNode barLength)
+    public ConfigResolver WithBarLength(FlowNode? barLength)
     {
         _barLength = barLength.NotNull();
         return this;
@@ -367,9 +367,9 @@ internal class ConfigResolver
         return synthWishes[Coalesce(_section.BeatLength, DefaultBeatLength)];
     }
         
-    public ConfigResolver WithBeatLength(FlowNode beatLength)
+    public ConfigResolver WithBeatLength(FlowNode? beatLength)
     {
-        _beatLength = beatLength.NotNull();
+        _beatLength = beatLength;
         return this;
     }
         
@@ -478,9 +478,9 @@ internal class ConfigResolver
     }
         
     /// <inheritdoc cref="_padding"/>
-    public ConfigResolver WithLeadingSilence(FlowNode seconds)
+    public ConfigResolver WithLeadingSilence(FlowNode? seconds)
     {
-        _leadingSilence = seconds.NotNull();
+        _leadingSilence = seconds;
         return this;
     }
         
@@ -517,9 +517,9 @@ internal class ConfigResolver
     }
         
     /// <inheritdoc cref="_padding"/>
-    public ConfigResolver WithTrailingSilence(FlowNode seconds)
+    public ConfigResolver WithTrailingSilence(FlowNode? seconds)
     {
-        _trailingSilence = seconds.NotNull();
+        _trailingSilence = seconds;
         return this;
     }
         
@@ -552,7 +552,7 @@ internal class ConfigResolver
     }
         
     /// <inheritdoc cref="_padding"/>
-    public ConfigResolver WithPadding(FlowNode seconds)
+    public ConfigResolver WithPadding(FlowNode? seconds)
     {
         WithLeadingSilence(seconds);
         WithTrailingSilence(seconds);

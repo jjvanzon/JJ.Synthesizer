@@ -530,7 +530,7 @@ public class FMTests : MySynthWishes
     // Algorithms
     
     /// <inheritdoc cref="_fminhertz" />
-    FlowNode FMInHertz(FlowNode soundFreq, FlowNode modSpeed, FlowNode modDepth)
+    FlowNode FMInHertz(FlowNode? soundFreq, FlowNode? modSpeed, FlowNode? modDepth)
     {
         var modulator = Sine(modSpeed) * modDepth;
         var sound     = Sine(soundFreq + modulator);
@@ -538,7 +538,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_fmaround0" />
-    FlowNode FMAround0(FlowNode soundFreq, FlowNode modSpeed, FlowNode modDepth)
+    FlowNode FMAround0(FlowNode? soundFreq, FlowNode? modSpeed, FlowNode? modDepth)
     {
         var modulator = Sine(modSpeed) * modDepth;
         var sound     = Sine(soundFreq * modulator);
@@ -546,7 +546,7 @@ public class FMTests : MySynthWishes
     }
 
     /// <inheritdoc cref="_fmaroundfreq" />
-    FlowNode FMAroundFreq(FlowNode soundFreq, FlowNode modSpeed, FlowNode modDepth)
+    FlowNode FMAroundFreq(FlowNode? soundFreq, FlowNode? modSpeed, FlowNode? modDepth)
     {
         var modulator = 1 + Sine(modSpeed) * modDepth;
         var sound     = Sine(soundFreq * modulator);

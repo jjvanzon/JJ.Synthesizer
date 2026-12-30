@@ -155,11 +155,11 @@ public partial class SynthWishes
     /// <inheritdoc cref="_notelength" />
     public FlowNode GetNoteLengthSnapShot(FlowNode? noteLength, double time, int channel) => _config.GetNoteLengthSnapShot(this, noteLength, time, channel);
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes WithNoteLength(FlowNode seconds) { _config.WithNoteLength(seconds); return this; }
+    public SynthWishes WithNoteLength(FlowNode? seconds) { _config.WithNoteLength(seconds); return this; }
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes SetNoteLength(FlowNode seconds) => WithNoteLength(seconds);
+    public SynthWishes SetNoteLength(FlowNode? seconds) => WithNoteLength(seconds);
     /// <inheritdoc cref="_notelength" />
-    public SynthWishes NoteLength(FlowNode seconds) => WithNoteLength(seconds);
+    public SynthWishes NoteLength(FlowNode? seconds) => WithNoteLength(seconds);
     /// <inheritdoc cref="_notelength" />
     public SynthWishes WithNoteLength(double seconds) { _config.WithNoteLength(seconds, this); return this; }
     /// <inheritdoc cref="_notelength" />
@@ -171,9 +171,9 @@ public partial class SynthWishes
 
     public FlowNode BarLength() => GetBarLength;
     public FlowNode GetBarLength => _config.GetBarLength(this);
-    public SynthWishes WithBarLength(FlowNode seconds) { _config.WithBarLength(seconds); return this; }
-    public SynthWishes SetBarLength(FlowNode seconds) => WithBarLength(seconds);
-    public SynthWishes BarLength(FlowNode seconds) => WithBarLength(seconds);
+    public SynthWishes WithBarLength(FlowNode? seconds) { _config.WithBarLength(seconds); return this; }
+    public SynthWishes SetBarLength(FlowNode? seconds) => WithBarLength(seconds);
+    public SynthWishes BarLength(FlowNode? seconds) => WithBarLength(seconds);
     public SynthWishes WithBarLength(double seconds) { _config.WithBarLength(seconds, this); return this; }
     public SynthWishes SetBarLength(double seconds) => WithBarLength(seconds);
     public SynthWishes BarLength(double seconds) => WithBarLength(seconds);
@@ -181,9 +181,9 @@ public partial class SynthWishes
         
     public FlowNode BeatLength() => GetBeatLength;
     public FlowNode GetBeatLength => _config.GetBeatLength(this);
-    public SynthWishes WithBeatLength(FlowNode seconds) { _config.WithBeatLength(seconds); return this; }
-    public SynthWishes SetBeatLength(FlowNode seconds) => WithBeatLength(seconds);
-    public SynthWishes BeatLength(FlowNode seconds) => WithBeatLength(seconds);
+    public SynthWishes WithBeatLength(FlowNode? seconds) { _config.WithBeatLength(seconds); return this; }
+    public SynthWishes SetBeatLength(FlowNode? seconds) => WithBeatLength(seconds);
+    public SynthWishes BeatLength(FlowNode? seconds) => WithBeatLength(seconds);
     public SynthWishes WithBeatLength(double seconds) { _config.WithBeatLength(seconds, this); return this; }
     public SynthWishes SetBeatLength(double seconds) => WithBeatLength(seconds);
     public SynthWishes BeatLength(double seconds) => WithBeatLength(seconds);
@@ -196,15 +196,15 @@ public partial class SynthWishes
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes AudioLength(double? newLength) => ConfigWishes.AudioLength(this, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public SynthWishes AudioLength(FlowNode newLength) => ConfigWishes.AudioLength(this, newLength);
+    public SynthWishes AudioLength(FlowNode? newLength) => ConfigWishes.AudioLength(this, newLength);
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes WithAudioLength(double? newLength) { _config.WithAudioLength(newLength, this); return this; }
     /// <inheritdoc cref="_audiolength" />
-    public SynthWishes WithAudioLength(FlowNode newLength) { _config.WithAudioLength(newLength); return this; }
+    public SynthWishes WithAudioLength(FlowNode? newLength) { _config.WithAudioLength(newLength); return this; }
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes SetAudioLength(double? newLength) => ConfigWishes.WithAudioLength(this, newLength);
     /// <inheritdoc cref="_audiolength" />
-    public SynthWishes SetAudioLength(FlowNode newLength) => ConfigWishes.WithAudioLength(this, newLength);
+    public SynthWishes SetAudioLength(FlowNode? newLength) => ConfigWishes.WithAudioLength(this, newLength);
     /// <inheritdoc cref="_audiolength" />
     public SynthWishes AddAudioLength(double additionalLength) { _config.AddAudioLength(additionalLength, this); return this; }
     /// <inheritdoc cref="_audiolength" />
@@ -231,11 +231,11 @@ public partial class SynthWishes
     /// <inheritdoc cref="_padding"/>
     public SynthWishes LeadingSilence(double seconds) => WithLeadingSilence(seconds);
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes WithLeadingSilence(FlowNode seconds) { _config.WithLeadingSilence(seconds); return this; }
+    public SynthWishes WithLeadingSilence(FlowNode? seconds) { _config.WithLeadingSilence(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes SetLeadingSilence(FlowNode seconds) => WithLeadingSilence(seconds);
+    public SynthWishes SetLeadingSilence(FlowNode? seconds) => WithLeadingSilence(seconds);
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes LeadingSilence(FlowNode seconds) => WithLeadingSilence(seconds);
+    public SynthWishes LeadingSilence(FlowNode? seconds) => WithLeadingSilence(seconds);
     /// <inheritdoc cref="_padding"/>
     public SynthWishes ResetLeadingSilence() { _config.ResetLeadingSilence(); return this; }
         
@@ -250,11 +250,11 @@ public partial class SynthWishes
     /// <inheritdoc cref="_padding"/>
     public SynthWishes TrailingSilence(double seconds) => WithTrailingSilence(seconds);
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes WithTrailingSilence(FlowNode seconds) { _config.WithTrailingSilence(seconds); return this; }
+    public SynthWishes WithTrailingSilence(FlowNode? seconds) { _config.WithTrailingSilence(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes SetTrailingSilence(FlowNode seconds) => WithTrailingSilence(seconds);
+    public SynthWishes SetTrailingSilence(FlowNode? seconds) => WithTrailingSilence(seconds);
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes TrailingSilence(FlowNode seconds) => WithTrailingSilence(seconds);
+    public SynthWishes TrailingSilence(FlowNode? seconds) => WithTrailingSilence(seconds);
     /// <inheritdoc cref="_padding"/>
     public SynthWishes ResetTrailingSilence() { _config.ResetTrailingSilence(); return this; }
 
@@ -269,11 +269,11 @@ public partial class SynthWishes
     /// <inheritdoc cref="_padding"/>
     public SynthWishes Padding(double seconds) => WithPadding(seconds);
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes WithPadding(FlowNode seconds) { _config.WithPadding(seconds); return this; }
+    public SynthWishes WithPadding(FlowNode? seconds) { _config.WithPadding(seconds); return this; }
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes SetPadding(FlowNode seconds) => WithPadding(seconds);
+    public SynthWishes SetPadding(FlowNode? seconds) => WithPadding(seconds);
     /// <inheritdoc cref="_padding"/>
-    public SynthWishes Padding(FlowNode seconds) => WithPadding(seconds);
+    public SynthWishes Padding(FlowNode? seconds) => WithPadding(seconds);
     /// <inheritdoc cref="_padding"/>
     public SynthWishes ResetPadding() { _config.ResetPadding(); return this; }
         

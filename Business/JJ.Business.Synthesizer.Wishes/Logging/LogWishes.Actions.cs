@@ -77,14 +77,14 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
         public   string ActionMessage(AudioFileOutput entity, object action,              string message)
         {
             ThrowIfNull(entity);
-            return ActionMessage("Out", action, entity.Name, message ?? ConfigLog(entity));
+            return ActionMessage("Out", action, entity.Name, Coalesce(message, ConfigLog(entity)));
         }
         
         public   string ActionMessage(Sample          entity, object action                             ) => ActionMessage(entity, action    , ""      );
         public   string ActionMessage(Sample          entity, object action,              string message)
         {
             ThrowIfNull(entity);
-            return ActionMessage(entity, action, entity.Name, message ?? ConfigLog(entity));
+            return ActionMessage(entity, action, entity.Name, Coalesce(message, ConfigLog(entity)));
         }
 
         // ActionMessage (On Simple Types)
@@ -166,10 +166,10 @@ namespace JJ.Business.Synthesizer.Wishes.Logging
             return ActionMessage("Memory", action, name, message);
         }
 
-        public string MemoryActionMessage(byte[] bytes                                             ) => MemoryActionMessage(bytes?.Length ?? 0                       );
-        public string MemoryActionMessage(byte[] bytes ,                             string message) => MemoryActionMessage(bytes?.Length ?? 0,               message);
-        public string MemoryActionMessage(byte[] bytes ,                string name, string message) => MemoryActionMessage(bytes?.Length ?? 0,         name, message);
-        public string MemoryActionMessage(byte[] bytes , object action, string name, string message) => MemoryActionMessage(bytes?.Length ?? 0, action, name, message);
+        public string MemoryActionMessage(byte[] bytes                                             ) => MemoryActionMessage(bytes.NotNull().Length                       );
+        public string MemoryActionMessage(byte[] bytes ,                             string message) => MemoryActionMessage(bytes.NotNull().Length,               message);
+        public string MemoryActionMessage(byte[] bytes ,                string name, string message) => MemoryActionMessage(bytes.NotNull().Length,         name, message);
+        public string MemoryActionMessage(byte[] bytes , object action, string name, string message) => MemoryActionMessage(bytes.NotNull().Length, action, name, message);
                                                                     
         public string       ActionMessage(byte[] bytes                                             ) => MemoryActionMessage(bytes                                    );
         public string       ActionMessage(byte[] bytes ,                             string message) => MemoryActionMessage(bytes             ,               message);

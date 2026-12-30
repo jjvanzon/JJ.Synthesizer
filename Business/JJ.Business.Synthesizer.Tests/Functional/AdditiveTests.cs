@@ -88,10 +88,13 @@ public class AdditiveTests : SynthWishes
         ).SetName();
     }
 
-    FlowNode SamplePartial(FlowNode frequency, FlowNode duration)
+    FlowNode SamplePartial(FlowNode? freq, FlowNode? duration)
     {
+        freq     ??= A4;
+        duration ??= NoteDuration;
+
         var sound = MySample * Stretch(SampleEnvelope, duration);
-        var faster = SpeedUp(sound, factor: frequency / A4);
+        var faster = SpeedUp(sound, factor: freq / A4);
         return faster.SetName();
     }
 

@@ -8,16 +8,16 @@ namespace JJ.Business.Synthesizer.Wishes
     
     public partial class SynthWishes
     {
-        internal static void Assert(Tape tape) => Assert(tape, "");
+        internal static void Assert(Tape? tape) => Assert(tape, "");
         
-        internal static void Assert(Tape tape, string message)
+        internal static void Assert(Tape? tape, string message)
         {
             ThrowIfNull(tape);
             tape.LogAction("Validate", message);
             tape.Outlets.ForEach(x => x.Assert());
         }
         
-        internal static void Assert(FlowNode flowNode)
+        internal static void Assert(FlowNode? flowNode)
         {
             ThrowIfNull(flowNode);
             flowNode.LogAction("Validate");

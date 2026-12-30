@@ -51,15 +51,15 @@ internal static class AudioLengthExtensionWishesAccessor
     /// <inheritdoc cref="_audiolength" />
     public static ConfigResolverAccessor AudioLength(this ConfigResolverAccessor obj, double? newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
-    public static ConfigResolverAccessor AudioLength(this ConfigResolverAccessor obj, FlowNode newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
+    public static ConfigResolverAccessor AudioLength(this ConfigResolverAccessor obj, FlowNode? newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
     public static ConfigResolverAccessor WithAudioLength(this ConfigResolverAccessor obj, double? newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
-    public static ConfigResolverAccessor WithAudioLength(this ConfigResolverAccessor obj, FlowNode newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
+    public static ConfigResolverAccessor WithAudioLength(this ConfigResolverAccessor obj, FlowNode? newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
     public static ConfigResolverAccessor SetAudioLength(this ConfigResolverAccessor obj, double? newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
     /// <inheritdoc cref="_audiolength" />
-    public static ConfigResolverAccessor SetAudioLength(this ConfigResolverAccessor obj, FlowNode newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
+    public static ConfigResolverAccessor SetAudioLength(this ConfigResolverAccessor obj, FlowNode? newLength, SynthWishes synthWishes) => _accessor.Set(obj, newLength, synthWishes);
 
     // With ConfigSection
 

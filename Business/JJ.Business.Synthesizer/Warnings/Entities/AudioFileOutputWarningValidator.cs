@@ -17,6 +17,8 @@ namespace JJ.Business.Synthesizer.Warnings.Entities
 
         protected override void Execute()
         {
+            if (Object == null) throw new NullException(() => Object);
+
             AudioFileOutput audioFileOutput = Object;
 
             if (audioFileOutput.Amplifier == 0)

@@ -167,6 +167,14 @@ public partial class SynthWishes
 
 public partial class FlowNode
 {
+    // TODO: Use extension indexers instead.
+    // It would make it possible to make the first command parameter nullable:
+    // freq [ VibratoFreq ]
+    // You currently (as of 2026-12-30) need to coalesce it::
+    // (freq ?? A4) [ VibratoFreq ]
+    // Even the awkward paranthesis is required to make it work.
+    // If you forget it, you get no error, but also no vibrato.
+
     // No Parameters
         
     /// <inheritdoc cref="_commandindexer"/>

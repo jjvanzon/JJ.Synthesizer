@@ -16,6 +16,6 @@ internal class AdditiveTestsAccessor(AdditiveTests obj)
         => _accessor.Get<FlowNode>();
     
     /// <inheritdoc cref="_metallophone"/>
-    public FlowNode Metallophone(FlowNode freq, FlowNode? duration = null)
+    public FlowNode Metallophone(FlowNode? freq, FlowNode? duration = null)
         => (FlowNode)_accessor.Call(freq, duration)!;
 }

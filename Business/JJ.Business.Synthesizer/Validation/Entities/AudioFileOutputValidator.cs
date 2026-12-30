@@ -18,6 +18,8 @@ namespace JJ.Business.Synthesizer.Validation.Entities
 
         protected override void Execute()
         {
+            if (Object == null) throw new NullException(() => Object);
+
             AudioFileOutput audioFileOutput = Object;
 
             For(() => audioFileOutput.TimeMultiplier, PropertyDisplayNames.TimeMultiplier).IsNot(0);

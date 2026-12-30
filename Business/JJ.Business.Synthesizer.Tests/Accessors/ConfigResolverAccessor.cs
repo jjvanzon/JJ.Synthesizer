@@ -115,11 +115,11 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
         => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLength(SynthWishes synthWishes, FlowNode noteLength) 
+    public FlowNode GetNoteLength(SynthWishes synthWishes, FlowNode? noteLength) 
         => (FlowNode)Call(synthWishes, noteLength)!;
 
     /// <inheritdoc cref="_notelength" />
-    public ConfigResolverAccessor WithNoteLength(FlowNode noteLength) 
+    public ConfigResolverAccessor WithNoteLength(FlowNode? noteLength) 
         => new (Call(noteLength)!);
 
     /// <inheritdoc cref="_notelength" />
@@ -131,7 +131,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
         => new (Call()!);
 
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength, double time, int channel)
+    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode? noteLength, double time, int channel)
         => (FlowNode)Call(synthWishes, noteLength, time, channel)!;
     
     /// <inheritdoc cref="_notelength" />
@@ -147,11 +147,11 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
         => (FlowNode)Call(synthWishes, time, channel)!;
     
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength) 
+    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode? noteLength) 
         => (FlowNode)Call(synthWishes, noteLength)!;
     
     /// <inheritdoc cref="_notelength" />
-    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode noteLength, double time) 
+    public FlowNode GetNoteLengthSnapShot(SynthWishes synthWishes, FlowNode? noteLength, double time) 
         => (FlowNode)Call(synthWishes, noteLength, time)!;
 
     // BarLength
@@ -161,7 +161,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public FlowNode GetBarLength(SynthWishes synthWishes) 
         => (FlowNode)Call(synthWishes)!;
     
-    public ConfigResolverAccessor WithBarLength(FlowNode barLength)
+    public ConfigResolverAccessor WithBarLength(FlowNode? barLength)
         => new (Call(barLength)!);
     
     public ConfigResolverAccessor WithBarLength(double barLength, SynthWishes synthWishes)
@@ -177,7 +177,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public FlowNode GetBeatLength(SynthWishes synthWishes) 
         => (FlowNode)Call(synthWishes)!;
     
-    public ConfigResolverAccessor WithBeatLength(FlowNode beatLength)
+    public ConfigResolverAccessor WithBeatLength(FlowNode? beatLength)
         => new (Call(beatLength)!);
     
     public ConfigResolverAccessor WithBeatLength(double beatLength, SynthWishes synthWishes)
@@ -196,7 +196,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
         => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_audiolength" />
-    public ConfigResolverAccessor WithAudioLength(FlowNode newAudioLength)
+    public ConfigResolverAccessor WithAudioLength(FlowNode? newAudioLength)
         => new (Call(newAudioLength)!);
 
     /// <inheritdoc cref="_audiolength" />
@@ -211,7 +211,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
     public ConfigResolverAccessor AddAudioLength(double additionalLength, SynthWishes synthWishes)
         => new (Call(additionalLength, synthWishes)!);
 
-    public ConfigResolverAccessor AddEchoDuration(int count, FlowNode delay, SynthWishes synthWishes)
+    public ConfigResolverAccessor AddEchoDuration(int count, FlowNode? delay, SynthWishes synthWishes)
         => new (Call(count, delay, synthWishes)!);
 
     public ConfigResolverAccessor AddEchoDuration(int count, double delay, SynthWishes synthWishes)
@@ -239,7 +239,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
         => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_padding"/>
-    public ConfigResolverAccessor WithLeadingSilence(FlowNode seconds)
+    public ConfigResolverAccessor WithLeadingSilence(FlowNode? seconds)
         => new (Call(seconds)!);
 
     /// <inheritdoc cref="_padding"/>
@@ -261,7 +261,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
         => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_padding"/>
-    public ConfigResolverAccessor WithTrailingSilence(FlowNode seconds) 
+    public ConfigResolverAccessor WithTrailingSilence(FlowNode? seconds) 
         => new (Call(seconds)!);
     
     /// <inheritdoc cref="_padding"/>
@@ -279,7 +279,7 @@ internal class ConfigResolverAccessor(object obj) : AccessorCore(obj)
         => (FlowNode)Call(synthWishes)!;
 
     /// <inheritdoc cref="_padding"/>
-    public ConfigResolverAccessor WithPadding(FlowNode seconds) 
+    public ConfigResolverAccessor WithPadding(FlowNode? seconds) 
         => new (Call(seconds)!);
 
     /// <inheritdoc cref="_padding"/>
