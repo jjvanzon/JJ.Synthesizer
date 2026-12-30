@@ -10,6 +10,13 @@
     <IsDemo Condition="$(MSBuildProjectName.Contains('.Demos.'))">True</IsDemo>
     <IsTopLevel>False</IsTopLevel>
     <IsTopLevel Condition="$(IsTest) Or $(IsDemo)">True</IsTopLevel>
+    <IsLib>False</IsLib>
+    <IsLib Condition="!$(IsTopLevel)">True</IsLib>
+    <IsNew>False</IsNew>
+    <IsNew Condition="$(MSBuildProjectName.EndsWith('Wishes'))">True</IsNew>
+    <IsNew Condition="$(IsTest)">True</IsNew>
+    <IsLegacy>False</IsLegacy>
+    <IsLegacy Condition="!$(IsNew)">True</IsLegacy>
   </PropertyGroup>
   
   <!-- Project Properties -->
@@ -22,8 +29,8 @@
     <PackageTags>audio sound synth music synthesizer api</PackageTags>
     <Version>0.250.$(BuildNum)</Version>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>    
-    <TargetFrameworks>net10.0;netstandard2.1</TargetFrameworks>
-    <GeneratePackageOnBuild Condition="!$(IsTopLevel)">True</GeneratePackageOnBuild>
+    <TargetFrameworks Condition="$(IsLib)">net10.0;netstandard2.1</TargetFrameworks>
+    <GeneratePackageOnBuild Condition="$(IsLib)">True</GeneratePackageOnBuild>
   </PropertyGroup>
   
   <!-- Warnings -->
@@ -36,7 +43,7 @@
 
   <!-- Diagnostics -->
   <Target Name="JJ_Vars_BuildType" BeforeTargets="Build">
-    <Message Text="$(MSBuildProjectName) > IsTest = $(IsTest) | IsDemo = $(IsDemo) | IsTopLevel = $(IsTopLevel)" Importance="High" />
+    <Message Text="$(MSBuildProjectName) > IsTest = $(IsTest) | IsDemo = $(IsDemo) | IsTopLevel = $(IsTopLevel) | IsLib = $(IsLib) | IsNew = $(IsNew) | IsLegacy = $(IsLegacy)" Importance="High" />
   </Target>
   
 </Project>

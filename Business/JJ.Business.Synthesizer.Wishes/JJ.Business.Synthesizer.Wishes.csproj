@@ -1,7 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFrameworks>net10.0</TargetFrameworks>
-    <LangVersion>latest</LangVersion>
     <Description>An intuitive API for sound synthesis and music composition.</Description>
     <PackageTags>synth; synthesizer; music; tracker; composition; sound; synthesis additivel; sampling; sample; samples; envelopes</PackageTags>
     <Nullable>Enable</Nullable>
