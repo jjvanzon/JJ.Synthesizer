@@ -38,6 +38,11 @@
     <TargetFrameworks>net10.0;netstandard2.1</TargetFrameworks>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>    
     <GeneratePackageOnBuild>True</GeneratePackageOnBuild>
+    <GenerateAssemblyInfo>True</GenerateAssemblyInfo>
+    <IncludeSymbols>True</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <RepositoryUrl>https://github.com/jjvanzon/JJ.Synthesizer</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/jjvanzon/JJ.Synthesizer</PackageProjectUrl>
     <PackageTags>audio sound synth music synthesizer api</PackageTags>
   </PropertyGroup>
   
