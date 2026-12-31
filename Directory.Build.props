@@ -20,6 +20,11 @@
     <SolutionDirjj>$(SolutionDir)</SolutionDirjj>
     <SolutionDirjj Condition="'$(SolutionDirjj)'==''">$(MSBuildThisFileDirectory)\</SolutionDirjj>
   </PropertyGroup>
+
+  <!-- Diagnostics -->
+  <Target Name="JJ_Vars_BuildType" BeforeTargets="Build">
+    <Message Text="$(MSBuildProjectName) > IsTest = $(IsTest) | IsDemo = $(IsDemo) | IsTopLevel = $(IsTopLevel) | IsLib = $(IsLib) | IsNew = $(IsNew) | IsLegacy = $(IsLegacy)" Importance="High" />
+  </Target>
   
   <!-- Project Props -->
   <PropertyGroup>
@@ -85,9 +90,4 @@
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
-
-  <!-- Diagnostics -->
-  <Target Name="JJ_Vars_BuildType" BeforeTargets="Build">
-    <Message Text="$(MSBuildProjectName) > IsTest = $(IsTest) | IsDemo = $(IsDemo) | IsTopLevel = $(IsTopLevel) | IsLib = $(IsLib) | IsNew = $(IsNew) | IsLegacy = $(IsLegacy)" Importance="High" />
-  </Target>
 </Project>
